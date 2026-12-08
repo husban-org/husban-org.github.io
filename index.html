@@ -4710,7 +4710,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // shown once per dawn, and counted as seen only when the person closes it
     function xDeathCheck() {
       const s = xS(), k = xDawnKey();
-      if (!state.settings.tour || s.death === false || s.dawn === k || xDeathOn) return false;
+      if (!state.settings.tour || !popupsAllowed() || s.death === false || s.dawn === k || xDeathOn) return false;
       if (document.querySelector('.modal-backdrop.open') || document.getElementById('xSplash')) return false;
       xDeathOpen(); xDeathOn = k; return true;
     }
@@ -5542,7 +5542,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     function xAsmaSpeed(s) { xAs.sp = s; if (xAs.play) { xAs.play = false; xAsmaPlay(); } else xAsmaPaint(); }
 
     function xSplash() {
-      if (!state.settings.tour || xS().splash === false || document.getElementById('xSplash')) return;
+      if (!state.settings.tour || !popupsAllowed() || xS().splash === false || document.getElementById('xSplash')) return;
       const a = ASMA[xAsmaNow()], el = document.createElement('div');
       el.id = 'xSplash'; el.setAttribute('data-notr', '');
       el.innerHTML = `<div class="x-splash-in"><small>${L('আল্লাহকে চিনুন', 'Know Allah')}</small><div class="verse-ar x-asma-ar">${a[0]}</div><strong>${a[1]}</strong><span class="x-asma-mean">${L(a[2], a[3])}</span><p>${a[6]}</p><em>${xRefLabel(a[4])}</em><i class="x-splash-bar"></i><u>${L('চাপলে বন্ধ হবে', 'Tap to close')}</u></div>`;
@@ -7313,6 +7313,14 @@ async function oaSync() {
 
     function tourEl(st) { if (!st.s) return null; let el = document.querySelector(st.s); if (el && st.up) el = el.closest(st.up); return el && el.getClientRects().length ? el : null; }
 
+    // automatic popups (the morning death reminder, the name of Allah splash) stay away while the walkthrough
+    // is running and for one minute after it ends. The end time is saved, so a reload does not skip the wait.
+    const POPUP_QUIET_MS = 60000;
+    function popupsAllowed() {
+      if (tour || document.getElementById('tourRoot')) return false;
+      const t = state.settings.tourEnd; return !t || Date.now() - t >= POPUP_QUIET_MS;
+    }
+
     function startTour(force) {
       if (tour) return;
       if (!force && (state.settings.tour || document.querySelector('.modal-backdrop.open, .page.open, .sci-page.open, .q-page.open, #qPage.open, #sciPage.open'))) return;
@@ -7392,7 +7400,7 @@ async function oaSync() {
 
     function endTour() {
       if (!tour) return;
-      const y = tour.y; tour = null;
+      const y = tour.y; tour = null; state.settings.tourEnd = Date.now(); saveState();
       window.removeEventListener('resize', tourPlace);
       document.removeEventListener('keydown', tourKey, true);
       const root = document.getElementById('tourRoot'); if (root) root.remove();
