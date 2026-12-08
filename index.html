@@ -1586,6 +1586,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     .sci-text .oa p.sci-ar { font-family: 'KFGQPC Hafs', serif; font-size: 1.5rem; line-height: 2.1; text-align: right; }
     .sci-text .oa img { display: block; max-width: 100%; height: auto; border-radius: 14px; margin: 12px auto; }
     .sci-text .oa hr { border: 0; border-top: 1px solid var(--line, rgba(128,128,128,.25)); margin: 20px 0; }
+
+/* thumbnails: fade in once loaded */
+.sci-thumb img[data-src] { opacity: 0; transition: opacity .25s; }
+.sci-thumb img.oi-ok { opacity: 1; }
 </style>
 </head>
 <body>
@@ -5552,6 +5556,55 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     function xSplashToggle() { const s = xS(); s.splash = s.splash === false; saveState(); xSetPaint(); }
+/* features/img-loader: thumbnails from other sites load few at a time, retry on failure, and are cached by sw.js */
+const OI_MAX = 4, OI_DELAYS = [1500, 4000, 9000];
+let oiBusy = 0; const oiQ = [];
+
+function oiDrop(url) { try { if (window.caches) caches.open('husban-img-v1').then(c => c.delete(url)); } catch (e) {} }
+
+function oiRetry(img) {
+  const n = (+img.dataset.try || 0);
+  if (n >= OI_DELAYS.length) return false;
+  img.dataset.try = n + 1;
+  const url = img.dataset.src || img.getAttribute('src'); if (!url) return false;
+  oiDrop(url);
+  setTimeout(() => { if (img.isConnected) { img.removeAttribute('src'); img.src = url; } }, OI_DELAYS[n]);
+  return true;
+}
+
+function oiNext() {
+  while (oiBusy < OI_MAX && oiQ.length) {
+    const img = oiQ.shift(); if (!img.isConnected || img.getAttribute('src')) continue;
+    oiBusy++;
+    let done = false;
+    const fin = () => { if (done) return; done = true; oiBusy--; oiNext(); };
+    img.addEventListener('load', fin, { once: true });
+    img.addEventListener('error', fin, { once: true });
+    img.src = img.dataset.src;
+  }
+}
+
+const oiIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { oiIO.unobserve(e.target); oiQ.push(e.target); } });
+  oiNext();
+}, { rootMargin: '300px' }) : null;
+
+function oiScan(root) {
+  root.querySelectorAll('img[data-src]:not([src]):not([data-oi])').forEach(img => {
+    img.dataset.oi = 1;
+    img.addEventListener('load', () => img.classList.add('oi-ok'));
+    img.addEventListener('error', () => { if (!oiRetry(img)) img.remove(); });
+    if (oiIO) oiIO.observe(img); else { oiQ.push(img); oiNext(); }
+  });
+}
+
+new MutationObserver(ms => {
+  for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { if (n.matches && n.matches('img[data-src]')) oiScan(n.parentNode || document); else oiScan(n); }
+}).observe(document.documentElement, { childList: true, subtree: true });
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
 /* features/online-articles
    Reads extra articles from the public husban-content repo and adds them to the writings library (qw).
    How to add an article: see README.md of that repo. Nothing here needs a rebuild when an article is added. */
@@ -6727,7 +6780,7 @@ async function oaSync() {
 
     const SCI_ICONS = ['history_edu', 'account_balance', 'pets', 'potted_plant', 'calculate', 'genetics', 'cardiology', 'landscape', 'water_drop', 'thunderstorm', 'child_care', 'experiment', 'bolt', 'planet', 'orbit', 'article'];
 
-    const sciThumb = m => `<span class="sci-thumb"><span class="ms">${m.ic || SL().icons[m.c]}</span>${m.th ? `<img src="${SL().img + m.th}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+    const sciThumb = m => `<span class="sci-thumb"><span class="ms">${m.ic || SL().icons[m.c]}</span>${m.th ? `<img data-src="${SL().img + m.th}" alt="" referrerpolicy="no-referrer">` : ''}</span>`;
 
     const sci = { lib: 'sci', cat: -1, q: '', id: null, top: 0, open: {}, idx: null };
 
@@ -6887,7 +6940,7 @@ async function oaSync() {
       document.getElementById('sciBody').innerHTML = sciHead(sciCat(c), `<span class="sci-pct" id="sciProgNum">${sciNum(0)}%</span><button type="button" class="mini-btn x-btn" onclick="sciShare('${id}')" aria-label="${sciL('শেয়ার করুন', 'Share')}"><span class="ms ms-sm">share</span></button>` + sciSaveBtn(id)) +
         `<article class="sci-art"><div class="sci-tags"><span class="badge"><span class="ms ms-sm">${m.ic || SL().icons[m.c]}</span>${sciCat(c)}</span>${c.lv ? `<span class="badge sci-lv">${L(c.lv, ({ 'সহজ': 'Easy', 'মধ্যম': 'Medium', 'উন্নত': 'Advanced', 'অন্যান্য': 'Other' })[c.lv])}</span>` : ''}<span class="badge sci-lv"><span class="ms ms-sm">schedule</span>${sciL(`পড়তে ${sciTime(m)}`, `${sciTime(m)} read`)}</span></div>` +
         `<h2>${sciEsc(m.t)}</h2>` + (m.plain ? '' : `<div class="sci-en">${sciEsc(m.e)}</div>` + (m.g ? `<p class="sci-tagline">${sciEsc(m.g)}</p>` : '')) +
-        (m.th ? `<figure class="sci-fig sci-hero"><img src="${SL().img + m.th}" alt="" referrerpolicy="no-referrer" onload="sciOnScroll()" onerror="this.closest('figure').remove(); sciOnScroll()"></figure>` : '') +
+        (m.th ? `<figure class="sci-fig sci-hero"><img src="${SL().img + m.th}" alt="" referrerpolicy="no-referrer" onload="sciOnScroll()" onerror="if (!oiRetry(this)) { this.closest('figure').remove(); sciOnScroll(); }"></figure>` : '') +
         `<div class="sci-text">${sciBodies()[id]}</div>` +
         `<div class="sci-foot" id="sciFoot">${sciFoot(id)}</div>` +
         (m.u ? `<a class="mini-btn sci-src" href="${SL().site + m.u}" target="_blank" rel="noopener"><span>${L('মূল ইংরেজি নিবন্ধ', 'Original English article')}</span><span class="ms ms-sm">open_in_new</span></a>` : '') +
