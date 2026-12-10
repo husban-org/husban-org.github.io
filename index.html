@@ -1774,9 +1774,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .x-mis-mile { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; } .x-mis-mile .ms { color: var(--accent); flex: none; }
 .x-mis-btns { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 .x-mis-btns .mini-btn { flex: 1 1 140px; min-height: 44px; justify-content: center; }
-.x-mis-stopb { background: transparent !important; color: #c0392b; box-shadow: inset 0 0 0 1.5px #c0392b; }
-:root[data-theme="dark"] .x-mis-stopb { color: #ff8a80; box-shadow: inset 0 0 0 1.5px #ff8a80; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x-mis-stopb { color: #ff8a80; box-shadow: inset 0 0 0 1.5px #ff8a80; } }
+.x-mis-stopb { background: var(--surface-3) !important; color: var(--muted); box-shadow: none; }
+.x-mis-stopb:hover { color: var(--text); opacity: 1; }
 
 /* one Husban gradient for every progress bar */
 :root { --husban-gradient: linear-gradient(90deg, #00ccff 0%, #00ccff 32%, #52db8c 64%, #afe910 100%); --husban-gradient-v: linear-gradient(0deg, #00ccff 0%, #00ccff 32%, #52db8c 64%, #afe910 100%); }
@@ -1818,11 +1817,11 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 #tab-dhikr .dua-body .x-vcard { margin: 10px 0; }
 
 /* translation tags */
-.q-trn { display: block; margin-bottom: 2px; color: var(--muted); font-size: 0.74rem; }
+.q-trn { display: block; margin-top: 4px; color: var(--muted); font-size: 0.74rem; }
 .q-trmiss { color: var(--muted); font-size: 0.9rem; }
 .q-trsel { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--surface-2, var(--surface-3)); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .q-trck { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: transparent; }
-.q-trsel.on .q-trck { background: var(--husban-gradient, #00ccff); color: #003040; }
+.q-trsel.on .q-trck { background: var(--lime, #afe910); color: #000f2f; }
 .q-trnm { flex: 1; min-width: 0; }
 .q-trsel.on { font-weight: 600; }
 .q-trbtn { display: inline-flex; align-items: center; gap: 6px; }
@@ -1846,9 +1845,45 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 /* home: mission and intention cards match the One minute card; tiles get more room */
 #xHome button.x-amal-empty, #xAmalHome button.x-amal-empty { min-height: var(--om-h, 84px); box-sizing: border-box; padding: 18px 20px; border-radius: 22px; }
-.x-mis-badge + .om-go { margin-inline-start: 10px; }
+.x-mis-badge + .om-go { margin-inline-start: -6px; }
 #xTiles .quick-tile { padding: 22px 18px; gap: 10px; min-height: calc(var(--om-h, 84px) + 12px); }
 #xTiles .quick-tile small { margin-top: 4px; }
+
+/* mission progress: the regular gradient bar */
+.x-mis-dots.x-mis-pbar { display: block !important; height: 8px; padding: 0 !important; margin: 6px 0; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.x-mis-dots.x-mis-pbar i { display: block; height: 100%; width: 0; aspect-ratio: auto !important; border-radius: 99px; background: var(--husban-gradient) !important; transform: none !important; box-shadow: none !important; transition: width .6s ease; }
+.x-mis-dots.x-mis-pbar.fade i { animation: none; }
+
+/* translations: name under each, a thin line only between them, even gap to the tadabbur button */
+.q-trs { margin-top: 14px; }
+.q-trs .q-tr { margin: 0; }
+.q-tr1 + .q-tr1 { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+#qPage.q-notr .q-trs { display: none; }
+.q-ayah .q-td { margin-top: 14px; }
+.q-td-btn b { background: var(--surface-3) !important; color: var(--text) !important; font-weight: 400 !important; padding: 0 7px !important; border-radius: 99px; line-height: 20px; }
+
+/* home: Quran title and subtitle breathe; one arrow size */
+.q-home .om-sub { display: block; margin-top: 6px; }
+.om-btn .om-go, button.x-amal-empty .om-go, button.x-amal-empty > .ms:last-child { font-size: 22px !important; }
+
+/* dhikr sub tabs: icons, aligned left */
+.dh-subs { justify-content: flex-start; } .dh-subs .chip { flex: none; gap: 6px; display: inline-flex; align-items: center; }
+
+/* about: sticky header and tabs, tabs left aligned, guide in cards with Bangla numbers */
+#aboutModal .modal-box { padding-top: 0; }
+#aboutModal .card-title { position: sticky; top: 0; z-index: 4; background: var(--bg); margin: 0; padding: 20px 0 10px; }
+#aboutModal .ab-tabs { position: sticky; z-index: 4; background: var(--bg); justify-content: flex-start; margin: 0 0 6px; padding: 4px 0 12px; }
+.ab-tabs .chip { display: inline-flex; align-items: center; gap: 6px; }
+.ab-svg { width: 16px; height: 16px; flex: none; }
+.ab-g { margin-top: 14px; padding: 16px; background: var(--surface); border-radius: 18px; }
+.ab-g .ab-h { margin: 0 0 12px; }
+.ab-steps { list-style: none; padding: 0; margin: 0; gap: 12px; }
+.ab-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.ab-n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); font-size: 0.84rem; line-height: 1; margin-top: 1px; }
+.ab-credit li { margin-bottom: 10px; }
+
+/* desktop: room between the intention card and the four tiles */
+@media (min-width: 721px) { #xAmalHome:not(:empty) { margin-bottom: 14px; } }
 </style>
 </head>
 <body>
@@ -2042,9 +2077,9 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     <!-- TAB 2: TASBIH & HAMD (69) -->
     <section id="tab-dhikr" class="tab-panel">
       <div class="sci-chips dh-subs" id="dhSubs" role="tablist">
-        <button type="button" role="tab" class="chip active" data-k="hamd" onclick="dhSwitch('hamd')">হামদ</button>
-        <button type="button" role="tab" class="chip" data-k="dua" onclick="dhSwitch('dua')">দু'আ</button>
-        <button type="button" role="tab" class="chip" data-k="signs" onclick="dhSwitch('signs')">নিদর্শন</button>
+        <button type="button" role="tab" class="chip active" data-k="hamd" onclick="dhSwitch('hamd')"><span class="ms ms-sm">auto_awesome</span>হামদ</button>
+        <button type="button" role="tab" class="chip" data-k="dua" onclick="dhSwitch('dua')"><span class="ms ms-sm">folded_hands</span>দু'আ</button>
+        <button type="button" role="tab" class="chip" data-k="signs" onclick="dhSwitch('signs')"><span class="ms ms-sm">visibility</span>নিদর্শন</button>
       </div>
       <div class="dh-pane" id="dh-hamd">
         <div class="card">
@@ -3501,7 +3536,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       return refs.split(',').map(ref => {
         const [n, r] = ref.split(':'), [a, b] = r.split('-').map(Number), d = qData(+n); let h = '';
         if (!d) return qDeferredMarkup([+n], () => xVerseBlocks(ref, short));
-        for (let v = a; v <= (b || a); v++) h += `<div class="x-verse${short ? ' x-short' : ''}" data-n="${n}" data-a="${v}"><div class="verse-ar om-ar">${qArabic(d, v)}</div><div class="om-bn">${qEsc(d.t[v - 1])}</div><div class="x-vfoot"><button type="button" class="x-vref" onclick="xGoVerse(${n}, ${v})">${xRefLabel(n + ':' + v)}</button>${qActs(+n, v, qInAny(n + ':' + v))}</div><div class="q-note">${qNotes()[n + ':' + v] ? qNoteBox(+n, v) : ''}</div>${qTdBtn(+n, v)}</div>`;
+        for (let v = a; v <= (b || a); v++) h += `<div class="x-verse${short ? ' x-short' : ''}" data-n="${n}" data-a="${v}"><div class="verse-ar om-ar">${qArabic(d, v)}</div><div class="om-bn">${qEsc(d.t[v - 1])}</div><div class="x-vfoot"><button type="button" class="x-vref" onclick="xGoVerse(${n}, ${v})">${xRefLabel(n + ':' + v)}</button>${qActs(+n, v, qInAny(n + ':' + v))}</div><div class="q-note">${qNotes()[n + ':' + v] ? qNoteBox(+n, v) : ''}</div>${qStudy.button(+n, v)}</div>`;
         return h;
       }).join('');
     }
@@ -3553,7 +3588,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     function xVTools(ref, td) {
       const rs = xRefList(ref); if (!rs.length) return '';
       const go = (n, a) => `<button type="button" class="mini-btn x-btn x-vt-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran')}" title="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran')}"><span class="ms ms-sm">menu_book</span></button>`;
-      return `<div class="x-vtools${td ? '' : ' no-td'}" data-notr>${rs.map(([n, a]) => `<div class="x-verse x-vt" data-n="${n}" data-a="${a}"><div class="x-vt-row">${rs.length > 1 ? `<span class="x-vt-l">${L('আয়াত', 'Verse')} ${qRef(n, a)}</span>` : ''}${td ? qTdBtn(n, a) : ''}<span class="x-vt-acts">${td ? '' : go(n, a)}${qActs(n, a, qInAny(n + ':' + a))}</span></div><div class="q-note">${qNotes()[n + ':' + a] ? qNoteBox(n, a) : ''}</div></div>`).join('')}</div>`;
+      return `<div class="x-vtools${td ? '' : ' no-td'}" data-notr>${rs.map(([n, a]) => `<div class="x-verse x-vt" data-n="${n}" data-a="${a}"><div class="x-vt-row">${rs.length > 1 ? `<span class="x-vt-l">${L('আয়াত', 'Verse')} ${qRef(n, a)}</span>` : ''}${td ? qStudy.button(n, a) : ''}<span class="x-vt-acts">${td ? '' : go(n, a)}${qActs(n, a, qInAny(n + ':' + a))}</span></div><div class="q-note">${qNotes()[n + ':' + a] ? qNoteBox(n, a) : ''}</div></div>`).join('')}</div>`;
     }
 
 
@@ -3596,6 +3631,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         P('এই অ্যাপের প্রায় সব কিছুই অন্যদের বহু বছরের পরিশ্রমের উপর দাঁড়িয়ে আছে। তাঁরা না থাকলে হুসবান হতো না।', 'Almost everything in this app stands on years of work by other people. Without them there would be no Husban.') +
         `<ul class="ab-credit">${[
           ['কুরআনের বাংলা অনুবাদ', 'Bangla translation of the Quran', 'মাওলানা মুহিউদ্দীন খান (রহ.)। লেখাটি নেওয়া হয়েছে quran-api (fawazahmed0) থেকে।', 'Maulana Muhiuddin Khan. Text taken from quran-api (fawazahmed0).'],
+          ['কুরআনের আরও দুটি বাংলা অনুবাদ', 'Two more Bangla translations of the Quran', 'ইসলামিক ফাউন্ডেশন বাংলাদেশের কুরআনুল কারীম (চলিত), আর কুরআনান আজাবান।', 'Al-Quranul Karim (plain Bangla) by Islamic Foundation Bangladesh, and Quranan Ajaban.'],
           ['শব্দে শব্দে বাংলা অর্থ', 'Word by word Bangla meaning', 'গ্রিনটেক অ্যাপস ফাউন্ডেশন (GTAF) এর Quranic Words Bangla।', 'Quranic Words Bangla by Greentech Apps Foundation (GTAF).'],
           ['শব্দের ব্যাকরণ, ধাতু ও মূল শব্দ', 'Word grammar, roots and lemmas', 'কুরআনিক অ্যারাবিক করপাস (corpus.quran.com), কাইস দুকস ও লিডস বিশ্ববিদ্যালয়। ব্যবহার করা হয়েছে quran-morphology (mustafa0x) সংস্করণ।', 'The Quranic Arabic Corpus (corpus.quran.com), Kais Dukes and the University of Leeds, through the quran-morphology edition (mustafa0x).'],
           ['আরবি ব্যাকরণের বই: মীযানুস সরফ ও মুনশায়িব', 'Arabic grammar book: Mizan as-Sarf and Munshaib', 'বাংলা সংস্করণ। প্রণেতা মাওলানা মোহাম্মদ আবুল কাছেম, প্রকাশনায় ইসলামিয়া কুতুবখানা, বাংলাবাজার, ঢাকা।', 'Bangla edition, by Mawlana Mohammad Abul Kasem, published by Islamia Kutubkhana, Banglabazar, Dhaka.'],
@@ -3610,7 +3646,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         `<p class="ab-dua">${L('হে আল্লাহ, যাঁরা আপনার কিতাবের অনুবাদ করেছেন, শব্দে শব্দে অর্থ সাজিয়েছেন, হরফ বানিয়েছেন, জ্ঞান জড়ো করে সবার জন্য খুলে দিয়েছেন, তাঁদের প্রত্যেককে আপনি উত্তম প্রতিদান দিন। তাঁদের ভুল ক্ষমা করুন, তাঁদের এই কাজকে চলমান সদকা হিসেবে কবুল করুন। যতদিন কেউ এখান থেকে একটা আয়াত পড়বে, তার সওয়াব তাঁদের কাছেও পৌঁছে দিন। আর এই অ্যাপে আমাদের যে ভুল রয়ে গেছে, তাও ক্ষমা করুন।', 'O Allah, reward well everyone who translated Your Book, set out its meaning word by word, made the typefaces, and gathered knowledge and opened it to all. Forgive their mistakes and accept this work as lasting charity for them. For as long as anyone reads a verse here, let its reward reach them too. And forgive the mistakes that remain in this app.')}</p>` +
         xVerse('59:10', true) +
         `<p class="ab-ayah">${L('“সূর্য ও চাঁদ চলে নির্ধারিত হিসাবে।” সূরা আর-রহমান (৫৫:৫)', '“The sun and the moon move by a set reckoning.” Surah Ar-Rahman (55:5)')}</p>`;
-      const G = (icon, bn, en, items) => `<section class="ab-g"><h3 class="ab-h"><span class="ms ms-sm">${icon}</span>${L(bn, en)}</h3><ol class="ab-steps">${items.map(i => `<li>${L(i[0], i[1])}</li>`).join('')}</ol></section>`;
+      const G = (icon, bn, en, items) => `<section class="ab-g"><h3 class="ab-h"><span class="ms ms-sm">${icon}</span>${L(bn, en)}</h3><ol class="ab-steps">${items.map((i, k) => `<li><span class="ab-n">${qNum(k + 1)}</span><span>${L(i[0], i[1])}</span></li>`).join('')}</ol></section>`;
       const partGuide = `<p class="ab-lead">${L('এখানে অ্যাপের প্রতিটা অংশ সহজ ভাষায় দেওয়া আছে। যেটা জানতে চান, সেই শিরোনামটা দেখুন।', 'Every part of the app, in simple words. Look at the heading you need.')}</p>` +
         G('home', 'হোম (কাহাফ)', 'Home (Kahf)', [
           ['সবার উপরে কুরআনের কার্ড। চাপ দিলে কুরআন পড়ার পাতা খোলে।', 'The Quran card is on top. Tap it to open the reader.'],
@@ -3675,11 +3711,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           ['প্রথমবার খুললে কুরআনের ডেটা ফোনে নামে। এরপর ইন্টারনেট ছাড়াই কুরআন পড়া যায়।', 'On the first visit the Quran data downloads to your phone. After that you can read without internet.']
         ]);
       const partContact = `<div class="ab-contact"><p>${L('আপনার মতামত আমাদেরকে ইমেইল করুন:', 'Email us your feedback:')}</p><div class="ab-mail"><a href="mailto:husban@ummah.email">husban@ummah.email</a><button type="button" class="mini-btn x-btn" id="abCopy" aria-label="${L('ইমেইল কপি করুন', 'Copy email')}" onclick="navigator.clipboard && navigator.clipboard.writeText('husban@ummah.email').then(() => { showToast(L('কপি হয়েছে', 'Copied'), 'check_circle'); })"><span class="ms ms-sm">content_copy</span></button></div></div>`;
-      const tabs = [['about', 'অ্যাপটি সম্পর্কে', 'About the app', partAbout], ['guide', 'ব্যবহার নির্দেশিকা', 'User guide', partGuide], ['credit', 'কৃতজ্ঞতা স্বীকার', 'Acknowledgements', partCredit]];
+      const tabs = [['about', 'অ্যাপটি সম্পর্কে', 'About the app', partAbout, '<span class="ms ms-sm">info</span>'], ['guide', 'ব্যবহার নির্দেশিকা', 'User guide', partGuide, '<svg class="ab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/></svg>'], ['credit', 'কৃতজ্ঞতা স্বীকার', 'Acknowledgements', partCredit, '<span class="ms ms-sm">favorite</span>']];
       window.abTab = k => { const t = tabs.find(x => x[0] === k) || tabs[0]; document.querySelectorAll('#abTabs .chip').forEach(b => b.classList.toggle('active', b.dataset.k === t[0])); document.getElementById('abPane').innerHTML = t[3]; document.getElementById('aboutBody').scrollTop = 0; document.querySelector('#aboutModal .modal-box').scrollTop = 0; };
-      document.getElementById('aboutBody').innerHTML = `<div class="sci-chips ab-tabs" id="abTabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" class="chip${i ? '' : ' active'}" data-k="${t[0]}" onclick="abTab('${t[0]}')">${L(t[1], t[2])}</button>`).join('')}</div><div id="abPane">${partAbout}</div>${partContact}`;
+      document.getElementById('aboutBody').innerHTML = `<div class="sci-chips ab-tabs" id="abTabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" class="chip${i ? '' : ' active'}" data-k="${t[0]}" onclick="abTab('${t[0]}')">${t[4]}${L(t[1], t[2])}</button>`).join('')}</div><div id="abPane">${partAbout}</div>${partContact}`;
       document.getElementById('aboutBody').insertAdjacentHTML('beforeend', `<p class="ab-ver">${L(`সংস্করণ ${toBn(HUSBAN_VERSION)} · ${HUSBAN_DATE[0]}`, `Version ${HUSBAN_VERSION} · ${HUSBAN_DATE[1]}`)}</p>`);
       document.getElementById('aboutModal').classList.add('open');
+      const hd = document.querySelector('#aboutModal .card-title'), tb = document.getElementById('abTabs'); if (hd && tb) tb.style.top = hd.offsetHeight + 'px';
     }
 
 
@@ -5682,9 +5719,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     }
 
     function xMisDots(n, total, fade) {
-      total = total || MIS_DAYS;
-      return `<div class="x-mis-dots${fade ? ' fade' : ''}" role="img" aria-label="${L(`${toBn(total)} দিনের মধ্যে ${toBn(n)} দিন সম্পন্ন`, `${n} of ${total} days done`)}">` +
-        Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'on' : ''}${i === n && n < total ? ' now' : ''}"${i < n ? ` style="background:${xMisDotColor(i, total)}"` : ''}></i>`).join('') + `</div>`;
+      total = total || MIS_DAYS; const pct = Math.min(100, Math.round(n / total * 100));
+      return `<div class="x-mis-dots x-mis-pbar${fade ? ' fade' : ''}" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}" aria-label="${L(`${toBn(total)} দিনের মধ্যে ${toBn(n)} দিন সম্পন্ন`, `${n} of ${total} days done`)}"><i style="width:${pct}%"></i></div>`;
     }
 
     const xMisMiles = n => n <= 0 ? L('আজ প্রথম দিন। বিসমিল্লাহ বলে শুরু করুন।', 'Day one. Begin with Bismillah.')
@@ -5775,7 +5811,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const done = st.past.filter(m => !m.stopped).length, rate = kept + slip ? Math.round(kept / (kept + slip) * 100) : 0;
       const whyTop = Object.keys(why).sort((a, b) => why[b] - why[a]), whyMax = whyTop.length ? why[whyTop[0]] : 1;
       const row = (m, past) => { const d = xMisDef(m.id), f = xMisInfo(m);
-        const dots = xMisDots(f.n, MIS_DAYS, false).replace(/^<div class="x-mis-dots[^"]*"/, '<div class="x-mis-dots"');
+        const dots = xMisDots(f.n, MIS_DAYS, false).replace(' fade"', '"');
         return `<div class="xmr-row"><div class="x-mis-top"><span class="ms">${d ? d[1] : 'flag'}</span><span class="x-mis-t">${qEsc(xMisTxt(d))}</span><small>${past ? (m.stopped ? L('বন্ধ করা', 'Ended') : L('শেষ', 'Finished')) : L(`দিন ${toBn(f.day)}/${toBn(MIS_DAYS)}`, `Day ${f.day}/${MIS_DAYS}`)}</small></div>
           ${dots}
           <div class="x-mis-nums"><span><b>${toBn(f.kept)}</b> ${L('দিন মিশনে', 'days kept')}</span><span><b>${toBn(f.slip)}</b> ${L('বার ভুল', 'mistakes')}</span>${past ? '' : `<span><b>${toBn(f.streak)}</b> ${L('দিন টানা', 'day streak')}</span>`}</div></div>`; };
@@ -7027,7 +7063,7 @@ async function oaSync() {
     function qIndex() {
       const s = qSt(), l = s.last, nb = qCols().length;
       const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
-      document.getElementById('qBody').innerHTML = qBar('') +
+      document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`) +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<label class="search-box sci-search q-hero-s"><span class="ms ms-sm">search</span><input type="search" id="qSearch" value="${qEsc(qv.q)}" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qOnSearch(this.value)" /></label>` +
         `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? `<button type="button" class="q-dl${qSaved() ? ' done' : ''}" onclick="qDownloadOffline(this)"${qSaved() ? ' disabled' : ''}>${qSaved() ? `<span class="ms">check_circle</span><span class="q-dl-t">${L('আলহামদুলিল্লাহ, আপনি এখন ইন্টারনেট ছাড়াই যেকোনো জায়গায় বসে কুরআন পড়তে পারবেন।', 'Alhamdulillah, you can now read the Quran anywhere, even without internet.')}</span>` : `<span class="ms">download</span><span class="q-dl-t">${L('ইন্টারনেট ছাড়া পড়তে ডাউনলোড করুন', 'Download to read the Quran without internet')}</span>`}</button>` : ''}` +
@@ -7152,7 +7188,7 @@ async function oaSync() {
       const tag = k => { const t = Q_TRS.find(x => x[0] === k); return `<small class="q-trn">${L(t[1], t[2])}</small>`; };
       let on = qTrOn().filter(k => k === 'mk' || qv.cache[k + n]);
       if (!on.length) on = ['mk'];
-      return on.map(k => { const t = qTrText(n, a, k, d); return `<p class="q-tr">${tag(k)}${t ? qEsc(t) : `<span class="q-trmiss">${L('এই আয়াতের অনুবাদ এই সংস্করণে নেই', 'This verse is not in this translation')}</span>`}</p>`; }).join('');
+      return `<div class="q-trs">${on.map(k => { const t = qTrText(n, a, k, d); return `<div class="q-tr1"><p class="q-tr">${t ? qEsc(t) : `<span class="q-trmiss">${L('এই আয়াতের অনুবাদ এই সংস্করণে নেই', 'This verse is not in this translation')}</span>`}</p>${tag(k)}</div>`; }).join('')}</div>`;
     }
 
     function qTrOpen() {
@@ -7640,7 +7676,8 @@ const qStudy = (() => {
     if(jump){
       const [n,a]=split(jump.dataset.contextJump);
       sheet.close();
-      if(qv.n===n) qGo(a);
+      if(!document.getElementById('qPage').classList.contains('open')) xGoVerse(n,a);
+      else if(qv.n===n) qGo(a);
       else qOpen(n,a);
     }
   });
@@ -9382,8 +9419,8 @@ const qStudy = (() => {
       };
 
       document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-      document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
-        document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.chip[data-cat]').forEach(ch => ch.onclick = () => {
+        document.querySelectorAll('.chip[data-cat]').forEach(x => x.classList.remove('active'));
         ch.classList.add('active');
         activeCat = ch.dataset.cat;
         renderPeriods();
