@@ -1256,7 +1256,8 @@
     @media (max-width: 720px) { .modal-box { max-height: min(90vh, calc(100% - 10px)); max-height: min(90dvh, calc(100% - 10px)); } }
     .period-head-right .info-btn { order: 1; } .period-head-right .alarm-pill-btn { order: 2; }
     @media (max-width: 720px) { .period-head .info-btn { grid-column: 2; } .period-head .alarm-pill-btn { grid-column: 3; } }
-    /* v94 */
+        .x-pair.d { background: transparent; padding: 0; margin-bottom: 0; } .x-pair.d .x-tag { display: inline-block; margin: 0 0 8px; background: var(--bg); } .x-pair.d .x-verse .q-note { background: var(--surface); } .x-pair.d .x-vfoot .q-acts .x-btn, .x-pair.d .q-td-it { background: var(--bg); }
+/* v94 */
     .q-acts .x-btn, .x-vfoot .q-acts .x-btn { border-radius: 50% !important; padding: 0; width: 36px; height: 36px; min-width: 36px; min-height: 36px; flex: 0 0 36px; aspect-ratio: 1; }
     .x-vtools { margin-top: 10px; } .x-vtools .x-verse { margin: 0; } .x-vt-row { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; } .x-vt-row .q-td { flex: 1 1 100%; order: 3; margin-top: 0; } .x-vt-row .q-acts { margin-left: auto; order: 2; }
     .x-vt-row:has(.q-td-body[hidden]) .q-td { flex: 0 1 auto; order: 1; } .x-vt-l { font-size: 0.8rem; color: var(--muted); align-self: center; order: 0; }
@@ -5014,7 +5015,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // ---------- start of the day: remembering death ----------
     function xDeathOpen() {
       xOpen('hourglass_bottom', L('দিনের শুরুতে', 'At the start of the day'), `<h3 class="x-h x-big">${L('আজ হতে পারে আপনার জীবনের শেষ দিন', 'Today may be the last day of your life')}</h3><p class="x-lead">${L('আগামীকালের সকালটা হয়তো আর কখনো আসবে না। যা ফেলে রেখেছেন, যার কাছে ক্ষমা চাওয়ার আছে, যে ভালো কাজটা করার ছিল, আজই করুন।', 'Tomorrow morning may never come. What you have put off, whoever you owe an apology, the good you meant to do, do it today.')}</p>
-        ${xVerse('29:57')}${xVerse('3:185')}<div class="x-pair b"><span class="x-tag">${L('আজকের স্মরণ', 'Today\u2019s reminder')}</span>${xVerse(X_DEATH[xDayNum() % X_DEATH.length])}</div>
+        ${xVerse('29:57')}${xVerse('3:185')}<div class="x-pair d"><span class="x-tag">${L('আজকের স্মরণ', 'Today\u2019s reminder')}</span>${xVerse(X_DEATH[xDayNum() % X_DEATH.length])}</div>
         <div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xClose()">${L('মনে রাখব, আজ ভালো কাজ করব', 'I will remember, and do good today')}</button></div>
         <p class="hint">${L('এটা প্রতিদিন ভোর (ফজর) শুরু হলে একবার আসে, আর আপনি বন্ধ না করা পর্যন্ত থাকে। সেটিংস থেকে বন্ধ করা যায়।', 'This comes once a day from dawn (Fajr) and stays until you close it. You can turn it off in Settings.')}</p>`);
     }
