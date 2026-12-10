@@ -998,7 +998,7 @@
     .q-sel { position: relative; display: inline-flex; align-items: center; } .q-sel select { appearance: none; -webkit-appearance: none; border: 0; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem; min-height: 38px; border-radius: 999px; padding: 0 34px 0 14px; cursor: pointer; max-width: 170px; }
     .q-sel .ms { position: absolute; right: 10px; pointer-events: none; color: var(--muted); }
     .q-bsm { font-family: 'KFGQPC Hafs', serif; font-size: calc(1.8rem * var(--qfs)); line-height: 2; text-align: center; margin: 6px 0 14px; }
-    .q-mark { display: flex; align-items: center; gap: 8px; margin: 18px 0 16px; font-weight: 700; font-size: 0.95rem; } .q-mark small { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+    .q-mark { display: flex; align-items: center; gap: 8px; margin: 18px 0 28px; font-weight: 700; font-size: 0.95rem; } .q-mark small { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
     .q-mark::after { content: ''; flex: 1; height: 1px; background: var(--surface-3); } .q-mark .q-ain { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-3); display: grid; place-items: center; font-family: 'KFGQPC Hafs', serif; font-size: 1.1rem; line-height: 1; font-weight: 400; }
     .q-mark.q-juz { color: var(--navy); } .q-mark.q-juz .ms { width: 30px; height: 30px; border-radius: 50%; background: var(--cyan); color: #000f2f; display: grid; place-items: center; } body.dark .q-mark.q-juz { color: var(--text); }
     .q-ayah { background: var(--surface); border-radius: 20px; padding: 12px 16px 14px; margin-bottom: 10px; scroll-margin-top: 76px; }
@@ -1751,7 +1751,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-lesson p:last-child { margin-bottom: 0; }
 .study-lesson-src { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 0.82rem; line-height: 1.5 !important; }
 .study-lesson-note { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--muted); font-size: 0.8rem; }
-.study-ayah-content > .study-lessons:first-child { margin-top: 14px; }
+.study-ayah-content > .study-lessons:first-child { margin-top: 2px; }
 .study-lessons + * { margin-top: 4px; }
 #q-study-sheet .study-sheet-heading [data-sheet-back]{background:var(--surface-3);flex:none}
 #q-study-sheet .study-sheet-heading [data-sheet-back][hidden]{display:none}
@@ -1767,6 +1767,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-lesson-fact p:last-child{margin-bottom:0}
 .study-lesson-rel{margin:4px 0 12px}
 #q-study-sheet .study-sheet-heading [data-sheet-back]{margin-inline-end:0}
+.tab-lu{width:1.15em;height:1.15em;display:block}
+.dh-subs{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important;margin-right:0 !important}
+.study-topic-title{margin:22px 0 4px;font-size:1.15rem;line-height:1.4;font-weight:700;color:var(--text)}
+.study-topic-title:first-child{margin-top:4px}
 /* one verse card for every bottom panel: same look as the Prophet Profile cards */
 .modal-box:has(.x-vcard) { background: var(--surface); --vc-surface: var(--surface-2); }
 :root[data-theme="dark"] .modal-box:has(.x-vcard) { --vc-surface: color-mix(in srgb, var(--surface) 20%, var(--surface-2)); }
@@ -1909,6 +1913,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 /* desktop: room between the intention card and the four tiles */
 @media (min-width: 721px) { #xAmalHome:not(:empty) { margin-bottom: 14px; } }
+
+.q-td-btn b{background:color-mix(in srgb,var(--text) 14%,var(--surface-3)) !important}
 </style>
 </head>
 <body>
@@ -1968,7 +1974,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <span>কাহাফ</span>
       </button>
       <button class="tab-btn" data-tab="dhikr">
-        <span class="ms ms-sm">self_improvement</span>
+        <span class="ms ms-sm tab-ic"><svg class="tab-lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg></span>
         <span>জিকর</span>
       </button>
       <button class="tab-btn" data-tab="tracker">
@@ -7386,7 +7392,7 @@ const qStudy = (() => {
   const button = (n,a) => {
     const count = available(n+':'+a).length;
     return count ? '<div class="q-td"><button type="button" class="q-td-btn" id="qtdb'+
-    n+'_'+a+'" onclick="qStudy.open('+n+','+a+',this)" aria-haspopup="dialog" aria-expanded="false"><span class="ms ms-sm" aria-hidden="true">psychology</span><span>'+
+    n+'_'+a+'" onclick="qStudy.open('+n+','+a+',this)" aria-haspopup="dialog" aria-expanded="false"><span>'+
     L('তাদাব্বুর','Tadabbur')+'</span><b>'+bn(count)+'</b><span class="ms ms-sm q-td-ar" aria-hidden="true">expand_more</span></button></div>' : '';
   };
   function showMenu() {
@@ -7437,7 +7443,7 @@ const qStudy = (() => {
     const profile=key==='prophet' ? data.profiles[profileId || data.index[selectedRef].prophet[0]] : null;
     sheet.classList.remove('is-menu');
     sheet.classList.add('is-detail');
-    sheetTitle.textContent=ruling?.title_bn || profile?.name ||
+    sheetTitle.textContent=(ruling && (profileId || data.index[selectedRef][key].length<2) ? ruling.title_bn : '') || profile?.name ||
       (key==='context'?'নির্বাচিত '+bn(selectedRef)+' আয়াতের প্রসঙ্গ':cards[key][0]);
     const glyph=titleIcon.firstElementChild;
     titleIcon.classList.toggle('has-arabic-name',Boolean(profile?.arabic));
@@ -7451,7 +7457,7 @@ const qStudy = (() => {
     menu.hidden=true;
     details.hidden=false;
     const lesson = !profileId && hasLesson(selectedRef,key);
-    details.innerHTML=(lesson?'<div class="study-lessons" data-lessons>'+qLoadLabel()+'</div>':'')+(ruling ? rulingMarkup(ruling,key,lesson) : profile ? profileMarkup(profile) : (data.index[selectedRef][key]?.length ? detailMarkup(key,selectedRef) : ''));
+    details.innerHTML=(lesson?'<div class="study-lessons" data-lessons>'+qLoadLabel()+'</div>':'')+(ruling ? rulingAll(key,lesson,profileId) : profile ? profileMarkup(profile) : (data.index[selectedRef][key]?.length ? detailMarkup(key,selectedRef) : ''));
     if(lesson){
       const ref=selectedRef, n=ref.split(':')[0];
       qLoad('l'+n).then(rows=>{ const list=(rows[ref]||{})[key]||[]; const need=[...new Set([ref,...list.flatMap(x=>x.v||[])].map(r=>r.split(':')[0]))]; return Promise.all(need.map(k=>qLoad(Number(k)))).then(()=>{ const box=details.querySelector('[data-lessons]'); if(box && active===key && selectedRef===ref) box.outerHTML=lessonMarkup(list,key,ref); }); })
@@ -7606,11 +7612,16 @@ const qStudy = (() => {
     return verseStep(ref,output.join(' '));
   }
 
-  function rulingMarkup(topic, key, skipHint) {
+  function rulingAll(key, skipHint, profileId) {
+    const ids = data.index[selectedRef][key];
+    if(profileId || ids.length<2) return rulingMarkup(rulings.topics[profileId||ids[0]],key,skipHint,false);
+    return ids.map((id,i)=>rulingMarkup(rulings.topics[id],key,skipHint||i>0,true)).join('');
+  }
+  function rulingMarkup(topic, key, skipHint, stacked) {
     const choices = data.index[selectedRef][key];
-    const picker = choices.length > 1 ? '<div class="study-profile-select">' + choices.map(id =>
+    const picker = !stacked && choices.length > 1 ? '<div class="study-profile-select">' + choices.map(id =>
       '<button type="button" data-ruling="'+esc(id)+'" aria-pressed="'+(id===topic.id)+'">'+esc(rulings.topics[id].title_bn)+'</button>').join('')+'</div>' : '';
-    const navigation = '<nav class="study-profile-nav" aria-label="বিধানের বিষয়গুলো">'+topic.sections.map(section =>
+    const navigation = stacked ? '' : '<nav class="study-profile-nav" aria-label="বিধানের বিষয়গুলো">'+topic.sections.map(section =>
       '<button type="button" data-profile-target="'+esc(section.id)+'"><span class="ms ms-sm" aria-hidden="true">menu_book</span>'+esc(section.heading_bn)+'</button>').join('')+'</nav>';
     const sections = topic.sections.map(section => {
       const items = section.passages.map(passage => '<li class="study-context-step">'+
@@ -7619,7 +7630,7 @@ const qStudy = (() => {
           '<p class="arabic" lang="ar" dir="rtl">'+esc(verse.arabic)+'</p><p>'+esc(verse.translation_bn)+'</p></div>').join('')+'</li>');
       return '<section class="study-feature-section"><h3 tabindex="-1" data-profile-section="'+esc(section.id)+'"><span class="ms ms-sm" aria-hidden="true">menu_book</span>'+esc(section.heading_bn)+'</h3><div class="study-reading-card">'+verseTimeline(items)+'</div></section>';
     }).join('');
-    return '<div class="study-prophet-profile">'+picker+navigation+(skipHint?'':hint('খসড়া। বিশেষজ্ঞদের যাচাই চলছে।'))+sections+'</div>';
+    return '<div class="study-prophet-profile">'+(stacked?'<h2 class="study-topic-title">'+esc(topic.title_bn)+'</h2>':'')+picker+navigation+(skipHint?'':hint('খসড়া। বিশেষজ্ঞদের যাচাই চলছে।'))+sections+'</div>';
   }
 
   function profileMarkup(profile) {
