@@ -6610,6 +6610,12 @@ async function oaSync() {
           retry.textContent = L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry');
           retry.onclick = load;
           placeholder.replaceChildren(retry);
+          if (location.protocol === 'file:') {
+            const note = document.createElement('p');
+            note.className = 'hint';
+            note.textContent = L('ফাইল হিসেবে সরাসরি খুললে কুরআনের ডেটা আসে না। husban-org.github.io থেকে খুলুন।', 'Quran data does not load when the page is opened as a file. Open it from husban-org.github.io.');
+            placeholder.append(note);
+          }
         }
       };
       queueMicrotask(load);
@@ -6624,25 +6630,46 @@ async function oaSync() {
       });
     }
 
+    const Q_CACHE = 'husban-quran-v1', Q_SAVED_KEY = 'husban_quran_saved';
+    const qSaved = () => { try { return localStorage.getItem(Q_SAVED_KEY) === Q_ASSET_PATH; } catch (e) { return false; } };
+
+    // Saves every surah file and the search file in the browser cache. Older versions of the files are removed.
+    async function qCacheAll(concurrency) {
+      const cache = await caches.open(Q_CACHE);
+      const files = [...Q_META.map(m => m.n), 'search'];
+      for (let i = 0; i < files.length; i += concurrency) {
+        await Promise.all(files.slice(i, i + concurrency).map(async key => {
+          const url = Q_ASSET_PATH + key + '.json';
+          if (!(await cache.match(url))) await cache.add(url);
+        }));
+      }
+      const current = new URL(Q_ASSET_PATH, location.href).href;
+      for (const request of await cache.keys()) if (!request.url.startsWith(current)) await cache.delete(request);
+      try { localStorage.setItem(Q_SAVED_KEY, Q_ASSET_PATH); } catch (e) {}
+    }
+
     async function qDownloadOffline(button) {
       button.disabled = true;
       button.textContent = L('ডাউনলোড হচ্ছে…', 'Downloading…');
       try {
-        const cache = await caches.open('husban-quran-v1');
-        const files = [...Q_META.map(m => m.n), 'search'];
-        // Keep the download responsive on slower connections.
-        for (let i = 0; i < files.length; i += 4) {
-          await Promise.all(files.slice(i, i + 4).map(async key => {
-            const url = Q_ASSET_PATH + key + '.json';
-            if (!(await cache.match(url))) await cache.add(url);
-          }));
-        }
+        await qCacheAll(4);
         button.textContent = L('অফলাইনের জন্য সংরক্ষিত', 'Saved for offline use');
       } catch {
         button.textContent = L('ডাউনলোড হয়নি। আবার চেষ্টা করুন', 'Could not download. Retry');
         button.disabled = false;
       }
     }
+
+    // First visit: a few seconds after the page is idle, save the whole Quran quietly so it works offline.
+    // Skipped when the browser asks to save data, when offline, or when everything is already saved.
+    function qAutoSave(attempt = 0) {
+      if (!window.caches || qSaved() || attempt > 3) return;
+      const net = navigator.connection;
+      if (net && net.saveData) return;
+      if (!navigator.onLine) { window.addEventListener('online', () => qAutoSave(attempt), { once: true }); return; }
+      qCacheAll(2).catch(() => setTimeout(() => qAutoSave(attempt + 1), 60000 * (attempt + 1)));
+    }
+    window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || (f => f()))(() => qAutoSave()), 6000));
 
     const qNum = n => LANG === 'en' ? String(n) : toBn(n);
 
@@ -6738,7 +6765,7 @@ async function oaSync() {
       document.getElementById('qBody').innerHTML = qBar('') +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<label class="search-box sci-search q-hero-s"><span class="ms ms-sm">search</span><input type="search" id="qSearch" value="${qEsc(qv.q)}" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qOnSearch(this.value)" /></label>` +
-        `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? `<button type="button" class="mini-btn" onclick="qDownloadOffline(this)">${L('অফলাইনে পড়ার জন্য ডাউনলোড', 'Download for offline reading')}</button>` : ''}` +
+        `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? `<button type="button" class="mini-btn" onclick="qDownloadOffline(this)"${qSaved() ? ' disabled' : ''}>${qSaved() ? L('অফলাইনের জন্য সংরক্ষিত', 'Saved for offline use') : L('অফলাইনে পড়ার জন্য ডাউনলোড', 'Download for offline reading')}</button>` : ''}` +
         (l ? qHistBox() : '') + `</div>` +
         `<div class="sci-chips" id="qTabs">` + tabs.map(t => `<button type="button" class="chip${qv.tab === t[0] ? ' active' : ''}" onclick="qv.tab = '${t[0]}'; qv.col = null; qv.q = ''; qIndex()">${t[1]} <span class="n">${qNum(t[2])}</span></button>`).join('') + `</div>` +
         `<div id="qList"></div>`;
