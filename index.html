@@ -979,7 +979,7 @@
     .period-card.is-now .action-card.done { background: color-mix(in srgb, var(--cyan) 22%, var(--surface-2)); }
   
     /* v63: Quran reader */
-    #qPage { --qfs: 1; }
+    :root { --qfs: 1; }
     .q-home .ms { font-variation-settings: 'FILL' 0, 'wght' 500; }
     .q-cont { margin: 4px 0 12px; background: var(--surface); } .q-cont .sci-thumb { width: 52px; height: 52px; border-radius: 50%; color: var(--navy); background: var(--cyan); } .q-cont .sci-thumb .ms { font-size: 24px; color: #000f2f; }
     .q-surs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
@@ -1013,7 +1013,7 @@
     .q-end { font-family: 'KFGQPC Hafs', serif; font-size: calc(1.6rem * var(--qfs)); line-height: 1.9; align-self: center; padding: 0 4px; color: var(--muted); }
     .q-plain { display: none; font-family: 'KFGQPC Hafs', serif; font-size: calc(1.75rem * var(--qfs)); line-height: 2.2; text-align: right; margin: 6px 0 4px; } .q-plain .q-end { font-size: inherit; padding: 0; }
     .q-tr { margin: 10px 0 0; line-height: 1.75; font-size: 1.02rem; text-align: justify; }
-    #qPage.q-nowbw .q-words { display: none; } #qPage.q-nowbw .q-plain { display: block; } #qPage.q-notr .q-tr { display: none; }
+    #qPage.q-nowbw .q-words, body.q-nowbw .q-words { display: none; } #qPage.q-nowbw .q-plain, body.q-nowbw .q-plain { display: block; } #qPage.q-notr .q-tr { display: none; }
     @media (max-width: 720px) {
       .q-surs { grid-template-columns: 1fr; } .q-sur, .q-res { border-radius: 14px; } .q-ayah { border-radius: 16px; padding: 10px 12px 12px; } .q-w { padding: 3px 8px 6px; border-radius: 10px; }
       .q-w-ar { font-size: calc(1.5rem * var(--qfs)); } .q-words { gap: 8px 6px; } .q-tr { font-size: 0.98rem; } .q-head-ar { font-size: 1.9rem; } .q-sel select { max-width: 150px; }
@@ -1889,7 +1889,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .q-trs { margin-top: 14px; }
 .q-trs .q-tr { margin: 0; }
 .q-tr1 + .q-tr1 { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-#qPage.q-notr .q-trs { display: none; }
+#qPage.q-notr .q-trs, body.q-notr .q-trs { display: none; }
 .q-ayah .q-td { margin-top: 14px; }
 .q-td-btn b { background: var(--surface-3) !important; color: var(--text) !important; font-weight: 400 !important; padding: 0 7px !important; border-radius: 99px; line-height: 20px; }
 
@@ -1938,6 +1938,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-articles .study-ayah-functions{margin-top:14px}
 .study-articles h3{font-size:1rem;margin:0}
 .study-ayah-content > .study-lessons + .study-articles{margin-top:22px;border-top:1px solid var(--border);padding-top:22px}
+
+/* verse cards outside the reader: the card itself is the surface */
+.x-vcard { background: none; padding: 0; border-radius: 0; margin: 12px 0; }
+.x-vcard .q-ayah, .dua-body .q-ayah { background: var(--vc-surface, var(--surface-2)); margin-bottom: 10px; }
+.x-vcard .q-ayah:last-child, .dua-body .q-ayah:last-child { margin-bottom: 0; }
+.x-vcard .q-note, .dua-body .q-note { background: var(--surface); }
 </style>
 </head>
 <body>
@@ -3568,12 +3574,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     function xRefLabel(ref) { const [n, r] = ref.split(':'), [a, b] = r.split('-'); return `${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])} (${qNum(n)}:${qNum(a)}${b ? '-' + qNum(b) : ''})`; }
 
-    function xVerse(refs, short) {
-      return refs.split(',').map(ref => {
-        const [n] = ref.split(':'), card = () => `<div class="x-vcard">${xVerseBlocks(ref, short)}</div>`;
-        return qData(+n) ? card() : qDeferredMarkup([+n], card);
-      }).join('');
-    }
+    function xVerse(refs, short) { return refs.split(',').map(ref => `<div class="x-vcard">${qVersesFor(ref)}</div>`).join(''); }
 
     // every verse shown in a bottom panel sits in one card; neighbouring cards merge into one (see xMergeVerseCards)
     function xMergeVerseCards() {
@@ -3587,14 +3588,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     new MutationObserver(() => { if (xMergeBusy) return; xMergeBusy = true; requestAnimationFrame(() => { xMergeBusy = false; xMergeVerseCards(); }); }).observe(document.body, { childList: true, subtree: true });
 
-    function xVerseBlocks(refs, short) {
-      return refs.split(',').map(ref => {
-        const [n, r] = ref.split(':'), [a, b] = r.split('-').map(Number), d = qData(+n); let h = '';
-        if (!d) return qDeferredMarkup([+n], () => xVerseBlocks(ref, short));
-        for (let v = a; v <= (b || a); v++) h += `<div class="x-verse${short ? ' x-short' : ''}" data-n="${n}" data-a="${v}"><div class="verse-ar om-ar">${qArabic(d, v)}</div><div class="om-bn">${qEsc(d.t[v - 1])}</div><div class="x-vfoot"><button type="button" class="x-vref" onclick="xGoVerse(${n}, ${v})">${xRefLabel(n + ':' + v)}</button>${qActs(+n, v, qInAny(n + ':' + v))}</div><div class="q-note">${qNotes()[n + ':' + v] ? qNoteBox(+n, v) : ''}</div>${qStudy.button(+n, v)}</div>`;
-        return h;
-      }).join('');
-    }
+    function xVerseBlocks(refs, short) { return refs.split(',').map(qVersesFor).join(''); }
 
     function xGoVerse(n, a) { xDeathDone(); xStopTimers(); closeModal('xModal'); closeModal('aboutModal'); closeModal('weeklyModal'); const sp = document.getElementById('xSplash'); if (sp) sp.remove(); openQuran(n, a); }
 
@@ -6935,7 +6929,7 @@ async function oaSync() {
         if (!placeholder) return;
         placeholder.innerHTML = qLoadLabel();
         try {
-          await Promise.all(keys.map(qLoad));
+          await Promise.all(keys.map(k => /^\d+$/.test(String(k)) ? qLoad(k) : qLoad(k).catch(() => {})));
           if (placeholder.isConnected) placeholder.outerHTML = render();
         } catch {
           const retry = document.createElement('button');
@@ -7099,7 +7093,8 @@ async function oaSync() {
       }
     }
 
-    function qApplyPrefs() { const s = qSt(), p = document.getElementById('qPage'); p.style.setProperty('--qfs', (1 + (s.fs || 0) * 0.14).toFixed(2)); p.classList.toggle('q-nowbw', !s.wbw); p.classList.toggle('q-notr', !s.tr); }
+    function qApplyPrefs() { const s = qSt(), p = document.getElementById('qPage'); p.style.setProperty('--qfs', (1 + (s.fs || 0) * 0.14).toFixed(2)); p.classList.toggle('q-nowbw', !s.wbw); p.classList.toggle('q-notr', !s.tr);
+      const fs = (1 + (s.fs || 0) * 0.14).toFixed(2); document.documentElement.style.setProperty('--qfs', fs); document.body.classList.toggle('q-nowbw', !s.wbw); document.body.classList.toggle('q-notr', !s.tr); }
 
     function qBar(title, extra, reader = false) {
       return `<div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="qBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
@@ -7223,9 +7218,13 @@ async function oaSync() {
       const m = Object.assign({}, Q_META[n - 1], { r: [], j: [], v: 0 });
       return qVerse(n, a, m, d).replace(/ id="(qa|qbm|qnb|qnt|qtdb)(\d+_\d+)"/g, ' id="dh$1$2"');
     }
+    // every verse in the app comes from here: same card, same translations, same font size as the reader
+    const qVerseKeys = ns => ns.flatMap(n => [n, ...qTrOn().filter(k => k !== 'mk').map(k => k + n)]);
+    const qVersesReady = ns => ns.every(n => qData(n)) && qTrOn().every(k => k === 'mk' || ns.every(n => qv.cache[k + n]));
     function qVersesFor(ref) {
       const list = xRefList(ref); if (!list.length) return '';
-      return qDeferredMarkup([...new Set(list.map(x => x[0]))], () => list.map(([n, a]) => qVerseCard(n, a, qData(n))).join(''));
+      const ns = [...new Set(list.map(x => x[0]))], html = () => list.map(([n, a]) => qVerseCard(n, a, qData(n))).join('');
+      return qVersesReady(ns) ? html() : qDeferredMarkup(qVerseKeys(ns), html);
     }
 
     function qActs(n, a, on) { return `<span class="q-acts"><button type="button" class="mini-btn x-btn" onclick="qCopy(${n}, ${a})" aria-label="${L('কপি', 'Copy')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="mini-btn x-btn" onclick="qShare(${n}, ${a})" aria-label="${L('শেয়ার', 'Share')}"><span class="ms ms-sm">share</span></button><button type="button" class="mini-btn x-btn q-bm${on ? ' on' : ''}" id="qbm${n}_${a}" onclick="qPick(${n}, ${a})" aria-label="${L('সংগ্রহে রাখুন', 'Save to a collection')}"><span class="ms ms-sm">${on ? 'bookmark_added' : 'bookmark'}</span></button><button type="button" class="mini-btn x-btn q-nb${qNotes()[n + ':' + a] ? ' on' : ''}" id="qnb${n}_${a}" onclick="qNoteToggle(${n}, ${a}, this)" aria-label="${L('নোট লিখুন', 'Write a note')}"><span class="ms ms-sm">edit_note</span></button></span>`; }
@@ -7269,11 +7268,29 @@ async function oaSync() {
     function qMore(until) {
       if (!qv.n) return; const m = Q_META[qv.n - 1], d = qData(qv.n), to = Math.min(m.v, Math.max(until || 0, qv.done + 12)); if (qv.done >= m.v) return;
       let h = ''; for (let a = qv.done + 1; a <= to; a++) h += qVerse(qv.n, a, m, d);
-      document.getElementById('qVerses').insertAdjacentHTML('beforeend', h); qv.done = to;
+      document.getElementById('qVerses').insertAdjacentHTML('beforeend', h); qv.done = to; qWatchRead();
       if (qv.done >= m.v) document.getElementById('qNav').hidden = false;
     }
 
     function qGo(a, remember = true) { if (!qv.n) return; if (remember) qRemember(qv.n, a); clearTimeout(qv.save); qMore(a + 6); const el = document.getElementById('qa' + qv.n + '_' + a), p = document.getElementById('qPage'); if (el) { p.scrollTop = el.getBoundingClientRect().top + p.scrollTop - 76; qSt().last = [qv.n, a]; qHistSync(); saveState(); } }
+
+    // a verse that stays on screen for 3 seconds counts as read: it goes into the history
+    let qReadObs = null; const qReadTimers = new Map();
+    function qWatchRead() {
+      if (!('IntersectionObserver' in window)) return;
+      if (!qReadObs) qReadObs = new IntersectionObserver(es => es.forEach(e => {
+        const el = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.5 && !qReadTimers.has(el)) {
+          qReadTimers.set(el, setTimeout(() => {
+            qReadTimers.delete(el);
+            if (!el.isConnected || document.hidden || !document.getElementById('qPage').classList.contains('open')) return;
+            const n = +el.dataset.n, a = +el.dataset.a, s = qSt(); if (!n || !a) return;
+            if (!s.last || s.last[0] !== n || s.last[1] !== a) { s.last = [n, a]; qHistSync(); saveState(); }
+          }, 3000));
+        } else if (!e.isIntersecting || e.intersectionRatio < 0.5) { clearTimeout(qReadTimers.get(el)); qReadTimers.delete(el); }
+      }), { threshold: [0, 0.5, 1] });
+      document.querySelectorAll('#qVerses .q-ayah:not([data-rw])').forEach(el => { el.dataset.rw = 1; qReadObs.observe(el); });
+    }
 
     function qOnScroll() {
       if (!qv.n) return; const p = document.getElementById('qPage');
@@ -8289,8 +8306,8 @@ const qStudy = (() => {
       if (td.i >= n) { box.innerHTML = `<div class="td-card td-end ${td.dir > 0 ? 'up' : 'down'}"><span class="ms big">spa</span><strong>${L('এই দশটি কার্ড শেষ', 'These ten cards are done')}</strong><p>${L('একটা আয়াত মনে রেখে ফোনটা রেখে দিন। চাইলে আরও দশটি দেখতে পারেন।', 'Keep one verse in mind and put the phone down. Or see ten more if you wish.')}</p><div class="om-actions"><button type="button" class="mini-btn om-main" onclick="closeModal('tdModal')"><span>${L('শেষ করুন', 'Finish')}</span></button><button type="button" class="mini-btn" onclick="tdDeal()"><span>${L('আরও ১০টি কার্ড', '10 more cards')}</span></button></div></div>`; return; }
       const v = td.deck[td.i], done = v.kind === 't' && !!(state.tasbih[today] || {})[v.id];
       box.innerHTML = `<div class="td-card ${td.dir > 0 ? 'up' : td.dir < 0 ? 'down' : ''}">
-        <div class="x-vcard">${v.ar ? `<div class="verse-ar om-ar">${v.ar}</div>` : ''}<div class="om-bn">${v.bn}</div><div class="om-ref">${v.ref}</div></div>
-        <div class="om-q"><span class="ms">psychology</span><span>${L(OM_PROMPTS[v.q][0], OM_PROMPTS[v.q][1])}</span></div>${xVTools(v.ref, true)}
+        ${xRefList(v.ref).length ? `<div class="x-vcard">${qVersesFor(v.ref)}</div>` : `<div class="x-vcard">${v.ar ? `<div class="verse-ar om-ar">${v.ar}</div>` : ''}<div class="om-bn">${v.bn}</div><div class="om-ref">${v.ref}</div></div>`}
+        <div class="om-q"><span class="ms">psychology</span><span>${L(OM_PROMPTS[v.q][0], OM_PROMPTS[v.q][1])}</span></div>${xRefList(v.ref).length ? '' : xVTools(v.ref, true)}
         ${v.kind === 't' ? `<div class="om-actions"><button type="button" class="read-pill-btn ${done ? 'is-read' : ''}" onclick="tdRead('${v.id}')"><span class="ms ms-sm">${done ? 'check_circle' : 'radio_button_unchecked'}</span><span>${L('পাঠ করেছি', 'I have read it')}</span></button></div>` : ''}</div>`;
     }
 
@@ -9647,6 +9664,8 @@ const qStudy = (() => {
  window.addEventListener("load", () => { oaSync(); });
 
 setTimeout(() => document.getElementById('nowCard')?.classList.remove('is-loading'), 4000);
+
+try { qApplyPrefs(); } catch (e) {}
 </script>
 </body>
 </html>
