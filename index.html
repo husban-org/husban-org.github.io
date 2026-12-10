@@ -1761,7 +1761,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 /* character mission v2 */
 .x-mis-card0 { position: relative; margin-bottom: 14px; }
-.x-mis-badge { position: absolute; top: 8px; inset-inline-end: 10px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 99px; background: var(--husban-gradient, linear-gradient(90deg, #00ccff, #52db8c, #afe910)); color: #000f2f; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.x-mis-badge { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; margin-inline-start: auto; border-radius: 99px; background: var(--cyan, #00ccff); color: var(--navy, #000f2f); font-size: 0.82rem; font-weight: 700; line-height: 1; }
 .x-mis-card0 .om-go { margin-inline-start: auto; }
 .x-mis-card .x-mis-dots { display: flex; gap: 2px; align-items: center; grid-template-columns: none; padding: 4px 0; }
 .x-mis-card .x-mis-dots i, .xmr-row .x-mis-dots i { flex: 1 1 0; min-width: 0; aspect-ratio: 1; border-radius: 50%; background: var(--surface-3); transition: background .5s ease, transform .3s ease; }
@@ -1818,7 +1818,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 #tab-dhikr .dua-body .x-vcard { margin: 10px 0; }
 
 /* translation tags */
-.q-trn { display: inline-block; margin-inline-end: 8px; padding: 1px 8px; border-radius: 99px; background: var(--surface-3); color: var(--muted); font-size: 0.74rem; vertical-align: 1px; }
+.q-trn { display: block; margin-bottom: 2px; color: var(--muted); font-size: 0.74rem; }
 .q-trmiss { color: var(--muted); font-size: 0.9rem; }
 .q-trsel { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--surface-2, var(--surface-3)); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .q-trck { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: transparent; }
@@ -1839,8 +1839,16 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .q-dl.done .ms { color: #52db8c; }
 
 /* reader tools: font buttons and the two jump menus share one row */
-.q-tools .q-sel { flex: 1 1 0; min-width: 0; }
-.q-tools .q-sel select { width: 100%; max-width: none; }
+.q-tools2 { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.q-tools2 .q-sel { min-width: 0; }
+.q-tools2 .q-sel select { width: 100%; max-width: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-tools:not(.q-tools2) { margin-bottom: 8px; }
+
+/* home: mission and intention cards match the One minute card; tiles get more room */
+#xHome button.x-amal-empty, #xAmalHome button.x-amal-empty { min-height: var(--om-h, 84px); box-sizing: border-box; padding: 18px 20px; border-radius: 22px; }
+.x-mis-badge + .om-go { margin-inline-start: 10px; }
+#xTiles .quick-tile { padding: 22px 18px; gap: 10px; min-height: calc(var(--om-h, 84px) + 12px); }
+#xTiles .quick-tile small { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -7115,8 +7123,8 @@ async function oaSync() {
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
       document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qv.tab = 'col'; qv.col = null; qIndex()" aria-label="${L('সংগ্রহ', 'Collections')}"><span class="ms ms-sm">collections_bookmark</span></button><button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
-        `<div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button>` +
-        `<span class="q-fs"><button type="button" class="mini-btn x-btn" onclick="qFont(-1)" aria-label="${L('ছোট', 'Smaller')}"><span class="q-fs-t">A-</span></button><button type="button" class="mini-btn x-btn" onclick="qFont(1)" aria-label="${L('বড়', 'Larger')}"><span class="q-fs-t">A+</span></button></span>` +
+        `<div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button></div>` +
+        `<div class="q-tools q-tools2"><span class="q-fs"><button type="button" class="mini-btn x-btn" onclick="qFont(-1)" aria-label="${L('ছোট', 'Smaller')}"><span class="q-fs-t">A-</span></button><button type="button" class="mini-btn x-btn" onclick="qFont(1)" aria-label="${L('বড়', 'Larger')}"><span class="q-fs-t">A+</span></button></span>` +
         sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div>` +
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
         `<div id="qVerses"></div><div class="sci-nav" id="qNav" hidden>` +
