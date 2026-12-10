@@ -582,7 +582,7 @@
     footer .credit { font-weight: 400; color: var(--muted); }
     footer .credit strong { color: var(--text); }
     @media (max-width: 720px) {
-      .tabs { grid-template-columns: repeat(5, 1fr); }
+      .tabs { grid-template-columns: repeat(4, 1fr); }
       .tab-btn { font-size: 0.7rem; }
       .tab-btn .ms { padding: 4px 14px; }
       .filter-bar .search-box { order: -1; min-width: 230px; flex: 0 0 auto; }
@@ -1051,9 +1051,9 @@
     @media (max-width: 720px) { .qp-years { grid-template-columns: repeat(3, 1fr); } .qp-stats { grid-template-columns: repeat(2, 1fr); } .qp-card { border-radius: 16px; padding: 14px; } }
       .q-logo { width: 52px; height: 52px; flex-shrink: 0; display: block; }
     .q-home .q-logo { width: 60px; height: 60px; margin: -4px; }
-    .q-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 16px; text-align: center; } .q-hero .q-logo { width: 132px; height: 132px; }
+    .q-hero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 16px; text-align: center; } .q-hero .q-logo { width: 92px; height: 92px; }
     .q-hero p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
-    @media (max-width: 720px) { .q-hero .q-logo { width: 112px; height: 112px; } }
+    @media (max-width: 720px) { .q-hero .q-logo { width: 78px; height: 78px; } }
       /* ---------- v69: first-open walkthrough; alarm button icon only ---------- */
     #tourRoot { position: fixed; inset: 0; z-index: 2000; touch-action: none; }
     .tour-hole { position: fixed; box-shadow: 0 0 0 9999px rgba(0, 15, 47, 0.62); pointer-events: none; transition: left .28s ease, top .28s ease, width .28s ease, height .28s ease; outline: 2px solid var(--cyan); outline-offset: 0; }
@@ -1173,13 +1173,13 @@
     .q-td-btn { background: none; padding: 5px 0; } .q-td-btn b { background: var(--surface-3); color: var(--text); }
     .x-amal-act { margin-bottom: 18px; }
     .x-ring.x-ring-lg { width: 190px; height: 190px; } .x-ring-lg .x-ring-in b { font-size: 2.4rem; }
-    .x-foc-in { width: 100%; box-sizing: border-box; min-height: 46px; margin-bottom: 14px; } .x-foc-seg { flex-wrap: wrap; margin-bottom: 4px; } .x-foc-seg button { min-height: 42px; padding: 0 16px; }
+    
     .side-col .card.x-go { cursor: pointer; } .side-col .card.x-go:hover { background: var(--surface-3); }
     .hero-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; } .hero-col > .hero { flex: 1; } #xAmalHome:empty { display: none; }
     #xAmalHome .x-amal-home { margin-bottom: 0; } .x-amal-hd small { font-weight: 400; color: var(--muted); font-size: 0.86rem; margin-left: 2px; }
     button.x-amal-empty { width: 100%; display: flex; align-items: center; gap: 14px; text-align: start; border: 0; color: var(--text); font: inherit; cursor: pointer; padding: 16px 20px; }
     button.x-amal-empty > .ms:first-child { font-size: 28px; } button.x-amal-empty > span:nth-child(2) { flex: 1; } button.x-amal-empty strong { display: block; font-weight: 600; } button.x-amal-empty small { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
-    #tab-timeline > .hero-grid { margin-bottom: 14px; } #tab-timeline > .x-focus-btn { margin-top: 0; }
+    #tab-timeline > .hero-grid { margin-bottom: 14px; }
     @media (max-width: 720px) { .hero-col { gap: 10px; } button.x-amal-empty { padding: 14px; } }
     #nowProgress { background: linear-gradient(90deg, #00ccff, #00ccff 32%, #52db8c 64%, #afe910); }
     .om-btn.x-om > .ms:first-child { background: linear-gradient(135deg, #00ccff, #00ccff 32%, #52db8c 64%, #afe910); }
@@ -1742,6 +1742,105 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
 .study-ruling-verse + .study-ruling-verse{margin-top:24px}
+/* one verse card for every bottom panel: same look as the Prophet Profile cards */
+.modal-box:has(.x-vcard) { background: var(--surface); --vc-surface: var(--surface-2); }
+:root[data-theme="dark"] .modal-box:has(.x-vcard) { --vc-surface: color-mix(in srgb, var(--surface) 20%, var(--surface-2)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .modal-box:has(.x-vcard) { --vc-surface: color-mix(in srgb, var(--surface) 20%, var(--surface-2)); } }
+.x-vcard { background: var(--vc-surface, var(--surface-2)); border-radius: 12px; padding: 16px; margin: 12px 0; box-sizing: border-box; max-width: 100%; }
+.x-vcard .x-verse, .x-vcard .x-verse.x-short, .wk-quran .x-vcard .x-verse { margin: 0; padding: 0; background: none; border-radius: 0; }
+.x-vcard .x-verse + .x-verse { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
+.x-vcard .om-ar, .x-vcard .x-short .om-ar { font-family: 'KFGQPC Hafs', serif; font-size: clamp(1.42rem, 4.9vw, 1.75rem); line-height: 1.95; text-align: right; overflow-wrap: anywhere; margin: 9px 0; }
+.x-vcard .om-bn { font-size: 0.95rem; line-height: 1.55; text-align: justify; }
+.x-vcard .x-vfoot { margin-top: 10px; }
+.x-vcard .q-note, .x-vcard .q-td-it, .x-vcard .x-vfoot .q-acts .x-btn { background: var(--surface); }
+.x-sb-swipe .x-vcard { margin: 0; }
+/* home tiles under the mission and intention cards */
+#xTiles .quick-row.qr4 { grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
+@media (min-width: 901px) { #xTiles .quick-row.qr4 { grid-template-columns: repeat(4, 1fr); } }
+#xHome:empty, #xAmalHome:empty { display: none; }
+
+/* character mission v2 */
+.x-mis-card0 { position: relative; margin-bottom: 14px; }
+.x-mis-badge { position: absolute; top: 8px; inset-inline-end: 10px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 99px; background: var(--husban-gradient, linear-gradient(90deg, #00ccff, #52db8c, #afe910)); color: #000f2f; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.x-mis-card0 .om-go { margin-inline-start: auto; }
+.x-mis-card .x-mis-dots { display: flex; gap: 2px; align-items: center; grid-template-columns: none; padding: 4px 0; }
+.x-mis-card .x-mis-dots i, .xmr-row .x-mis-dots i { flex: 1 1 0; min-width: 0; aspect-ratio: 1; border-radius: 50%; background: var(--surface-3); transition: background .5s ease, transform .3s ease; }
+.xmr-row .x-mis-dots { display: flex; gap: 2px; align-items: center; }
+.x-mis-dots i.now { transform: scale(1.7); outline: 0; box-shadow: 0 0 0 2px var(--surface-2), 0 0 0 3.5px var(--accent); }
+.x-mis-dots.fade i { animation: xMisFade .7s ease both; }
+@keyframes xMisFade { from { opacity: 0; transform: scale(.4); } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .x-mis-dots.fade i { animation: none; } }
+.x-mis-status { margin: 0; font-weight: 700; line-height: 1.55; }
+.x-mis-mile { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; } .x-mis-mile .ms { color: var(--accent); flex: none; }
+.x-mis-btns { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.x-mis-btns .mini-btn { flex: 1 1 140px; min-height: 44px; justify-content: center; }
+.x-mis-stopb { background: transparent !important; color: #c0392b; box-shadow: inset 0 0 0 1.5px #c0392b; }
+:root[data-theme="dark"] .x-mis-stopb { color: #ff8a80; box-shadow: inset 0 0 0 1.5px #ff8a80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x-mis-stopb { color: #ff8a80; box-shadow: inset 0 0 0 1.5px #ff8a80; } }
+
+/* one Husban gradient for every progress bar */
+:root { --husban-gradient: linear-gradient(90deg, #00ccff 0%, #00ccff 32%, #52db8c 64%, #afe910 100%); --husban-gradient-v: linear-gradient(0deg, #00ccff 0%, #00ccff 32%, #52db8c 64%, #afe910 100%); }
+.progress-fill, .hero .progress-fill, .ps-row.best .progress-fill, .ps-row.worst .progress-fill, .sci-home-bar i, .sci-prog i, .tour-bar i, .qp-prog-bar i, .qp-bar i, .stat-q-bar i, .x-mis-bar i, .xdr-ld, .x-splash-bar { background: var(--husban-gradient) !important; }
+.w-bar-fill { background: var(--husban-gradient-v) !important; }
+.x-oneline { white-space: nowrap; font-size: clamp(.78rem, 3.6vw, .95rem); padding-inline: 12px; max-width: 100%; }
+.qp-prog.qp-donebtn { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; box-sizing: border-box; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 14px 20px; border-radius: 16px; background: linear-gradient(135deg, #52db8c, #afe910); color: #000f2f; transition: transform .12s ease; }
+.qp-prog.qp-donebtn .ms { color: #000f2f; order: -1; font-size: 22px; line-height: 1; display: inline-flex; align-items: center; }
+.qp-prog.qp-donebtn:active { transform: scale(.97); }
+#tdCount.badge { background: var(--surface-3); color: var(--text); padding: 2px 8px; line-height: 1.4; border-radius: 999px; font-size: 0.78rem; font-weight: 600; align-self: center; white-space: nowrap; flex: none; min-width: 0; }
+.q-res-ar mark { background: var(--lime); color: #000f2f; border-radius: 6px; padding: 0 2px; }
+
+/* about tabs and guide */
+.ab-tabs { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; margin: 4px 0 12px; scrollbar-width: none; } .ab-tabs::-webkit-scrollbar { display: none; } .ab-tabs .chip { white-space: nowrap; flex: none; }
+.ab-g { margin-top: 18px; } .ab-g .ab-h { display: flex; align-items: center; gap: 8px; } .ab-g .ab-h .ms { color: var(--accent); }
+.ab-steps { margin: 6px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+.ab-contact { margin-top: 20px; padding: 14px; background: var(--surface); border-radius: 16px; } .ab-contact p { margin: 0 0 8px; }
+.ab-mail { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ab-mail a { font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+
+/* flashcards */
+.qfc-entry { width: 100%; justify-content: center; margin: 4px 0 10px; }
+.qfc-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+.qfc-opt { border: 0; background: var(--surface); color: var(--text); font: inherit; border-radius: 14px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; } .qfc-opt small { color: var(--muted); } .qfc-opt.on { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--brand); }
+.qfc-stats { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; } .qfc-stats b { color: var(--text); font-size: 1.05rem; }
+.qfc-go { width: 100%; justify-content: center; min-height: 48px; }
+.qfc-empty, .qfc-fin { text-align: center; padding: 18px 8px; } .qfc-empty .ms, .qfc-fin .ms { font-size: 40px; color: var(--accent); } .qfc-fin p, .qfc-empty p { font-weight: 600; line-height: 1.6; }
+.qfc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .qfc-pos { flex: 1; color: var(--muted); font-size: 0.9rem; } .qfc-tag { font-size: 0.78rem; background: var(--surface-3); border-radius: 99px; padding: 3px 10px; }
+.qfc-card { background: var(--surface); border-radius: 20px; padding: 28px 16px; text-align: center; cursor: pointer; min-height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; } .qfc-card.back { cursor: default; }
+.qfc-ar { font-family: 'KFGQPC Hafs', serif; font-size: 2.6rem; line-height: 1.8; overflow-wrap: anywhere; } .qfc-mean { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.5; } .qfc-hint { color: var(--muted); }
+.qfc-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 6px; }
+.qfc-b { border: 0; font: inherit; color: var(--text); background: var(--surface-3); border-radius: 14px; padding: 10px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-height: 52px; } .qfc-b small { color: var(--muted); font-size: 0.74rem; } .qfc-b:active { transform: scale(.96); }
+.qfc-b.good, .qfc-b.easy { background: var(--primary-soft); }
+.qfc-forms .gf-r { cursor: pointer; } .gf-x { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin: 2px 6px 8px; } .gf-x .verse-ar { font-size: 1.5rem; line-height: 1.9; text-align: right; } .gf-x mark { background: var(--lime); color: #000f2f; border-radius: 6px; padding: 0 2px; } .gf-xt { margin-top: 6px; line-height: 1.55; font-size: 0.95rem; }
+
+/* dhikr sub tabs */
+.dh-subs { display: flex; gap: 6px; margin: 0 0 12px; } .dh-subs .chip { flex: 1; justify-content: center; text-align: center; }
+.dh-pane[hidden] { display: none !important; }
+.sign-line { margin: 0 0 10px; font-weight: 600; line-height: 1.6; }
+#tab-dhikr .dua-body .x-vcard { margin: 10px 0; }
+
+/* translation tags */
+.q-trn { display: inline-block; margin-inline-end: 8px; padding: 1px 8px; border-radius: 99px; background: var(--surface-3); color: var(--muted); font-size: 0.74rem; vertical-align: 1px; }
+.q-trmiss { color: var(--muted); font-size: 0.9rem; }
+.q-trsel { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--surface-2, var(--surface-3)); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.q-trck { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: transparent; }
+.q-trsel.on .q-trck { background: var(--husban-gradient, #00ccff); color: #003040; }
+.q-trnm { flex: 1; min-width: 0; }
+.q-trsel.on { font-weight: 600; }
+.q-trbtn { display: inline-flex; align-items: center; gap: 6px; }
+
+/* offline download button */
+.q-dl { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--husban-gradient, #00ccff); color: #003040; font: inherit; font-weight: 600; text-align: start; line-height: 1.5; cursor: pointer; }
+.q-dl .ms { flex: none; }
+.q-dl-t { flex: 1; min-width: 0; }
+.q-dl.busy { display: block; cursor: default; background: var(--surface); color: var(--text); }
+.q-dl-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.q-dl-bar { display: block; height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.q-dl-bar i { display: block; height: 100%; border-radius: 99px; background: var(--husban-gradient, #00ccff); transition: width 0.2s; }
+.q-dl.done { background: var(--surface); color: var(--text); font-weight: 500; opacity: 1; }
+.q-dl.done .ms { color: #52db8c; }
+
+/* reader tools: font buttons and the two jump menus share one row */
+.q-tools .q-sel { flex: 1 1 0; min-width: 0; }
+.q-tools .q-sel select { width: 100%; max-width: none; }
 </style>
 </head>
 <body>
@@ -1800,13 +1899,9 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <span class="ms ms-sm tab-ic"><svg class="tab-svg" viewBox="0 0 74 74" aria-hidden="true"><path d="M71 63.793H3a1 1 0 0 1 0-2h68a1 1 0 0 1 0 2"/><path d="M66.309 63.793a1 1 0 0 1-.985-.838l-3.008-18.369-11.858-9.139a1 1 0 0 1-.318-.42L41.127 12.5l-13.889 5.337-6.365 18.019a1 1 0 1 1-1.886-.666l6.518-18.454a1 1 0 0 1 .584-.6l15.242-5.863a1 1 0 0 1 1.287.562L51.9 34.03l11.953 9.213a1 1 0 0 1 .377.63l3.07 18.758a1 1 0 0 1-.988 1.162z"/><path d="M7.691 63.793a1 1 0 0 1-.126-.008 1 1 0 0 1-.865-1.116l3.075-24.621a1 1 0 0 1 .714-.836l19.2-5.551a1 1 0 1 1 .555 1.921L11.678 38.95l-3 23.967a1 1 0 0 1-.987.876M46.379 63.793H27.621a1 1 0 0 1-.989-1.148l1.759-11.725a1 1 0 0 1 .379-.644l7.62-5.861a1 1 0 0 1 1.22 0l7.62 5.861a1 1 0 0 1 .379.644l1.759 11.725a1 1 0 0 1-.989 1.148m-17.6-2h16.439l-1.527-10.177L37 46.469l-6.691 5.147z"/></svg></span>
         <span>কাহাফ</span>
       </button>
-      <button class="tab-btn" data-tab="tasbih">
-        <span class="ms ms-sm">auto_awesome</span>
-        <span class="t-long">তাসবিহ ও হামদ</span><span class="t-short">তাসবিহ</span>
-      </button>
-      <button class="tab-btn" data-tab="dua">
-        <span class="ms ms-sm">folded_hands</span>
-        <span>দু'আ</span>
+      <button class="tab-btn" data-tab="dhikr">
+        <span class="ms ms-sm">self_improvement</span>
+        <span>জিকর</span>
       </button>
       <button class="tab-btn" data-tab="tracker">
         <span class="ms ms-sm">footprint</span>
@@ -1823,7 +1918,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       <button type="button" class="wk-home" id="weeklyHome" onclick="openWeekly()" hidden><span class="ms">mail</span><span><strong>সাপ্তাহিক চিঠি এসেছে</strong><span class="wk-sub" id="weeklyHomeSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <button type="button" class="om-btn q-home" onclick="openQuran(0)" data-notr><svg class="q-logo" viewBox="0 0 388.111 386.522" aria-hidden="true"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><span><strong id="qHomeTitle">কুরআন</strong><span class="om-sub" id="qHomeSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <button type="button" class="om-btn" onclick="openOneMinute()"><span class="ms">hourglass_top</span><span><strong>এক মিনিট</strong><span class="om-sub" id="omSub" data-notr>অস্থির লাগছে? এক মিনিট থামুন, ভাবুন।<br class="mbr"> তারপর ফোনটা রেখে দিন।</span></span><span class="ms om-go">arrow_forward</span></button>
-      <button type="button" class="om-btn x-focus-btn" onclick="xOpenFocus()" data-notr><span class="ms">timer</span><span><strong id="xFocusTitle">ফোকাস সেশন</strong><span class="om-sub" id="xFocusSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <div class="quick-row">
         <button type="button" class="quick-tile" onclick="openTadabbur()"><span class="ms">swipe_up</span><span><strong>তাদাব্বুর কার্ড</strong><small>আয়াত নিয়ে একটু ভাবুন</small></span></button>
         <button type="button" class="quick-tile" onclick="openMood()"><span class="ms">mood</span><span><strong>মনের অবস্থা</strong><small>এখন কেমন লাগছে?</small></span></button>
@@ -1885,10 +1979,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
             <span class="ms">view_timeline</span>
             <span>দিনের সৌর-চক্র ও সময়সূচি</span>
           </span>
-          <button class="mini-btn" id="resetTodayBtn">
-            <span class="ms ms-sm">restart_alt</span>
-            <span id="resetTodayBtnLabel">আজকের অগ্রগতি মুছুন</span>
-          </button>
         </div>
         <div class="lang-seg day-view-seg" id="dayViewSeg" role="group">
           <button type="button" data-v="bar" onclick="setDayView('bar')"><span class="ms ms-sm">view_week</span><span>বার</span></button>
@@ -1942,45 +2032,25 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     </section>
 
     <!-- TAB 2: TASBIH & HAMD (69) -->
-    <section id="tab-tasbih" class="tab-panel">
-      <!-- Backdated Entry Bar (Tasbih) -->
-      <div id="tasbihDateBar" class="date-entry-bar"></div>
-
-      <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <span class="ms">auto_awesome</span>
-            <span>আল কুরআনুল কারীমের আলোকে হামদ ও তাসবিহ (৬৯টি অনন্য আয়াত)</span>
-          </span>
-          <span class="badge" id="tasbihFullProgress">০ / ৬৯ পঠিত</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="tasbihFullBar" style="width:0%"></div></div>
-        <div class="info-note">
-          সকাল-সন্ধ্যা কিংবা দিন-রাতের যেকোনো সময়ে মহান আল্লাহর প্রশংসা ও মহত্ত্ব স্মরণ ও ঘোষণার জন্য আল কুরআনের প্রশংসাসূচক বাণীগুলো দিনের ৭টি তাসবিহ পর্বে সাজানো হয়েছে। অর্থ বুঝে ও উপলব্ধি করে মাতৃভাষায় কিংবা আরবীতে আল্লাহর মহিমা স্মরণ করাই সর্বাধিক কার্যকরী।
-        </div>
-        <div class="tasbih-toolbar">
-          <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="tasbihSearch" placeholder="আয়াত বা সূরা খুঁজুন" /></label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap">
-            <button class="mini-btn" id="expandAllTasbihBtn">
-              <span class="ms ms-sm">unfold_more</span>
-              <span>সব খুলুন</span>
-            </button>
-            <button class="mini-btn" id="collapseAllTasbihBtn">
-              <span class="ms ms-sm">unfold_less</span>
-              <span>সব বন্ধ করুন</span>
-            </button>
-            <button class="mini-btn" id="resetTasbihTodayBtn">
-              <span class="ms ms-sm">restart_alt</span>
-              <span id="resetTasbihBtnLabel">আজকের তাসবিহ রিসেট</span>
-            </button>
-          </div>
-        </div>
+    <section id="tab-dhikr" class="tab-panel">
+      <div class="sci-chips dh-subs" id="dhSubs" role="tablist">
+        <button type="button" role="tab" class="chip active" data-k="hamd" onclick="dhSwitch('hamd')">হামদ</button>
+        <button type="button" role="tab" class="chip" data-k="dua" onclick="dhSwitch('dua')">দু'আ</button>
+        <button type="button" role="tab" class="chip" data-k="signs" onclick="dhSwitch('signs')">নিদর্শন</button>
       </div>
-      <div id="allTasbihContainer"></div>
-    </section>
-
-    <!-- TAB: DUA -->
-    <section id="tab-dua" class="tab-panel">
+      <div class="dh-pane" id="dh-hamd">
+        <div class="card">
+          <div class="card-title">
+            <span class="title-left"><span class="ms">auto_awesome</span><span>কুরআনের আলোকে হামদ ও তাসবিহ</span></span>
+            <span class="badge" id="hamdCount">--</span>
+          </div>
+          <div class="info-note">আল্লাহর প্রশংসা ও পবিত্রতার ৬৯টি আয়াত, বিষয় ধরে সাজানো। যেকোনো সময় পড়তে পারেন।</div>
+          <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="hamdSearch" placeholder="আয়াত বা বিষয় খুঁজুন" /></label>
+          <div class="dua-index" id="hamdIndex" data-notr></div>
+        </div>
+        <div id="hamdContainer" data-notr></div>
+      </div>
+      <div class="dh-pane" id="dh-dua" hidden>
       <div class="card">
         <div class="card-title">
           <span class="title-left"><span class="ms">folded_hands</span><span>কুরআনের দু'আ সংকলন</span></span>
@@ -1991,6 +2061,19 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <div class="dua-index" id="duaIndex" data-notr></div>
       </div>
       <div id="duaContainer" data-notr></div>
+      </div>
+      <div class="dh-pane" id="dh-signs" hidden>
+        <div class="card">
+          <div class="card-title">
+            <span class="title-left"><span class="ms">visibility</span><span>আল্লাহর নিদর্শন</span></span>
+            <span class="badge" id="signsCount">--</span>
+          </div>
+          <div class="info-note">কুরআন বারবার আল্লাহর সৃষ্টির দিকে তাকাতে বলে। বিষয় ধরে সেই আয়াতগুলো এখানে।</div>
+          <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="signsSearch" placeholder="বিষয় খুঁজুন" /></label>
+          <div class="dua-index" id="signsIndex" data-notr></div>
+        </div>
+        <div id="signsContainer" data-notr></div>
+      </div>
     </section>
 
     <!-- TAB 3: TRACKER & CALENDAR -->
@@ -2884,7 +2967,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       'দিনের সৌর-চক্র ও সময়সূচি': 'Daily solar cycle and schedule',
       'বারের যেকোনো অংশে চাপলে সেই পর্বে চলে যাবেন। দাগটি এখনকার সময়।': 'Tap any part of the bar to go to that period. The line marks the current time.',
       'সারা দিন ও সর্বাবস্থায়': 'All day, in every state', 'শেষ রাত': 'Late night', 'ভোর-সকাল': 'Dawn to morning', 'মধ্যবর্তী': 'In between', 'রাত (১ম অংশ)': 'Night (first part)', 'মধ্যরাত+': 'After midnight',
-      'ভোর-সকাল': 'Dawn to morning', 'দুপুর': 'Noon', 'জুমুআহ': 'Jumu’ah', 'জুমুআহ (সূর্য ঢলে পড়া)': 'Jumu’ah (sun declines)', 'শেষ বিকেল': 'Late afternoon', 'সূর্যাস্তের আগে': 'Before sunset', 'সন্ধ্যা': 'Evening',
+      'ভোর-সকাল': 'Dawn to morning', 'দুপুর': 'Noon', 'জুমআ': 'Jumu’ah', 'জুমআ (সূর্য ঢলে পড়া)': 'Jumu’ah (sun declines)', 'শেষ বিকেল': 'Late afternoon', 'সূর্যাস্তের আগে': 'Before sunset', 'সন্ধ্যা': 'Evening',
       'রাত (প্রথম অংশ)': 'Night (first part)', 'মধ্যরাত ও শেষ রাত': 'Midnight to end of night', 'অন্যান্য সময় (সারা দিন ও সর্বাবস্থায়)': 'Other times (all day, every state)',
       'এখন চলমান': 'Now', 'তথ্য': 'Note',
       'সালাত': 'Salat', 'কুরআন অধ্যয়ন': 'Quran study', 'মহিমা ঘোষণা': 'Glorification', 'স্মরণ': 'Remembrance',
@@ -3218,7 +3301,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- v70: good deed of the day, night self-review, patience pause, tafakkur, names of Allah, hope and warning pairs, week comparison -----
-    function xS() { const s = state.x || (state.x = {}); ['deed', 'muh', 'tf', 'sabr', 'shukr', 'amal', 'foc'].forEach(k => { if (!s[k]) s[k] = {}; }); return s; }
+    function xS() { const s = state.x || (state.x = {}); ['deed', 'muh', 'tf', 'sabr', 'shukr', 'amal'].forEach(k => { if (!s[k]) s[k] = {}; }); delete s.foc; delete s.focus; return s; }
 
     const xToday = () => dateKey(getBDNow());
  // the dawn key while the death reminder is on screen
@@ -3348,8 +3431,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
       if (name === 'tracker') renderTrackerTab();
-      if (name === 'tasbih') renderAllTasbihTab();
-      if (name === 'dua') renderDuaTab();
+      if (name === 'dhikr') dhSwitch(dhSub);
     }
 
 
@@ -3377,7 +3459,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       renderNightDivisions();
       renderSummaryTable();
       renderPeriods();
-      renderAllTasbihTab();
+      if (document.getElementById('tab-dhikr').classList.contains('active')) dhSwitch(dhSub);
       renderTrackerTab();
       renderMoonViews(parseInt(document.getElementById('moonSlider').value || '0', 10));
       renderAstro();
@@ -3390,8 +3472,27 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     function xVerse(refs, short) {
       return refs.split(',').map(ref => {
+        const [n] = ref.split(':'), card = () => `<div class="x-vcard">${xVerseBlocks(ref, short)}</div>`;
+        return qData(+n) ? card() : qDeferredMarkup([+n], card);
+      }).join('');
+    }
+
+    // every verse shown in a bottom panel sits in one card; neighbouring cards merge into one (see xMergeVerseCards)
+    function xMergeVerseCards() {
+      document.querySelectorAll('.x-vcard + .x-vcard').forEach(second => {
+        const first = second.previousElementSibling; if (!first || !first.classList.contains('x-vcard') || second.closest('.x-sb-swipe')) return;
+        while (second.firstChild) first.appendChild(second.firstChild); second.remove();
+      });
+    }
+
+    let xMergeBusy = false;
+
+    new MutationObserver(() => { if (xMergeBusy) return; xMergeBusy = true; requestAnimationFrame(() => { xMergeBusy = false; xMergeVerseCards(); }); }).observe(document.body, { childList: true, subtree: true });
+
+    function xVerseBlocks(refs, short) {
+      return refs.split(',').map(ref => {
         const [n, r] = ref.split(':'), [a, b] = r.split('-').map(Number), d = qData(+n); let h = '';
-        if (!d) return qDeferredMarkup([+n], () => xVerse(ref, short));
+        if (!d) return qDeferredMarkup([+n], () => xVerseBlocks(ref, short));
         for (let v = a; v <= (b || a); v++) h += `<div class="x-verse${short ? ' x-short' : ''}" data-n="${n}" data-a="${v}"><div class="verse-ar om-ar">${qArabic(d, v)}</div><div class="om-bn">${qEsc(d.t[v - 1])}</div><div class="x-vfoot"><button type="button" class="x-vref" onclick="xGoVerse(${n}, ${v})">${xRefLabel(n + ':' + v)}</button>${qActs(+n, v, qInAny(n + ':' + v))}</div><div class="q-note">${qNotes()[n + ':' + v] ? qNoteBox(+n, v) : ''}</div>${qTdBtn(+n, v)}</div>`;
         return h;
       }).join('');
@@ -3459,7 +3560,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // ==================== v27: about the app ====================
     function openAbout() {
       const P = (bn, en) => `<p>${L(bn, en)}</p>`, H = (bn, en) => `<h3 class="ab-h">${L(bn, en)}</h3>`;
-      document.getElementById('aboutBody').innerHTML =
+      const partAbout =
         `<p class="ab-lead">${L('এই অ্যাপের একটাই উদ্দেশ্য: আপনাকে কুরআনমুখী করা, আল্লাহমুখী করা।', 'This app has one purpose: to turn you towards the Quran, and towards Allah.')}</p>` +
         P('ফোন হাতে নিলেই আমরা স্ক্রল করতে শুরু করি। সময় চলে যায়, মন ভরে না। হুসবান চায় সেই মুহূর্তটা অন্য কিছু দিয়ে ভরে দিতে: একটা আয়াত, একটা দু\'আ, এক মিনিটের ভাবনা।', 'We pick up the phone and start scrolling. Time goes, and the heart is not filled. Husban wants to fill that moment with something else: a verse, a dua, one minute of reflection.') +
         H('নাম কেন হুসবান', 'Why the name Husban') +
@@ -3479,7 +3580,11 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         P('আপনার টিক চিহ্ন, ভাবনা আর সেটিংস শুধু এই ব্রাউজারেই সেভ থাকে। কোনো সার্ভারে যায় না, কেউ দেখে না। তাই মাঝে মাঝে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।', 'Your ticks, thoughts and settings are saved in this browser only. They go to no server, and no one sees them. So download a backup from Settings now and then.') +
         H('সময়ের হিসাব যেভাবে হয়', 'How the times are worked out') +
         P('সৌর-সময় NOAA সূত্রে আর চাঁদ ও সূর্যের অবস্থান জ্যোতির্বিজ্ঞানের সূত্রে এই পেজেই গণনা হয়, তাই সময়ে এক মিনিটের মতো হেরফের থাকতে পারে।', 'Solar times use the NOAA formulas, and the positions of the sun and moon use astronomical formulas, all calculated on this page. So times can be off by about a minute.') +
-        H('কৃতজ্ঞতা ও ঋণ স্বীকার', 'Credits and thanks') +
+        '';
+      const partCredit =
+        `<h3 class="ab-h">${L('আল্লাহর প্রতি কৃতজ্ঞতা', 'Gratitude to Allah')}</h3>` + P('সব প্রশংসা আল্লাহর, যিনি এই কাজটুকু করার তাওফীক দিয়েছেন। তাঁর সাহায্য ছাড়া একটা অক্ষরও লেখা হতো না। কোনো ভালো থাকলে তা তাঁর দান। কোনো ভুল থাকলে তা আমাদের দুর্বলতা। তিনি যেন ক্ষমা করেন আর কবুল করেন।', 'All praise belongs to Allah, who gave the ability to do this work. Without His help not one letter would be written. Whatever is good is His gift. Whatever is wrong is our weakness. May He forgive and accept.') +
+        `<h3 class="ab-h">${L('যিনি অ্যাপটি গড়েছেন', 'The one who built it')}</h3>` + P('মহান আল্লাহর করুণায় এআই প্রযুক্তি ব্যবহার করে এই অ্যাপটি নির্মাণ করেছেন রকিবুর রহমান, আল-কুরআনের একজন ছাত্র।', 'By the mercy of Allah the Most High, this app was built with AI technology by Rokibur Rahman, a student of the Quran.') +
+        H('অনুবাদক, তথ্যসূত্র ও ওপেন সোর্স প্রকল্প', 'Translators, data sources and open source projects') +
         P('এই অ্যাপের প্রায় সব কিছুই অন্যদের বহু বছরের পরিশ্রমের উপর দাঁড়িয়ে আছে। তাঁরা না থাকলে হুসবান হতো না।', 'Almost everything in this app stands on years of work by other people. Without them there would be no Husban.') +
         `<ul class="ab-credit">${[
           ['কুরআনের বাংলা অনুবাদ', 'Bangla translation of the Quran', 'মাওলানা মুহিউদ্দীন খান (রহ.)। লেখাটি নেওয়া হয়েছে quran-api (fawazahmed0) থেকে।', 'Maulana Muhiuddin Khan. Text taken from quran-api (fawazahmed0).'],
@@ -3496,8 +3601,75 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ].map(c => `<li><b>${L(c[0], c[1])}</b><span>${L(c[2], c[3])}</span></li>`).join('')}</ul>` +
         `<p class="ab-dua">${L('হে আল্লাহ, যাঁরা আপনার কিতাবের অনুবাদ করেছেন, শব্দে শব্দে অর্থ সাজিয়েছেন, হরফ বানিয়েছেন, জ্ঞান জড়ো করে সবার জন্য খুলে দিয়েছেন, তাঁদের প্রত্যেককে আপনি উত্তম প্রতিদান দিন। তাঁদের ভুল ক্ষমা করুন, তাঁদের এই কাজকে চলমান সদকা হিসেবে কবুল করুন। যতদিন কেউ এখান থেকে একটা আয়াত পড়বে, তার সওয়াব তাঁদের কাছেও পৌঁছে দিন। আর এই অ্যাপে আমাদের যে ভুল রয়ে গেছে, তাও ক্ষমা করুন।', 'O Allah, reward well everyone who translated Your Book, set out its meaning word by word, made the typefaces, and gathered knowledge and opened it to all. Forgive their mistakes and accept this work as lasting charity for them. For as long as anyone reads a verse here, let its reward reach them too. And forgive the mistakes that remain in this app.')}</p>` +
         xVerse('59:10', true) +
-        `<p class="ab-ayah">${L('“সূর্য ও চাঁদ চলে নির্ধারিত হিসাবে।” সূরা আর-রহমান (৫৫:৫)', '“The sun and the moon move by a set reckoning.” Surah Ar-Rahman (55:5)')}</p>` +
-        `<p class="ab-sign">${L('মহান আল্লাহর করুণায় এআই প্রযুক্তি ব্যবহার করে এই অ্যাপটি নির্মাণ করেছেন রকিবুর রহমান শান, একজন আত্মসমর্পণকারী ও কুরআনের ছাত্র।', 'By the mercy of Allah the Most High, built using AI technology by Rokibur Rahman Shaan, one who has surrendered and a student of the Quran.')}</p>`;
+        `<p class="ab-ayah">${L('“সূর্য ও চাঁদ চলে নির্ধারিত হিসাবে।” সূরা আর-রহমান (৫৫:৫)', '“The sun and the moon move by a set reckoning.” Surah Ar-Rahman (55:5)')}</p>`;
+      const G = (icon, bn, en, items) => `<section class="ab-g"><h3 class="ab-h"><span class="ms ms-sm">${icon}</span>${L(bn, en)}</h3><ol class="ab-steps">${items.map(i => `<li>${L(i[0], i[1])}</li>`).join('')}</ol></section>`;
+      const partGuide = `<p class="ab-lead">${L('এখানে অ্যাপের প্রতিটা অংশ সহজ ভাষায় দেওয়া আছে। যেটা জানতে চান, সেই শিরোনামটা দেখুন।', 'Every part of the app, in simple words. Look at the heading you need.')}</p>` +
+        G('home', 'হোম (কাহাফ)', 'Home (Kahf)', [
+          ['সবার উপরে কুরআনের কার্ড। চাপ দিলে কুরআন পড়ার পাতা খোলে।', 'The Quran card is on top. Tap it to open the reader.'],
+          ['তার নিচে "এখন চলছে" কার্ড। দিনের কোন পর্ব চলছে, কতক্ষণ বাকি, আর এই পর্বের আমলগুলো দেখায়। আমল শেষ হলে গোল ঘরে টিক দিন।', 'Below it, the "Now" card shows the current part of the day, the time left and its deeds. Tick the circle when a deed is done.'],
+          ['তারপর "এক মিনিট"। মন অস্থির হলে এখানে চাপ দিন। একটা আয়াত আর ছোট একটা কাজ পাবেন।', 'Then "One minute". Tap it when your mind is restless. You get a verse and one small thing to do.'],
+          ['তারপর চরিত্র সংশোধন, আজকের সংকল্প, স্ক্রল স্টপার, আমালুস সালিহা, তাফাক্কুর আর আল্লাহকে চিনুন।', 'Then character mission, today’s intentions, scroll stopper, good deeds, tafakkur and Know Allah.'],
+          ['উপরের চাঁদ আইকনে চাপলে হালকা বা গাঢ় থিম বদলায়। পাশের গিয়ার আইকনে সেটিংস, আর ইনবক্স আইকনে বার্তা।', 'The moon icon switches light and dark theme. The gear opens settings, and the inbox icon opens messages.']
+        ]) +
+        G('menu_book', 'কুরআন পড়া', 'Reading the Quran', [
+          ['কুরআনের কার্ডে চাপুন। সূরা, পারা, সংগ্রহ, নোট আর শব্দভান্ডার, এই ভাগগুলো পাবেন।', 'Tap the Quran card. You will find surahs, juz, collections, notes and vocabulary.'],
+          ['কোনো সূরা খুললে প্রতিটা আয়াতের নিচে অনুবাদ আসে। উপরের বাটনে "শব্দে শব্দে" আর "অনুবাদ" চালু বা বন্ধ করা যায়। A+ আর A- দিয়ে লেখা বড় বা ছোট করুন।', 'Open a surah and each verse shows its translation. Turn "word by word" and "translation" on or off at the top. Use A+ and A- for text size.'],
+          ['যেকোনো আরবি শব্দে চাপলে তার অর্থ, ধাতু আর একই ধাতুর অন্য রূপগুলো দেখা যায়। সেখান থেকে শব্দটা "জানি" বা "পরে শিখব" তালিকায় রাখুন।', 'Tap any Arabic word to see its meaning, its root and other forms from the same root. Save it as "known" or "learn later" from there.'],
+          ['আয়াতের বাটনে নোট লিখুন, তাদাব্বুর দেখুন, বা আয়াত সংগ্রহে রাখুন।', 'Use the verse buttons to write a note, open tadabbur, or save the verse to a collection.'],
+          ['কুরআনের পাতা থেকে বের হতে উপরের তীর চিহ্নে চাপুন।', 'Use the arrow at the top to leave the reader.']
+        ]) +
+        G('search', 'খোঁজা', 'Searching', [
+          ['কুরআনের পাতার উপরের খোঁজার ঘরে বাংলা শব্দ, আরবি শব্দ (হরকত থাকুক বা না থাকুক) বা সূরার নাম লিখুন।', 'In the search box at the top of the Quran, type a Bangla word, an Arabic word (with or without harakat) or a surah name.'],
+          ['২:২৫৫ এভাবে লিখলে সোজা সেই আয়াত আসে।', 'Type 2:255 and you go straight to that verse.'],
+          ['যত আয়াতে শব্দটা আছে সবগুলো আসে। মোট সংখ্যা উপরে লেখা থাকে, আর শব্দটা রঙ করে দেখানো হয়।', 'Every verse with the word is shown. The total is written on top, and the word is highlighted.']
+        ]) +
+        G('style', 'ঝালাই কার্ড', 'Flashcards', [
+          ['কুরআন পড়তে পড়তে শব্দ সেভ করুন। তারপর শব্দভান্ডার ভাগে "ঝালাই" বাটনে চাপুন।', 'Save words while reading. Then tap "Review" in the vocabulary section.'],
+          ['কার্ডে শুধু আরবি শব্দ দেখা যায়। মনে করার চেষ্টা করে কার্ডে চাপুন, অর্থ দেখুন।', 'The card shows only the Arabic word. Try to remember, tap the card, and see the meaning.'],
+          ['তারপর বলুন কেমন লাগল: আবার, কঠিন, ভালো, সহজ। যত সহজ লাগবে, কার্ডটা তত পরে ফিরে আসবে।', 'Then say how it felt: again, hard, good, easy. The easier it feels, the later the card returns.'],
+          ['প্রতিদিন নতুন ১০টি আর পুরোনো ২০টি কার্ড আসে। শেষ হলে আজকের ঝালাই শেষ।', 'Each day brings 10 new and 20 old cards. When they are done, today’s review is over.']
+        ]) +
+        G('flag', 'চরিত্র সংশোধন', 'Character mission', [
+          ['একটা খারাপ অভ্যাস বেছে নিন, যেমন মিথ্যা বা গীবত। ৪০ দিন সেটা থেকে দূরে থাকার মিশন শুরু করুন।', 'Pick one bad habit, such as lying or backbiting. Begin a 40 day mission to stay away from it.'],
+          ['৪০টি ছোট গোল ঘর প্রতিদিন একটা করে ভরে। ঘরগুলো নিজে থেকেই ভরে, আপনাকে টিক দিতে হয় না।', 'Forty small dots fill one by one each day. They fill by themselves; you do not tick anything.'],
+          ['ভুল হয়ে গেলে "আমি ভুল করে ফেলেছি" চাপুন। মিশন আবার প্রথম দিন থেকে শুরু হবে, কিন্তু ভুলের হিসাব থেকে যাবে।', 'If you slip, tap "I made a mistake". The mission goes back to day one, but the count of mistakes stays.'],
+          ['মিশন ছেড়ে দিতে চাইলে "মিশন বন্ধ করুন" চাপুন।', 'To give up a mission, tap "End mission".']
+        ]) +
+        G('task_alt', 'আজকের সংকল্প ও আমালুস সালিহা', 'Intentions and good deeds', [
+          ['সকালে আজ কোন কোন সৎকর্ম করবেন তা বেছে নিন। সেগুলো হোমে আসবে।', 'In the morning pick the good deeds you will do. They appear on Home.'],
+          ['কাজ শেষ হলে চাপ দিয়ে টিক দিন। দিনের শেষে কতটা হলো দেখা যাবে।', 'Tap to tick a deed when done. At day end you see how many were done.']
+        ]) +
+        G('phonelink_erase', 'স্ক্রল স্টপার', 'Scroll stopper', [
+          ['ফোনে স্ক্রল করতে ইচ্ছে হলে এই বাটনে চাপুন। একটা আয়াত আর ছোট একটা কাজ আসবে।', 'When you feel like scrolling, tap this. A verse and a small task will come.'],
+          ['স্ক্রল না করে ফিরে এলে আবার চাপ দিন, আজ কতবার পারলেন তার হিসাব হবে।', 'If you came back without scrolling, tap again. It counts how many times you managed today.']
+        ]) +
+        G('landscape', 'তাফাক্কুর ও আল্লাহকে চিনুন', 'Tafakkur and Know Allah', [
+          ['তাফাক্কুরে প্রতিদিন আল্লাহর একটা নিদর্শন নিয়ে ভাবার সুযোগ আছে।', 'Tafakkur gives you one sign of Allah to reflect on each day.'],
+          ['"আল্লাহকে চিনুন" এ আল্লাহর একেকটা নামের অর্থ আর কুরআনের আয়াত আছে।', '"Know Allah" has each name of Allah with its meaning and Quran verse.']
+        ]) +
+        G('auto_awesome', 'জিকর', 'Dhikr', [
+          ['নিচের মেনুর "জিকর" ভাগে তিনটা অংশ: হামদ, দু\'আ আর নিদর্শন।', 'The "Dhikr" section in the bottom menu has three parts: Hamd, Dua and Signs.'],
+          ['হামদ: আল্লাহর প্রশংসা আর তাসবিহের আয়াত, বিষয় ধরে সাজানো।', 'Hamd: verses of praise and tasbih, arranged by theme.'],
+          ['দু\'আ: কুরআনের দু\'আ। প্রতিটার সাথে আয়াত আর অর্থ আছে।', 'Dua: duas from the Quran, each with its verse and meaning.'],
+          ['নিদর্শন: আল্লাহর নিদর্শন নিয়ে আয়াত, বিষয় ধরে সাজানো।', 'Signs: verses about the signs of Allah, arranged by topic.']
+        ]) +
+        G('monitoring', 'ট্র্যাকার', 'Tracker', [
+          ['এখানে দেখবেন কোন দিন কোন পর্বের আমল কতটা করেছেন।', 'Here you see how much of each part of the day you kept on each day.'],
+          ['ক্যালেন্ডারে কোনো দিনে চাপলে সেই দিনের বিস্তারিত আসে। পুরোনো দিনের আমলও যোগ করা যায়।', 'Tap a day on the calendar to see its details. You can also add deeds for past days.']
+        ]) +
+        G('dark_mode', 'চন্দ্র ও সূর্য', 'Moon and sun', [
+          ['আপনার শহরের সূর্যোদয়, সূর্যাস্ত, সালাতের সময় আর চাঁদের অবস্থা এখানে পাবেন।', 'Find sunrise, sunset, prayer times and the moon’s state for your city.'],
+          ['শহর বদলাতে সেটিংসে যান।', 'To change the city, go to Settings.']
+        ]) +
+        G('settings', 'সেটিংস, ব্যাকআপ ও অফলাইন', 'Settings, backup and offline', [
+          ['গিয়ার আইকনে শহর, ভাষা (বাংলা বা ইংরেজি), অ্যালার্ম আর অন্যান্য পছন্দ ঠিক করুন।', 'The gear icon sets your city, language (Bangla or English), alarms and other choices.'],
+          ['আপনার সব তথ্য শুধু এই ফোনেই থাকে। তাই মাঝে মাঝে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।', 'All your data stays on this phone. So download a backup from Settings now and then.'],
+          ['প্রথমবার খুললে কুরআনের ডেটা ফোনে নামে। এরপর ইন্টারনেট ছাড়াই কুরআন পড়া যায়।', 'On the first visit the Quran data downloads to your phone. After that you can read without internet.']
+        ]);
+      const partContact = `<div class="ab-contact"><p>${L('আপনার মতামত আমাদেরকে ইমেইল করুন:', 'Email us your feedback:')}</p><div class="ab-mail"><a href="mailto:husban@ummah.email">husban@ummah.email</a><button type="button" class="mini-btn x-btn" id="abCopy" aria-label="${L('ইমেইল কপি করুন', 'Copy email')}" onclick="navigator.clipboard && navigator.clipboard.writeText('husban@ummah.email').then(() => { showToast(L('কপি হয়েছে', 'Copied'), 'check_circle'); })"><span class="ms ms-sm">content_copy</span></button></div></div>`;
+      const tabs = [['about', 'অ্যাপটি সম্পর্কে', 'About the app', partAbout], ['guide', 'ব্যবহার নির্দেশিকা', 'User guide', partGuide], ['credit', 'কৃতজ্ঞতা স্বীকার', 'Acknowledgements', partCredit]];
+      window.abTab = k => { const t = tabs.find(x => x[0] === k) || tabs[0]; document.querySelectorAll('#abTabs .chip').forEach(b => b.classList.toggle('active', b.dataset.k === t[0])); document.getElementById('abPane').innerHTML = t[3]; document.getElementById('aboutBody').scrollTop = 0; document.querySelector('#aboutModal .modal-box').scrollTop = 0; };
+      document.getElementById('aboutBody').innerHTML = `<div class="sci-chips ab-tabs" id="abTabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" class="chip${i ? '' : ' active'}" data-k="${t[0]}" onclick="abTab('${t[0]}')">${L(t[1], t[2])}</button>`).join('')}</div><div id="abPane">${partAbout}</div>${partContact}`;
       document.getElementById('aboutBody').insertAdjacentHTML('beforeend', `<p class="ab-ver">${L(`সংস্করণ ${toBn(HUSBAN_VERSION)} · ${HUSBAN_DATE[0]}`, `Version ${HUSBAN_VERSION} · ${HUSBAN_DATE[1]}`)}</p>`);
       document.getElementById('aboutModal').classList.add('open');
     }
@@ -3509,6 +3681,18 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
       { d: '2026-12-10', v: '1.23', items: [
+        ['new', 'শব্দ ঝালাই: সেভ করা শব্দ কার্ডে ঘুরে ঘুরে ঝালাই করা যায়। আবার, কঠিন, ভালো, সহজ বেছে নিলে কার্ড ফিরে আসার দিন ঠিক হয়।', 'Word review: saved words come back as flashcards. Again, Hard, Good or Easy decides when a card returns.'],
+        ['new', 'জিকর ট্যাবে এখন তিনটা অংশ: হামদ (বিষয় ধরে সাজানো), দু\'আ আর নতুন নিদর্শন।', 'The Dhikr tab now has three parts: Hamd (by theme), Dua, and the new Signs.'],
+        ['change', 'চরিত্র সংশোধন এখন ক্যালেন্ডারে চলে। ৪০টি গোল ঘর প্রতিদিন নিজে ভরে। ভুল হলে মিশন আবার প্রথম দিন থেকে শুরু হয়।', 'Character mission now runs on the calendar. Forty dots fill each day. A mistake sends the mission back to day one.'],
+        ['change', 'হোমের সাজানো নতুন: এক মিনিট, চরিত্র সংশোধন, আজকের সংকল্প, তারপর চারটা কার্ড।', 'New home order: One minute, Character mission, Today\'s intentions, then four tiles.'],
+        ['change', 'আয়াত দেখানো সব নিচের পপআপে একই কার্ডের ডিজাইন।', 'Every bottom panel that shows verses now uses one card design.'],
+        ['change', 'কুরআনে খুঁজলে সব আয়াত আসে, মোট সংখ্যা দেখায়, আর শব্দটা রঙ করা থাকে।', 'Quran search returns every verse, shows the total, and highlights the word.'],
+        ['change', 'অ্যাপটি সম্পর্কে এখন তিনটা ট্যাব: পরিচিতি, ব্যবহার নির্দেশিকা, কৃতজ্ঞতা স্বীকার। নিচে ইমেইলে মতামত দেওয়ার জায়গা।', 'About now has three tabs: About, User guide, Acknowledgements, with an email link for feedback.'],
+        ['change', 'সব প্রগ্রেস বারে হুসবানের একই গ্রেডিয়েন্ট।', 'Every progress bar uses the Husban gradient.'],
+        ['change', 'শুক্রবারে দুপুরের নাম জুমআ। "অন্যান্য সময়" আর "আজকের অগ্রগতি মুছুন" সরানো হয়েছে।', 'The noon part is called Jumuah on Fridays. "Other times" and "Reset today" are removed.'],
+        ['change', 'ফোকাস সেশন সরানো হয়েছে।', 'Focus session removed.'],
+        ['new', 'কুরআন রিডারে অনুবাদ নির্বাচন: ইসলামিক ফাউন্ডেশন, কুরআনান আজাবান, মুহিউদ্দীন খান। এক বা একাধিক চালু রাখা যায়।', 'Choose Quran translations: Islamic Foundation, Quranan Ajaban, Muhiuddin Khan. Keep one or more on.'],
+        ['change', 'অফলাইন ডাউনলোডে এখন সঠিক প্রোগ্রেস বার দেখায়।', 'Offline download now shows an exact progress bar.'],
         ['new', 'তাদাব্বুরে করণীয় ও নিষেধাজ্ঞা। সংশ্লিষ্ট আয়াত থেকে বিষয়ভিত্তিক ট্যাব ও টাইমলাইনে পড়ুন।', 'Commands and Prohibitions in Tadabbur, with topic tabs and verse timelines.'],
         ['change', 'দুটি ফিচারের আয়াতভিত্তিক বিষয়সূচি খসড়া হিসেবে প্রকাশিত। পূর্ণাঙ্গতা ও প্রসঙ্গ যাচাই চলছে।', 'Both verse indexes are editorial drafts undergoing coverage and context review.']
       ] },
@@ -3526,7 +3710,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ['new', 'আজকের অগ্রগতিতে আজকের সংকল্পের হিসাব', 'Today’s resolves in Today’s progress'],
         ['new', 'সব আয়াত পড়া হলে কুরআন অধ্যয়ন আর মহিমা ঘোষণায় নিজে থেকে টিক', 'Quran study and glorification tick themselves once every verse is read'],
         ['new', 'এক মিনিটে আয়াত সোয়াইপ, নতুন অনুভূতি "অবসর", শেষে "কুরআন পড়তে চাই"', 'Swipe verses in One minute, a new feeling (free time), and "I want to read the Quran" at the end'],
-        ['change', 'শুক্রবার দুপুরের নাম জুমুআহ', 'Friday noon is now called Jumu’ah'],
+        ['change', 'শুক্রবার দুপুরের নাম জুমআ', 'Friday noon is now called Jumu’ah'],
         ['change', 'ভোর-সকালের পরের সময়ের নাম "সকাল", এই সময়ে নির্দিষ্ট আমল নেই', 'The time after dawn is now "Morning", with no set practice'],
         ['change', 'স্ক্রল স্টপারে এখন একটি আয়াত, সময় আর মৃত্যুর স্মরণ নিয়ে', 'Scroll stopper now shows one verse, on time and death'],
         ['change', 'ঘুমের আগের আমল লাইম রঙে; তাদাব্বুর কার্ড এখন এক মিনিটের ভেতরে', 'Before you sleep is now lime; Tadabbur cards now live inside One minute'],
@@ -3980,6 +4164,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // 8 Periods with 20 Core Action Checklists & Expandable Quranic References
+    const TL_LIST = () => TIMELINE_PERIODS.filter(p => p.id !== 'other');
     const TIMELINE_PERIODS = [
       {
         id: 'morning', icon: 'wb_twilight', name: 'ভোর-সকাল', color: '#00CCFF',
@@ -4361,47 +4546,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ]
       },
       {
-        id: 'other', icon: 'menu_book', name: 'অন্যান্য সময় (সারা দিন ও সর্বাবস্থায়)', color: '#DDF79A',
+        id: 'other', icon: 'menu_book', name: 'সকাল', color: '#DDF79A',
         arTerms: 'حين تقوم • قياما وقعودا وعلى جنوبكم',
         rangeKey: 'other', alarmId: null,
-        actions: [
-          {
-            id: 'act_o_salat', cat: 'salat_sujud_dua', title: 'সালাত (নির্দিষ্ট সময়ে ও জুমআ)',
-            refGroups: [
-              {
-                label: 'সালাত',
-                items: [
-                  { text: 'বিশ্বাসীদের প্রতি সমবেত হওয়ার (জুমআ) দিন সালাতের জন্য আহ্বান করা হলে দ্রুত যোগদানের আদেশ (৬২:৯)' },
-                  { text: 'বিশ্বাসীদের উপর নির্দিষ্ট সময়ে সালাত অবশ্য পালনীয় কর্তব্য (৪:১০৩)' }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'act_o_tasbih', cat: 'tasbih', title: 'মহিমা ঘোষণা',
-            tasbihKey: 'other',
-            refGroups: [
-              {
-                label: 'মহিমা ঘোষণা',
-                items: [
-                  { text: 'রাসূলকে ﷺ আল্লাহর সপ্রশংস পবিত্রতা ও মহিমা ঘোষণা করার আদেশ যখনই তিনি জেগে উঠতেন (মাজলিস শেষে, অথবা বিছানা ছেড়ে কিংবা সালাতের জন্য) (৫২:৪৮)' }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'act_o_dhikr', cat: 'dhikr', title: 'স্মরণ',
-            refGroups: [
-              {
-                label: 'স্মরণ',
-                items: [
-                  { text: 'দিনের বেলা দীর্ঘ কর্মব্যস্ততা থাকায় রাসূলকে ﷺ রাতের কিছু অংশে আল্লাহর নাম স্মরণ ও একাগ্রচিত্তে তাঁর প্রতি নিমগ্ন হওয়ার আদেশ (৭৩:৮)' },
-                  { text: 'বিশ্বাসীদের প্রতি সালাত শেষ হলে দাঁড়িয়ে, বসে, শুয়ে আল্লাহকে স্মরণের নির্দেশ (৪:১০৩)' }
-                ]
-              }
-            ]
-          }
-        ]
+        actions: []
       }
     ];
 
@@ -4473,14 +4621,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         </div>
       `;
 
-      ['timelineDateBar', 'tasbihDateBar'].forEach(id => {
+      ['timelineDateBar'].forEach(id => {
         const el = document.getElementById(id);
         el.innerHTML = barHtml;
         el.classList.toggle('is-backdate', isBack);
       });
 
-      document.getElementById('resetTodayBtnLabel').textContent = isBack ? 'এই তারিখের অগ্রগতি মুছুন' : 'আজকের অগ্রগতি মুছুন';
-      document.getElementById('resetTasbihBtnLabel').textContent = isBack ? 'এই তারিখের তাসবিহ রিসেট' : 'আজকের তাসবিহ রিসেট';
       document.getElementById('topProgressPrefix').textContent = isBack ? `নির্বাচিত (${toBn(activeEntryDate)})` : 'আজকের';
     }
 
@@ -4588,7 +4734,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ['late_afternoon', 'শেষ বিকেল', s.asil, s.preSunset], ['pre_sunset', 'সূর্যাস্তের আগে', s.preSunset, s.sunset],
         ['evening', 'সন্ধ্যা', s.sunset, s.isha], ['night', 'রাত (১ম অংশ)', s.isha, Math.max(s.isha, mid)], ['late_night', 'মধ্যরাত+', mid, 1440]
       ];
-      const segs = raw.map(([id, name, a, b]) => ({ len: Math.max(0, b - a), color: col(id), title: `${name}: ${fmtRange(a, b)}`, click: `scrollToPeriod('${id}')` }));
+      const segs = raw.map(([id, name, a, b]) => ({ len: Math.max(0, b - a), color: col(id), title: `${name}: ${fmtRange(a, b)}`, click: id === 'other' ? '' : `scrollToPeriod('${id}')` }));
       document.getElementById('timelineBar').innerHTML = axisBarHtml(segs, nowMins);
     }
 
@@ -4598,7 +4744,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const now = getBDNow();
       const isToday = activeEntryDate === dateKey(now);
       const act = getActivePeriod(latestSolarToday, now.getHours() * 60 + now.getMinutes());
-      document.getElementById('summaryTbody').innerHTML = TIMELINE_PERIODS.map(p => {
+      document.getElementById('summaryTbody').innerHTML = TL_LIST().map(p => {
         const r = s.ranges[p.rangeKey];
         const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : `${fmtRange(r[0], r[1])}`;
         return `<button type="button" class="lg-row ${isToday && act.id === p.id ? 'is-now' : ''}" onclick="scrollToPeriod('${p.id}')">
@@ -4660,7 +4806,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const q = searchTerm.trim().toLowerCase();
       const pOpenId = (q || activeCat !== 'all') ? '*' : periodOpenId(isToday ? act.id : null);
 
-      document.getElementById('periodsContainer').innerHTML = TIMELINE_PERIODS.map(p => {
+      document.getElementById('periodsContainer').innerHTML = TL_LIST().map(p => {
         const r = s.ranges[p.rangeKey];
         const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : `${fmtRange(r[0], r[1])}`;
         const actionsHtml = p.actions.map(a => {
@@ -4994,57 +5140,116 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       document.getElementById('duaIndex').innerHTML = idx;
       document.getElementById('duaCount').textContent = q ? `${toBn(shown)}/${toBn(total)}` : `${toBn(total)}${L('টি', '')}`;
     }
+    // ---------- জিকর: হামদ (themes), দু'আ, নিদর্শন ----------
+    // the 69 verses of praise and tasbih, grouped by what they say (ids point at TASBIH_BY_ID)
+    const HAMD_THEMES = [
+      ['সব প্রশংসা আল্লাহরই', 'All praise is for Allah', 'favorite', ['t1', 't13', 't2', 't11', 't14', 't21', 't27', 't31', 't32', 't33', 't60']],
+      ['তিনিই স্রষ্টা', 'He is the Creator', 'add_circle', ['t3', 't4', 't16', 't17', 't22', 't23', 't26', 't51', 't52']],
+      ['রাজত্ব ও কর্তৃত্ব তাঁরই', 'The kingdom is His', 'crown', ['t5', 't28', 't29', 't30', 't42', 't43', 't53']],
+      ['বরকতময় ও কল্যাণময় তিনি', 'Blessed is He', 'auto_awesome', ['t24', 't25', 't40', 't41']],
+      ['তিনি ছাড়া কোনো ইলাহ নেই', 'There is no god but Him', 'verified', ['t6', 't7', 't8', 't9', 't10', 't12', 't18', 't19', 't39', 't49', 't50']],
+      ['শিরক থেকে আল্লাহ পবিত্র', 'Allah is far above any partner', 'block', ['t34', 't35', 't36', 't37', 't38', 't44', 't45', 't46', 't47', 't48']],
+      ['সুবহানাল্লাহ: তাঁর পবিত্রতার ঘোষণা', 'Subhan Allah: declaring His purity', 'water_drop', ['t15', 't20', 't61', 't62', 't68', 't69']],
+      ['ক্ষমা ও দয়া', 'Forgiveness and mercy', 'volunteer_activism', ['t54', 't55', 't56', 't57', 't58', 't59']],
+      ['ভরসা ও সাহায্য', 'Trust and help', 'shield', ['t63', 't64', 't65', 't66', 't67']]
+    ];
 
+    const hamdOpen = {}; let hamdSearchTerm = '';
 
-    // ---------- focus session ----------
-    const xFoc = () => xS().focus || null;
+    // refs are written like [২/১৬৩, ৩/২]; the first one is where the "open in Quran" button goes
+    const hamdFirstRef = r => { const m = String(r).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/(\d{1,3})\/(\d{1,3})(?:-(\d{1,3}))?/); return m ? `${m[1]}:${m[2]}${m[3] ? '-' + m[3] : ''}` : ''; };
 
-    const xFocLeft = f => f.paused ? f.left : f.end - Date.now();
+    const hamdRefLabel = v => v.ref.replace(/^\[|\]$/g, '');
 
-    let xFocDur = 25;
-
-    function xOpenFocus() {
-      const f = xFoc(), today = (xS().foc[xToday()] || []);
-      if (f) {
-        xOpen('timer', f.brk ? L('বিরতি', 'Break') : L('ফোকাস সেশন', 'Focus session'), `<div id="xFocBox"><h3 class="x-h" style="text-align:center">${f.brk ? L('একটু বিশ্রাম নিন', 'Rest a little') : qEsc(f.task)}</h3>
-          <div class="x-ring-row center"><div class="x-ring x-ring-lg" id="xRingBox"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="xRG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00ccff"/><stop offset="0.32" stop-color="#00ccff"/><stop offset="0.64" stop-color="#52db8c"/><stop offset="1" stop-color="#afe910"/></linearGradient></defs><circle class="x-ring-bg" cx="50" cy="50" r="45"/><circle class="x-ring-fg" id="xRingFg" cx="50" cy="50" r="45" stroke="url(#xRG)"/></svg><span class="x-ring-in"><b id="xRingNum"></b><small id="xRingLbl"></small></span></div></div>
-          <div class="om-actions" style="justify-content:center"><button type="button" class="mini-btn om-main" onclick="xFocPause()"><span class="ms ms-sm">${f.paused ? 'play_arrow' : 'pause'}</span><span>${f.paused ? L('আবার শুরু', 'Resume') : L('একটু থামাই', 'Pause')}</span></button><button type="button" class="mini-btn" onclick="xFocStop()"><span class="ms ms-sm">stop</span><span>${L('বন্ধ করুন', 'Stop')}</span></button></div>
-          <p class="hint" style="text-align:center">${f.brk ? L('উঠে একটু হাঁটুন, পানি পান করুন। ফোন ঘাঁটবেন না।', 'Stand up, walk a little, drink water. Stay off the phone.') : L('ফোনটা উল্টে রাখুন। এই জানালা বন্ধ করলেও সময় চলবে, শেষ হলে সংকেত বাজবে।', 'Turn the phone face down. The time keeps running if you close this, and a tone plays at the end.')}</p></div>`);
-        xFocPaint(); return;
-      }
-      xOpen('timer', L('ফোকাস সেশন', 'Focus session'), `<p class="x-lead">${L('একটা কাজ বেছে নিন। ঠিক করা সময়টুকু শুধু সেই কাজেই মন দিন।', 'Pick one task. Give the time you set to that task alone.')}</p>
-        <input type="text" class="search-input x-foc-in" id="xFocTask" maxlength="80" placeholder="${L('কোন কাজে মন দেবেন?', 'What will you focus on?')}">
-        <p class="x-step-l">${L('কত মিনিট?', 'How many minutes?')}</p><div class="x-seg x-foc-seg" id="xFocSeg"></div>
-        <div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xFocStart()"><span class="ms ms-sm">play_arrow</span><span>${L('বিসমিল্লাহ, শুরু করি', 'Bismillah, begin')}</span></button>${today.length ? `<span class="x-sh-n">${L(`আজ ${toBn(today.length)}টি সেশন, ${toBn(today.reduce((n, e) => n + e.dur, 0))} মিনিট`, `${today.length} sessions today, ${today.reduce((n, e) => n + e.dur, 0)} min`)}</span>` : ''}</div>
-        ${xVerse('94:7-8', true)}`);
-      xFocSeg();
+    function hamdAct(id, kind) {
+      const v = TASBIH_BY_ID[id]; if (!v) return;
+      if (kind === 'ar') return copyText(v.ar);
+      const text = (kind === 'share' ? v.ar + '\n\n' : '') + v.bn + '\n' + L('সূরা', 'Surah') + ' ' + hamdRefLabel(v);
+      if (kind === 'share') shareText(text); else copyText(text);
     }
 
-    function xFocSeg() { const el = document.getElementById('xFocSeg'); if (el) el.innerHTML = [15, 25, 45, 60].map(m => `<button type="button" class="${xFocDur === m ? 'on' : ''}" onclick="xFocDur = ${m}; xFocSeg()">${L(`${toBn(m)} মিনিট`, `${m} min`)}</button>`).join(''); }
+    function hamdToggle(i) { hamdOpen[i] = !hamdOpen[i]; renderHamdTab(); }
 
-    function xFocStart(brk) {
-      const el = document.getElementById('xFocTask'), task = brk ? '' : ((el && el.value.trim()) || L('আমার কাজ', 'My task')), dur = brk ? 5 : xFocDur;
-      xS().focus = { task, dur, end: Date.now() + dur * 60000, brk: !!brk }; saveState(); xOpenFocus(); xRenderHome(true);
+    function hamdAll(v) { HAMD_THEMES.forEach((t, i) => { hamdOpen[i] = v; }); renderHamdTab(); }
+
+    function hamdGo(i) { hamdOpen[i] = true; renderHamdTab(); const el = document.getElementById('hamd_' + i); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    function renderHamdTab() {
+      const box = document.getElementById('hamdContainer'); if (!box) return;
+      const q = hamdSearchTerm.trim().toLowerCase(); let total = 0, shown = 0, idx = '', html = '';
+      HAMD_THEMES.forEach((t, ti) => {
+        total += t[3].length; const open = !!q || !!hamdOpen[ti]; let hits = 0;
+        const cards = t[3].map(id => {
+          const v = TASBIH_BY_ID[id]; if (!v) return '';
+          if (q && !(v.bn + ' ' + t[0] + ' ' + hamdRefLabel(v) + ' ' + v.ar).toLowerCase().includes(q)) return '';
+          shown++; hits++; if (!open) return '';
+          return `<div class="verse-card"><div class="verse-ar-row"><button type="button" class="copy-btn" onclick="hamdAct('${id}','ar')" title="${L('আরবি কপি করুন', 'Copy Arabic')}"><span class="ms ms-sm">content_copy</span></button><div class="verse-ar">${v.ar}</div></div><div class="verse-bn">${v.bn}</div>
+            <div class="verse-foot"><span><strong>${L('সূরা', 'Surah')} ${hamdRefLabel(v)}</strong></span>${xVGo(hamdFirstRef(v.ref))}<button type="button" class="copy-btn" onclick="hamdAct('${id}','bn')" title="${L('অনুবাদ ও রেফারেন্স কপি করুন', 'Copy translation and reference')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="copy-btn" onclick="hamdAct('${id}','share')" title="${L('শেয়ার করুন', 'Share')}"><span class="ms ms-sm">share</span></button></div></div>`;
+        }).join('');
+        if (!hits) return;
+        idx += `<button type="button" class="chip" onclick="hamdGo(${ti})">${L(t[0], t[1])}</button>`;
+        html += `<section class="card dua-sec ${open ? 'open' : ''}" id="hamd_${ti}"><button type="button" class="dua-head" onclick="hamdToggle(${ti})" aria-expanded="${open}"><span class="dua-head-t">${L(t[0], t[1])}</span><span class="badge">${toBn(t[3].length)}${L('টি', '')}</span><span class="ms dua-chev">expand_more</span></button>${open ? `<div class="dua-body">${cards}</div>` : ''}</section>`;
+      });
+      const allOpen = HAMD_THEMES.every((t, i) => hamdOpen[i]);
+      const tools = q ? '' : `<div class="dua-tools"><button type="button" class="mini-btn" onclick="hamdAll(${!allOpen})"><span class="ms ms-sm">${allOpen ? 'unfold_less' : 'unfold_more'}</span><span>${allOpen ? L('সব বন্ধ করুন', 'Collapse all') : L('সব খুলুন', 'Expand all')}</span></button></div>`;
+      box.innerHTML = tools + (html || `<div class="card">${L('এই খোঁজে কোনো আয়াত মেলেনি।', 'No verse matches this search.')}</div>`);
+      document.getElementById('hamdIndex').innerHTML = idx;
+      document.getElementById('hamdCount').textContent = q ? `${toBn(shown)}/${toBn(total)}` : `${toBn(total)}${L('টি', '')}`;
     }
 
-    function xFocPause() { const f = xFoc(); if (!f) return; if (f.paused) { f.end = Date.now() + f.left; f.paused = false; } else { f.left = f.end - Date.now(); f.paused = true; } saveState(); xOpenFocus(); }
+    // ---------- নিদর্শন: verses about the signs of Allah, by topic. Text comes straight from the Quran data. ----------
+    // [title bn, title en, icon, one plain line of what the verses say, refs]
+    const SIGN_TOPICS = [
+      ['সবকিছু জোড়ায় জোড়ায়', 'Everything in pairs', 'join', 'আল্লাহ সবকিছু জোড়ায় জোড়ায় সৃষ্টি করেছেন।', ['36:36', '51:49', '13:3', '53:45']],
+      ['মানুষ সৃষ্টির ধাপ', 'Stages of human creation', 'child_care', 'মানুষকে আল্লাহ ধাপে ধাপে সৃষ্টি করেছেন।', ['23:12-14', '22:5', '75:37-39', '40:67']],
+      ['উট', 'The camel', 'pets', 'উটের সৃষ্টি নিয়ে ভাবতে বলা হয়েছে।', ['88:17-20']],
+      ['মৌমাছি', 'The bee', 'hive', 'মৌমাছির প্রতি আল্লাহর ওহী, আর তার পেট থেকে বের হওয়া পানীয়।', ['16:68-69']],
+      ['আকাশ', 'The heavens', 'cloud', 'আকাশ সুরক্ষিত ছাদ, স্তম্ভ ছাড়াই উঁচু করে রাখা।', ['21:32', '51:47', '67:3-4', '13:2']],
+      ['রাত ও দিনের আবর্তন', 'The turning of night and day', 'brightness_4', 'রাত আর দিন একটার পর একটা আসে আল্লাহর নির্ধারিত হিসাবে।', ['3:190', '36:37-40', '7:54', '39:5', '31:29']],
+      ['সূর্য, চাঁদ ও নক্ষত্র', 'Sun, moon and stars', 'wb_twilight', 'সূর্য আর চাঁদ চলে হিসাব মেনে, আর তারকা পথ দেখায়।', ['10:5', '55:5', '6:96-97', '71:15-16']],
+      ['পাহাড়', 'Mountains', 'landscape', 'পাহাড়কে করা হয়েছে পেরেক বা খুঁটির মতো।', ['78:6-7', '16:15', '21:31']],
+      ['বৃষ্টি ও মৃত জমিনের জীবন', 'Rain and the revived earth', 'water_drop', 'আকাশ থেকে পানি নামিয়ে আল্লাহ মৃত জমিনকে জীবিত করেন।', ['2:164', '30:24', '35:9', '50:9-11']],
+      ['সমুদ্র ও জাহাজ', 'The sea and ships', 'sailing', 'দুই সমুদ্রের মাঝে আড়াল, আর জাহাজ চলে তাঁর হুকুমে।', ['55:19-20', '25:53', '16:14', '31:31']],
+      ['পাখি', 'Birds', 'flutter_dash', 'পাখিরা আকাশে ডানা মেলে, তাদের আল্লাহই ধরে রাখেন।', ['67:19', '16:79']],
+      ['শস্য, ফল ও বাগান', 'Grain, fruit and gardens', 'grass', 'একই পানিতে নানা রকম ফসল ও ফল হয়।', ['6:99', '80:24-32', '16:11']],
+      ['পশু ও তাদের দুধ', 'Animals and their milk', 'pets', 'পশুর পেট থেকে বিশুদ্ধ দুধ, পানকারীদের জন্য সহজ।', ['16:66', '23:21']],
+      ['মেঘ ও বিদ্যুৎ', 'Clouds and lightning', 'thunderstorm', 'আল্লাহ মেঘ চালান, বিদ্যুৎ চমকান আর বৃষ্টি নামান।', ['24:43', '13:12-13', '30:48']],
+      ['নিজের মধ্যে নিদর্শন', 'Signs within yourselves', 'self_improvement', 'তোমাদের নিজেদের মধ্যেও নিদর্শন আছে, তোমরা কি দেখো না?', ['51:20-21', '30:21-22', '41:53']],
+      ['লোহা', 'Iron', 'construction', 'আল্লাহ লোহা নাযিল করেছেন, তাতে আছে প্রচণ্ড শক্তি ও মানুষের উপকার।', ['57:25']]
+    ];
 
-    function xFocStop() { delete xS().focus; saveState(); xClose(); }
+    const signOpen = {}; let signSearchTerm = '';
 
-    function xFocPaint() {
-      const f = xFoc(); if (!f) return; const left = xFocLeft(f), n = document.getElementById('xRingNum'), fg = document.getElementById('xRingFg'), l = document.getElementById('xRingLbl');
-      if (document.getElementById('xFocBox') && n) { n.textContent = xMMSS(left); fg.style.strokeDashoffset = 283 * (1 - Math.max(0, left) / (f.dur * 60000)); l.textContent = f.paused ? L('থেমে আছে', 'paused') : L('বাকি', 'left'); }
-      const sub = document.getElementById('xFocusSub'); if (sub) sub.textContent = `${f.brk ? L('বিরতি চলছে', 'On a break') : L('চলছে', 'Running')} · ${xMMSS(left)}`;
+    function signToggle(i) { signOpen[i] = !signOpen[i]; renderSignsTab(); }
+
+    function signAll(v) { SIGN_TOPICS.forEach((t, i) => { signOpen[i] = v; }); renderSignsTab(); }
+
+    function signGo(i) { signOpen[i] = true; renderSignsTab(); const el = document.getElementById('sign_' + i); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    function renderSignsTab() {
+      const box = document.getElementById('signsContainer'); if (!box) return;
+      const q = signSearchTerm.trim().toLowerCase(); let idx = '', html = '', shown = 0;
+      SIGN_TOPICS.forEach((t, ti) => {
+        if (q && !(t[0] + ' ' + t[1] + ' ' + t[3]).toLowerCase().includes(q)) return;
+        shown++; const open = !!q || !!signOpen[ti];
+        idx += `<button type="button" class="chip" onclick="signGo(${ti})">${L(t[0], t[1])}</button>`;
+        html += `<section class="card dua-sec ${open ? 'open' : ''}" id="sign_${ti}"><button type="button" class="dua-head" onclick="signToggle(${ti})" aria-expanded="${open}"><span class="dua-head-t">${L(t[0], t[1])}</span><span class="badge">${toBn(t[4].length)}${L('টি', '')}</span><span class="ms dua-chev">expand_more</span></button>${open ? `<div class="dua-body"><p class="sign-line">${t[3]}</p>${t[4].map(r => xVerse(r)).join('')}</div>` : ''}</section>`;
+      });
+      const allOpen = SIGN_TOPICS.every((t, i) => signOpen[i]);
+      const tools = q ? '' : `<div class="dua-tools"><button type="button" class="mini-btn" onclick="signAll(${!allOpen})"><span class="ms ms-sm">${allOpen ? 'unfold_less' : 'unfold_more'}</span><span>${allOpen ? L('সব বন্ধ করুন', 'Collapse all') : L('সব খুলুন', 'Expand all')}</span></button></div>`;
+      box.innerHTML = tools + (html || `<div class="card">${L('এই খোঁজে কোনো বিষয় মেলেনি।', 'No topic matches this search.')}</div>`);
+      document.getElementById('signsIndex').innerHTML = idx;
+      document.getElementById('signsCount').textContent = `${toBn(shown)}${L('টি', '')}`;
     }
 
-    function xFocTick() {
-      const f = xFoc(); if (!f) return; if (f.paused) return; if (f.end - Date.now() > 0) return xFocPaint();
-      delete xS().focus;
-      if (!f.brk) { const k = xToday(); (xS().foc[k] = xS().foc[k] || []).push({ task: f.task, dur: f.dur, t: Date.now() }); }
-      saveState(); try { ensureAudioContext(); playAlarmSoundOnce('bell'); } catch (e) {}
-      xOpen('timer', L('ফোকাস সেশন', 'Focus session'), f.brk ? `<h3 class="x-h x-big">${L('বিরতি শেষ', 'Break is over')}</h3><p class="x-lead">${L('আবার কাজে ফিরবেন?', 'Back to work?')}</p><div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xOpenFocus()">${L('নতুন সেশন', 'New session')}</button><button type="button" class="mini-btn" onclick="xClose()">${L('শেষ', 'Done')}</button></div>`
-        : `<h3 class="x-h x-big">${L('আলহামদুলিল্লাহ', 'Alhamdulillah')}</h3><p class="x-lead">${L(`${toBn(f.dur)} মিনিট মন দিয়ে কাজ করলেন: ${qEsc(f.task)}`, `${f.dur} minutes of focused work: ${qEsc(f.task)}`)}</p><div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xFocStart(true)"><span class="ms ms-sm">self_improvement</span><span>${L('৫ মিনিট বিরতি', '5 minute break')}</span></button><button type="button" class="mini-btn" onclick="xOpenFocus()">${L('আরেকটা সেশন', 'Another session')}</button><button type="button" class="mini-btn" onclick="xClose()">${L('শেষ', 'Done')}</button></div>`);
-      xRenderHome(true);
+    // ---------- the three sub tabs ----------
+    let dhSub = 'hamd';
+
+    function dhSwitch(k) {
+      dhSub = ['hamd', 'dua', 'signs'].includes(k) ? k : 'hamd';
+      document.querySelectorAll('#dhSubs .chip').forEach(b => b.classList.toggle('active', b.dataset.k === dhSub));
+      document.querySelectorAll('.dh-pane').forEach(p => { p.hidden = p.id !== 'dh-' + dhSub; });
+      if (dhSub === 'hamd') renderHamdTab(); else if (dhSub === 'dua') renderDuaTab(); else renderSignsTab();
     }
 
     const X_DEEDS = [["আজ কারও সাথে সুন্দর ভাষায় কথা বলুন", "Speak kindly to someone today", "2:83", "আজ আমি মানুষের সাথে সুন্দর ভাষায় কথা বলব", "Today I will speak kindly to people"], ["কারও একটা ভুল ক্ষমা করে দিন", "Forgive someone a mistake", "42:40", "আজ কেউ ভুল করলে আমি ক্ষমা করে দেব", "Today I will forgive whoever wrongs me"], ["মাপে ও লেনদেনে পুরো সততা রাখুন", "Be fully honest in measure and dealings", "17:35", "আজ মাপে ও লেনদেনে আমি পুরো সততা রাখব", "Today I will be fully honest in measure and dealings"], ["অভাবী কাউকে কিছু খাওয়ান বা দিন", "Feed or give to someone in need", "76:8", "আজ আমি অভাবী কাউকে কিছু খাওয়াব বা দেব", "Today I will feed or give to someone in need"], ["বাবা-মায়ের সাথে নরম সুরে কথা বলুন", "Speak gently to your parents", "17:23", "আজ বাবা-মায়ের সাথে আমি নরম সুরে কথা বলব", "Today I will speak gently to my parents"], ["একজন আত্মীয়ের খোঁজ নিন", "Check on a relative", "4:36", "আজ আমি একজন আত্মীয়ের খোঁজ নেব", "Today I will check on a relative"], ["প্রতিবেশীর খোঁজ নিন", "Check on a neighbour", "4:36", "আজ আমি প্রতিবেশীর খোঁজ নেব", "Today I will check on a neighbour"], ["রাগ উঠলে গিলে ফেলুন", "Swallow your anger when it rises", "3:134", "আজ রাগ উঠলে আমি তা গিলে ফেলব", "Today I will swallow my anger when it rises"], ["দেওয়া কথা রাখুন", "Keep a promise you made", "17:34", "আজ আমি দেওয়া কথা রাখব", "Today I will keep my word"], ["কারও আমানত ঠিকমতো ফিরিয়ে দিন", "Return a trust to its owner", "4:58", "আজ কারও আমানত আমি ঠিকমতো ফিরিয়ে দেব", "Today I will return what was entrusted to me"], ["যা জানেন না, তা নিয়ে কথা বলবেন না", "Do not speak about what you do not know", "17:36", "যা জানি না, তা নিয়ে আজ আমি কথা বলব না", "Today I will not speak about what I do not know"], ["কারও পিছনে মন্দ কথা বলবেন না", "Do not speak ill of anyone behind their back", "49:12", "আজ আমি কারও পিছনে মন্দ কথা বলব না", "Today I will not speak ill of anyone behind their back"], ["কাউকে নিয়ে ঠাট্টা করবেন না", "Do not mock anyone", "49:11", "আজ আমি কাউকে নিয়ে ঠাট্টা করব না", "Today I will not mock anyone"], ["মন্দ ব্যবহারের জবাব ভালো দিয়ে দিন", "Answer bad treatment with good", "41:34", "আজ কেউ মন্দ ব্যবহার করলে আমি ভালো দিয়ে জবাব দেব", "Today I will answer bad treatment with good"], ["নম্রভাবে চলাফেরা করুন", "Walk humbly", "25:63", "আজ আমি নম্রভাবে চলব, অহংকার করব না", "Today I will walk humbly, without pride"], ["গলার স্বর নিচু রাখুন", "Keep your voice low", "31:19", "আজ আমি গলার স্বর নিচু রাখব", "Today I will keep my voice low"], ["আজ কোনো কিছু অপচয় করবেন না", "Waste nothing today", "17:26-27", "আজ আমি কোনো কিছু অপচয় করব না", "Today I will waste nothing"], ["সত্য কথা বলুন, নিজের বিপক্ষে গেলেও", "Speak the truth, even against yourself", "4:135", "আজ নিজের বিপক্ষে গেলেও আমি সত্য কথা বলব", "Today I will speak the truth, even against myself"], ["দুজনের মনোমালিন্য মিটিয়ে দিন", "Make peace between two people", "49:10", "আজ আমি দুজনের মনোমালিন্য মিটিয়ে দেওয়ার চেষ্টা করব", "Today I will try to make peace between two people"], ["গোপনে কিছু দান করুন", "Give something in secret", "2:271", "আজ আমি গোপনে কিছু দান করব", "Today I will give something in secret"], ["সালামের জবাব আরও সুন্দর করে দিন", "Return a greeting with a better one", "4:86", "আজ আমি সালামের জবাব আরও সুন্দর করে দেব", "Today I will return greetings with better ones"], ["কোনো খবর শুনলে আগে যাচাই করুন", "Verify news before you pass it on", "49:6", "আজ কোনো খবর শুনলে আমি আগে যাচাই করব", "Today I will verify news before passing it on"], ["অনর্থক কথা ও কাজ এড়িয়ে চলুন", "Turn away from idle talk", "23:3", "আজ আমি অনর্থক কথা ও কাজ এড়িয়ে চলব", "Today I will turn away from idle talk"], ["দৃষ্টি সংযত রাখুন", "Lower your gaze", "24:30", "আজ আমি দৃষ্টি সংযত রাখব", "Today I will lower my gaze"], ["এতিম বা দুর্বল কারও প্রতি কোমল হোন", "Be gentle with an orphan or someone weak", "93:9", "আজ এতিম বা দুর্বল কারও প্রতি আমি কোমল হব", "Today I will be gentle with an orphan or someone weak"], ["সাহায্য চাইতে আসা কাউকে ফিরিয়ে দেবেন না", "Do not turn away someone who asks", "93:10", "আজ সাহায্য চাইতে আসা কাউকে আমি ফিরিয়ে দেব না", "Today I will not turn away anyone who asks"], ["আল্লাহর দেওয়া নিয়ামতের কথা কাউকে বলুন", "Tell someone about a blessing Allah gave you", "93:11", "আজ আমি আল্লাহর দেওয়া নিয়ামতের কথা বলব", "Today I will speak of the blessings Allah gave me"], ["ভালো কাজে কাউকে সাহায্য করুন", "Help someone in a good deed", "5:2", "আজ আমি ভালো কাজে কাউকে সাহায্য করব", "Today I will help someone in a good deed"], ["আজ বেশি বেশি শুকরিয়া আদায় করুন", "Give thanks often today", "14:7", "আজ আমি বেশি বেশি শুকরিয়া আদায় করব", "Today I will give thanks often"], ["অপছন্দের মানুষের সাথেও ন্যায় করুন", "Be just even with someone you dislike", "5:8", "আজ অপছন্দের মানুষের সাথেও আমি ন্যায় করব", "Today I will be just even with someone I dislike"], ["বসার জায়গায় অন্যকে জায়গা করে দিন", "Make room for others where you sit", "58:11", "আজ আমি অন্যকে বসার জায়গা করে দেব", "Today I will make room for others"], ["কাউকে প্রজ্ঞা আর সুন্দর কথায় ভালোর দিকে ডাকুন", "Invite someone to good with wisdom", "16:125", "আজ আমি কাউকে প্রজ্ঞা আর সুন্দর কথায় ভালোর দিকে ডাকব", "Today I will invite someone to good with wisdom"], ["যে আপনার কাছে ঋণী, তাকে সময় দিন", "Give time to someone who owes you", "2:280", "যে আমার কাছে ঋণী, আজ আমি তাকে সময় দেব", "Today I will give time to someone who owes me"], ["কাউকে কিছু দিয়ে খোঁটা দেবেন না", "Give without reminding or hurting", "2:264", "আজ কাউকে কিছু দিয়ে আমি খোঁটা দেব না", "Today I will give without reminding or hurting"]];
@@ -5294,9 +5499,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const c = xDeed(), p = xPeriod(), night = ['evening', 'night', 'late_night'].includes(p), muh = !!xS().muh[xToday()], shk = !!xS().shukr[xToday()], am = xAmalCount(), amd = xS().amal[xToday()], s = xSignToday(), tf = xS().tf[xToday()];
       const tile = (fn, ic, t, sub) => `<button type="button" class="quick-tile" onclick="${fn}"><span class="ms${ic === 'allahu' ? ' ic-allahu' : ''}">${ic === 'allahu' ? '' : ic}</span><span><strong>${t}</strong><small>${sub}</small></span></button>`;
       const un = (state.urge || {})[xToday()] || 0;
-      const misN = (xS().mis && xS().mis.act || []).length, h = xMisHome() + `<div class="quick-row qr2 qr6">${tile('xOpenMis()', 'flag', L('চরিত্র সংশোধন', 'Character mission'), misN ? L(`${toBn(misN)}টি মিশন চলছে`, `${misN} running`) : L(`${toBn(MIS_DAYS)} দিনের মিশন`, `${MIS_DAYS} day missions`))}${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenAmal()', 'task_alt', L('আমালুস সালিহা', 'Good deeds'), am.n ? L(`আজ ${toBn(am.n)}টির মধ্যে ${toBn(am.d)}টি হয়েছে`, `${am.d} of ${am.n} done today`) : L('আজকের সংকল্প ঠিক করুন', 'Set today\u2019s intentions'))}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
+      const h = xMisHome(), th = `<div class="quick-row qr2 qr4">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenAmal()', 'task_alt', L('আমালুস সালিহা', 'Good deeds'), am.n ? L(`আজ ${toBn(am.n)}টির মধ্যে ${toBn(am.d)}টি হয়েছে`, `${am.d} of ${am.n} done today`) : L('আজকের সংকল্প ঠিক করুন', 'Set today\u2019s intentions'))}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
 `;
       if (force || h !== xHomeHtml) { xHomeHtml = h; el.innerHTML = h; }
+      const tl = document.getElementById('xTiles'); if (tl && (force || th !== tl.dataset.h)) { tl.dataset.h = th; tl.innerHTML = th; }
       xStatRings();
       const qs = document.getElementById('xQStat');
       if (qs) {
@@ -5316,8 +5522,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           : `<button type="button" class="x-amal-home x-amal-empty" onclick="xOpenAmal()"><span class="ms">task_alt</span><span><strong>${L('আজকের সংকল্প', 'Today\u2019s intentions')}</strong><small>${L('আজ কোন সৎকর্ম করব, ঠিক করে নিন', 'Decide which good deeds you will do today')}</small></span><span class="ms om-go">arrow_forward</span></button>`;
         if (force || a2 !== xAmalHtml) { xAmalHtml = a2; ah.innerHTML = a2; }
       }
-      const fs = document.getElementById('xFocusSub'); if (fs && !xFoc()) { const td = xS().foc[xToday()] || []; fs.textContent = td.length ? L(`আজ ${toBn(td.length)}টি সেশন, ${toBn(td.reduce((n, e) => n + e.dur, 0))} মিনিট`, `${td.length} sessions today, ${td.reduce((n, e) => n + e.dur, 0)} min`) : L('২৫ মিনিট এক কাজে মন দিন, আলাদা অ্যাপ ছাড়াই', '25 minutes on one task, no extra app needed'); }
-      const ft = document.getElementById('xFocusTitle'); if (ft) ft.textContent = L('ফোকাস সেশন', 'Focus session');
       xSetPaint();
     }
 
@@ -5328,7 +5532,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       if (t) { const sg = X_SIGNS.find(x => x[0] === t.id); add(t.t, 'landscape', `${L('তাফাক্কুর', 'Tafakkur')}${sg ? ': ' + sg[1] : ''}`); }
       if (s.shukr[k]) add(s.shukr[k].t, 'favorite', L('শুকরিয়া জ্ঞাপন', 'Giving thanks'));
       (s.sabr[k] || []).forEach(e => add(e.t, 'hourglass_top', `${L('এক মিনিট', 'One minute')}: ${L(xFeel(e.m)[1], xFeel(e.m)[2])}`));
-      (s.foc[k] || []).forEach(e => add(e.t, 'timer', `${L('ফোকাস সেশন', 'Focus session')}: ${qEsc(e.task)} (${L(toBn(e.dur) + ' মি.', e.dur + ' min')})`));
       const am = s.amal[k]; if (am) am.items.forEach(it => { if (am.done[it]) add(am.done[it], 'task_alt', `${L('আমালুস সালিহা', 'Good deed')}: ${xAmalTxt(it)}`); });
     }
 
@@ -5436,77 +5639,109 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     const xDayDiff = (a, b) => Math.round((parseDateKey(b) - parseDateKey(a)) / 864e5);
 
+    // a mission now runs on the calendar: every day that passes counts. A mistake sends it back to day one.
+    // n = days kept since the last restart, mis = mistakes ever made, prior = days kept before earlier restarts
     function xMisInfo(m) {
-      const today = xMisDay(), day = Math.min(MIS_DAYS, xDayDiff(m.start, today) + 1), log = m.log || {};
-      let kept = 0, slip = 0, streak = 0; const why = {};
-      Object.keys(log).forEach(k => { if (log[k].ok) kept++; else { slip++; (log[k].r || []).forEach(r => why[r] = (why[r] || 0) + 1); } });
-      for (let i = 0; i < MIS_DAYS; i++) { const d = new Date(parseDateKey(today)); d.setDate(d.getDate() - i); const k = dateKey(d); if (k < m.start) break; if (log[k] && log[k].ok) streak++; else if (i === 0 && !log[k]) continue; else break; }
-      return { day, kept, slip, streak, why, todayLog: log[today], over: xDayDiff(m.start, today) >= MIS_DAYS };
+      const today = xMisDay(), log = m.log || {}, why = {}; let slipLog = 0, okLog = 0;
+      Object.keys(log).forEach(k => { if (log[k].ok) okLog++; else { slipLog++; (log[k].r || []).forEach(r => why[r] = (why[r] || 0) + 1); } });
+      if (!m.v2) return { n: okLog, day: Math.min(MIS_DAYS, xDayDiff(m.start, today) + 1), kept: okLog, slip: slipLog + (m.mis || 0), streak: okLog, why, over: xDayDiff(m.start, today) >= MIS_DAYS, legacy: true };
+      const end = m.end || today, n = Math.max(0, Math.min(MIS_DAYS, xDayDiff(m.start, end)));
+      return { n, day: Math.min(MIS_DAYS, n + 1), kept: (m.prior || 0) + n, slip: m.mis || 0, streak: n, why, over: xDayDiff(m.start, today) >= MIS_DAYS, legacy: false };
+    }
+
+    // old check-in missions move to the calendar model once: the last "no" becomes the restart day
+    function xMisMigrate(m) {
+      if (m.v2) return false; const log = m.log || {}, ks = Object.keys(log).sort(), slips = ks.filter(k => !log[k].ok), today = xMisDay();
+      m.mis = (m.mis || 0) + slips.length; const last = slips[slips.length - 1];
+      m.prior = ks.filter(k => log[k].ok && (!last || k < last)).length;
+      if (last) { const d = parseDateKey(last); d.setDate(d.getDate() + 1); const nk = dateKey(d); m.start = nk > today ? today : nk; }
+      m.v2 = true; return true;
     }
 
     // a mission that has run its 40 days moves to the finished list
     function xMisTidy() {
       const st = xMisSt(); let moved = false;
-      st.act = st.act.filter(m => { if (xDayDiff(m.start, xMisDay()) >= MIS_DAYS) { m.end = dateKey(new Date(parseDateKey(m.start).getTime() + (MIS_DAYS - 1) * 864e5)); st.past.unshift(m); moved = true; return false; } return true; });
+      st.act.forEach(m => { if (xMisMigrate(m)) moved = true; });
+      st.act = st.act.filter(m => { if (xDayDiff(m.start, xMisDay()) >= MIS_DAYS) { m.end = dateKey(new Date(parseDateKey(m.start).getTime() + MIS_DAYS * 864e5)); st.past.unshift(m); moved = true; return false; } return true; });
       st.past = st.past.slice(0, 40); if (moved) saveState(); return st;
     }
 
+    // dot colour follows its place on the Husban gradient
+    function xMisDotColor(i, total) {
+      const t = total > 1 ? i / (total - 1) : 0, st = [[0, [0, 204, 255]], [0.32, [0, 204, 255]], [0.64, [82, 219, 140]], [1, [175, 233, 16]]];
+      for (let j = 1; j < st.length; j++) if (t <= st[j][0]) { const a = st[j - 1], b = st[j], f = b[0] === a[0] ? 1 : (t - a[0]) / (b[0] - a[0]); return `rgb(${a[1].map((c, k) => Math.round(c + (b[1][k] - c) * f)).join(',')})`; }
+      return 'rgb(175,233,16)';
+    }
+
+    function xMisDots(n, total, fade) {
+      total = total || MIS_DAYS;
+      return `<div class="x-mis-dots${fade ? ' fade' : ''}" role="img" aria-label="${L(`${toBn(total)} দিনের মধ্যে ${toBn(n)} দিন সম্পন্ন`, `${n} of ${total} days done`)}">` +
+        Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'on' : ''}${i === n && n < total ? ' now' : ''}"${i < n ? ` style="background:${xMisDotColor(i, total)}"` : ''}></i>`).join('') + `</div>`;
+    }
+
+    const xMisMiles = n => n <= 0 ? L('আজ প্রথম দিন। বিসমিল্লাহ বলে শুরু করুন।', 'Day one. Begin with Bismillah.')
+      : n < 3 ? L('শুরুটা সবচেয়ে কঠিন। আপনি পেরে যাচ্ছেন।', 'The start is the hardest. You are doing it.')
+      : n < 7 ? L('তিন দিন পার। অভ্যাস নড়তে শুরু করেছে।', 'Three days in. The habit is starting to move.')
+      : n < 14 ? L('এক সপ্তাহ পূর্ণ। আল্লাহ আপনার সাথে আছেন।', 'A full week. Allah is with you.')
+      : n < 21 ? L('দুই সপ্তাহ পার। ধৈর্য ধরে থাকুন।', 'Two weeks done. Stay patient.')
+      : n < 30 ? L('তিন সপ্তাহ হয়ে গেছে। অভ্যাস শক্ত হচ্ছে।', 'Three weeks. The habit is setting.')
+      : n < 40 ? L('প্রায় শেষ। আর কয়টা দিন, ইনশাআল্লাহ।', 'Almost there. A few more days, Insha’Allah.')
+      : L('চল্লিশ দিন পূর্ণ। আলহামদুলিল্লাহ।', 'Forty days complete. Alhamdulillah.');
+
+    function xMisStatus(f) {
+      const m = L(`<b>${toBn(f.slip)}</b> বার ভুল করে বসেছেন`, `slipped <b>${f.slip}</b> time${f.slip === 1 ? '' : 's'}`);
+      const a = f.streak > 0 ? L(`টানা <b>${toBn(f.streak)}</b> দিন ধরে মিশনে আছেন`, `<b>${f.streak}</b> days in a row on the mission`) : L('<b>আজ থেকে শুরু</b>', '<b>Starting today</b>');
+      return f.slip ? `${a}, ${m}` : (f.streak > 0 ? `${a}, ${L('<b>একবারও ভুল করেননি</b>', '<b>not a single slip</b>')}` : `${a}, ${L('<b>একবারও ভুল করেননি</b>', '<b>not a single slip</b>')}`);
+    }
+
+    const xMisCounter = () => xMisTidy().act.length;
+
+    // home: one card with a small counter at the top right
     function xMisHome() {
-      const st = xMisTidy(); if (!st.act.length) return '';
-      return `<div class="x-mis-home"><div class="x-amal-hd"><span><span class="ms ms-sm">flag</span>${L('চরিত্র সংশোধনের মিশন', 'Character mission')}</span><button type="button" class="mini-btn" onclick="xOpenMis()">${L('সব দেখুন', 'View all')}</button></div>` +
-        st.act.map(m => { const d = xMisDef(m.id), f = xMisInfo(m), t = f.todayLog; return `<div class="x-mis-row"><div class="x-mis-top"><span class="ms">${d ? d[1] : 'flag'}</span><span class="x-mis-t">${qEsc(xMisTxt(d))}</span><small>${L(`দিন ${toBn(f.day)}/${toBn(MIS_DAYS)}`, `Day ${f.day}/${MIS_DAYS}`)}</small></div>
-          <div class="x-mis-bar"><i style="width:${f.kept / MIS_DAYS * 100}%"></i></div>
-          ${t ? `<div class="x-mis-done ${t.ok ? 'ok' : 'no'}"><span class="ms ms-sm">${t.ok ? 'check_circle' : 'refresh'}</span><span>${t.ok ? L('আজ মিশনে ছিলেন, আলহামদুলিল্লাহ', 'On track today, Alhamdulillah') : L('আজ হোঁচট খেয়েছেন। কাল আবার নতুন করে।', 'You slipped today. Start fresh tomorrow.')}</span><button type="button" class="mini-btn x-mis-undo" onclick="xMisUndo('${m.id}')">${L('বদলান', 'Change')}</button></div>`
-            : !xMisOpenNow() ? `<div class="x-mis-wait"><span class="ms ms-sm">bedtime</span><span>${L(`আজকের চেক-ইন ${xMisFrom()} থেকে, ঘুমাতে যাওয়ার আগে`, `Today\u2019s check-in opens at ${xMisFrom()}, before you sleep`)}</span></div>`
-            : `<div class="x-mis-ask"><span>${L('আজ কি মিশনে ছিলেন?', 'Did you keep to it today?')}</span><button type="button" class="mini-btn om-main" onclick="xMisCheck('${m.id}', true)"><span class="ms ms-sm">check</span><span>${L('আছি', 'Yes')}</span></button><button type="button" class="mini-btn" onclick="xMisCheck('${m.id}', false)">${L('পারিনি', 'I slipped')}</button></div>`}</div>`; }).join('') + `</div>`;
+      const n = xMisCounter();
+      return `<button type="button" class="x-amal-home x-amal-empty x-mis-card0" onclick="xOpenMis()"><span class="ms">flag</span><span><strong>${L('চরিত্র সংশোধন', 'Character mission')}</strong><small>${n ? L(`${toBn(n)}টি মিশন চলছে`, `${n} running`) : L(`${toBn(MIS_DAYS)} দিনের মিশন`, `${MIS_DAYS} day missions`)}</small></span>${n ? `<span class="x-mis-badge" aria-label="${L(`${toBn(n)}টি চলমান মিশন`, `${n} running`)}">${toBn(n)}</span>` : ''}<span class="ms om-go">arrow_forward</span></button>`;
     }
 
     function xMisRefresh() { saveState(); try { xRenderHome(true); } catch (e) {} if (document.getElementById('xMisBox')) xMisPaint(); }
 
-    function xMisCheck(id, ok) {
-      if (!xMisOpenNow()) { showToast(L(`চেক-ইন ${xMisFrom()} থেকে`, `Check-in opens at ${xMisFrom()}`), 'schedule'); return; }
-      const m = xMisSt().act.find(x => x.id === id); if (!m) return; const k = xMisDay();
-      if (ok) { (m.log = m.log || {})[k] = { ok: true, t: Date.now() }; xMisRefresh(); showToast(L('আলহামদুলিল্লাহ। আল্লাহ যেন অবিচল রাখেন।', 'Alhamdulillah. May Allah keep you steady.'), 'check_circle'); return; }
-      xMisWhy(id);
+    function xMisStart(id) {
+      const st = xMisSt(); if (!st.act.some(m => m.id === id)) st.act.push({ id, start: xMisDay(), v2: true, mis: 0, prior: 0, log: {} });
+      saveState(); xRenderHome(true); xOpenMis(); showToast(L('মিশন শুরু হলো। আল্লাহ সহজ করুন।', 'Mission started. May Allah make it easy.'), 'flag');
     }
 
-    function xMisUndo(id) { const m = xMisSt().act.find(x => x.id === id); if (m && m.log) delete m.log[xMisDay()]; xMisRefresh(); }
-
-    let xMisPick = [];
-
-    function xMisWhy(id) {
-      const d = xMisDef(id); xMisPick = [];
-      xOpen('flag', L('কী হয়েছিল?', 'What happened?'), `<p class="x-lead">${L(`আজ "${d[2]}" মিশনে থাকতে পারেননি। কোন কারণে, বেছে নিন। একাধিক বাছাই করা যায়। এটা শুধু নিজেকে চেনার জন্য।`, `You could not keep "${d[3]}" today. Choose why, one or more. This is only to understand yourself.`)}</p>
-        <div class="x-mis-why" id="xMisWhy">${X_MIS_WHY.map(w => `<button type="button" class="chip" data-w="${w[0]}" onclick="xMisWhyTog(this)">${L(w[1], w[2])}</button>`).join('')}</div>
-        <input type="text" class="search-input x-mis-note" id="xMisNote" maxlength="140" placeholder="${L('চাইলে নিজের ভাষায় এক লাইনে লিখুন', 'Write a line in your own words if you like')}">
-        <div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xMisSlip('${id}')"><span class="ms ms-sm">check</span><span>${L('সংরক্ষণ করুন', 'Save')}</span></button></div>`);
-    }
-
-    function xMisWhyTog(b) { const w = b.dataset.w, i = xMisPick.indexOf(w); if (i >= 0) xMisPick.splice(i, 1); else xMisPick.push(w); b.classList.toggle('active', i < 0); }
+    let xMisFade = '';
 
     function xMisSlip(id) {
-      const m = xMisSt().act.find(x => x.id === id); if (!m) return xClose(); const note = ((document.getElementById('xMisNote') || {}).value || '').trim();
-      (m.log = m.log || {})[xMisDay()] = { ok: false, r: xMisPick.slice(), n: note, t: Date.now() }; saveState(); xRenderHome(true);
-      xOpen('flag', L('ফিরে আসুন', 'Come back'), `<p class="x-lead">${L('হোঁচট খাওয়া মানে মিশন শেষ নয়। মিশন চলছে, কাল আবার নতুন করে শুরু করুন। আল্লাহর কাছে ক্ষমা চান, তিনি ক্ষমাশীল।', 'A slip does not end the mission. It goes on; begin again tomorrow. Ask Allah’s forgiveness; He is Forgiving.')}</p>${xVerse('3:135')}${xVerse('39:53')}
-        <div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xClose()">${L('ইনশাআল্লাহ, কাল আবার', 'Insha’Allah, again tomorrow')}</button></div>`);
+      openConfirm(L('আপনি কি নিশ্চিত?', 'Are you sure?'), L('মিশন আবার প্রথম দিন থেকে শুরু হবে। ভুলের হিসাব থেকে যাবে।', 'The mission goes back to day one. Your count of mistakes stays.'), () => {
+        const m = xMisSt().act.find(x => x.id === id); if (!m) return; const f = xMisInfo(m);
+        m.mis = (m.mis || 0) + 1; m.prior = (m.prior || 0) + f.n; m.start = xMisDay(); xMisFade = id; xMisRefresh();
+        showToast(L('আল্লাহ ক্ষমাশীল। আবার শুরু করুন।', 'Allah is Forgiving. Begin again.'), 'refresh');
+      });
+    }
+
+    function xMisStop(id) {
+      openConfirm(L('আপনি কি নিশ্চিত?', 'Are you sure?'), L('মিশন বন্ধ হবে। এ পর্যন্ত যা হয়েছে, শেষ হওয়া মিশনের তালিকায় থাকবে।', 'The mission will stop. What you did stays in the finished list.'), () => {
+        const st = xMisSt(), i = st.act.findIndex(m => m.id === id); if (i < 0) return;
+        const m = st.act.splice(i, 1)[0]; m.end = xMisDay(); m.stopped = true; st.past.unshift(m); saveState(); xRenderHome(true); if (document.getElementById('xMisBox')) xMisPaint();
+      });
     }
 
     function xOpenMis() {
-      xOpen('flag', L('চরিত্র সংশোধনের মিশন', 'Character mission'), `<p class="x-lead">${L(`আল্লাহ যা নিষেধ করেছেন বা যা একজন মুমিনের চরিত্রের সাথে যায় না, এমন একটা অভ্যাস বেছে নিন। ${toBn(MIS_DAYS)} দিন ধরে প্রতিদিন নিজেকে জিজ্ঞেস করুন, আজ মিশনে আছি কি না। চাইলে একসাথে কয়েকটা মিশন চালানো যায়।`, `Choose a habit Allah has forbidden, or one that does not suit a believer. For ${MIS_DAYS} days, ask yourself each day whether you kept to it. You can run several missions at once.`)}</p><div id="xMisBox"></div>`);
+      xOpen('flag', L('চরিত্র সংশোধন', 'Character mission'), `<p class="x-lead">${L(`আল্লাহ যা নিষেধ করেছেন বা যা একজন মুমিনের চরিত্রের সাথে যায় না, এমন একটা অভ্যাস বেছে নিন। ${toBn(MIS_DAYS)} দিন সেটা থেকে দূরে থাকুন। ভুল হয়ে গেলে আবার প্রথম থেকে শুরু। চাইলে একসাথে কয়েকটা মিশন চালানো যায়।`, `Choose a habit Allah has forbidden, or one that does not suit a believer. Stay away from it for ${MIS_DAYS} days. If you slip, begin again. You can run several missions at once.`)}</p><div id="xMisBox"></div>`);
       xMisPaint();
     }
 
     function xMisPaint() {
       const box = document.getElementById('xMisBox'); if (!box) return; const st = xMisTidy(), on = st.act.map(m => m.id);
-      const act = st.act.map(m => { const d = xMisDef(m.id), f = xMisInfo(m), top = Object.keys(f.why).sort((a, b) => f.why[b] - f.why[a]).slice(0, 3);
-        const dots = Array.from({ length: MIS_DAYS }, (_, i) => { const dd = new Date(parseDateKey(m.start)); dd.setDate(dd.getDate() + i); const k = dateKey(dd), lg = (m.log || {})[k]; return `<i class="${lg ? (lg.ok ? 'ok' : 'no') : (k > xMisDay() ? 'fut' : '')}${k === xMisDay() ? ' now' : ''}"></i>`; }).join('');
-        return `<div class="x-mis-card"><div class="x-mis-top"><span class="ms">${d[1]}</span><span class="x-mis-t">${qEsc(xMisTxt(d))}</span><small>${L(`দিন ${toBn(f.day)}/${toBn(MIS_DAYS)}`, `Day ${f.day}/${MIS_DAYS}`)}</small></div>
-          <div class="x-mis-dots" aria-label="${L('৪০ দিনের ছক', '40 day grid')}">${dots}</div>
-          <div class="x-mis-nums"><span><b>${toBn(f.kept)}</b> ${L('দিন মিশনে', 'days kept')}</span><span><b>${toBn(f.streak)}</b> ${L('দিন টানা', 'day streak')}</span><span><b>${toBn(f.slip)}</b> ${L('বার হোঁচট', 'slips')}</span></div>
-          ${top.length ? `<p class="x-mis-whyline"><span class="ms ms-sm">insights</span>${L('বেশি হোঁচট খান যে কারণে', 'You slip most because of')}: ${top.map(w => { const x = X_MIS_WHY.find(y => y[0] === w); return x ? L(x[1], x[2]) : w; }).join(', ')}</p>` : ''}
+      const act = st.act.map(m => { const d = xMisDef(m.id), f = xMisInfo(m), fade = xMisFade === m.id;
+        return `<div class="x-mis-card"><div class="x-mis-top"><span class="ms">${d[1]}</span><span class="x-mis-t">${qEsc(xMisTxt(d))}</span><small>${toBn(f.n)} / ${toBn(MIS_DAYS)} ${L('দিন', 'days')}</small></div>
+          ${xMisDots(f.n, MIS_DAYS, fade)}
+          <p class="x-mis-status">${xMisStatus(f)}</p>
+          <p class="x-mis-mile"><span class="ms ms-sm">emoji_events</span><span>${xMisMiles(f.n)}</span></p>
           ${xVerse(d[4], true)}
-          <div class="om-actions"><button type="button" class="mini-btn" onclick="xMisStop('${m.id}')"><span class="ms ms-sm">close</span><span>${L('মিশন বন্ধ করুন', 'End mission')}</span></button></div></div>`; }).join('');
-      const past = st.past.slice(0, 6).map(m => { const d = xMisDef(m.id), f = xMisInfo(m); return `<div class="x-mis-past"><span class="ms ms-sm">${d ? d[1] : 'flag'}</span><span>${qEsc(xMisTxt(d))}</span><small>${L(`${toBn(MIS_DAYS)} দিনে ${toBn(f.kept)} দিন`, `${f.kept} of ${MIS_DAYS} days`)}</small><button type="button" class="mini-btn" onclick="xMisStart('${m.id}')">${L('আবার', 'Again')}</button></div>`; }).join('');
+          <div class="x-mis-btns"><button type="button" class="mini-btn x-mis-slipb" onclick="xMisSlip('${m.id}')"><span class="ms ms-sm">refresh</span><span>${L('আমি ভুল করে ফেলেছি', 'I made a mistake')}</span></button><button type="button" class="mini-btn x-mis-stopb" onclick="xMisStop('${m.id}')"><span class="ms ms-sm">close</span><span>${L('মিশন বন্ধ করুন', 'End mission')}</span></button></div></div>`; }).join('');
+      xMisFade = '';
+      const past = st.past.slice(0, 6).map(m => { const d = xMisDef(m.id), f = xMisInfo(m); return `<div class="x-mis-past"><span class="ms ms-sm">${d ? d[1] : 'flag'}</span><span>${qEsc(xMisTxt(d))}</span><small>${L(`${toBn(MIS_DAYS)} দিনে ${toBn(f.n)} দিন`, `${f.n} of ${MIS_DAYS} days`)}</small><button type="button" class="mini-btn" onclick="xMisStart('${m.id}')">${L('আবার', 'Again')}</button></div>`; }).join('');
       const list = X_MIS.filter(m => !on.includes(m[0])).map(m => `<button type="button" class="x-sh" onclick="xMisAsk('${m[0]}')"><span class="ms">${m[1]}</span><span>${L(m[2], m[3])}<small class="x-q-ref">${xRefLabel(m[4])}</small></span></button>`).join('');
       box.innerHTML = (act ? `<p class="x-step-l">${L(`চলমান মিশন (${toBn(st.act.length)}টি)`, `Running missions (${st.act.length})`)}</p>${act}` : '') +
         (past ? `<p class="x-step-l">${L('শেষ হওয়া মিশন', 'Finished missions')}</p>${past}` : '') +
@@ -5518,17 +5753,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       xOpen('flag', L('নতুন মিশন', 'New mission'), `<p class="x-lead">${L(`আগামী ${toBn(MIS_DAYS)} দিন:`, `For the next ${MIS_DAYS} days:`)}</p><div class="om-q"><span class="ms">${d[1]}</span><span>${L(d[2], d[3])}</span></div>${xVerse(d[4])}
         <div class="om-q"><span class="ms">verified</span><span>${L('যখন তুমি কোনো কাজের সিদ্ধান্ত নাও, তখন আল্লাহর উপর ভরসা করো।', 'When you have decided on a matter, put your trust in Allah.')}<small class="x-q-ref">${xRefLabel('3:159')}</small></span></div>
         <div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xMisStart('${id}')"><span class="ms ms-sm">flag</span><span>${L('বিসমিল্লাহ, শুরু করছি', 'Bismillah, I begin')}</span></button><button type="button" class="mini-btn" onclick="xOpenMis()">${L('ফিরে যান', 'Back')}</button></div>`);
-    }
-
-    function xMisStart(id) {
-      const st = xMisSt(); if (!st.act.some(m => m.id === id)) st.act.push({ id, start: xMisDay(), log: {} });
-      saveState(); xRenderHome(true); xOpenMis(); showToast(L('মিশন শুরু হলো। আল্লাহ সহজ করুন।', 'Mission started. May Allah make it easy.'), 'flag');
-    }
-
-    function xMisStop(id) {
-      const st = xMisSt(), i = st.act.findIndex(m => m.id === id); if (i < 0) return;
-      if (!confirm(L('এই মিশন বন্ধ করবেন? এ পর্যন্ত যা হয়েছে তা শেষ হওয়া মিশনের তালিকায় থাকবে।', 'End this mission? What you have done so far stays in the finished list.'))) return;
-      const m = st.act.splice(i, 1)[0]; m.end = xMisDay(); m.stopped = true; st.past.unshift(m); saveState(); xRenderHome(true); xMisPaint();
     }
 
 
@@ -5543,15 +5767,15 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const done = st.past.filter(m => !m.stopped).length, rate = kept + slip ? Math.round(kept / (kept + slip) * 100) : 0;
       const whyTop = Object.keys(why).sort((a, b) => why[b] - why[a]), whyMax = whyTop.length ? why[whyTop[0]] : 1;
       const row = (m, past) => { const d = xMisDef(m.id), f = xMisInfo(m);
-        const dots = Array.from({ length: MIS_DAYS }, (_, i) => { const dd = new Date(parseDateKey(m.start)); dd.setDate(dd.getDate() + i); const k = dateKey(dd), lg = (m.log || {})[k]; return `<i class="${lg ? (lg.ok ? 'ok' : 'no') : (k > xMisDay() ? 'fut' : '')}"></i>`; }).join('');
+        const dots = xMisDots(f.n, MIS_DAYS, false).replace(/^<div class="x-mis-dots[^"]*"/, '<div class="x-mis-dots"');
         return `<div class="xmr-row"><div class="x-mis-top"><span class="ms">${d ? d[1] : 'flag'}</span><span class="x-mis-t">${qEsc(xMisTxt(d))}</span><small>${past ? (m.stopped ? L('বন্ধ করা', 'Ended') : L('শেষ', 'Finished')) : L(`দিন ${toBn(f.day)}/${toBn(MIS_DAYS)}`, `Day ${f.day}/${MIS_DAYS}`)}</small></div>
-          <div class="x-mis-dots">${dots}</div>
-          <div class="x-mis-nums"><span><b>${toBn(f.kept)}</b> ${L('দিন মিশনে', 'days kept')}</span><span><b>${toBn(f.slip)}</b> ${L('বার হোঁচট', 'slips')}</span>${past ? '' : `<span><b>${toBn(f.streak)}</b> ${L('দিন টানা', 'day streak')}</span>`}</div></div>`; };
+          ${dots}
+          <div class="x-mis-nums"><span><b>${toBn(f.kept)}</b> ${L('দিন মিশনে', 'days kept')}</span><span><b>${toBn(f.slip)}</b> ${L('বার ভুল', 'mistakes')}</span>${past ? '' : `<span><b>${toBn(f.streak)}</b> ${L('দিন টানা', 'day streak')}</span>`}</div></div>`; };
       el.innerHTML = `<button type="button" class="card-title xdr-head" onclick="xmrOpen = !xmrOpen; xMisRender()" aria-expanded="${xmrOpen}"><span class="title-left"><span class="ms">flag</span><span>${L('চরিত্র সংশোধনের হিসাব', 'Character mission report')}</span></span><span class="ms ms-sm">${xmrOpen ? 'expand_less' : 'expand_more'}</span></button>` +
         (!xmrOpen ? '' : !all.length ? `<p class="x-lead">${L('এখনো কোনো মিশন শুরু করা হয়নি।', 'No mission started yet.')}</p><div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xOpenMis()"><span class="ms ms-sm">flag</span><span>${L('মিশন বেছে নিন', 'Choose a mission')}</span></button></div>`
         : `<div class="xdr-stats"><div><b>${toBn(st.act.length)}</b><small>${L('চলমান মিশন', 'Running')}</small></div><div><b>${toBn(done)}</b><small>${L(`${toBn(MIS_DAYS)} দিন পূর্ণ হয়েছে`, `Completed ${MIS_DAYS} days`)}</small></div><div><b>${toBn(kept)}</b><small>${L('দিন মিশনে ছিলেন', 'Days kept')}</small></div><div><b>${toBn(rate)}%</b><small>${L('চেক-ইনে সফল', 'Check-ins kept')}</small></div></div>` +
           (st.act.length ? `<div class="xdr-lh"><span>${L('চলমান মিশন', 'Running missions')}</span></div>${st.act.map(m => row(m, false)).join('')}` : '') +
-          (whyTop.length ? `<div class="xdr-lh"><span>${L('কোন কারণে বেশি হোঁচট', 'Why you slip most')}</span><small>${L('বার', 'times')}</small></div><div class="xdr-list">${whyTop.map((w, i) => { const x = X_MIS_WHY.find(y => y[0] === w); return `<div class="xdr-row"><span class="xdr-n">${toBn(i + 1)}</span><div class="xdr-txt"><span>${x ? L(x[1], x[2]) : w}</span><div class="xdr-line"><span class="xdr-ld" style="width:${why[w] / whyMax * 100}%"></span></div></div><span class="xdr-c"><b>${toBn(why[w])}</b></span></div>`; }).join('')}</div>` : '') +
+          (whyTop.length ? `<div class="xdr-lh"><span>${L('কোন কারণে বেশি ভুল', 'Why mistakes happened most')}</span><small>${L('বার', 'times')}</small></div><div class="xdr-list">${whyTop.map((w, i) => { const x = X_MIS_WHY.find(y => y[0] === w); return `<div class="xdr-row"><span class="xdr-n">${toBn(i + 1)}</span><div class="xdr-txt"><span>${x ? L(x[1], x[2]) : w}</span><div class="xdr-line"><span class="xdr-ld" style="width:${why[w] / whyMax * 100}%"></span></div></div><span class="xdr-c"><b>${toBn(why[w])}</b></span></div>`; }).join('')}</div>` : '') +
           (st.past.length ? `<div class="xdr-lh"><span>${L('আগের মিশন', 'Past missions')}</span></div>${st.past.slice(0, 10).map(m => row(m, true)).join('')}` : '') +
           `<p class="hint">${L('যারা আমার পথে চেষ্টা করে, আমি অবশ্যই তাদের আমার পথ দেখাব', 'Those who strive for Us, We will surely guide to Our ways')} · ${xRefLabel('29:69')}</p>`);
     }
@@ -5948,7 +6172,7 @@ async function oaSync() {
     function xShDone() {
       xS().shukr[xToday()] = { t: Date.now(), own: document.getElementById('xShOwn').value.trim() }; saveState();
       xOpen('favorite', L('শুকরিয়া জ্ঞাপন', 'Giving thanks'), `<h3 class="x-h x-big">${L('আলহামদুলিল্লাহ', 'Alhamdulillah')}</h3><p class="x-lead">${L('কৃতজ্ঞ মন নিয়ে ঘুমাতে যান। ফোনটা এবার দূরে রাখুন।', 'Go to sleep with a thankful heart. Put the phone away now.')}</p>${xVerse('14:7')}
-        <div class="om-actions"><button type="button" class="mini-btn om-main" onclick="xClose()">${L('শুভ রাত্রি', 'Good night')}</button></div>`);
+        <div class="om-actions"><button type="button" class="mini-btn om-main x-oneline" onclick="xClose()">${L('ঠিক আছে, এবার ফোন রাখছি', 'Okay, putting the phone down')}</button></div>`);
     }
 
 
@@ -5988,9 +6212,9 @@ async function oaSync() {
       if (!omCur) return;
       const today = dateKey(getBDNow()), done = omCur.kind === 't' && !!(state.tasbih[today] || {})[omCur.id];
       document.getElementById('omBody').innerHTML = `
-        ${omCur.ar ? `<div class="verse-ar om-ar">${omCur.ar}</div>` : ''}
+        <div class="x-vcard">${omCur.ar ? `<div class="verse-ar om-ar">${omCur.ar}</div>` : ''}
         <div class="om-bn">${omCur.bn}</div>
-        <div class="om-ref">${omCur.ref}</div>
+        <div class="om-ref">${omCur.ref}</div></div>
         <div class="om-q"><span class="ms">psychology</span><span>${L(OM_PROMPTS[omCur.prompt][0], OM_PROMPTS[omCur.prompt][1])}</span></div>
         <textarea id="omNote" class="om-note" rows="3" placeholder="${L('চাইলে দুই লাইনে নিজের ভাবনা লিখে রাখুন', 'If you like, write your thought in a line or two')}"></textarea>
         <div class="om-actions">
@@ -6265,7 +6489,7 @@ async function oaSync() {
 
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
-      if (ok) return `<div class="qp-prog done"><span class="ms ms-sm">check_circle</span><span>${L('আজকের অংশ পড়া হয়েছে, আলহামদুলিল্লাহ', "Today's part is done, Alhamdulillah")}</span></div>`;
+      if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qBack()"><span class="ms ms-sm">check_circle</span><span>${L('আজকের অংশ পড়া হয়েছে', "Today's part is done")}</span></button>`;
       return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়া হয়েছে`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('প্রতিটি আয়াত পর্দায় একটু সময় নিয়ে পড়ুন। সব পড়া হলে নিজে থেকেই টিক পড়বে।', 'Give each verse a moment on screen. It ticks itself once all are read.')}</small></div>`;
     }
 
@@ -6578,9 +6802,18 @@ async function oaSync() {
 
     const qv = { n: null, q: '', tab: 'surah', done: 0, back: [], opening: false, cache: {}, res: null, timer: 0, save: 0 };
 
-    function qSt() { let s = state.q; if (!s || !s.bm) s = state.q = { last: null, bm: {}, wbw: true, tr: true, fs: 0 }; return s; }
+    function qSt() { let s = state.q; if (!s || !s.bm) s = state.q = { last: null, bm: {}, wbw: true, tr: true, fs: 0 }; if (!Array.isArray(s.trs) || !s.trs.length) s.trs = ['if']; return s; }
 
-    const Q_ASSET_PATH = 'quran/22b293bb439b639a/';
+    // the three Bangla translations a reader can show; 'mk' lives in the surah file, the others in their own small files
+    const Q_TRS = [['if', 'ইসলামিক ফাউন্ডেশন (চলিত)', 'Islamic Foundation'], ['az', 'কুরআনান আজাবান', 'Quranan Ajaban'], ['mk', 'মুহিউদ্দীন খান', 'Muhiuddin Khan']];
+
+    const qTrOn = () => Q_TRS.map(t => t[0]).filter(k => qSt().trs.includes(k));
+
+    const qTrKeys = n => qTrOn().filter(k => k !== 'mk').map(k => k + n);
+
+    function qTrText(n, a, k, d) { if (k === 'mk') return d.t[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
+
+    const Q_ASSET_PATH = 'quran/220569127edd4a3b/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
@@ -6643,13 +6876,16 @@ async function oaSync() {
     const qSaved = () => { try { return localStorage.getItem(Q_SAVED_KEY) === Q_ASSET_PATH; } catch (e) { return false; } };
 
     // Saves every surah file and the search file in the browser cache. Older versions of the files are removed.
-    async function qCacheAll(concurrency) {
+    async function qCacheAll(concurrency, onProgress) {
       const cache = await caches.open(Q_CACHE);
-      const files = [...Q_META.map(m => m.n), 'search'];
+      const files = [...Q_META.map(m => m.n), 'search', ...Q_META.flatMap(m => qTrKeys(m.n))];
+      let done = 0;
+      if (onProgress) onProgress(0, files.length);
       for (let i = 0; i < files.length; i += concurrency) {
         await Promise.all(files.slice(i, i + concurrency).map(async key => {
           const url = Q_ASSET_PATH + key + '.json';
           if (!(await cache.match(url))) await cache.add(url);
+          done++; if (onProgress) onProgress(done, files.length);
         }));
       }
       const current = new URL(Q_ASSET_PATH, location.href).href;
@@ -6657,15 +6893,27 @@ async function oaSync() {
       try { localStorage.setItem(Q_SAVED_KEY, Q_ASSET_PATH); } catch (e) {}
     }
 
+    function qDlPaint(btn, state, done, total) {
+      const pct = total ? Math.floor(done / total * 100) : 0;
+      if (state === 'done') {
+        btn.disabled = true; btn.className = 'q-dl done';
+        btn.innerHTML = `<span class="ms">check_circle</span><span class="q-dl-t">${L('আলহামদুলিল্লাহ, আপনি এখন ইন্টারনেট ছাড়াই যেকোনো জায়গায় বসে কুরআন পড়তে পারবেন।', 'Alhamdulillah, you can now read the Quran anywhere, even without internet.')}</span>`;
+      } else if (state === 'busy') {
+        btn.disabled = true; btn.className = 'q-dl busy';
+        btn.innerHTML = `<span class="q-dl-row"><span class="q-dl-t">${L('ডাউনলোড হচ্ছে', 'Downloading')}</span><b>${qNum(pct)}%</b></span><span class="q-dl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>`;
+      } else {
+        btn.disabled = false; btn.className = 'q-dl';
+        btn.innerHTML = `<span class="ms">download</span><span class="q-dl-t">${state === 'retry' ? L('ডাউনলোড হয়নি। আবার চেষ্টা করুন', 'Could not download. Try again') : L('ইন্টারনেট ছাড়া পড়তে ডাউনলোড করুন', 'Download to read the Quran without internet')}</span>`;
+      }
+    }
+
     async function qDownloadOffline(button) {
-      button.disabled = true;
-      button.textContent = L('ডাউনলোড হচ্ছে…', 'Downloading…');
+      qDlPaint(button, 'busy', 0, 1);
       try {
-        await qCacheAll(4);
-        button.textContent = L('অফলাইনের জন্য সংরক্ষিত', 'Saved for offline use');
+        await qCacheAll(4, (d, t) => { if (button.isConnected) qDlPaint(button, 'busy', d, t); });
+        if (button.isConnected) qDlPaint(button, 'done');
       } catch {
-        button.textContent = L('ডাউনলোড হয়নি। আবার চেষ্টা করুন', 'Could not download. Retry');
-        button.disabled = false;
+        if (button.isConnected) qDlPaint(button, 'retry');
       }
     }
 
@@ -6774,7 +7022,7 @@ async function oaSync() {
       document.getElementById('qBody').innerHTML = qBar('') +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<label class="search-box sci-search q-hero-s"><span class="ms ms-sm">search</span><input type="search" id="qSearch" value="${qEsc(qv.q)}" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qOnSearch(this.value)" /></label>` +
-        `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? `<button type="button" class="mini-btn" onclick="qDownloadOffline(this)"${qSaved() ? ' disabled' : ''}>${qSaved() ? L('অফলাইনের জন্য সংরক্ষিত', 'Saved for offline use') : L('অফলাইনে পড়ার জন্য ডাউনলোড', 'Download for offline reading')}</button>` : ''}` +
+        `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? `<button type="button" class="q-dl${qSaved() ? ' done' : ''}" onclick="qDownloadOffline(this)"${qSaved() ? ' disabled' : ''}>${qSaved() ? `<span class="ms">check_circle</span><span class="q-dl-t">${L('আলহামদুলিল্লাহ, আপনি এখন ইন্টারনেট ছাড়াই যেকোনো জায়গায় বসে কুরআন পড়তে পারবেন।', 'Alhamdulillah, you can now read the Quran anywhere, even without internet.')}</span>` : `<span class="ms">download</span><span class="q-dl-t">${L('ইন্টারনেট ছাড়া পড়তে ডাউনলোড করুন', 'Download to read the Quran without internet')}</span>`}</button>` : ''}` +
         (l ? qHistBox() : '') + `</div>` +
         `<div class="sci-chips" id="qTabs">` + tabs.map(t => `<button type="button" class="chip${qv.tab === t[0] ? ' active' : ''}" onclick="qv.tab = '${t[0]}'; qv.col = null; qv.q = ''; qIndex()">${t[1]} <span class="n">${qNum(t[2])}</span></button>`).join('') + `</div>` +
         `<div id="qList"></div>`;
@@ -6792,11 +7040,27 @@ async function oaSync() {
       else qColList();
     }
 
-    function qResult(n, a, hl) {
-      if (!qData(n)) return qDeferredMarkup([n], () => qResult(n, a, hl));
-      const d = qData(n); let t = qEsc(d.t[a - 1]);
-      if (hl) { const i = d.t[a - 1].toLowerCase().indexOf(hl); if (i >= 0) t = qEsc(d.t[a - 1].slice(0, i)) + '<mark>' + qEsc(d.t[a - 1].slice(i, i + hl.length)) + '</mark>' + qEsc(d.t[a - 1].slice(i + hl.length)); }
-      return `<button type="button" class="q-res" onclick="qOpen(${n}, ${a})"><span class="q-res-h"><span class="badge">${qRef(n, a)}</span><small>${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])}</small></span><span class="q-res-ar" dir="rtl" lang="ar">${qArabic(d, a)}</span><span class="q-res-t">${t}</span></button>`;
+    // highlight an Arabic search word, ignoring harakat and letter variants
+    function qHlAr(text, key) {
+      const map = []; let norm = '';
+      for (let i = 0; i < text.length; i++) { const c = qNorm(text[i]); for (let j = 0; j < c.length; j++) { norm += c[j]; map.push(i); } }
+      let out = '', last = 0, from = 0;
+      for (;;) {
+        const i = norm.indexOf(key, from); if (i < 0) break;
+        const st = map[i]; let en = map[i + key.length - 1] + 1;
+        while (en < text.length && qNorm(text[en]) === '') en++;
+        if (st < last) { from = i + 1; continue; }
+        out += qEsc(text.slice(last, st)) + '<mark>' + qEsc(text.slice(st, en)) + '</mark>'; last = en; from = i + key.length;
+      }
+      return out + qEsc(text.slice(last));
+    }
+
+    function qResult(n, a, hl, ar) {
+      if (!qData(n)) return qDeferredMarkup([n], () => qResult(n, a, hl, ar));
+      const d = qData(n); let t = qEsc(d.t[a - 1]), arT = qArabic(d, a);
+      if (hl) { const low = d.t[a - 1].toLowerCase(); let out = '', last = 0, i; while ((i = low.indexOf(hl, last)) >= 0 && hl) { out += qEsc(d.t[a - 1].slice(last, i)) + '<mark>' + qEsc(d.t[a - 1].slice(i, i + hl.length)) + '</mark>'; last = i + hl.length; } t = out + qEsc(d.t[a - 1].slice(last)); }
+      if (ar) arT = qHlAr(arT, ar);
+      return `<button type="button" class="q-res" onclick="qOpen(${n}, ${a})"><span class="q-res-h"><span class="badge">${qRef(n, a)}</span><small>${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])}</small></span><span class="q-res-ar" dir="rtl" lang="ar">${arT}</span><span class="q-res-t">${t}</span></button>`;
     }
 
     function qOnSearch(v) { qv.q = v; const qx = document.querySelector('.q-idx-extra'); if (qx) qx.hidden = !!v.trim(); clearTimeout(qv.timer); qv.timer = setTimeout(qList, 260); }
@@ -6813,10 +7077,21 @@ async function oaSync() {
         box.innerHTML = head + qDeferredMarkup(['search'], () => { qRunSearch(); return ''; });
         return;
       }
-      const isAr = /[؀-ۿ]/.test(raw), key = isAr ? qNorm(raw).replace(/\s+/g, ' ') : q, hits = []; let total = 0;
-      for (let i = 0; i < 114; i++) { const arr = isAr ? search[i].x : search[i].t; for (let a = 0; a < arr.length; a++) { if ((isAr ? arr[a] : arr[a].toLowerCase()).includes(key)) { total++; if (hits.length < 80) hits.push([i + 1, a + 1]); } } }
-      box.innerHTML = head + (total ? `<div class="sci-count">${L(`${toBn(total)}টি আয়াতে পাওয়া গেছে`, `Found in ${total} verses`)}${total > 80 ? L(`, প্রথম ${toBn(80)}টি দেখানো হলো`, `, showing the first 80`) : ''}</div><div class="q-results">${hits.map(h => qResult(h[0], h[1], isAr ? null : key)).join('')}</div>`
-        : (head ? '' : `<div class="sci-empty">${L('এই খোঁজে কোনো আয়াত মেলেনি', 'No verse matches this search')}</div>`));
+      const isAr = /[؀-ۿ]/.test(raw), key = isAr ? qNorm(raw).replace(/\s+/g, ' ') : q, hits = [], tok = qv.sTok = (qv.sTok || 0) + 1;
+      for (let i = 0; i < 114; i++) { const arr = isAr ? search[i].x : search[i].t; for (let a = 0; a < arr.length; a++) { if ((isAr ? arr[a] : arr[a].toLowerCase()).includes(key)) hits.push([i + 1, a + 1]); } }
+      const total = hits.length;
+      if (!total) { box.innerHTML = head + (head ? '' : `<div class="sci-empty">${L('এই খোঁজে কোনো আয়াত মেলেনি', 'No verse matches this search')}</div>`); return; }
+      box.innerHTML = head + `<div class="sci-count">${L(`${toBn(total)}টি আয়াতে পাওয়া গেছে`, `Found in ${total} verses`)}</div><div class="q-results" id="qResBox"></div><div class="sci-empty" id="qResMore">${L('আয়াতগুলো আনা হচ্ছে...', 'Loading the verses...')}</div>`;
+      const need = [...new Set(hits.map(h => h[0]))].filter(n => !qData(n));
+      (async () => {
+        for (let i = 0; i < need.length; i += 6) { await Promise.all(need.slice(i, i + 6).map(n => qLoad(n).catch(() => null))); if (tok !== qv.sTok) return; }
+        const rb = document.getElementById('qResBox'), mb = document.getElementById('qResMore'); if (!rb || tok !== qv.sTok) return;
+        let i = 0; const step = () => {
+          if (tok !== qv.sTok || !document.getElementById('qResBox')) return;
+          rb.insertAdjacentHTML('beforeend', hits.slice(i, i + 40).map(h => qResult(h[0], h[1], isAr ? null : key, isAr ? key : null)).join('')); i += 40;
+          if (i < hits.length) requestAnimationFrame(step); else if (mb) mb.remove();
+        }; step();
+      })();
     }
 
 
@@ -6824,11 +7099,12 @@ async function oaSync() {
     function qOpen(n, a, remember = true) {
       if (remember) qRemember(n, a || 1);
       clearTimeout(qv.save);
-      if (!qData(n)) {
+      const need = [n, ...qTrKeys(n)].filter(k => !qData(k));
+      if (need.length) {
         qv.n = null;
         qv.study = false;
         qv.opening = true;
-        qWaitForPage([n], () => qOpen(n, a, false), true);
+        qWaitForPage(need, () => qOpen(n, a, false), true);
         return;
       }
       qv.opening = false;
@@ -6839,7 +7115,7 @@ async function oaSync() {
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
       document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qv.tab = 'col'; qv.col = null; qIndex()" aria-label="${L('সংগ্রহ', 'Collections')}"><span class="ms ms-sm">collections_bookmark</span></button><button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
-        `<div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}` +
+        `<div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button>` +
         `<span class="q-fs"><button type="button" class="mini-btn x-btn" onclick="qFont(-1)" aria-label="${L('ছোট', 'Smaller')}"><span class="q-fs-t">A-</span></button><button type="button" class="mini-btn x-btn" onclick="qFont(1)" aria-label="${L('বড়', 'Larger')}"><span class="q-fs-t">A+</span></button></span>` +
         sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div>` +
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
@@ -6860,8 +7136,32 @@ async function oaSync() {
         (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small><button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button></div>` : '') +
         `<div class="q-ayah" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}` +
         qActs(n, a, on) + `</div>` +
-        `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p><p class="q-tr">${qEsc(d.t[a - 1])}</p>${qStudy.button(n, a)}<div class="q-note" id="qnt${n}_${a}">${qNotes()[n + ':' + a] ? qNoteBox(n, a) : ''}</div></div>` +
+        `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d)}${qStudy.button(n, a)}<div class="q-note" id="qnt${n}_${a}">${qNotes()[n + ':' + a] ? qNoteBox(n, a) : ''}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
+    }
+
+    function qTrHtml(n, a, d) {
+      const tag = k => { const t = Q_TRS.find(x => x[0] === k); return `<small class="q-trn">${L(t[1], t[2])}</small>`; };
+      let on = qTrOn().filter(k => k === 'mk' || qv.cache[k + n]);
+      if (!on.length) on = ['mk'];
+      return on.map(k => { const t = qTrText(n, a, k, d); return `<p class="q-tr">${tag(k)}${t ? qEsc(t) : `<span class="q-trmiss">${L('এই আয়াতের অনুবাদ এই সংস্করণে নেই', 'This verse is not in this translation')}</span>`}</p>`; }).join('');
+    }
+
+    function qTrOpen() {
+      xOpen('translate', L('অনুবাদ নির্বাচন', 'Choose translations'), `<p class="x-lead">${L('এক বা একাধিক অনুবাদ বেছে নিন। অন্তত একটা চালু থাকবে।', 'Pick one or more. At least one stays on.')}</p><div id="qTrBox"></div>`); qTrPaint();
+    }
+
+    function qTrPaint() {
+      const box = document.getElementById('qTrBox'); if (!box) return; const on = qSt().trs;
+      box.innerHTML = Q_TRS.map(t => `<button type="button" class="q-trsel${on.includes(t[0]) ? ' on' : ''}" role="switch" aria-checked="${on.includes(t[0])}" onclick="qTrToggle('${t[0]}')"><span class="q-trck"><span class="ms ms-sm">check</span></span><span class="q-trnm">${L(t[1], t[2])}</span></button>`).join('');
+    }
+
+    function qTrToggle(k) {
+      const s = qSt(), i = s.trs.indexOf(k);
+      if (i >= 0) { if (s.trs.length === 1) { showToast(L('অন্তত একটা অনুবাদ চালু থাকতে হবে', 'At least one translation must stay on'), 'info'); return; } s.trs.splice(i, 1); } else s.trs.push(k);
+      s.trs = Q_TRS.map(t => t[0]).filter(x => s.trs.includes(x)); saveState(); qTrPaint();
+      if (qv.n) { const n = qv.n, at = (s.last && s.last[0] === n) ? s.last[1] : 1, p = document.getElementById('qPage'), top = p.scrollTop; qOpen(n, at > 1 ? at : undefined, false); setTimeout(() => { p.scrollTop = top; }, 60); }
+      if (window.caches && qSaved()) qCacheAll(2).catch(() => {});
     }
 
     function qMore(until) {
@@ -6888,7 +7188,7 @@ async function oaSync() {
 
     function qFont(d) { const s = qSt(); s.fs = Math.max(-2, Math.min(4, (s.fs || 0) + d)); saveState(); qApplyPrefs(); }
 
-    function qText(n, a) { const d = qData(n); return `${qArabic(d, a)}\n\n${d.t[a - 1]}\n\n${qFull(n, a)}`; }
+    function qText(n, a) { const d = qData(n), tr = qTrOn().map(k => qTrText(n, a, k, d)).filter(Boolean); return `${qArabic(d, a)}\n\n${(tr.length ? tr : [d.t[a - 1]]).join('\n\n')}\n\n${qFull(n, a)}`; }
 
     function qCopy(n, a) { copyText(qText(n, a), L('আয়াতটি কপি হয়েছে', 'Verse copied')); }
 
@@ -7364,7 +7664,7 @@ const qStudy = (() => {
     function qWord(n, a, i) {
       const d = qData(n), tok = d.g && d.g[a - 1] ? d.g[a - 1].split(' ')[i] : null; if (!tok) return;
       const g = qgParse(tok), ar = d.w[a - 1][i * 2], bn = d.w[a - 1][i * 2 + 1], root = g.lem[2] >= 0 ? Q_ROOTS[g.lem[2]] : null;
-      qWd = { n, a, i, li: g.li, ar, bn };
+      qWd = { n, a, i, li: g.li, ar, bn }; qFcOn = false;
       const nl = root ? qFmLis(g.li).length : 1, sec = (ic, t) => `<p class="gw-sec"><span class="ms ms-sm">${ic}</span><span>${t}</span></p>`;
       const main = g.tag === 'N' ? QG.N : g.tag === 'V' ? QG.V : QG.Pt, feats = qgFeats(g.stem, g.tag);
       const seg = (s, ctx) => { const [f, t] = s.split('='), c = qgFeats(f.split('|'), ctx); return `<div class="gw-seg"><span class="gw-ar" lang="ar" dir="rtl">${t}</span><span class="gw-chips">${c.map(qgChip).join('') || qgChip(QG.Pt)}</span></div>`; };
@@ -7380,14 +7680,14 @@ const qStudy = (() => {
     }
 
     // every place the words of one root appear: one card per word (lemma), one row per place
-    let qFm = null;
+    let qFm = null, qFcOn = false;
 
     const qFmLis = li => { const r = Q_LEMS[li][2]; if (r < 0) return [li]; const out = []; Q_LEMS.forEach((l, i) => { if (l[2] === r) out.push(i); }); return out; };
 
     function qFormsLoad(li) {
       const key = Q_LEMS[li][2] >= 0 ? 'r' + Q_LEMS[li][2] : 'l' + li;
-      if (qFm && qFm.key === key && qFm.forms) { qFm.li = li; qFm.open = {}; qFm.more = {}; return qFormsPaint(); }
-      const lis = qFmLis(li), job = qFm = { key, li, map: {}, forms: null, open: {}, more: {} }, want = {}; lis.forEach(x => { want[x.toString(36)] = x; job.map[x] = { li: x, c: 0, rows: [] }; }); let n = 1;
+      if (qFm && qFm.key === key && qFm.forms) { qFm.li = li; qFm.open = {}; qFm.more = {}; qFm.exp = {}; return qFormsPaint(); }
+      const lis = qFmLis(li), job = qFm = { key, li, map: {}, forms: null, open: {}, more: {}, exp: {} }, want = {}; lis.forEach(x => { want[x.toString(36)] = x; job.map[x] = { li: x, c: 0, rows: [] }; }); let n = 1;
       (async function step() {
         const box = document.getElementById('qWdForms');
         try {
@@ -7398,7 +7698,7 @@ const qStudy = (() => {
             if (qFm !== job) return;
             batch.forEach(k => {
               const d = qv.cache[k];
-              d.g.forEach((line, ai) => line.split(' ').forEach((tok, i) => { const x = want[tok.slice(tok.indexOf('.') + 1)]; if (x == null) return; const f = job.map[x]; f.c++; f.rows.push([k, ai + 1, d.w[ai][i * 2], d.w[ai][i * 2 + 1]]); }));
+              d.g.forEach((line, ai) => line.split(' ').forEach((tok, i) => { const x = want[tok.slice(tok.indexOf('.') + 1)]; if (x == null) return; const f = job.map[x]; f.c++; f.rows.push([k, ai + 1, d.w[ai][i * 2], d.w[ai][i * 2 + 1], i]); }));
             });
             n = end + 1;
           }
@@ -7416,9 +7716,18 @@ const qStudy = (() => {
         const op = !!qFm.open[fi], here = f.li === qWd.li, cap = qFm.more[fi] || 40, l = Q_LEMS[f.li], kind = l[1] === 'V' ? QG.V : l[1] === 'N' ? QG.N : QG.Pt;
         return `<div class="gf${op ? ' open' : ''}"><button type="button" class="gf-h" onclick="qFormTog(${fi})" aria-expanded="${op}"><span class="verse-ar" lang="ar" dir="rtl">${l[0]}</span>` +
           `<span class="gf-t"><strong>${L(`${toBn(f.c)} বার`, `${f.c} times`)}</strong><small>${L(kind[0], kind[1])}${here ? ' · ' + L('এই শব্দটাই দেখছেন', 'the word you tapped') : ''}</small></span><span class="ms gf-arrow">expand_more</span></button>` +
-          (op ? `<div class="gf-b">` + f.rows.slice(0, cap).map(r => `<button type="button" class="gf-r" onclick="qFormGo(${r[0]}, ${r[1]})"><span class="gf-bn">${qEsc(r[3])}</span><span class="verse-ar" lang="ar" dir="rtl">${r[2]}</span><span class="gf-ref">${qRef(r[0], r[1])}</span></button>`).join('') +
+          (op ? `<div class="gf-b">` + f.rows.slice(0, cap).map(r => { const ek = r[0] + ':' + r[1] + ':' + r[4], isx = qFcOn && qFm.exp && qFm.exp[ek]; return `<button type="button" class="gf-r" onclick="${qFcOn ? `qFormRow(${r[0]}, ${r[1]}, ${r[4]})` : `qFormGo(${r[0]}, ${r[1]})`}"${qFcOn ? ` aria-expanded="${!!isx}"` : ''}><span class="gf-bn">${qEsc(r[3])}</span><span class="verse-ar" lang="ar" dir="rtl">${r[2]}</span><span class="gf-ref">${qRef(r[0], r[1])}</span></button>` + (isx ? qFormExpand(r[0], r[1], r[4]) : ''); }).join('') +
             (f.rows.length > cap ? `<button type="button" class="mini-btn gf-more" onclick="qFm.more[${fi}] = ${cap + 100}; qFormsPaint()">${L(`আরও দেখান (বাকি ${toBn(f.rows.length - cap)}টি)`, `Show more (${f.rows.length - cap} left)`)}</button>` : '') + `</div>` : '') + `</div>`; }).join('');
     }
+
+    // inside the flashcards a verse opens right under its row, so the card is never left
+    function qFormExpand(n, a, i) {
+      const d = qv.cache[n]; if (!d) return '';
+      const ar = d.w[a - 1].filter((x, j) => j % 2 === 0).map((w, j) => j === i ? `<mark>${qEsc(w)}</mark>` : qEsc(w)).join(' ');
+      return `<div class="gf-x"><div class="verse-ar" lang="ar" dir="rtl">${ar}</div><div class="gf-xt">${qEsc(d.t[a - 1])}</div></div>`;
+    }
+
+    function qFormRow(n, a, i) { const k = n + ':' + a + ':' + i; qFm.exp = qFm.exp || {}; qFm.exp[k] = !qFm.exp[k]; qFormsPaint(); }
 
     function qFormTog(fi) { qFm.open[fi] = !qFm.open[fi]; qFormsPaint(); }
 
@@ -7445,7 +7754,7 @@ const qStudy = (() => {
           <div class="gw-pct"><b>${qNum(st.pct)}%</b><span>${L(`কুরআনের ${toBn(Q_WTOTAL)}টি শব্দের মধ্যে ${toBn(st.w)}টি আপনার জানা`, `${st.w} of the ${Q_WTOTAL} words of the Quran are known to you`)}</span></div>
           <div class="qp-bar"><i style="width:${Math.max(0.5, st.pct)}%"></i></div>
           <p class="qp-p">${L(`আলাদা শব্দ জানেন ${toBn(st.n)}টি, মোট ${toBn(Q_LEMS.length)}টির মধ্যে। সূরা পড়ার সময় যেকোনো শব্দে চাপ দিলে তার ব্যাকরণ দেখা যায়, আর সেখান থেকেই জানা বা শেখার তালিকায় রাখা যায়।`, `You know ${st.n} distinct words out of ${Q_LEMS.length}. While reading a surah, tap any word to see its grammar and mark it as known or to learn.`)}</p></div>
-        <div class="x-seg gw-tabs"><button type="button" class="${tab === 'l' ? 'on' : ''}" onclick="qv.vt = 'l'; qVocList()">${L(`শিখতে চাই (${toBn(Object.keys(v.l).length)})`, `To learn (${Object.keys(v.l).length})`)}</button><button type="button" class="${tab === 'k' ? 'on' : ''}" onclick="qv.vt = 'k'; qVocList()">${L(`জানি (${toBn(Object.keys(v.k).length)})`, `Known (${Object.keys(v.k).length})`)}</button></div>` +
+        ${(Object.keys(v.l).length + Object.keys(v.k).length) ? `<button type="button" class="mini-btn om-main qfc-entry" onclick="qfcOpen()"><span class="ms ms-sm">style</span><span>${L('শব্দ ঝালাই করুন', 'Review words')}</span></button>` : ''}<div class="x-seg gw-tabs"><button type="button" class="${tab === 'l' ? 'on' : ''}" onclick="qv.vt = 'l'; qVocList()">${L(`শিখতে চাই (${toBn(Object.keys(v.l).length)})`, `To learn (${Object.keys(v.l).length})`)}</button><button type="button" class="${tab === 'k' ? 'on' : ''}" onclick="qv.vt = 'k'; qVocList()">${L(`জানি (${toBn(Object.keys(v.k).length)})`, `Known (${Object.keys(v.k).length})`)}</button></div>` +
         (rows.length ? rows.map(r => { const l = Q_LEMS[r[2]], ref = r[1].ref.split(':'); return `<div class="gw-row"><button type="button" class="gw-row-m" onclick="qOpen(${ref[0]}, ${ref[1]})"><span class="verse-ar" lang="ar" dir="rtl">${l[0]}</span><span><strong>${qEsc(r[1].bn)}</strong><small>${L(`কুরআনে ${toBn(l[3])} বার, ${toBn(l[4])}টি রূপে`, `${l[3]} times, ${l[4]} forms`)} · ${qFull(+ref[0], +ref[1])}</small></span></button>${tab === 'l' ? `<button type="button" class="mini-btn x-btn" onclick="qVocMove('${qEsc(r[0]).replace(/'/g, "\\'")}')" aria-label="${L('শিখে ফেলেছি', 'Learned')}"><span class="ms ms-sm">done</span></button>` : ''}<button type="button" class="mini-btn x-btn" onclick="qVocDel('${tab}', '${qEsc(r[0]).replace(/'/g, "\\'")}')" aria-label="${L('তালিকা থেকে সরান', 'Remove')}"><span class="ms ms-sm">close</span></button></div>`; }).join('')
           : `<p class="hint">${tab === 'l' ? L('শেখার তালিকা খালি। কোনো সূরা খুলে অচেনা শব্দে চাপ দিন, তারপর “আমি এই অর্থটা শিখতে চাই” বেছে নিন।', 'Your learning list is empty. Open a surah, tap a word you do not know, then choose “I want to learn this”.') : L('এখনো কোনো শব্দ জানা হিসেবে রাখা হয়নি।', 'No words marked as known yet.')}</p>`);
     }
@@ -7453,6 +7762,102 @@ const qStudy = (() => {
     function qVocMove(k) { const v = qVoc(); if (v.l[k]) { v.k[k] = v.l[k]; delete v.l[k]; saveState(); qVocList(); } }
 
     function qVocDel(tab, k) { const v = qVoc(); delete v[tab][k]; saveState(); qVocList(); }
+    // ---------- flashcards for saved words: spaced repetition, all on this device ----------
+    // state.qfc = { set: 'l'|'k'|'b', cards: { key: { due, iv, ease, reps, ok, lapses } }, day: { k, n, r }, streak: { last, n } }
+    const QFC_NEW = 10, QFC_REV = 20;
+
+    const qfcSt = () => { const s = state.qfc && typeof state.qfc === 'object' ? state.qfc : (state.qfc = {}); s.cards = s.cards || {}; s.set = s.set || 'b'; if (!s.day || s.day.k !== qfcKey()) s.day = { k: qfcKey(), n: 0, r: 0 }; s.streak = s.streak || { last: '', n: 0 }; return s; };
+
+    const qfcKey = () => dateKey(getBDNow());
+
+    const qfcNum = k => Math.round(parseDateKey(k).getTime() / 864e5);
+
+    let qfc = null;
+
+    // the words in the chosen set that still point at a real word of the Quran
+    function qfcPool(set) {
+      const v = qVoc(), out = [];
+      const add = (tab, o) => Object.keys(o).forEach(k => { const li = qvLi(k); if (li != null) out.push({ key: k, li, tab, rec: o[k] }); });
+      if (set !== 'k') add('l', v.l); if (set !== 'l') add('k', v.k);
+      return out;
+    }
+
+    function qfcCounts() {
+      const st = qfcSt(), today = qfcNum(qfcKey()), r = {};
+      ['l', 'k', 'b'].forEach(set => { const pool = qfcPool(set); let nw = 0, rv = 0; pool.forEach(w => { const c = st.cards[w.key]; if (!c) nw++; else if (c.due <= today) rv++; }); r[set] = { all: pool.length, nw: Math.min(nw, Math.max(0, QFC_NEW - st.day.n)), rv: Math.min(rv, Math.max(0, QFC_REV - st.day.r)) }; });
+      return r;
+    }
+
+    function qfcBuild(set) {
+      const st = qfcSt(), today = qfcNum(qfcKey()), pool = qfcPool(set), rev = [], nw = [];
+      pool.forEach(w => { const c = st.cards[w.key]; if (!c) nw.push(w); else if (c.due <= today) rev.push(w); });
+      rev.sort((a, b) => st.cards[a.key].due - st.cards[b.key].due);
+      return rev.slice(0, Math.max(0, QFC_REV - st.day.r)).concat(nw.slice(0, Math.max(0, QFC_NEW - st.day.n)));
+    }
+
+    // what each button would do to the next gap, in days
+    function qfcNext(c, q) {
+      const ease = c ? c.ease : 2.3, reps = c ? c.reps : 0, iv = c ? c.iv : 0;
+      if (q === 'again') return { iv: 0, ease: Math.max(1.3, ease - 0.2), reps: 0 };
+      if (q === 'hard') return { iv: Math.max(1, Math.round(iv * 1.2)), ease: Math.max(1.3, ease - 0.15), reps };
+      if (q === 'good') return { iv: reps === 0 ? 1 : reps === 1 ? 3 : Math.round(iv * ease), ease, reps: reps + 1 };
+      return { iv: reps === 0 ? 3 : reps === 1 ? 7 : Math.round(iv * ease * 1.3), ease: ease + 0.1, reps: reps + 1 };
+    }
+
+    const qfcIv = d => d < 1 ? L('এখনই', 'now') : d < 30 ? L(`${toBn(d)} দিন`, `${d}d`) : L(`${toBn(Math.round(d / 30))} মাস`, `${Math.round(d / 30)}mo`);
+
+    function qfcOpen() {
+      qfc = { set: qfcSt().set, q: [], i: 0, flip: false, ask: null, done: 0 };
+      xOpen('style', L('শব্দ ঝালাই', 'Word review'), `<div id="qfcBox"></div>`); qfcHome();
+    }
+
+    function qfcHome() {
+      const box = document.getElementById('qfcBox'); if (!box) return; qfc.q = []; const st = qfcSt(), cn = qfcCounts(), all = cn.b.all, lang = s => L(s[0], s[1]);
+      if (!all) { box.innerHTML = `<div class="qfc-empty"><span class="ms">style</span><p>${L('কুরআন পড়তে পড়তে শব্দ সেভ করুন, তারপর এখানে ঝালাই করুন', 'Save words as you read the Quran, then review them here')}</p></div>`; return; }
+      const opt = (k, bn, en) => `<button type="button" class="qfc-opt${qfc.set === k ? ' on' : ''}" onclick="qfc.set = '${k}'; qfcSt().set = '${k}'; saveState(); qfcHome()"><strong>${L(bn, en)}</strong><small>${L(`${toBn(cn[k].all)}টি শব্দ`, `${cn[k].all} words`)}</small></button>`;
+      const cur = cn[qfc.set], todo = cur.nw + cur.rv;
+      box.innerHTML = `<p class="x-lead">${L('কোন শব্দগুলো ঝালাই করবেন?', 'Which words do you want to review?')}</p><div class="qfc-opts">${opt('l', 'পরে শিখব', 'To learn')}${opt('k', 'জানি', 'Known')}${opt('b', 'দুটোই', 'Both')}</div>` + qfcStats(todo) +
+        (todo ? `<button type="button" class="mini-btn om-main qfc-go" onclick="qfcStart()"><span class="ms ms-sm">play_arrow</span><span>${L(`শুরু করুন (${toBn(cur.nw)}টি নতুন, ${toBn(cur.rv)}টি পুরোনো)`, `Start (${cur.nw} new, ${cur.rv} to review)`)}</span></button>` : `<div class="qfc-fin"><span class="ms">verified</span><p>${cur.all ? L('আজকের ঝালাই শেষ, আলহামদুলিল্লাহ', 'Today’s review is done, Alhamdulillah') : L('এই তালিকায় এখনো শব্দ নেই', 'No words in this list yet')}</p></div>`);
+    }
+
+    function qfcStats(left) { const st = qfcSt(); return `<div class="qfc-stats"><span><b>${toBn(st.day.n + st.day.r)}</b> ${L('আজ হয়েছে', 'done today')}</span><span><b>${toBn(left)}</b> ${L('বাকি', 'left')}</span><span><b>${toBn(st.streak.n)}</b> ${L('দিন টানা', 'day streak')}</span></div>`; }
+
+    function qfcStart() { qfc.q = qfcBuild(qfc.set); qfc.i = 0; qfc.flip = false; qfc.ask = null; qfcPaint(); }
+
+    function qfcPaint() {
+      const box = document.getElementById('qfcBox'); if (!box) return; qFcOn = false;
+      if (qfc.i >= qfc.q.length) { const left = qfcCounts()[qfc.set]; box.innerHTML = `<div class="qfc-fin"><span class="ms">verified</span><p>${L('আজকের ঝালাই শেষ, আলহামদুলিল্লাহ', 'Today’s review is done, Alhamdulillah')}</p></div>` + qfcStats(left.nw + left.rv) + `<button type="button" class="mini-btn" onclick="qfcHome()">${L('ফিরে যান', 'Back')}</button>`; return; }
+      const w = qfc.q[qfc.i], l = Q_LEMS[w.li], st = qfcSt(), c = st.cards[w.key], ar = w.rec.ar || l[0], left = qfc.q.length - qfc.i;
+      if (qfc.ask) { box.innerHTML = `<div class="qfc-card"><div class="qfc-ar" lang="ar" dir="rtl">${ar}</div><p class="qfc-mean">${qEsc(w.rec.bn)}</p></div><div class="x-pair a"><p class="x-lead">${L('বারবার ঠিক বলেছেন। এই শব্দটা কি এখন "জানি" তালিকায় নেবেন?', 'You have got it right several times. Move this word to "known"?')}</p><div class="om-actions"><button type="button" class="mini-btn om-main" onclick="qfcPromote(true)">${L('হ্যাঁ, জানি', 'Yes, I know it')}</button><button type="button" class="mini-btn" onclick="qfcPromote(false)">${L('এখনই না', 'Not yet')}</button></div></div>`; return; }
+      let h = `<div class="qfc-top"><button type="button" class="mini-btn x-btn" onclick="qfcHome()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button><span class="qfc-pos">${L(`${toBn(left)}টি বাকি`, `${left} left`)}</span><span class="qfc-tag">${w.tab === 'k' ? L('জানি', 'Known') : L('পরে শিখব', 'To learn')}</span></div>`;
+      h += `<div class="qfc-card${qfc.flip ? ' back' : ''}" ${qfc.flip ? '' : 'role="button" tabindex="0" onclick="qfcFlip()" onkeydown="if (event.key === \'Enter\' || event.key === \' \') qfcFlip()"'}><div class="qfc-ar" lang="ar" dir="rtl">${ar}</div>${qfc.flip ? `<p class="qfc-mean">${qEsc(w.rec.bn)}</p>` : `<small class="qfc-hint">${L('মনে করুন, তারপর চাপুন', 'Recall it, then tap')}</small>`}</div>`;
+      if (qfc.flip) {
+        h += `<div class="qfc-btns">${[['again', 'আবার', 'Again'], ['hard', 'কঠিন', 'Hard'], ['good', 'ভালো', 'Good'], ['easy', 'সহজ', 'Easy']].map(b => `<button type="button" class="qfc-b ${b[0]}" onclick="qfcAnswer('${b[0]}')"><strong>${L(b[1], b[2])}</strong><small>${qfcIv(qfcNext(c, b[0]).iv)}</small></button>`).join('')}</div>`;
+        h += `<p class="x-step-l">${L('এই মূলের শব্দ যেসব আয়াতে এসেছে', 'Verses with words from this root')}</p><div id="qWdForms" class="qfc-forms"><p class="hint">${qLoadLabel()}</p></div>`;
+      }
+      box.innerHTML = h;
+      if (qfc.flip) { qWd = { n: 0, a: 0, i: 0, li: w.li, ar, bn: w.rec.bn }; qFcOn = true; qFormsLoad(w.li); }
+    }
+
+    function qfcFlip() { qfc.flip = true; qfcPaint(); }
+
+    function qfcAnswer(q) {
+      const st = qfcSt(), w = qfc.q[qfc.i], c0 = st.cards[w.key], nx = qfcNext(c0, q), today = qfcNum(qfcKey()), isNew = !c0;
+      const c = st.cards[w.key] = { due: today + nx.iv, iv: nx.iv, ease: nx.ease, reps: nx.reps, ok: q === 'good' || q === 'easy' ? ((c0 && c0.ok) || 0) + 1 : 0, lapses: ((c0 && c0.lapses) || 0) + (q === 'again' ? 1 : 0), skip: c0 ? c0.skip : 0 };
+      const again = q === 'again';
+      if (!w.counted) { if (isNew) st.day.n++; else st.day.r++; w.counted = true; }
+      const k = qfcKey(); if (st.streak.last !== k) { const y = new Date(parseDateKey(k)); y.setDate(y.getDate() - 1); st.streak.n = st.streak.last === dateKey(y) ? st.streak.n + 1 : 1; st.streak.last = k; }
+      saveState(); qfc.flip = false;
+      if (again) qfc.q.push(w);
+      if (w.tab === 'l' && !again && c.ok >= 3 && c.ok >= (c.skip || 0)) { qfc.ask = true; qfcPaint(); return; }
+      qfc.i++; qfcPaint();
+    }
+
+    function qfcPromote(yes) {
+      const w = qfc.q[qfc.i]; qfc.ask = null;
+      if (w) { const c = qfcSt().cards[w.key]; if (yes) { const v = qVoc(); if (v.l[w.key]) { v.k[w.key] = v.l[w.key]; delete v.l[w.key]; } w.tab = 'k'; } else if (c) c.skip = c.ok + 3; saveState(); }
+      qfc.i++; qfcPaint();
+    }
 
     const SCI_CATS = [{"id":"history","bn":"ইতিহাস","en":"History","lv":"সহজ","n":9},{"id":"egyptology","bn":"মিশরবিদ্যা","en":"Egyptology","lv":"সহজ","n":11},{"id":"zoology","bn":"প্রাণিবিজ্ঞান","en":"Zoology","lv":"সহজ","n":15},{"id":"botany","bn":"উদ্ভিদবিজ্ঞান","en":"Botany","lv":"সহজ","n":9},{"id":"mathematics","bn":"গণিত","en":"Mathematics","lv":"সহজ","n":10},{"id":"biology","bn":"জীববিজ্ঞান","en":"Biology","lv":"মধ্যম","n":12},{"id":"physiology","bn":"শারীরবিদ্যা","en":"Physiology","lv":"মধ্যম","n":18},{"id":"geology","bn":"ভূগোল ও ভূতত্ত্ব","en":"Geology","lv":"মধ্যম","n":15},{"id":"hydrology","bn":"জলবিজ্ঞান","en":"Hydrology","lv":"মধ্যম","n":8},{"id":"meteorology","bn":"আবহবিদ্যা","en":"Meteorology","lv":"মধ্যম","n":18},{"id":"embryology","bn":"ভ্রূণতত্ত্ব","en":"Embryology","lv":"উন্নত","n":11},{"id":"chemistry","bn":"রসায়ন","en":"Chemistry","lv":"উন্নত","n":11},{"id":"physics","bn":"পদার্থবিজ্ঞান","en":"Physics","lv":"উন্নত","n":16},{"id":"astronomy","bn":"জ্যোতির্বিজ্ঞান","en":"Astronomy","lv":"উন্নত","n":20},{"id":"cosmology","bn":"মহাবিশ্বতত্ত্ব","en":"Cosmology","lv":"উন্নত","n":17},{"id":"additional-articles","bn":"আরও নিবন্ধ","en":"Additional Articles","lv":"অন্যান্য","n":3}];
 
@@ -7709,7 +8114,7 @@ const qStudy = (() => {
       if (td.i >= n) { box.innerHTML = `<div class="td-card td-end ${td.dir > 0 ? 'up' : 'down'}"><span class="ms big">spa</span><strong>${L('এই দশটি কার্ড শেষ', 'These ten cards are done')}</strong><p>${L('একটা আয়াত মনে রেখে ফোনটা রেখে দিন। চাইলে আরও দশটি দেখতে পারেন।', 'Keep one verse in mind and put the phone down. Or see ten more if you wish.')}</p><div class="om-actions"><button type="button" class="mini-btn om-main" onclick="closeModal('tdModal')"><span>${L('শেষ করুন', 'Finish')}</span></button><button type="button" class="mini-btn" onclick="tdDeal()"><span>${L('আরও ১০টি কার্ড', '10 more cards')}</span></button></div></div>`; return; }
       const v = td.deck[td.i], done = v.kind === 't' && !!(state.tasbih[today] || {})[v.id];
       box.innerHTML = `<div class="td-card ${td.dir > 0 ? 'up' : td.dir < 0 ? 'down' : ''}">
-        ${v.ar ? `<div class="verse-ar om-ar">${v.ar}</div>` : ''}<div class="om-bn">${v.bn}</div><div class="om-ref">${v.ref}</div>
+        <div class="x-vcard">${v.ar ? `<div class="verse-ar om-ar">${v.ar}</div>` : ''}<div class="om-bn">${v.bn}</div><div class="om-ref">${v.ref}</div></div>
         <div class="om-q"><span class="ms">psychology</span><span>${L(OM_PROMPTS[v.q][0], OM_PROMPTS[v.q][1])}</span></div>${xVTools(v.ref, true)}
         ${v.kind === 't' ? `<div class="om-actions"><button type="button" class="read-pill-btn ${done ? 'is-read' : ''}" onclick="tdRead('${v.id}')"><span class="ms ms-sm">${done ? 'check_circle' : 'radio_button_unchecked'}</span><span>${L('পাঠ করেছি', 'I have read it')}</span></button></div>` : ''}</div>`;
     }
@@ -7949,7 +8354,6 @@ const qStudy = (() => {
     function toggleTasbihAcc(accId) {
       openTasbihAcc[accId] = !openTasbihAcc[accId];
       renderNowCard();
-      renderAllTasbihTab();
     }
 
 
@@ -8020,30 +8424,6 @@ const qStudy = (() => {
     }
 
 
-    function renderAllTasbihTab() {
-      const dayT = getEntryTasbih(activeEntryDate);
-      const doneTotal = ALL_TASBIH_ITEMS.filter(v => dayT[v.id]).length;
-      const pct = Math.min(100, Math.round((doneTotal / TASBIH_DAY_N) * 100));
-      document.getElementById('tasbihFullProgress').textContent = `${toBn(doneTotal)} / ${toBn(TASBIH_DAY_N)} পঠিত (${toBn(pct)}%)`;
-      document.getElementById('tasbihFullBar').style.width = `${pct}%`;
-
-      const order = ['morning','noon','late_afternoon','pre_sunset','evening','late_night','other'];
-      document.getElementById('allTasbihContainer').innerHTML = order.map(pid => {
-        const p = TIMELINE_PERIODS.find(x => x.id === pid);
-        const r = latestSolarEntry.ranges[p.rangeKey];
-        const rangeTxt = pid === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : `${fmtRange(r[0], r[1])}`;
-        return `<div class="card">
-          <div class="card-title">
-            <span class="title-left">
-              <span class="p-ico" style="background:${p.color}; color:${inkFor(p.color)}"><span class="ms">${p.icon}</span></span>
-              <span>${p.name}</span>
-            </span>
-            <span style="font-size:0.9rem; color:var(--text)">${rangeTxt}</span>
-          </div>
-          ${renderStandaloneTasbihAcc(pid, 'tab2', tasbihSearchTerm, activeEntryDate)}
-        </div>`;
-      }).join('');
-    }
 
 
     // ==================== INITIALIZATION ====================
@@ -8051,17 +8431,16 @@ const qStudy = (() => {
     // ----- v69: first-open walkthrough -----
     const TOUR_STEPS = [
       { t: ['হুসবানে স্বাগতম', 'Welcome to Husban'], d: ['দিনের প্রতিটা সময় আল্লাহর স্মরণে রাখার ছোট্ট সঙ্গী। আধা মিনিটে অ্যাপটা ঘুরে দেখি।', 'A small companion for remembering Allah through every part of the day. Let us look around in half a minute.'] },
-      { s: '.tabs', t: ['পাঁচটা ভাগ', 'Five sections'], d: ['কাহাফ, তাসবিহ, দু\u2019আ, ট্র্যাকার, আর চন্দ্র ও সূর্য। কাহাফ মানে গুহা, দুনিয়ার কোলাহল থেকে আপনার আশ্রয়।', 'Kahf, Tasbih, Dua, Tracker, and Sun and Moon. Kahf means the cave, your shelter from the noise of the world.'] },
+      { s: '.tabs', t: ['চারটা ভাগ', 'Four sections'], d: ['কাহাফ, জিকর, ট্র্যাকার, আর চন্দ্র ও সূর্য। কাহাফ মানে গুহা, দুনিয়ার কোলাহল থেকে আপনার আশ্রয়।', 'Kahf, Dhikr, Tracker, and Sun and Moon. Kahf means the cave, your shelter from the noise of the world.'] },
       { s: '.q-home', t: ['কুরআন', 'Quran'], d: ['পুরো কুরআন, শব্দে শব্দে অর্থ আর অনুবাদসহ। খোঁজা, নোট, সংগ্রহ আর অধ্যয়নের লক্ষ্য এখানেই।', 'The whole Quran with word by word meaning and translation. Search, notes, collections and your study goal live here.'] },
-      { s: '.om-btn:not(.q-home)', t: ['এক মিনিট', 'One minute'], d: ['এখন কেমন লাগছে, বেছে নিন: অস্থির, ক্লান্ত, একাকী, রাগ, হিংসা, কৃতজ্ঞ, যা-ই হোক। এক মিনিট শ্বাস নিন, সেই অবস্থার একটা আয়াত নিয়ে ভাবুন। চাইলে আরও আয়াত দেখুন। তারপর ফোনটা রেখে দিন।', 'Pick how you feel: restless, tired, lonely, angry, envious, grateful, anything. Breathe for a minute and reflect on a verse for that state. See more verses if you like. Then put the phone down.'] },
       { s: '#nowCard', t: ['এখন কোন সময় চলছে', 'What time it is now'], d: ['চলমান পর্ব, কত সময় বাকি, আর এই সময়ের আমল এক নজরে। এখান থেকেই টিক দেওয়া যায়।', 'The current period, the time left and its practices at a glance. You can tick them right here.'] },
+      { s: '.om-btn:not(.q-home)', t: ['এক মিনিট', 'One minute'], d: ['এখন কেমন লাগছে, বেছে নিন: অস্থির, ক্লান্ত, একাকী, রাগ, হিংসা, কৃতজ্ঞ, যা-ই হোক। এক মিনিট শ্বাস নিন, সেই অবস্থার একটা আয়াত নিয়ে ভাবুন। চাইলে আরও আয়াত দেখুন। তারপর ফোনটা রেখে দিন।', 'Pick how you feel: restless, tired, lonely, angry, envious, grateful, anything. Breathe for a minute and reflect on a verse for that state. See more verses if you like. Then put the phone down.'] },
+      { s: '#xHome .x-mis-card', t: ['চরিত্র সংশোধন', 'Character mission'], d: ['আল্লাহ যা নিষেধ করেছেন, এমন একটা অভ্যাস বেছে নিয়ে ৪০ দিনের মিশন শুরু করুন। প্রতিদিন জানান মিশনে আছেন কি না। না পারলে কারণটা লিখে রাখুন, নিজেকে চিনতে কাজে দেবে।', 'Pick a habit Allah has forbidden and start a 40 day mission. Each day say whether you kept to it. If you slipped, note why; it helps you know yourself.'] },
       { s: '#xAmalHome', t: ['আজকের সংকল্প', 'Today\u2019s intentions'], d: ['আজ যে সৎকর্মগুলো করবেন বলে ঠিক করেছেন, সেগুলো এখানে থাকে। কাজ হয়ে গেলে এখান থেকেই টিক দিন।', 'The good deeds you resolved to do today stay here. Tick them right here as you do them.'] },
-      { s: '.qr6 .quick-tile:nth-child(1)', t: ['চরিত্র সংশোধন', 'Character mission'], d: ['আল্লাহ যা নিষেধ করেছেন, এমন একটা অভ্যাস বেছে নিয়ে ৪০ দিনের মিশন শুরু করুন। প্রতিদিন জানান মিশনে আছেন কি না। না পারলে কারণটা লিখে রাখুন, নিজেকে চিনতে কাজে দেবে।', 'Pick a habit Allah has forbidden and start a 40 day mission. Each day say whether you kept to it. If you slipped, note why; it helps you know yourself.'] },
-      { s: '.qr6 .quick-tile:nth-child(2)', t: ['স্ক্রল স্টপার', 'Scroll stopper'], d: ['ফেসবুক বা রিলসে ঢুকতে ইচ্ছে হলে আগে এখানে চাপ দিন। সময়, মৃত্যু আর অনর্থক কাজ থেকে দূরে থাকা নিয়ে একটি আয়াত আসবে। কতবার নিজেকে থামালেন, তার হিসাবও থাকে।', 'When you feel like opening Facebook or reels, tap here first. One verse appears, on time, death and leaving idle things. It also counts how often you stopped yourself.'] },
-      { s: '.qr6 .quick-tile:nth-child(3)', t: ['আমালুস সালিহা', 'Good deeds'], d: ['আজ কোন কোন সৎকর্ম করবেন, সকালেই বেছে রাখুন। আল্লাহর উপর ভরসা করে সংকল্প করুন, তারপর একটা একটা করে টিক দিন।', 'Choose in the morning which good deeds you will do today. Resolve with trust in Allah, then tick them off one by one.'] },
-      { s: '.qr6 .quick-tile:nth-child(4)', t: ['তাফাক্কুর', 'Tafakkur'], d: ['প্রতিদিন আল্লাহর একটা নিদর্শন। আগে ফোন থেকে চোখ সরিয়ে দেখুন, তারপর আয়াত পড়ুন, শেষে এক মিনিট নীরবে ভেবে নিজের উপলব্ধি লিখে রাখুন।', 'One sign of Allah each day. First look away from the phone, then read the verses, then think in silence for a minute and write what you realised.'] },
-      { s: '.qr6 .quick-tile:nth-child(5)', t: ['আল্লাহকে চিনুন', 'Know Allah'], d: ['কুরআনে আসা আল্লাহর প্রতিটা নাম তাঁর একটা পরিচয়। নামের অর্থ, আমার জীবনে সেই পরিচয় কোথায় দেখা যায়, একটা আয়াত আর একটা প্রশ্ন। চাইলে নিজে নিজে চলতে থাকে।', 'Each name of Allah in the Quran tells who He is. Its meaning, where it shows in my own life, a verse and a question. It can play by itself.'] },
-      { s: '.x-focus-btn', t: ['ফোকাস সেশন', 'Focus session'], d: ['পড়া, কাজ বা কুরআন অধ্যয়ন, যেকোনো এক কাজে মন দিতে চাইলে এখানে সময় ঠিক করে শুরু করুন। সময় শেষে সংকেত বাজবে, তারপর ছোট একটা বিরতি।', 'For study, work or Quran reading, set a time here and give it to one task. A tone plays at the end, then a short break.'] },
+      { s: '#xTiles .quick-tile:nth-child(1)', t: ['স্ক্রল স্টপার', 'Scroll stopper'], d: ['ফেসবুক বা রিলসে ঢুকতে ইচ্ছে হলে আগে এখানে চাপ দিন। সময়, মৃত্যু আর অনর্থক কাজ থেকে দূরে থাকা নিয়ে একটি আয়াত আসবে। কতবার নিজেকে থামালেন, তার হিসাবও থাকে।', 'When you feel like opening Facebook or reels, tap here first. One verse appears, on time, death and leaving idle things. It also counts how often you stopped yourself.'] },
+      { s: '#xTiles .quick-tile:nth-child(2)', t: ['আমালুস সালিহা', 'Good deeds'], d: ['আজ কোন কোন সৎকর্ম করবেন, সকালেই বেছে রাখুন। আল্লাহর উপর ভরসা করে সংকল্প করুন, তারপর একটা একটা করে টিক দিন।', 'Choose in the morning which good deeds you will do today. Resolve with trust in Allah, then tick them off one by one.'] },
+      { s: '#xTiles .quick-tile:nth-child(3)', t: ['তাফাক্কুর', 'Tafakkur'], d: ['প্রতিদিন আল্লাহর একটা নিদর্শন। আগে ফোন থেকে চোখ সরিয়ে দেখুন, তারপর আয়াত পড়ুন, শেষে এক মিনিট নীরবে ভেবে নিজের উপলব্ধি লিখে রাখুন।', 'One sign of Allah each day. First look away from the phone, then read the verses, then think in silence for a minute and write what you realised.'] },
+      { s: '#xTiles .quick-tile:nth-child(4)', t: ['আল্লাহকে চিনুন', 'Know Allah'], d: ['কুরআনে আসা আল্লাহর প্রতিটা নাম তাঁর একটা পরিচয়। নামের অর্থ, আমার জীবনে সেই পরিচয় কোথায় দেখা যায়, একটা আয়াত আর একটা প্রশ্ন। চাইলে নিজে নিজে চলতে থাকে।', 'Each name of Allah in the Quran tells who He is. Its meaning, where it shows in my own life, a verse and a question. It can play by itself.'] },
       { s: '#dayViewSeg', up: '.card', t: ['পুরো দিনের ছবি', 'The whole day'], d: ['বারে দিনের আটটা পর্ব দেখুন। ২৪ ঘণ্টার টাইমলাইনে দেখুন কখন কী করেছেন।', 'See the eight periods on the bar. The 24 hour timeline shows what you did and when.'] },
       { s: '#periodsContainer .period-card', t: ['পর্বের কার্ড', 'Period cards'], d: ['শিরোনামে চাপলে কার্ড খোলে। আমল শেষ হলে টিক দিন। ঘণ্টার আইকনে চাপলে সেই সময়ের অ্যালার্ম চালু হয়, আইকনের রং বদলে যায়।', 'Tap the header to open a card. Tick a practice when it is done. Tap the bell to set an alarm for that time.'] },
       { s: '#sciHome', up: '.card', t: ['পড়ার জন্য লেখা', 'Things to read'], d: ['কুরআন ও বিজ্ঞান নিয়ে দুই শতাধিক লেখা। নিচে আছে কুরআনভিত্তিক আরও কিছু লেখা। পড়া শেষে সেভ বা শেয়ার করা যায়।', 'Over two hundred articles on the Quran and science, with more Quran based writings further down. You can save or share them.'] },
@@ -8364,7 +8743,7 @@ const qStudy = (() => {
       const today = getBDNow(), todayK = dateKey(today);
       const keys = [];
       for (let d = 1; d <= daysInMonth; d++) { const k = dateKey(new Date(y, m, d)); if (k <= todayK) keys.push(k); }
-      const rows = TIMELINE_PERIODS.map(p => {
+      const rows = TL_LIST().map(p => {
         let done = 0;
         keys.forEach(k => { const c = state.checks[k] || {}; done += p.actions.filter(a => c[a.id]).length; });
         const max = p.actions.length * keys.length;
@@ -8426,7 +8805,7 @@ const qStudy = (() => {
       document.getElementById('selectedDayTitle').textContent = `তারিখ: ${formatBnDate(selectedDateKey)}`;
       document.getElementById('selectedDayBadge').textContent = `আমল ${toBn(sc.cDone)}/${toBn(ALL_CORE_ACTIONS.length)} • তাসবিহ ${toBn(sc.tDone)}/${toBn(TASBIH_DAY_N)}`;
 
-      document.getElementById('selectedDayDetail').innerHTML = TIMELINE_PERIODS.map(p => {
+      document.getElementById('selectedDayDetail').innerHTML = TL_LIST().map(p => {
         const done = p.actions.filter(a => c[a.id]).length;
         const tList = tasbihFor(p.id, selectedDateKey) || [];
         const tDone = tList.filter(v => t[v.id]).length;
@@ -8642,12 +9021,12 @@ const qStudy = (() => {
     // ----- v117: Jumu'ah name, character mission, scroll stopper verse, study and glorification tick themselves -----
 
     // Friday's noon period is called Jumu'ah
-    const xNoonName = () => getBDNow().getDay() === 5 ? 'জুমুআহ' : 'দুপুর';
+    const xNoonName = () => getBDNow().getDay() === 5 ? 'জুমআ' : 'দুপুর';
 
     function xJumuahSync() {
       const fri = getBDNow().getDay() === 5, p = TIMELINE_PERIODS.find(x => x.id === 'noon'), a = (typeof ALARM_DEFS !== 'undefined' ? ALARM_DEFS : []).find(x => x.id === 'noon');
-      if (p) p.name = fri ? 'জুমুআহ' : 'দুপুর';
-      if (a) a.name = fri ? 'জুমুআহ (সূর্য ঢলে পড়া)' : 'দুপুর (সূর্য ঢলে পড়া)';
+      if (p) p.name = fri ? 'জুমআ' : 'দুপুর';
+      if (a) a.name = fri ? 'জুমআ (সূর্য ঢলে পড়া)' : 'দুপুর (সূর্য ঢলে পড়া)';
     }
 /* features/day-periods */
 
@@ -8666,7 +9045,7 @@ const qStudy = (() => {
     })();
 /* features/tasbih */
 
-    const TASBIH_SLOTS = Object.entries(TASBIH_SETS).map(([k, l]) => [k, Math.min(5, l.length)]), TASBIH_DAY_N = TASBIH_SLOTS.reduce((n, s) => n + s[1], 0);
+    const TASBIH_SLOTS = Object.entries(TASBIH_SETS).filter(([k]) => k !== 'other').map(([k, l]) => [k, Math.min(5, l.length)]), TASBIH_DAY_N = TASBIH_SLOTS.reduce((n, s) => n + s[1], 0);
 /* features/tasbih */
 
     const TASBIH_STEP = TASBIH_DAY_N, tasbihDayCache = {};
@@ -8825,19 +9204,16 @@ const qStudy = (() => {
     window.addEventListener('load', () => setTimeout(() => startTour(false), 700));
 /* startup */
 
-    setInterval(xFocTick, 1000);
-/* startup */
-
     (function xLayout() {
-      const hg = document.querySelector('#tab-timeline .hero-grid'), now = document.getElementById('nowCard'), om = document.querySelector('#tab-timeline .om-btn:not(.q-home):not(.x-focus-btn)'), foc = document.querySelector('.x-focus-btn');
-      if (!hg || !now || !om || !foc || document.getElementById('xAmalHome')) return;
-      const mark = document.createElement('i'); hg.before(mark); om.after(hg); mark.replaceWith(foc);
+      const hg = document.querySelector('#tab-timeline .hero-grid'), now = document.getElementById('nowCard'), om = document.querySelector('#tab-timeline .om-btn:not(.q-home)'), xh = document.getElementById('xHome');
+      if (!hg || !now || !om || !xh || document.getElementById('xAmalHome')) return;
+      xh.before(hg); xh.before(om);
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
-      const ah = document.createElement('div'); ah.id = 'xAmalHome'; ah.setAttribute('data-notr', ''); col.appendChild(ah);
+      const ah = document.createElement('div'); ah.id = 'xAmalHome'; ah.setAttribute('data-notr', ''); xh.after(ah); const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); ah.after(xt);
       om.classList.add('x-om');
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
       const sp = document.querySelector('.card.x-go .stat-pair'); if (sp) { const qs = document.createElement('div'); qs.id = 'xQStat'; qs.className = 'stat-q'; qs.setAttribute('data-notr', ''); qs.setAttribute('role', 'button'); qs.tabIndex = 0; qs.onclick = e => { e.stopPropagation(); openQuran(0); }; sp.after(qs); }
-      const sh = document.getElementById('sciHome'), sc = sh && sh.closest('.card'); if (sc) { sc.classList.add('x-sci-card'); foc.before(sc); }
+      const sh = document.getElementById('sciHome'), sc = sh && sh.closest('.card'); if (sc) { sc.classList.add('x-sci-card'); xt.after(sc); }
       const wk = document.getElementById('weeklyHome'), nt = document.createElement('div'); nt.id = 'xNightTop'; nt.setAttribute('data-notr', ''); if (wk) wk.before(nt);
     })();
 /* startup */
@@ -9008,35 +9384,8 @@ const qStudy = (() => {
       document.getElementById('duaSearch').oninput = e => { duaSearchTerm = e.target.value; renderDuaTab(); };
       document.querySelectorAll('input[type=range]').forEach(el => { el._fill = () => el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); el.addEventListener('input', el._fill); el._fill(); });
       document.getElementById('searchInput').oninput = e => { searchTerm = e.target.value; renderPeriods(); };
-      document.getElementById('tasbihSearch').oninput = e => { tasbihSearchTerm = e.target.value; renderAllTasbihTab(); };
-
-
-      document.getElementById('expandAllTasbihBtn').onclick = () => {
-        Object.keys(TASBIH_SETS).forEach(k => openTasbihAcc['tab2_' + k] = true);
-        renderAllTasbihTab();
-      };
-      document.getElementById('collapseAllTasbihBtn').onclick = () => {
-        Object.keys(TASBIH_SETS).forEach(k => openTasbihAcc['tab2_' + k] = false);
-        renderAllTasbihTab();
-      };
-
-      document.getElementById('resetTodayBtn').onclick = () => {
-        openConfirm('চেকলিস্ট রিসেট', L(`${toBn(activeEntryDate)} তারিখের সব আমলের টিক মুছবেন?`, `Reset every core practice tick for ${activeEntryDate}?`), () => {
-          delete state.checks[activeEntryDate];
-          saveState();
-          updateAllViews();
-          showToast('চেকলিস্ট রিসেট করা হয়েছে', 'restart_alt');
-        });
-      };
-
-      document.getElementById('resetTasbihTodayBtn').onclick = () => {
-        openConfirm('তাসবিহ রিসেট', L(`${toBn(activeEntryDate)} তারিখের সব আয়াতের টিক মুছবেন?`, `Reset every tasbih read mark for ${activeEntryDate}?`), () => {
-          delete state.tasbih[activeEntryDate];
-          saveState();
-          updateAllViews();
-          showToast('তাসবিহ রিসেট করা হয়েছে', 'restart_alt');
-        });
-      };
+      document.getElementById('hamdSearch').oninput = e => { hamdSearchTerm = e.target.value; renderHamdTab(); };
+      document.getElementById('signsSearch').oninput = e => { signSearchTerm = e.target.value; renderSignsTab(); };
 
       document.getElementById('calPrevBtn').onclick = () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderTrackerTab(); };
       document.getElementById('calNextBtn').onclick = () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderTrackerTab(); };
