@@ -1780,6 +1780,11 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-lesson-verse .study-verse-timeline .study-context-step{padding-inline-start:0}
 .study-lesson-verse .study-verse-timeline .study-context-step::before,.study-lesson-verse .study-verse-timeline .study-context-step::after{display:none}
 .study-lesson-verse .study-verse-timeline .badge{margin:0 0 6px}
+/* one size for every card in the study sheet */
+.study-ayah-content .study-context-timeline,.study-ayah-content .study-context-reading,.study-ayah-content .study-phrase,.study-ayah-content .study-reading-card,.study-ayah-content .study-journey-note,.study-ayah-content .study-lesson{padding:16px;border-radius:16px}
+.study-ayah-content .study-articles .study-ayah-functions{grid-template-columns:1fr}
+.study-ayah-content .study-articles .study-feature-card{width:100%;box-sizing:border-box}
+.study-ayah-content .hint.study-context-reading,.study-sheet-inner .hint.study-context-reading{border-radius:16px !important}
 /* one verse card for every bottom panel: same look as the Prophet Profile cards */
 .modal-box:has(.x-vcard) { background: var(--surface); --vc-surface: var(--surface-2); }
 :root[data-theme="dark"] .modal-box:has(.x-vcard) { --vc-surface: color-mix(in srgb, var(--surface) 20%, var(--surface-2)); }
@@ -1951,6 +1956,9 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .x-vcard .q-ayah, .dua-body .q-ayah { background: var(--vc-surface, var(--surface-2)); margin-bottom: 10px; }
 .x-vcard .q-ayah:last-child, .dua-body .q-ayah:last-child { margin-bottom: 0; }
 .x-vcard .q-note, .dua-body .q-note { background: var(--surface); }
+.q-dl-x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-3); color: var(--text); cursor: pointer; }
+.q-dl-x .ms { font-size: 18px; }
+.q-dl.done .q-dl-x .ms { color: var(--text); }
 </style>
 </head>
 <body>
@@ -6995,11 +7003,17 @@ async function oaSync() {
       try { localStorage.setItem(Q_SAVED_KEY, Q_ASSET_PATH); } catch (e) {}
     }
 
+    function qDlDoneHtml() {
+      return `<div class="q-dl done" id="qDlDone"><span class="ms">check_circle</span><span class="q-dl-t">${L('আলহামদুলিল্লাহ, আপনি এখন ইন্টারনেট ছাড়াই যেকোনো জায়গায় বসে কুরআন পড়তে পারবেন।', 'Alhamdulillah, you can now read the Quran anywhere, even without internet.')}</span><button type="button" class="q-dl-x" onclick="qDlDismiss()" aria-label="${L('বন্ধ করুন', 'Close')}"><span class="ms">close</span></button></div>`;
+    }
+    function qDlDismiss() { try { localStorage.setItem('husban_dl_msg_closed', '1'); } catch (e) {} document.getElementById('qDlDone')?.remove(); }
+    function qDlClosed() { try { return localStorage.getItem('husban_dl_msg_closed') === '1'; } catch (e) { return false; } }
+
     function qDlPaint(btn, state, done, total) {
       const pct = total ? Math.floor(done / total * 100) : 0;
       if (state === 'done') {
-        btn.disabled = true; btn.className = 'q-dl done';
-        btn.innerHTML = `<span class="ms">check_circle</span><span class="q-dl-t">${L('আলহামদুলিল্লাহ, আপনি এখন ইন্টারনেট ছাড়াই যেকোনো জায়গায় বসে কুরআন পড়তে পারবেন।', 'Alhamdulillah, you can now read the Quran anywhere, even without internet.')}</span>`;
+        if (qDlClosed()) { btn.remove(); return; }
+        btn.outerHTML = qDlDoneHtml();
       } else if (state === 'busy') {
         btn.disabled = true; btn.className = 'q-dl busy';
         btn.innerHTML = `<span class="q-dl-row"><span class="q-dl-t">${L('ডাউনলোড হচ্ছে', 'Downloading')}</span><b>${qNum(pct)}%</b></span><span class="q-dl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>`;
@@ -7125,7 +7139,7 @@ async function oaSync() {
       document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`) +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<label class="search-box sci-search q-hero-s"><span class="ms ms-sm">search</span><input type="search" id="qSearch" value="${qEsc(qv.q)}" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qOnSearch(this.value)" /></label>` +
-        `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? `<button type="button" class="q-dl${qSaved() ? ' done' : ''}" onclick="qDownloadOffline(this)"${qSaved() ? ' disabled' : ''}>${qSaved() ? `<span class="ms">check_circle</span><span class="q-dl-t">${L('আলহামদুলিল্লাহ, আপনি এখন ইন্টারনেট ছাড়াই যেকোনো জায়গায় বসে কুরআন পড়তে পারবেন।', 'Alhamdulillah, you can now read the Quran anywhere, even without internet.')}</span>` : `<span class="ms">download</span><span class="q-dl-t">${L('ইন্টারনেট ছাড়া পড়তে ডাউনলোড করুন', 'Download to read the Quran without internet')}</span>`}</button>` : ''}` +
+        `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}><div id="qPlan">${qpCard()}</div>${window.caches ? (qSaved() ? (qDlClosed() ? '' : qDlDoneHtml()) : `<button type="button" class="q-dl" onclick="qDownloadOffline(this)"><span class="ms">download</span><span class="q-dl-t">${L('ইন্টারনেট ছাড়া পড়তে ডাউনলোড করুন', 'Download to read the Quran without internet')}</span></button>`) : ''}` +
         (l ? qHistBox() : '') + `</div>` +
         `<div class="sci-chips" id="qTabs">` + tabs.map(t => `<button type="button" class="chip${qv.tab === t[0] ? ' active' : ''}" onclick="qv.tab = '${t[0]}'; qv.col = null; qv.q = ''; qIndex()">${t[1]} <span class="n">${qNum(t[2])}</span></button>`).join('') + `</div>` +
         `<div id="qList"></div>`;
