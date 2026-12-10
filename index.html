@@ -6502,7 +6502,7 @@ async function oaSync() {
       const verses = []; for (let a = Math.max(1, a2 - a1 < 3 ? a1 - 2 : a1); a <= Math.min(m.v, a2 - a1 < 3 ? a2 + 2 : a2); a++) verses.push(a);
       const tr = a => String(d.t[a - 1] || ''), inR = verses.filter(v => v >= a1 && v <= a2), free = () => { const c = inR.filter(v => !used[v] && tr(v).length > 30); const a = c.length ? xPick(c) : xPick(inR); used[a] = 1; return a; };
       // a verse from far away, for options that must not belong to this ruku
-      const far = () => { for (let k = 0; k < 40; k++) { const n2 = 1 + Math.floor(Math.random() * 114); if (Math.abs(n2 - n) < 2) continue; const d2 = qv.cache[n2] || JSON.parse(document.getElementById('qs' + n2).textContent), a = 1 + Math.floor(Math.random() * d2.t.length), t = String(d2.t[a - 1] || ''); if (t.length > 40) return t; } return ''; };
+      const far = () => { for (let k = 0; k < 40; k++) { const ks = Object.keys(qv.cache).map(Number).filter(x => Math.abs(x - n) >= 2); if (!ks.length) break; const n2 = ks[Math.floor(Math.random() * ks.length)], d2 = qv.cache[n2], a = 1 + Math.floor(Math.random() * d2.t.length), t = String(d2.t[a - 1] || ''); if (t.length > 40) return t; } return ''; };
       const split = t => { const mid = t.length / 2; let best = -1; for (let i = 12; i < t.length - 12; i++) if (/[,;।:]/.test(t[i]) && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i; if (best < 0) { best = t.indexOf(' ', Math.floor(mid)); if (best < 0) return null; return [t.slice(0, best), t.slice(best + 1)]; } return [t.slice(0, best + 1), t.slice(best + 1).trim()]; };
       const lessons = () => (QZ_LESSON[n + ':' + ri] || []).forEach(x => { const arr = qzShuf(x.slice(1, 5)); Q.push({ q: x[0], opts: arr.map(qEsc), ans: arr.indexOf(x[1]), go: x[5], note: ref(x[5]) }); });
       const complete = () => { const c = inR.filter(v => !used['c' + v] && tr(v).length >= 60 && tr(v).length <= 420); if (c.length < 1) return; const a = xPick(c), sp = split(tr(a)); if (!sp) return; used['c' + a] = 1; used[a] = 1;
@@ -6525,7 +6525,10 @@ async function oaSync() {
       return Q.filter(x => x.ans >= 0 && x.ans < x.opts.length && new Set(x.opts).size === x.opts.length);
     }
 
-    function qQuiz(n, ri) {
+    async function qQuiz(n, ri) {
+      // wrong options come from other surahs, so a few of them are loaded first (files, not inline data)
+      const far = []; while (far.length < 6) { const k = 1 + Math.floor(Math.random() * 114); if (Math.abs(k - n) >= 2 && !far.includes(k)) far.push(k); }
+      try { await Promise.all([n].concat(far).map(qLoad)); } catch (e) { showToast(L('কুরআনের ডেটা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Quran data did not load. Check your connection and try again.'), 'info'); return; }
       const qs = qzMake(n, ri); if (!qs.length) { showToast(L('এই রুকুর জন্য কুইজ বানানো গেল না।', 'Could not make a quiz for this ruku.'), 'info'); return; }
       qz = { n, ri, qs, i: 0, score: 0, pick: null };
       xOpen('quiz', L(`রুকু ${toBn(ri + 1)} এর কুইজ`, `Quiz on ruku ${ri + 1}`), `<div id="qzBody"></div>`); qzPaint();
@@ -7356,13 +7359,24 @@ const qStudy = (() => {
       const key = Q_LEMS[li][2] >= 0 ? 'r' + Q_LEMS[li][2] : 'l' + li;
       if (qFm && qFm.key === key && qFm.forms) { qFm.li = li; qFm.open = {}; qFm.more = {}; return qFormsPaint(); }
       const lis = qFmLis(li), job = qFm = { key, li, map: {}, forms: null, open: {}, more: {} }, want = {}; lis.forEach(x => { want[x.toString(36)] = x; job.map[x] = { li: x, c: 0, rows: [] }; }); let n = 1;
-      (function step() {
-        if (qFm !== job) return;
-        for (const end = Math.min(114, n + 5); n <= end; n++) {
-          const d = qv.cache[n] || JSON.parse(document.getElementById('qs' + n).textContent);
-          d.g.forEach((line, ai) => line.split(' ').forEach((tok, i) => { const x = want[tok.slice(tok.indexOf('.') + 1)]; if (x == null) return; const f = job.map[x]; f.c++; f.rows.push([n, ai + 1, d.w[ai][i * 2], d.w[ai][i * 2 + 1]]); }));
+      (async function step() {
+        const box = document.getElementById('qWdForms');
+        try {
+          while (n <= 114) {
+            if (qFm !== job) return;
+            const end = Math.min(114, n + 5), batch = []; for (let k = n; k <= end; k++) batch.push(k);
+            await Promise.all(batch.map(qLoad));
+            if (qFm !== job) return;
+            batch.forEach(k => {
+              const d = qv.cache[k];
+              d.g.forEach((line, ai) => line.split(' ').forEach((tok, i) => { const x = want[tok.slice(tok.indexOf('.') + 1)]; if (x == null) return; const f = job.map[x]; f.c++; f.rows.push([k, ai + 1, d.w[ai][i * 2], d.w[ai][i * 2 + 1]]); }));
+            });
+            n = end + 1;
+          }
+        } catch (e) {
+          if (qFm === job && box) { qFm = null; box.innerHTML = `<button type="button" class="mini-btn" onclick="qFormsLoad(${li})">${L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry')}</button>`; }
+          return;
         }
-        if (n <= 114) return setTimeout(step, 0);
         job.forms = lis.map(x => job.map[x]).filter(f => f.c).sort((x, y) => y.c - x.c); qFormsPaint();
       })();
     }
