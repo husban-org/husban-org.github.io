@@ -2389,6 +2389,17 @@ body.has-pron .q-w-pr { display: block; }
   #nightDivCards .night-div-card { position: relative; padding-right: 66px; }
   #nightDivCards .night-div-card > div:nth-child(2) { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); margin: 0 !important; }
 }
+
+/* v1.59 open-Quran button: brand gradient that drifts slowly, soft sheen, arrow nudge */
+.qh-open, .qh-open:hover { position: relative; overflow: hidden; background: linear-gradient(100deg, #00ccff 0%, #44d4e0 18%, #80e19b 38%, #afe910 50%, #80e19b 62%, #44d4e0 82%, #00ccff 100%); background-size: 220% 100%; animation: qhDrift 9s ease-in-out infinite alternate; box-shadow: 0 6px 18px rgba(0, 204, 255, 0.22); }
+.qh-open::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent); transform: skewX(-18deg); animation: qhSheen 5.5s ease-in-out infinite; pointer-events: none; }
+.qh-open > * { position: relative; z-index: 1; }
+.qh-open .ms { animation: qhNudge 2.4s ease-in-out infinite; }
+.qh-open:active { transform: scale(0.985); }
+@keyframes qhDrift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes qhSheen { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+@keyframes qhNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .qh-open, .qh-open::after, .qh-open .ms { animation: none; } }
 </style>
 </head>
 <body>
@@ -4306,10 +4317,14 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.58', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.59', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.59', items: [
+        ['change', 'হোমে কুরআন ও বিজ্ঞান, আরবি ব্যাকরণ আর কুরআন ভিত্তিক লেখার কার্ড থেকে প্রোগ্রেস বার সরানো হয়েছে। ফাঁক এখন সমান।', 'The progress bar is gone from the Home cards for Quran and science, Arabic grammar and Quran based writings; spacing is even.'],
+        ['change', '"কুরআন অ্যাপ খুলুন" বাটনের গ্রেডিয়েন্ট ধীরে সরে, হালকা আলোর ঝলক যায়, তীরটা একটু নড়ে। মোশন কমানো থাকলে থেমে থাকে।', 'The Open Quran button gradient drifts slowly with a soft sheen and a gentle arrow nudge; still when reduced motion is on.'],
+      ] },
       { d: '2026-12-11', v: '1.58', items: [
         ['change', 'ফোনে চাঁদের দিন বেছে নিলে নিচে চাঁদের ছবি এখন অনেক বড়।', 'On phones the moon picture shown for the selected day is now much larger.'],
       ] },
@@ -6225,7 +6240,6 @@ body.has-pron .q-w-pr { display: block; }
       const label = pick.all ? L('সব পাঠ শেষ, আবার পড়ুন', 'All lessons done, read again') : pick.cont ? L(`পড়া চালিয়ে যান · ${toBn(pr)}%`, `Continue reading · ${pr}%`) : pick.fresh ? L('প্রথম পাঠ থেকে শুরু করুন', 'Start from the first lesson') : L('পরের পাঠ', 'Next lesson');
       el.innerHTML = `<button type="button" class="sci-feat" onclick="openSf('${m.id}')"><span class="sci-thumb sf-no">${toBn(sfNo(m))}</span>` +
         `<span class="sci-feat-txt"><small>${label}</small><strong>${m.t}</strong><span>${L(SF_BOOKS[m.b].t[0], SF_BOOKS[m.b].t[1])} · ${sfSub(m)}</span></span></button>` +
-        (pick.cont && pr ? `<div class="sci-home-bar"><i style="width:${pr}%"></i></div>` : '') +
         `<div class="sci-home-btns">${SF_BOOKS.map((b, bi) => `<button type="button" class="mini-btn" onclick="openSf(null, ${bi})"><span>${L(b.t[0], b.t[1])}</span><span class="ms ms-sm">arrow_forward</span></button>`).join('')}</div>`;
     }
 
@@ -9305,7 +9319,6 @@ const qStudy = (() => {
       const label = pick.all ? sciL('সব পড়া শেষ, আবার পড়ুন', 'All read, read again') : pick.cont ? sciL(`পড়া চালিয়ে যান${pr ? ` · ${toBn(pr)}%` : ''}`, `Continue reading${pr ? ` · ${pr}%` : ''}`) : sciL('আজকের নিবন্ধ', "Today's article");
       sciPaintCards(el, `<button type="button" class="sci-feat" onclick="openSci('${m.id}', '${k}')">` + sciThumb(m) +
         `<span class="sci-feat-txt"><small>${label}</small><strong>${sciEsc(sciTitle(m))}</strong><span>${sciEsc(m.g)}</span><small class="sci-feat-meta">${sciCat(SL().cats[m.c])} · ${sciTime(m)}</small></span></button>` +
-        (pick.cont && pr ? `<div class="sci-home-bar"><i style="width:${pr}%"></i></div>` : '') +
         `<div class="sci-home-btns"><button type="button" class="mini-btn" onclick="openSci(null, '${k}')"><span>${sciL('সব নিবন্ধ দেখুন', 'See all articles')}</span><span class="ms ms-sm">arrow_forward</span></button>` +
         (saved ? `<button type="button" class="mini-btn" onclick="sciUse('${k}'); sci.cat = -2; sci.q = ''; openSci(null, '${k}')"><span class="ms ms-sm">bookmark</span><span>${sciL(`সেভ করা ${toBn(saved)}`, `Saved ${saved}`)}</span></button>` : '') + `</div>`);
     }
