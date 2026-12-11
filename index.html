@@ -2036,6 +2036,9 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .modal-box .set-row .ctrl-select,.modal-box .set-row .ctrl-btn,.modal-box .set-row .lang-seg{background:var(--surface-3)}
 .modal-box .set-row .lang-seg button.active{background:var(--cyan);color:var(--navy)}
 .modal-box .set-row .ctrl-select:hover,.modal-box .set-row .ctrl-btn:hover{filter:brightness(1.08)}
+/* every full page uses the same container width as Home */
+.sci-wrap{max-width:1140px;padding-left:16px;padding-right:16px}
+@media (max-width:720px){.sci-wrap{padding-left:18px;padding-right:18px}}
 </style>
 </head>
 <body>
@@ -3886,6 +3889,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ['new', 'ডিভাইস সিঙ্ক: ফোন আর পিসির ডেটা নিজে থেকেই মিলে যায়। ডেটা ডিভাইসেই এনক্রিপ্ট হয়, সার্ভার পড়তে পারে না।', 'Device sync: data on your phone and PC stays in step by itself. It is encrypted on the device and the server can not read it.'],
         ['new', 'QR কোড দেখিয়ে বা ক্যামেরায় স্ক্যান করে এক ধাপে আরেক ডিভাইস যুক্ত করা যায়। যুক্ত হলে বার্তা আসে।', 'Link another device in one step by showing a QR or scanning it with the camera. A message appears when it is linked.'],
         ['new', 'সিঙ্ক করা ডিভাইসের তালিকা। কোনটা এখন সংযুক্ত দেখা যায়, আর দরকার হলে সরানো যায়।', 'A list of synced devices. See which is online now and remove one when needed.'],
+        ['change', 'ডেস্কটপে সব পাতার কন্টেনারের চওড়া এখন হোমের সমান।', 'On desktop every page now has the same container width as Home.'],
         ['change', 'সেটিংসের বাটনগুলোর পেছনে এখন ব্যাকগ্রাউন্ড, তাই বোঝা যায় এগুলো চাপা যায়।', 'Buttons in settings now have a background, so it is clear they can be tapped.']
       ] },
       { d: '2026-12-11', v: '1.24', items: [
