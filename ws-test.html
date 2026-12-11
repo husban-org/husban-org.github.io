@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>ws</title><pre id="o">start</pre>
+<script>
+const o=document.getElementById('o');const log=m=>{o.textContent+='\n'+((Date.now()-t0)/1000).toFixed(1)+'s '+m};const t0=Date.now();
+const ws=new WebSocket('wss://stats.husban-sync.workers.dev/live?u=00000000deadbeef&d=c');
+ws.onopen=()=>{log('open');setInterval(()=>{try{ws.send('ping');log('ping sent')}catch(e){log('send err '+e)}},4000)};
+ws.onmessage=e=>log('msg '+e.data);ws.onerror=()=>log('error');ws.onclose=e=>log('close '+e.code+' '+e.reason);
+</script>
