@@ -1919,8 +1919,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 /* about: sticky header and tabs, tabs left aligned, guide in cards with Bangla numbers */
 #aboutModal .modal-box { padding-top: 0; }
-#aboutModal .card-title { position: sticky; top: 0; z-index: 4; background: var(--bg); margin: 0; padding: 20px 0 10px; }
-#aboutModal .ab-tabs { position: sticky; z-index: 4; background: var(--bg); justify-content: flex-start; margin: 0 0 6px; padding: 4px 0 12px; }
+#aboutModal .card-title { position: sticky; top: 0; z-index: 4; background: var(--sheet, var(--bg)); margin: 0; padding: 20px 0 10px; }
+#aboutModal .ab-tabs { position: sticky; z-index: 4; background: var(--sheet, var(--bg)); justify-content: flex-start; margin: 0 0 6px; padding: 4px 0 12px; }
 .ab-tabs .chip { display: inline-flex; align-items: center; gap: 6px; }
 .ab-svg { width: 16px; height: 16px; flex: none; }
 .ab-g { margin-top: 14px; padding: 16px; background: var(--surface); border-radius: 18px; }
@@ -1964,6 +1964,17 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .q-dl-x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-3); color: var(--text); cursor: pointer; }
 .q-dl-x .ms { font-size: 18px; }
 .q-dl.done .q-dl-x .ms { color: var(--text); }
+/* every bottom panel: sheet = --surface, cards inside it one step lighter (same as the study sheet) */
+.modal-box:not(:has(.x-vcard)) { background: var(--surface); }
+.modal-box:not(:has(.x-vcard)) > * { --surface: var(--surface-2); }
+:root { --sheet: var(--surface); }
+/* weekly letter: even rhythm, so the lime card has the same gap above and below */
+#weeklyBody > * { margin-top: 0; margin-bottom: 14px; }
+#weeklyBody > .wk-h { margin-top: 22px; margin-bottom: 8px; }
+#weeklyBody > .wk-win + .wk-h, #weeklyBody > .wk-grid + .wk-h { margin-top: 14px; }
+#weeklyBody > .wk-lead, #weeklyBody > .wk-range { margin-bottom: 14px; }
+#weeklyBody > .wk-win { margin-top: 0; padding: 14px 16px; }
+#weeklyBody > .wk-done { margin-top: 22px; margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -9180,8 +9191,12 @@ const qStudy = (() => {
           list.map(v => `<div class="verse-card wk-verse ${t[v.id] ? 'done' : ''}">${state.settings.showAr ? `<div class="verse-ar">${v.ar}</div>` : ''}<div class="verse-bn">${vText(v)}</div>
             <div class="verse-foot"><span>${refLabel(v)}</span>${xVGo(v.ref)}<button type="button" class="read-pill-btn ${t[v.id] ? 'is-read' : ''}" onclick="wkRead('${v.id}')"><span class="ms ms-sm">${t[v.id] ? 'check_circle' : 'radio_button_unchecked'}</span><span>${L('পাঠ করেছি', 'I have read it')}</span></button></div></div>`).join('');
       } else h += `<p class="hint" style="margin-top:14px">${L('শুক্রবার সকাল থেকে এখানে সেই আয়াতগুলো আসবে যেগুলো সপ্তাহে একবারও পড়া হয়নি, যাতে জুমার দিনে পড়ে নেওয়া যায়।', 'From Friday morning this shows the verses that were not read even once during the week, so you can read them on Friday.')}</p>`;
+      h += `<div class="om-actions wk-done"><button type="button" class="mini-btn om-main" onclick="xWkDismiss()"><span class="ms ms-sm">check</span><span>${L('আলহামদুলিল্লাহ, ভালো লাগল। আরও ভালো করব।', 'Alhamdulillah, I liked it. I will do better.')}</span></button></div>`;
       box.innerHTML = h;
     }
+
+    // put the letter away: the home card stays hidden for today
+    function xWkDismiss() { const s = xS(); s.wkDone = dateKey(getBDNow()); saveState(); closeModal('weeklyModal'); renderHomeExtras(); }
 
     function renderHomeExtras() {
       renderQHome(); xRenderHome();
