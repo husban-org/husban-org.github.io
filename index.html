@@ -2309,6 +2309,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .hero-actions-grid { flex-direction: column; align-items: stretch; gap: 8px; }
 .hero-act-pill, .hero-act-pill.done { width: 100%; min-height: 52px; background: var(--surface-2); border-color: var(--hero-line); color: inherit; box-sizing: border-box; }
 .q-aa .q-fs-t { font-family: inherit; font-weight: 500; letter-spacing: 0; }
+
+/* v1.45 pronunciation */
+.q-w-pr { display: none; font-size: calc(0.86rem * var(--bnfs)); color: var(--text); line-height: 1.35; text-align: center; max-width: 150px; }
+body.has-pron .q-w-pr { display: block; }
+.fp-chip.wide { width: auto; min-width: 96px; border-radius: 999px; padding: 0 20px; }
+.fp-prev .fp-pa { margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -3737,7 +3743,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         return {
           checks: raw.checks || {},
           tasbih: raw.tasbih || {}, notes: raw.notes || {}, sci: raw.sci || {}, qw: raw.qw || {}, ct: raw.ct || {}, q: raw.q || null, qp: raw.qp || null, x: raw.x || null, tq: raw.tq || null, qvoc: raw.qvoc || null, sf: raw.sf || null, qz: raw.qz || null, om: raw.om || {}, act: raw.act || {}, inbox: raw.inbox || [], urge: raw.urge || {}, usage: raw.usage || {}, sxdev: raw.sxdev || {}, lastSeen: raw.lastSeen || 0,
-          settings: Object.assign({ city:'dhaka', mode:'1', dark:null, showAr:true, lang:'bn' }, raw.settings || {}),
+          settings: Object.assign({ city:'dhaka', mode:'1', dark:null, showAr:true, lang:'bn', pron:false }, raw.settings || {}),
           alarms: {
             master: savedAlarms.master !== undefined ? !!savedAlarms.master : true,
             tone: savedAlarms.tone || 'bell',
@@ -4226,11 +4232,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.44', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.45', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.44', items: [
+      { d: '2026-12-11', v: '1.45', items: [
+        ['new', 'কুরআন পাঠে শব্দে শব্দে বাংলা উচ্চারণ। "ফন্ট ও সাইজ" থেকে চালু বা বন্ধ করা যায়।', 'Word by word Bangla pronunciation in the Quran reader. Turn it on or off from "Font and size".'],
         ['change', 'কুরআন পাঠে এখন "ফন্ট ও সাইজ" লেখা বাটন। বাংলা আর আরবির আরও দুটি করে বড় মাপ যোগ হয়েছে।', 'The Quran reader has a clear "Font and size" button. Two larger sizes were added for Bangla and Arabic.'],
         ['change', 'সালাতের পর্বে "চলছে" এখন নামের পাশে, ভেতরে জ্বলনিভা বিন্দু সহ।', 'The "Now" badge sits beside the period name, with a blinking dot.'],
         ['change', 'ট্র্যাকারে আমল খোঁজার বাক্স সরানো হয়েছে।', 'The practice search box is removed from the Tracker.'],
@@ -7915,7 +7922,7 @@ async function oaSync() {
 
     function qVerse(n, a, m, d) {
       const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a);
-      let words = ''; for (let i = 0; i < w.length; i += 2) { const wa = qWordAttr(d, a, i / 2); words += `<span class="q-w${wa[1]}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${i / 2})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-bn">${qEsc(w[i + 1])}</span></span>`; }
+      let words = ''; for (let i = 0; i < w.length; i += 2) { const wa = qWordAttr(d, a, i / 2); words += `<span class="q-w${wa[1]}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${i / 2})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-pr" data-notr>${prWord(w[i])}</span><span class="q-w-bn">${qEsc(w[i + 1])}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
       return (jz ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
         (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small><button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button></div>` : '') +
@@ -8011,6 +8018,110 @@ async function oaSync() {
       const s = qSt(); if (!Array.isArray(s.hist) || !s.hist.length) { if (!s.last) return ''; s.hist = [s.last.slice()]; }
       const pills = s.hist.map(x => `<button type="button" class="q-hist-p" onclick="${home ? 'openQuran' : 'qOpen'}(${x[0]}, ${x[1]})"><span>${qName(Q_META[x[0] - 1])}</span><b>${qRef(x[0], x[1])}</b></button>`).join('');
       return `<div class="q-hist q-hist-home"><span class="q-hist-ic" role="img" aria-label="${L('যেখানে থেমেছিলেন', 'Where you stopped')}"><span class="ms">history</span></span><div class="q-hist-row" data-notr>${pills}</div></div>`;
+    }
+
+    // ==================== Bangla-script pronunciation of Arabic words (rule based, offline) ====================
+    // Works from the fully marked Uthmani text. Short vowels come from the marks, long ones from alif, waw, yeh or the small marks.
+    const PR_CONS = {
+      'ب': 'ব', 'ت': 'ত', 'ث': 'ছ', 'ج': 'জ', 'ح': 'হ', 'خ': 'খ', 'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য', 'س': 'স', 'ش': 'শ', 'ص': 'স', 'ض': 'দ',
+      'ط': 'ত', 'ظ': 'য', 'غ': 'গ', 'ف': 'ফ', 'ق': 'ক্ব', 'ك': 'ক', 'ل': 'ল', 'م': 'ম', 'ن': 'ন', 'ه': 'হ'
+    };
+    const PR_SIGN = { a: 'া', i: 'ি', u: 'ু', ai: 'ী', au: 'ূ' };
+    const PR_IND = { a: 'আ', i: 'ই', u: 'উ' };
+    const PR_HAMZA = new Set(['ء', 'أ', 'إ', 'ؤ', 'ئ']);
+    const PR_MARKS = new Set(['\u064B', '\u064C', '\u064D', '\u064E', '\u064F', '\u0650', '\u0651', '\u0652', '\u0653', '\u0654', '\u0655', '\u0656', '\u0657', '\u065E', '\u0670', '\u06E1', '\u06E2', '\u06E5', '\u06E6', '\u06E7', '\u06ED', '\u06D6', '\u06D7', '\u06D8', '\u06DA', '\u06DB', '\u06DC', '\u06DE', '\u06E0', '\u06E4', '\u06E8', '\u06E9', '\u06EA', '\u06EC', '\u0640']);
+    const prCache = new Map();
+
+    function prUnits(w) {
+      const u = [];
+      for (const ch of w) {
+        if (PR_MARKS.has(ch)) { if (u.length) u[u.length - 1].m.push(ch); }
+        else u.push({ c: ch, m: [] });
+      }
+      return u.map(x => {
+        const m = x.m, has = c => m.includes(c);
+        let v = null, tan = false;
+        // Uthmani open tanwin: inverted damma = an, fatha with two dots = un, subscript alef = in
+        if (has('ً') || has('ٗ')) { v = 'a'; tan = true; } else if (has('ٌ') || has('ٞ')) { v = 'u'; tan = true; } else if (has('ٍ') || has('ٖ')) { v = 'i'; tan = true; }
+        else if (has('َ')) v = 'a'; else if (has('ُ')) v = 'u'; else if (has('ِ')) v = 'i';
+        const lg = has('ٰ') ? 'a' : has('ۥ') ? 'u' : (has('ۦ') || has('ۧ')) ? 'i' : null;
+        if (!v && lg) v = lg;
+        return { c: x.c, v, tan, lg, sh: has('ّ'), sk: has('ْ') || has('ۡ'), md: has('ٓ') };
+      });
+    }
+
+    function prWord(w) {
+      if (prCache.has(w)) return prCache.get(w);
+      const u = prUnits(w); let out = '', last = '';
+      const push = s => { out += s; };
+      for (let i = 0; i < u.length; i++) {
+        const x = u[i], prev = u[i - 1] || null, nx = u[i + 1] || null, c = x.c;
+        const bare = !x.v && !x.sk && !x.sh && !x.md;
+        // alif and alif maksura
+        if (c === 'آ') { if (!(prev && prev.v === 'a')) push('আ'); continue; }
+        if (c === 'ا' || c === 'ى') {
+          if (bare && prev && (prev.v === 'a')) continue;            // long a already written with the sign
+          if (bare && prev && prev.c === 'ا' && prev.md) continue;
+          if (bare && prev && (prev.v === 'i' || prev.v === 'u') && c === 'ى') continue;
+          if (bare && prev) { push('া'); continue; }
+          if (x.md) { if (!(prev && prev.v === 'a')) push('আ'); continue; }
+          if (c === 'ا' && x.v) { push(PR_IND[x.v] || 'আ'); if (x.tan) push('ন'); continue; }
+          if (i === 0 && bare) push('আ'); else if (bare) push('আ');
+          continue;
+        }
+        if (c === 'ٱ') {
+          if (i === 0) { const n = nx && nx.c === 'ل' ? 'আ' : 'ই'; push(n); }
+          continue;
+        }
+        if (PR_HAMZA.has(c)) {
+          if (c === 'أ' && x.md) { push('আ'); continue; }
+          if (x.v) {
+            const v = x.v === 'a' && c === 'إ' ? 'i' : x.v;
+            const lg2 = !x.tan && nx && !nx.v && !nx.sh && ((v === 'u' && nx.c === 'و') || (v === 'i' && nx.c === 'ي'));
+            push(lg2 ? (v === 'u' ? 'ঊ' : 'ঈ') : (PR_IND[v] || 'আ')); if (lg2) i++; if (x.tan) push('ন'); continue;
+          }
+          if (x.sk || x.sh) { push('’'); continue; }
+          push(c === 'إ' ? 'ই' : 'আ'); continue;
+        }
+        if (c === 'ع') {
+          if (x.v) {
+            const lg2 = !x.tan && nx && !nx.v && !nx.sh && ((x.v === 'u' && nx.c === 'و') || (x.v === 'i' && nx.c === 'ي'));
+            push((x.sh ? '’' : '') + (lg2 ? (x.v === 'u' ? 'ঊ' : 'ঈ') : (PR_IND[x.v] || 'আ'))); if (lg2) i++; if (x.tan) push('ন');
+          }
+          else push('’');
+          continue;
+        }
+        // silent lam of the definite article before a shadda letter
+        if (c === 'ل' && bare && prev && (prev.c === 'ٱ' || prev.c === 'ا') && nx && nx.sh) continue;
+        let base;
+        if (c === 'و') {
+          if (!x.v && prev && prev.v === 'u' && !prev.lg && !prev.tan && !x.sh) { out = out.replace(/ু$/, 'ূ'); if (!/ূ$/.test(out)) push('ূ'); continue; }
+          if (!x.v && !x.sh && prev && prev.v === 'a') { push('ও'); continue; }
+          if (!x.v && !x.sh) { push('ও'); continue; }
+          base = 'ওয়';
+        } else if (c === 'ي') {
+          if (!x.v && prev && prev.v === 'i' && !prev.lg && !prev.tan && !x.sh) { out = out.replace(/ি$/, 'ী'); if (!/ী$/.test(out)) push('ী'); continue; }
+          if (!x.v && !x.sh) { push('ই'); continue; }
+          if (x.sh && prev && prev.v === 'i') base = 'য়';
+          else base = (prev && (prev.v === 'a' || prev.c === 'ا')) ? 'য়' : 'ইয়';
+        } else if (c === 'ة') {
+          base = x.v ? 'ত' : 'হ';
+        } else if (PR_CONS[c]) base = PR_CONS[c];
+        else { push(c); continue; }
+        // consonant (with optional shadda), then its vowel
+        if (x.sh) { const f = base.replace(/^ইয়$/, 'য়').replace(/^ওয়$/, 'ওয়'); push(base + '্' + (base === 'য়' ? 'য' : f === base ? base : f)); } else push(base);
+        if (x.v) {
+          let v = x.v, s = PR_SIGN[v];
+          const nlong = nx && !nx.v && !nx.sk && !nx.sh && ((v === 'u' && nx.c === 'و') || (v === 'i' && nx.c === 'ي'));
+          if (!x.tan && !x.lg && nlong) { s = PR_SIGN[v === 'u' ? 'au' : 'ai']; }
+          if (x.lg === 'u' || x.lg === 'i') s = PR_SIGN[x.lg === 'u' ? 'au' : 'ai'];
+          push(s);
+          if (x.tan) push('ন');
+        }
+      }
+      out = out.replace(/ূ{2,}/g, 'ূ').replace(/ী{2,}/g, 'ী');
+      prCache.set(w, out);
+      return out;
     }
 
     const Q_TD = {"1:1": [[1, 2, "q", "কোনো কাজ আল্লাহর নামে শুরু করা মানে কী? আমার কোন কাজগুলো তাঁর নাম নিয়ে শুরু করার মতো নয়?"], [3, 4, "q", "শুরুতেই তিনি নিজের পরিচয় দিলেন দয়া দিয়ে, শক্তি বা শাস্তি দিয়ে নয়। কেন?"], [3, 4, "p", "আর-রহমান ও আর-রহীম, দুটো শব্দই একই মূল \"রহমত\" থেকে এসেছে।"], [3, 4, "q", "একই দয়ার কথা দুইবার, দুই রূপে কেন বলা হলো? দুটোর মধ্যে পার্থক্য কী হতে পারে?"]], "1:2": [[1, 1, "q", "প্রশংসা আর কৃতজ্ঞতার মধ্যে পার্থক্য কী? \"সকল\" প্রশংসা বলতে কী বোঝায়?"], [1, 2, "q", "কোনো মানুষ বা জিনিসের প্রশংসা করলে শেষ পর্যন্ত সেটা কার প্রশংসা হয়?"], [3, 3, "q", "রব কে? যিনি শুধু সৃষ্টি করেন, নাকি ধাপে ধাপে লালন পালনও করেন? আমার জীবনে তাঁর লালন পালনের চিহ্ন কোথায়?"], [4, 4, "p", "শব্দটি বহুবচন। একটা জগত নয়, অনেক জগত।"], [4, 4, "q", "কোন কোন জগত? যা আমি দেখি না, জানি না, তারও রব কি তিনি?"]], "1:3": [[1, 2, "q", "আগের আয়াতে বলা হলো তিনি রব, তার পরপরই আবার দয়ার কথা। রব হওয়া আর দয়ালু হওয়ার মধ্যে সম্পর্ক কী?"], [1, 2, "q", "বিসমিল্লাহর পর এখানে আবার একই দুটি নাম। এই পুনরাবৃত্তি আমাকে কী মনে করাতে চায়?"], [0, 0, "q", "তাঁর দয়ার কোন চিহ্নটা আমি প্রতিদিন পাই, অথচ খেয়াল করি না?"]], "1:4": [[1, 1, "q", "বিচারের দিনে অধিপতি শুধু তিনি। তাহলে আজ যাদের ক্ষমতাবান ভাবি, সেদিন তাদের কী অবস্থা হবে?"], [2, 3, "q", "সেদিন কীসের বিচার হবে, কীসের প্রতিদান দেওয়া হবে?"], [0, 0, "q", "দয়ার কথার ঠিক পরেই বিচারের কথা এল কেন? দয়া আর বিচার কি একে অপরের বিপরীত?"], [0, 0, "q", "সেই দিনটা সত্যিই আসবে, এটা মনে রাখলে আজ আমার কোন কাজটা বদলাত?"]], "1:5": [[1, 1, "p", "সাধারণ বাক্যে \"আমরা আপনার ইবাদত করি\" বলা যেত। এখানে \"আপনারই\" শব্দটা আগে আনা হয়েছে, তাই অর্থ দাঁড়ায়: শুধু আপনারই।"], [1, 2, "q", "ইবাদত মানে কি শুধু সালাত? নাকি পুরো জীবন তাঁর কথামতো চালানো?"], [1, 2, "q", "আল্লাহ ছাড়া আর কীসের ইবাদত মানুষ না জেনেই করে? প্রবৃত্তি, টাকা, মানুষের খুশি?"], [2, 2, "q", "\"আমি\" নয়, \"আমরা\"। একা দাঁড়িয়েও কেন বহুবচন?"], [3, 4, "q", "ইবাদতের কথা আগে, সাহায্য চাওয়ার কথা পরে। এই ক্রমের মধ্যে কী শিক্ষা?"], [0, 0, "p", "আগের আয়াতগুলোতে আল্লাহর কথা বলা হচ্ছিল \"তিনি\" হিসেবে। এই আয়াত থেকে সরাসরি \"আপনি\" বলে সম্বোধন শুরু।"]], "1:6": [[1, 1, "q", "মানুষ কত কিছু চাইতে পারত। অথচ এই সূরায় চাওয়া একটাই: পথ। কেন পথই সবচেয়ে বড় চাওয়া?"], [2, 3, "q", "সরল পথ কোনটা? সেটা জানার উপায় কী? (সূরা আল-বাকারা ২:২ দেখুন)"], [2, 2, "p", "\"পথ\" শব্দটি একবচন।"], [2, 3, "q", "পথ একটাই বলা হলো কেন? অনেকগুলো পথ কি একসাথে সরল হতে পারে?"], [1, 1, "q", "যে আগে থেকেই বিশ্বাসী, সেও প্রতিদিন পথ চাইছে। তাহলে হিদায়াত কি একবার পেলেই শেষ?"]], "1:7": [[2, 4, "q", "কাদের উপর আল্লাহ অনুগ্রহ করেছেন? কুরআন নিজে কোথায় তাদের পরিচয় দিয়েছে? (সূরা আন-নিসা ৪:৬৯ দেখুন)"], [2, 4, "p", "পথটা চেনানো হলো মানুষ দিয়ে, যারা এই পথে চলেছে।"], [5, 7, "q", "কোন কাজ মানুষকে আল্লাহর ক্রোধের পাত্র বানায়?"], [8, 9, "q", "পথ হারানো আর ক্রোধের পাত্র হওয়ার মধ্যে পার্থক্য কী?"], [0, 0, "q", "আমি এখন কোন দলের মতো জীবন কাটাচ্ছি?"]], "2:1": [[1, 1, "q", "কুরআনের বেশ কিছু সূরা এরকম আলাদা আলাদা অক্ষর দিয়ে শুরু। এর অর্থ আল্লাহ স্পষ্ট করে বলেননি। যা জানি না, তার সামনে আমার অবস্থান কী হওয়া উচিত?"], [1, 1, "q", "এগুলো আরবদের চেনা বর্ণমালারই অক্ষর। চেনা অক্ষর দিয়েই এমন কিতাব, এটা কী ইঙ্গিত দেয়?"]], "2:2": [[1, 2, "p", "কাছের জিনিসকে \"এই\" বলা হয়। অথচ এখানে শব্দটা দূরের ইঙ্গিত: \"ঐ\" বা \"সেই\"।"], [1, 2, "q", "হাতের কাছের কিতাবকে দূরের ইঙ্গিতে বলা হলো কেন? এতে কি মর্যাদার উচ্চতা বোঝায়?"], [2, 2, "q", "কিতাব মানে লিখিত জিনিস। নাযিলের সময় তো পুরোটা লেখা ছিল না। তবু কিতাব বলা হলো কেন?"], [3, 5, "q", "কোনো সন্দেহ নেই। কুরআন নিয়ে মানুষের কী কী ধরনের সন্দেহ হতে পারে? উৎস নিয়ে, সংরক্ষণ নিয়ে, বক্তব্য নিয়ে, নাকি নিজের জীবনে কাজে লাগবে কি না তা নিয়ে?"], [3, 5, "q", "আমার নিজের মনে কোন সন্দেহটা আছে? সেটা দূর করতে আমি কী করেছি?"], [6, 6, "p", "\"হুদান\" শব্দটি একবচন ও অনির্দিষ্ট রূপে এসেছে।"], [6, 6, "q", "পথনির্দেশ কি তাহলে একটাই? হিদায়াতের জন্য এই কিতাবের বাইরে আর কিছু কি লাগবে?"], [7, 7, "q", "পথনির্দেশ মুত্তাকীদের জন্য। কিন্তু মুত্তাকী কারা? (পরের তিন আয়াতে উত্তর খুঁজুন)"], [7, 7, "q", "কুরআন তো সব মানুষের জন্য পথনির্দেশ (২:১৮৫)। তবু এখানে শুধু মুত্তাকীদের কথা কেন? উপকার পেতে হলে পাঠকের ভিতরে কী থাকতে হয়?"]], "2:3": [[1, 3, "q", "গায়েব মানে যা চোখে দেখা যায় না। কী কী এর মধ্যে পড়ে?"], [2, 3, "q", "না দেখে বিশ্বাস করা কি অন্ধ বিশ্বাস? নাকি নিদর্শন দেখে বুঝেশুনে বিশ্বাস?"], [4, 5, "p", "শব্দটা \"পড়ে\" নয়, \"প্রতিষ্ঠিত করে\"।"], [4, 5, "q", "সালাত পড়া আর সালাত প্রতিষ্ঠা করার মধ্যে পার্থক্য কী?"], [6, 7, "q", "\"আমরা যা দিয়েছি\"। রিযিক কি শুধু টাকা? সময়, জ্ঞান, শক্তি, দক্ষতাও কি রিযিক?"], [6, 8, "p", "\"তা থেকে\" ব্যয় করে। সবটা নয়, একটা অংশ।"], [6, 8, "q", "যা দিচ্ছি তা আমার নিজের, নাকি তাঁরই দেওয়া থেকে দিচ্ছি? এই বোধ থাকলে দেওয়াটা কেমন হয়?"], [0, 0, "q", "বিশ্বাস, সালাত, ব্যয়: মন, শরীর আর সম্পদ। মুত্তাকীর এই তিন চিহ্নের কোনটায় আমি সবচেয়ে পিছিয়ে?"]], "2:4": [[3, 5, "q", "যা নাযিল হয়েছে তা আমি নিজে পড়ে, বুঝে বিশ্বাস করি, নাকি শুধু শুনে?"], [6, 9, "q", "আগের কিতাবগুলোর উপর বিশ্বাস কেন জরুরি? এতে কি বোঝা যায়, আল্লাহর বার্তা সব যুগে মূলত একই?"], [10, 12, "p", "অন্যগুলোর বেলায় শব্দ \"বিশ্বাস করে\"। আখিরাতের বেলায় শব্দ আলাদা: দৃঢ়, নিশ্চিত বিশ্বাস।"], [10, 12, "q", "আখিরাতের জন্য আলাদা করে দৃঢ় বিশ্বাসের কথা কেন? আখিরাতে বিশ্বাস দুর্বল হলে মানুষের জীবনে কী ঘটে?"], [0, 0, "q", "আমার প্রতিদিনের সিদ্ধান্ত দেখে কি বোঝা যায়, আমি আখিরাতে নিশ্চিত?"]], "2:5": [[1, 3, "p", "শব্দটা হিদায়াতের \"উপর\"। যেন একটা বাহনের উপর আছে, যা তাকে গন্তব্যে নিয়ে যাচ্ছে।"], [4, 5, "q", "হিদায়াত আসে \"তাদের রবের পক্ষ থেকে\"। তাহলে হিদায়াত কি নিজে নিজে অর্জন করা যায়, নাকি চাইতে হয়?"], [6, 8, "q", "সফল কারা? মানুষ সাধারণত কাকে সফল বলে, আর কুরআন কাকে বলছে?"], [6, 8, "q", "\"তারাই\" সফল। তাহলে এই গুণগুলো ছাড়া কি সফলতা সম্ভব?"], [0, 0, "q", "আয়াত ২ থেকে ৫ মিলিয়ে মুত্তাকীর কয়টা গুণ পেলাম? নিজের সাথে মিলিয়ে দেখি।"]], "2:255": [[1, 5, "q", "ইলাহ মানে কী? যার ইবাদত করা হয়, যার উপর শেষ ভরসা? আমার জীবনে সেই জায়গাটা আসলে কার?"], [6, 7, "q", "তিনি চিরঞ্জীব এবং সব কিছুর ধারক। আমি যাদের উপর ভরসা করি, তারা কি এই দুই গুণের কোনোটা রাখে?"], [8, 12, "q", "তন্দ্রা ও ঘুম তাঁকে স্পর্শ করে না, এ কথা আলাদা করে বলা হলো কেন? যিনি এক মুহূর্তও অমনোযোগী হন না, তাঁর কাছে আমার কোন অবস্থা গোপন?"], [13, 19, "q", "আকাশ ও পৃথিবীর সব কিছু তাঁর। তাহলে যা আমার বলে ভাবি, তার উপর আমার অধিকার কতটুকু?"], [20, 26, "q", "তাঁর অনুমতি ছাড়া কেউ সুপারিশ করতে পারবে না। তাহলে কারও সুপারিশের ভরসায় বসে থাকা কতটা নিরাপদ?"], [27, 32, "q", "সামনের ও পিছনের সব কিছু তিনি জানেন। আমার অতীত আর ভবিষ্যৎ নিয়ে দুশ্চিন্তা তাঁর এই জ্ঞানের সামনে কেমন দেখায়?"], [33, 40, "q", "তিনি যতটুকু চান, মানুষ ততটুকুই জানতে পারে। তাহলে জ্ঞান নিয়ে অহংকারের জায়গা কোথায়?"], [41, 44, "q", "তাঁর কর্তৃত্ব আকাশ ও পৃথিবীকে ঘিরে আছে। এত বিশাল কর্তৃত্বের মালিকের সামনে দাঁড়িয়ে আমি কেমন থাকি?"], [45, 47, "q", "এত কিছুর রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তাহলে আমার একটা প্রয়োজন কি তাঁর কাছে ভারী?"], [48, 50, "q", "পুরো আয়াত পড়ার পর তাঁর সম্পর্কে আমার ধারণা কি আগের মতোই আছে?"]], "103:1": [[1, 1, "q", "আল্লাহ সময়ের শপথ করলেন কেন? সময় কীসের সাক্ষী?"], [1, 1, "q", "শপথ করা হয় গুরুত্বপূর্ণ কিছু বলার আগে। পরের কথাটা তাহলে কত গুরুত্বপূর্ণ?"], [1, 1, "q", "আমার সময় প্রতি মুহূর্তে কমছে। আজ কোথায় কোথায় খরচ করলাম?"]], "103:2": [[1, 3, "p", "কথাটা জোর দিয়ে বলা হয়েছে। \"নিশ্চয়ই\" এবং \"অবশ্যই\", জোরের দুটো শব্দ একসাথে।"], [2, 2, "q", "\"মানুষ\"। কোনো বিশেষ দল নয়, সব মানুষ। আমি কি নিজেকে এর বাইরে ভাবি?"], [3, 4, "p", "শব্দটা ক্ষতির \"মধ্যে\"। যেন ক্ষতিতে ডুবে আছে।"], [3, 4, "q", "এই ক্ষতি কীসের? টাকার, নাকি জীবনের মূলধন অর্থাৎ সময়ের?"], [0, 0, "q", "কিছু না করে বসে থাকলেও মানুষ ক্ষতিতে। কেন? বরফ বিক্রেতার বরফ কি বসে থাকলে টেকে?"]], "103:3": [[1, 1, "q", "ক্ষতি থেকে বাঁচার পথ আছে। সেটা কয়টা শর্তে? গুনে দেখুন।"], [2, 5, "q", "ঈমানের সাথে সাথেই সৎকর্মের কথা। কাজ ছাড়া শুধু বিশ্বাস কি যথেষ্ট?"], [6, 7, "q", "নিজে ভালো হওয়াই কি যথেষ্ট? অন্যকে সত্যের কথা বলা কেন শর্তের মধ্যে পড়ল?"], [6, 6, "p", "শব্দটা একতরফা উপদেশ নয়, \"পরস্পরকে\" উপদেশ। দেওয়া এবং নেওয়া, দুটোই।"], [6, 6, "q", "আমি কি উপদেশ নিতেও প্রস্তুত, নাকি শুধু দিতে?"], [8, 9, "q", "সত্যের পরপরই ধৈর্যের কথা কেন? সত্যের পথে চললে কী কী সইতে হয়?"], [0, 0, "q", "চারটা শর্তের কোনটা আমার জীবনে সবচেয়ে দুর্বল?"]], "112:1": [[1, 1, "q", "\"বলো\"। শুধু মনে বিশ্বাস রাখা নয়, ঘোষণা করার আদেশ। কেন?"], [2, 3, "q", "কেউ যদি জিজ্ঞেস করে \"তোমার রব কে?\", আমি কী উত্তর দেব?"], [4, 4, "p", "এখানে শব্দটা \"আহাদ\"। গোনার সংখ্যা এক (ওয়াহিদ) থেকে এটা আলাদা। এমন এক, যাঁর কোনো দ্বিতীয়, অংশ বা জোড়া নেই।"], [4, 4, "q", "সংখ্যার এক আর অদ্বিতীয় এক, এ দুটোর মধ্যে পার্থক্য কী?"]], "112:2": [[2, 2, "q", "তিনি কারও মুখাপেক্ষী নন, অথচ সবাই তাঁর মুখাপেক্ষী। আমি প্রয়োজনে প্রথমে কার কাছে যাই?"], [2, 2, "q", "যার নিজেরই প্রয়োজন আছে, সে কি আমার সব প্রয়োজন মেটাতে পারে?"]], "112:3": [[1, 2, "q", "তাঁর কোনো সন্তান নেই। এই কথায় কোন কোন বিশ্বাস নাকচ হয়?"], [3, 4, "q", "তিনি কারও থেকে জন্ম নেননি। যার শুরু আছে, সে কি ইলাহ হতে পারে?"], [0, 0, "q", "জন্ম দেওয়া ও জন্ম নেওয়া, দুটোই সৃষ্টির বৈশিষ্ট্য। আমি কি কখনো আল্লাহকে মানুষের মতো করে কল্পনা করি?"]], "112:4": [[4, 5, "q", "তাঁর সমতুল্য কেউ নেই। ক্ষমতায়, জ্ঞানে, দয়ায়, কোনো দিকেই না। তাহলে ভয় আর আশা কার প্রতি সবচেয়ে বেশি হওয়া উচিত?"], [0, 0, "q", "চার আয়াতের এই ছোট সূরা থেকে আল্লাহ সম্পর্কে কয়টা কথা জানলাম?"], [0, 0, "q", "আমার জীবনে এমন কিছু কি আছে, যাকে আমি অজান্তে তাঁর সমান গুরুত্ব দিই?"]]};
@@ -12864,7 +12975,7 @@ function pushInit() {
       { id: 'mequran', css: "'Me Quran'", style: ['উসমানী', 'Uthmani'], name: 'Me-Quran' },
       { id: 'noorehuda', css: "'Noorehuda'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'Noorehuda' }
     ];
-    Object.assign(EN_UI, { 'অক্ষর ও ফন্ট': 'Text size and font', 'অক্ষরের মাপ ও ফন্ট': 'Text size and font', 'বাংলা অনুবাদের মাপ': 'Bangla translation size', 'আরবি লেখার মাপ': 'Arabic text size', 'আরবি ফন্ট': 'Arabic font', 'নমুনা': 'Preview', 'উসমানী: মাদানী মুসহাফের লেখাশৈলী।': 'Uthmani: the Madinah mushaf style.', 'ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।': 'Indo-Pak: the style common in the subcontinent.', 'সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।': 'All praise is for Allah, Lord of all the worlds.' });
+    Object.assign(EN_UI, { 'অক্ষর ও ফন্ট': 'Text size and font', 'অক্ষরের মাপ ও ফন্ট': 'Text size and font', 'বাংলা অনুবাদের মাপ': 'Bangla translation size', 'আরবি লেখার মাপ': 'Arabic text size', 'আরবি ফন্ট': 'Arabic font', 'নমুনা': 'Preview', 'বাংলায় আরবি উচ্চারণ': 'Arabic pronunciation in Bangla', 'উসমানী: মাদানী মুসহাফের লেখাশৈলী।': 'Uthmani: the Madinah mushaf style.', 'ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।': 'Indo-Pak: the style common in the subcontinent.', 'সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।': 'All praise is for Allah, Lord of all the worlds.' });
     const fpNum = n => LANG === 'en' ? String(n) : toBn(n);
 
     function fpGet() {
@@ -12884,10 +12995,11 @@ function pushInit() {
       r.setProperty('--bnfs', (s.bnSize / 15).toFixed(3));
       r.setProperty('--font-ar', `${f.css}, 'KFGQPC Hafs', 'Traditional Arabic', serif`);
       const p = document.getElementById('qPage'); if (p) { p.style.removeProperty('--qfs'); }
+      document.body.classList.toggle('has-pron', !!s.pron);
       const lb = document.getElementById('fontRowLabel'); if (lb) lb.textContent = `${fpNum(s.bnSize)} · ${fpNum(s.arSize)}`;
     }
 
-    function fpSet(k, v) { const s = fpGet(); s[k] = v; saveState(); applyFontPrefs(); renderFontPanel(); }
+    function fpSet(k, v) { if (k === 'pron') v = !!v; const s = fpGet(); s[k] = v; saveState(); applyFontPrefs(); renderFontPanel(); }
 
     function renderFontPanel() {
       const s = fpGet(), box = document.getElementById('fontBody'); if (!box) return;
@@ -12897,6 +13009,7 @@ function pushInit() {
         `<div class="fp-h">${L('বাংলা অনুবাদের মাপ', 'Bangla translation size')}</div>${chips(FP_BN, s.bnSize, 'bnSize')}` +
         `<div class="fp-h">${L('আরবি লেখার মাপ', 'Arabic text size')}</div>${chips(FP_AR, s.arSize, 'arSize')}` +
         `<div class="fp-h">${L('আরবি ফন্ট', 'Arabic font')}</div><p class="fp-note">${L('উসমানী: মাদানী মুসহাফের লেখাশৈলী।', 'Uthmani: the Madinah mushaf style.')}<br>${L('ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।', 'Indo-Pak: the style common in the subcontinent.')}</p><div class="fp-fonts" role="radiogroup">${rows}</div>` +
+        `<div class="fp-h">${L('বাংলায় আরবি উচ্চারণ', 'Arabic pronunciation in Bangla')}</div><p class="fp-note">${L('কুরআন পাঠে প্রতিটি শব্দের নিচে বাংলা হরফে উচ্চারণ দেখায়। এটি নিয়ম মেনে তৈরি, তাই কঠিন শব্দে শিক্ষকের কাছে মিলিয়ে নিন।', 'Shows each word with its sound in Bangla letters. It is built by rules, so check hard words with a teacher.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.pron ? ' on' : ''}" onclick="fpSet('pron', true)" aria-pressed="${!!s.pron}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.pron ? '' : ' on'}" onclick="fpSet('pron', false)" aria-pressed="${!s.pron}">${L('বন্ধ', 'Off')}</button></div>` +
         `<div class="fp-prev"><small>${L('নমুনা', 'Preview')}</small><div class="fp-pa" dir="rtl" lang="ar" style="font-size:${s.arSize}px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><div class="fp-pb" style="font-size:${s.bnSize}px">${L('সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।', 'All praise is for Allah, Lord of all the worlds.')}</div></div>`;
     }
 
