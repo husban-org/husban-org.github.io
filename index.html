@@ -2282,6 +2282,20 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .fp-prev { margin-top: 22px; padding: 14px; border-radius: 16px; background: var(--surface); } .fp-prev small { color: var(--muted); font-size: 0.76rem; }
 .fp-pa { font-family: var(--font-ar); line-height: 1.9; margin: 4px 0; } .fp-pb { line-height: 1.6; }
 .q-aa .q-fs-t { font-size: 0.95rem; }
+
+/* v1.42b */
+#timelineDateBar { display: none !important; }
+.tr-seg { height: 56px; }
+.tr-seg button { font-size: 16px; }
+.tr-seg button .ms { font-size: 20px; }
+@media (max-width: 699px) { .moon-old { display: none; } }
+.qh-open, .qh-open:hover { background: #1b1e22; color: #fff; }
+#periodsContainer .period-head .period-head-right { display: contents; }
+@media (max-width: 720px) {
+  #periodsContainer .period-head { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 8px; }
+  #periodsContainer .period-head .period-time { display: block; grid-column: 1; min-width: 0; line-height: 1.9; white-space: normal; }
+  #periodsContainer .period-head .info-btn, #periodsContainer .period-head .alarm-pill-btn { grid-row: 1 / span 2; align-self: center; }
+}
 </style>
 </head>
 <body>
@@ -2473,17 +2487,13 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     <!-- TAB 3: TRACKER & CALENDAR -->
     <section id="tab-tracker" class="tab-panel">
-      <div class="tr-head">
-        <button type="button" class="tr-back" onclick="trBack()" aria-label="ফিরে যান" title="ফিরে যান"><span class="ms">arrow_back</span></button>
-        <div class="tr-ht"><div class="tr-h1">আল্লাহর পানে আপনার পথচলা</div><div class="tr-h2">প্রতিটি আমল এক কদম, দেখুন কতদূর এলেন</div></div>
-      </div>
       <div class="tr-seg" id="trSeg" role="tablist">
         <button type="button" role="tab" data-p="today" onclick="trSwitch('today')"><span class="ms">calendar_month</span><span>আজ</span></button>
         <button type="button" role="tab" data-p="progress" onclick="trSwitch('progress')"><span class="ms">bar_chart</span><span>অগ্রগতি</span></button>
       </div>
 
       <div id="trToday">
-      <div id="timelineDateBar" class="date-entry-bar"></div>
+      <div id="timelineDateBar" class="date-entry-bar" hidden></div>
 
       <div class="card">
         <div class="card-title">
@@ -2586,7 +2596,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           <div class="kv" id="moonFacts"></div>
         </div>
       </div>
-      <div class="card">
+      <div class="card moon-old">
         <div class="card-title">
           <span class="title-left">
             <span class="ms">nightlight</span>
@@ -3936,7 +3946,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     function switchTab(name) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
-      if (name === 'tracker') { if (PG.page === 'progress') { PG.anim = true; PG.key = ''; } renderTrackerTab(); }
+      if (name === 'tracker') { trSwitch('today'); renderTrackerTab(); }
       if (name === 'dhikr') dhSwitch(dhSub);
     }
 
@@ -4204,11 +4214,15 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.42', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.43', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.42', items: [
+      { d: '2026-12-11', v: '1.43', items: [
+        ['change', 'ট্র্যাকারের উপরের শিরোনাম আর ব্যাক বাটন সরানো হয়েছে। আজ আর অগ্রগতি বাটন আরও বড়, আর খুললেই আজ দেখা যায়।', 'The Tracker title and back button are gone. The Today and Progress buttons are taller, and Today opens first.'],
+        ['change', 'এন্ট্রির তারিখ বাছাইয়ের অংশ সরানো হয়েছে।', 'The entry date picker is removed.'],
+        ['change', 'মোবাইলে পুরনো চাঁদের দশা কার্ড আর নেই। নতুন কার্ডটিই থাকছে।', 'The old moon phase card no longer shows on phones. The new card stays.'],
+        ['change', 'সালাতের সময়ের ডানে ঘণ্টা আর তথ্য বাটন এখন ঠিক মাঝ বরাবর।', 'The bell and info buttons beside each period are now centred.'],
         ['new', 'নতুন সেটিংস, অক্ষর ও ফন্ট। বাংলা অনুবাদ আর আরবি লেখার মাপ বেছে নিন, আরবির তিনটি ফন্টের একটিও।', 'New Text size and font setting. Pick the Bangla and Arabic sizes, and one of three Arabic fonts.'],
         ['change', 'কুরআন পাঠে A- আর A+ এর জায়গায় এখন Aa বাটন। সেটিংসের একই প্যানেল খোলে।', 'In the Quran reader, A- and A+ are replaced by an Aa button that opens the same panel.'],
         ['change', 'হোমের বড় কার্ডে এখন ছোট একটি টাইমলাইন বাটন।', 'The Home card now has a small timeline button.'],
