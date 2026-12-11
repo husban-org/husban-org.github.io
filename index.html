@@ -1975,6 +1975,36 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 #weeklyBody > .wk-lead, #weeklyBody > .wk-range { margin-bottom: 14px; }
 #weeklyBody > .wk-win { margin-top: 0; padding: 14px 16px; }
 #weeklyBody > .wk-done { margin-top: 22px; margin-bottom: 0; }
+    /* Qibla finder: uses the app's own surfaces, radius, buttons and fonts */
+    #qbBody { display: flex; flex-direction: column; gap: 12px; }
+    .qb-card { background: var(--surface); border-radius: 16px; padding: 16px; }
+    .qb-hero { text-align: center; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .qb-hero b { font-size: 1.1rem; font-weight: 600; } .qb-hero small, .qb-card small { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .qb-hi { color: var(--brand); margin-bottom: 6px; }
+    .qb-line { display: flex; gap: 12px; align-items: flex-start; } .qb-line + .qb-line { margin-top: 14px; }
+    .qb-line .ms { color: var(--brand); font-size: 22px; height: 1lh; line-height: 1.5; display: inline-flex; align-items: center; flex: none; }
+    .qb-line b { display: block; font-weight: 600; line-height: 1.5; } .qb-line small { display: block; }
+    .qb-h { display: block; margin-bottom: 12px; font-weight: 600; }
+    .qb-hint { display: flex; align-items: flex-start; gap: 10px; background: var(--surface); border-radius: 16px; padding: 16px; margin: 0; max-width: none; line-height: 1.4rem; color: var(--muted); font-size: 0.92rem; }
+    .qb-hint .ms { height: 1lh; display: inline-flex; align-items: center; color: var(--brand); flex: none; }
+    .qb-acts { display: flex; flex-direction: column; gap: 8px; } .qb-acts .mini-btn { width: 100%; justify-content: center; min-height: 48px; }
+    .qb-chips { display: flex; flex-wrap: wrap; gap: 8px; } .qb-chips .qb-on { background: linear-gradient(90deg, #00ccff, #52db8c, #afe910); color: #000f2f; font-weight: 600; }
+    .qb-spin { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--surface-3); border-top-color: var(--brand); animation: qbspin 1s linear infinite; margin: 8px 0 12px; }
+    @keyframes qbspin { to { transform: rotate(360deg); } }
+    .qb-top { text-align: center; } .qb-deg { font-size: 2.4rem; font-weight: 600; line-height: 1.15; } .qb-sub { color: var(--muted); font-size: 0.95rem; }
+    .qb-dialwrap { width: 100%; max-width: 340px; aspect-ratio: 1; margin: 0 auto; } .qb-dialwrap svg { width: 100%; height: 100%; display: block; }
+    .qb-glow { opacity: 0; transition: opacity 0.25s; } .qb-aligned .qb-glow { opacity: 1; }
+    .qb-pillrow { text-align: center; } .qb-pill { display: inline-block; border-radius: 999px; padding: 7px 16px; font-size: 0.9rem; background: var(--surface); }
+    .qb-aligned .qb-pill { background: var(--accent-soft, rgba(0, 204, 255, 0.16)); font-weight: 600; }
+    .qb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .qb-stats .qb-card { padding: 14px 16px; } .qb-stats small { display: block; margin-bottom: 4px; } .qb-stats b { font-size: 1.1rem; font-weight: 600; }
+    .qb-row { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 16px; padding: 16px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+    .qb-row > .ms:first-child { color: var(--brand); font-size: 22px; } .qb-row .qb-t { flex: 1; } .qb-row b { display: block; font-weight: 600; } .qb-row small { color: var(--muted); font-size: 0.85rem; } .qb-row > .ms:last-child { color: var(--muted); }
+    .qb-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin: 2px 0 0; }
+    .qb-eight { width: 100%; max-width: 260px; display: block; margin: 0 auto 8px; } .qb-static { width: 200px; height: 200px; }
+    .qb-accl { margin-top: 12px; font-size: 0.95rem; } .qb-accl b { color: var(--muted); } .qb-accl b.qb-good { color: var(--brand); }
+    #qbVerseBody { display: flex; flex-direction: column; gap: 12px; }
+    .qb-vc { background: var(--surface); border-radius: 16px; padding: 16px; } .qb-vc h3 { font-size: 1.02rem; font-weight: 600; } .qb-cit { font-size: 0.82rem; color: var(--muted); margin: 2px 0 12px; }
+    .qb-vc .verse-bn { margin: 8px 0 0; line-height: 1.7; }
 </style>
 </head>
 <body>
@@ -2053,6 +2083,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       <button type="button" class="wk-home" id="weeklyHome" onclick="openWeekly()" hidden><span class="ms">mail</span><span><strong>সাপ্তাহিক চিঠি এসেছে</strong><span class="wk-sub" id="weeklyHomeSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <button type="button" class="om-btn q-home" onclick="openQuran(0)" data-notr><svg class="q-logo" viewBox="0 0 388.111 386.522" aria-hidden="true"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><span><strong id="qHomeTitle">কুরআন</strong><span class="om-sub" id="qHomeSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <button type="button" class="om-btn" onclick="openOneMinute()"><span class="ms">hourglass_top</span><span><strong>এক মিনিট</strong><span class="om-sub" id="omSub" data-notr>অস্থির লাগছে? এক মিনিট থামুন, ভাবুন।<br class="mbr"> তারপর ফোনটা রেখে দিন।</span></span><span class="ms om-go">arrow_forward</span></button>
+      <button type="button" class="om-btn" onclick="openQibla()"><span class="ms">explore</span><span><strong>কিবলা</strong><span class="om-sub">কাবার দিক খুঁজে নিন।<br class="mbr"> ফোনের কম্পাস দিয়ে।</span></span><span class="ms om-go">arrow_forward</span></button>
       <div class="quick-row">
         <button type="button" class="quick-tile" onclick="openTadabbur()"><span class="ms">swipe_up</span><span><strong>তাদাব্বুর কার্ড</strong><small>আয়াত নিয়ে একটু ভাবুন</small></span></button>
         <button type="button" class="quick-tile" onclick="openMood()"><span class="ms">mood</span><span><strong>মনের অবস্থা</strong><small>এখন কেমন লাগছে?</small></span></button>
@@ -2590,6 +2621,25 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <button class="mini-btn x-btn" onclick="closeModal('omModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
       </div>
       <div id="omBody"></div>
+    </div>
+  </div>
+  <div id="qbDefs" aria-hidden="true"></div>
+  <div class="modal-backdrop" id="qiblaModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span class="title-left"><span class="ms">explore</span><span>কিবলা</span></span>
+        <button class="mini-btn x-btn" onclick="closeQibla()" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
+      </div>
+      <div id="qbBody"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="qbVersesModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span class="title-left"><span class="ms">menu_book</span><span>কিবলা নিয়ে কোরআন</span></span>
+        <button class="mini-btn x-btn" onclick="closeModal('qbVersesModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
+      </div>
+      <div id="qbVerseBody"></div>
     </div>
   </div>
   <div class="modal-backdrop" id="weeklyModal">
@@ -3802,10 +3852,15 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.24', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.25', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.25', items: [
+        ['new', 'কিবলা এসেছে। ফোনের কম্পাস আর আপনার অবস্থান দিয়ে কাবার দিক দেখায়, কিবলামুখী হলে জানিয়ে দেয়।'],
+        ['new', 'কিবলা নিয়ে কোরআনের নয়টি আয়াত এক জায়গায়, শিরোনামসহ। কোনো ব্যাখ্যা নেই।'],
+        ['new', 'কম্পাস ঠিক না থাকলে ফোন ৮ আকারে ঘোরানোর ছোট নির্দেশ।'],
+      ] },
       { d: '2026-12-11', v: '1.24', items: [
         ['new', 'তাদাব্বুরে নতুন তিনটা ফিচার: উপদেশ ও শিক্ষা, ইতিহাস আর বিজ্ঞান। সব লেখা শুধু কুরআন থেকে, গল্পের ঢঙে, খসড়া হিসেবে।', 'Three new Tadabbur features: Lessons, History and Science. Everything comes from the Quran only, told as a story, and is marked as a draft.'],
         ['change', 'করণীয় আর নিষেধাজ্ঞার তালিকা এখন প্রায় সব সূরার আয়াত ধরে, সূরা ফাতিহা থেকে সূরা আন-নাস পর্যন্ত।', 'The Commands and Prohibitions lists now cover verses across almost every surah, from Al-Fatiha to An-Nas.'],
@@ -9287,6 +9342,105 @@ const qStudy = (() => {
       if (p) p.name = fri ? 'জুমআ' : 'দুপুর';
       if (a) a.name = fri ? 'জুমআ (সূর্য ঢলে পড়া)' : 'দুপুর (সূর্য ঢলে পড়া)';
     }
+    // Qibla finder: direction from the user's location to the Kaaba, live phone compass, and the Quran verses about qibla
+    (function () {
+      const KAABA = { lat: 21.4225, lon: 39.8262 }, rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+      const NAMES = [['উত্তর', 'north'], ['উত্তর পূর্ব', 'north east'], ['পূর্ব', 'east'], ['দক্ষিণ পূর্ব', 'south east'], ['দক্ষিণ', 'south'], ['দক্ষিণ পশ্চিম', 'south west'], ['পশ্চিম', 'west'], ['উত্তর পশ্চিম', 'north west']];
+      const VERSES = [['2:115', 'সব দিকই আল্লাহর', 'Every direction is Allah\'s'], ['2:125', 'সালাতের স্থান', 'A place for prayer'], ['2:142', 'কিবলা বদলের প্রশ্ন', 'The question about the change'], ['2:143', 'কিবলা ও পরীক্ষা', 'The qibla and the test'], ['2:144', 'মসজিদুল হারামের দিকে মুখ', 'Turn towards the Sacred Mosque'], ['2:148', 'প্রত্যেকের একটি দিক', 'Everyone has a direction'], ['2:149', 'যেখান থেকেই বের হন', 'From wherever you set out'], ['2:150', 'যেখানেই থাকুন', 'Wherever you are'], ['10:87', 'ঘরকেই ইবাদতের স্থান করুন', 'Make your homes places of worship']];
+      const S = { lat: 0, lon: 0, name: '', qibla: 0, heading: 0, smooth: null, acc: null, on: false, al: false, raf: 0, lastEvt: 0, view: 'ask', back: 'ask' };
+      const $ = id => document.getElementById(id);
+      const isOpen = () => { const m = $('qiblaModal'); return m && m.classList.contains('open'); };
+      const dirName = d => L(NAMES[Math.round(d / 45) % 8][0], NAMES[Math.round(d / 45) % 8][1]);
+      const bearing = (lat, lon) => { const p1 = rad(lat), p2 = rad(KAABA.lat), dl = rad(KAABA.lon - lon); return (deg(Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl))) + 360) % 360; };
+      const distance = (lat, lon) => { const dp = rad(KAABA.lat - lat), dl = rad(KAABA.lon - lon), a = Math.sin(dp / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(KAABA.lat)) * Math.sin(dl / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(a)); };
+      const kaaba = (x, y, w) => `<use href="#qbKaaba" x="${x}" y="${y}" width="${w}" height="${(w * 0.9645).toFixed(1)}"/>`;
+      const info = t => `<p class="hint qb-hint"><span class="ms ms-sm" aria-hidden="true">info</span><span>${t}</span></p>`;
+
+      function dialSvg() {
+        let s = '', C = 190;
+        for (let a = 0; a < 360; a += 5) { const big = a % 45 === 0, len = big ? 12 : (a % 15 === 0 ? 8 : 5), r1 = 130, r2 = r1 - len;
+          s += `<line x1="${(180 + r1 * Math.sin(rad(a))).toFixed(1)}" y1="${(C - r1 * Math.cos(rad(a))).toFixed(1)}" x2="${(180 + r2 * Math.sin(rad(a))).toFixed(1)}" y2="${(C - r2 * Math.cos(rad(a))).toFixed(1)}" stroke="var(--muted)" stroke-width="${big ? 2 : 1}" opacity="${big ? 0.9 : 0.5}"/>`; }
+        [[L('উ', 'N'), 0], [L('পূ', 'E'), 90], [L('দ', 'S'), 180], [L('প', 'W'), 270]].forEach(([t, a]) => { const x = 180 + 104 * Math.sin(rad(a)), y = C - 104 * Math.cos(rad(a));
+          s += `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="${a ? 500 : 700}" fill="${a ? 'var(--muted)' : 'var(--brand)'}" transform="rotate(${a} ${x} ${y})">${t}</text>`; });
+        s += `<circle cx="180" cy="${C}" r="74" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4" opacity=".7"/><circle cx="180" cy="${C}" r="40" fill="none" stroke="var(--surface-3)" stroke-width="3"/><circle cx="180" cy="${C}" r="34" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".6"/>`;
+        s += `<path d="M180 ${C - 96}L173 ${C}H187z" fill="var(--danger)"/><path d="M180 ${C + 96}L173 ${C}H187z" fill="var(--text)" opacity=".75"/><circle cx="180" cy="${C}" r="9" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/><circle cx="180" cy="${C}" r="2.5" fill="var(--text)"/>`;
+        s += `<g id="qbKb">${kaaba(-19, -18.3, 38)}</g>`;
+        return `<svg viewBox="-20 -10 400 400" role="img" aria-label="${L('কিবলার কম্পাস', 'Qibla compass')}"><circle cx="180" cy="${C}" r="138" fill="var(--surface)"/><circle cx="180" cy="${C}" r="138" fill="none" stroke="var(--surface-3)" stroke-width="3"/><circle class="qb-glow" cx="180" cy="${C}" r="138" fill="none" stroke="url(#qbGrad)" stroke-width="6"/><g id="qbDial">${s}</g><path d="M180 58l-7 12h14z" fill="var(--text)"/></svg>`;
+      }
+      const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qbGrad" x1="0" x2="1"><stop offset="0" stop-color="#00ccff"/><stop offset=".5" stop-color="#52db8c"/><stop offset="1" stop-color="#afe910"/></linearGradient><symbol id="qbKaaba" viewBox="0 0 760 733"><path d="M759.9 126.3V658.5c0 3.3-2.4 6.2-5.7 6.7L364.2 733V0z" fill="#444a56"/><path d="M364.2 0V733L5.6 668.1C2.4 667.5 0 664.6 0 661.3V120.8z" fill="#21252e"/><path d="M759.9 233.3v59.1L365.4 214.5c-1.3-1.3-1.3-3.1-1.3-5.9l.1-67.7c.5-.7 1.3-1.3 2.4-1.6z" fill="#f7bc44"/><path d="M364.5 209.8v5L0 292.7v-58.6l364.2-93.3 2.3.5z" fill="#d7982e"/></symbol></defs></svg>`;
+
+      const verseRow = `<button type="button" class="qb-row" onclick="qbVerses()"><span class="ms">menu_book</span><span class="qb-t"><b>${L('কিবলা নিয়ে কোরআন', 'The Quran on qibla')}</b><small>${toBn(VERSES.length)}${L('টি আয়াত', ' verses')}</small></span><span class="ms">chevron_right</span></button>`;
+      function view(v) {
+        S.view = v; const b = $('qbBody'); if (!b) return;
+        if (v === 'ask') b.innerHTML = `<div class="qb-card qb-hero"><span class="ms ms-xl qb-hi">explore</span><b>${L('কিবলা খুঁজে নিন', 'Find the qibla')}</b><small>${L('দুটি অনুমতি লাগবে।', 'Two permissions are needed.')}</small></div>
+          <div class="qb-card"><div class="qb-line"><span class="ms">travel_explore</span><span><b>${L('লোকেশন', 'Location')}</b><small>${L('আপনি কোথায় আছেন, তা জানতে।', 'To know where you are.')}</small></span></div><div class="qb-line"><span class="ms">explore</span><span><b>${L('কম্পাস', 'Compass')}</b><small>${L('ফোন কোন দিকে, তা জানতে।', 'To know where the phone points.')}</small></span></div></div>
+          ${info(L('আপনার তথ্য কোথাও পাঠানো হয় না। সব ফোনেই থাকে।', 'Nothing leaves your phone.'))}
+          <div class="qb-acts"><button type="button" class="mini-btn om-main" onclick="qbGo()"><span>${L('শুরু করুন', 'Start')}</span></button><button type="button" class="mini-btn" onclick="qbCities('ask')"><span>${L('শহর বেছে নিন', 'Choose a city')}</span></button></div>`;
+        else if (v === 'city') b.innerHTML = `<div class="qb-card"><b class="qb-h">${L('আপনার শহর', 'Your city')}</b><div class="qb-chips">${BD_CITIES.map(c => `<button type="button" class="mini-btn ${c.id === state.settings.city ? 'qb-on' : ''}" onclick="qbPick('${c.id}')"><span>${c.name}</span></button>`).join('')}</div></div><div class="qb-acts"><button type="button" class="mini-btn" onclick="qbBack()"><span>${L('পেছনে', 'Back')}</span></button></div>`;
+        else if (v === 'find') b.innerHTML = `<div class="qb-card qb-hero"><span class="qb-spin"></span><b>${L('অবস্থান খোঁজা হচ্ছে', 'Finding your location')}</b><small>${L('কয়েক সেকেন্ড লাগতে পারে।', 'It can take a few seconds.')}</small></div>`;
+        else if (v === 'denied') b.innerHTML = `<div class="qb-card qb-hero"><b>${L('অনুমতি বন্ধ আছে', 'Permission is off')}</b><small>${L('লোকেশন বা কম্পাসের অনুমতি পাওয়া যায়নি।', 'Location or compass access was not given.')}</small></div>${info(L('ব্রাউজারের সেটিংসে গিয়ে অনুমতি চালু করুন। অথবা শহর বেছে নিন।', 'Turn it on in the browser settings, or choose a city.'))}<div class="qb-acts"><button type="button" class="mini-btn om-main" onclick="qbCities('ask')"><span>${L('শহর বেছে নিন', 'Choose a city')}</span></button><button type="button" class="mini-btn" onclick="qbBack()"><span>${L('আবার চেষ্টা', 'Try again')}</span></button></div>`;
+        else if (v === 'calib') b.innerHTML = `<div class="qb-card qb-hero"><svg class="qb-eight" viewBox="0 0 240 150" aria-hidden="true"><path id="qbEight" d="M120 70C150 10 215 10 215 70C215 130 150 130 120 70C90 10 25 10 25 70C25 130 90 130 120 70Z" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 6" opacity=".55"/><path d="M120 70C150 10 215 10 215 70C215 130 150 130 120 70C90 10 25 10 25 70C25 130 90 130 120 70Z" fill="none" stroke="url(#qbGrad)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="5s" repeatCount="indefinite"/></path><g><g transform="translate(-17 -9)"><rect width="34" height="18" rx="5" fill="var(--text)" opacity=".9"/><rect x="2.5" y="2.5" width="29" height="13" rx="3" fill="var(--surface)"/><rect x="5" y="5" width="12" height="3" rx="1.5" fill="var(--brand)"/><rect x="5" y="10" width="20" height="2.4" rx="1.2" fill="var(--surface-3)"/></g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#qbEight"/></animateMotion></g></svg><b>${L('ফোন ৮ আকারে ঘোরান', 'Move the phone in a figure 8')}</b><small>${L('সামনে পেছনে কাত করে কয়েকবার ঘোরান।', 'Tilt it as you go, a few times.')}</small><span class="qb-accl" id="qbAcc" hidden></span></div><div class="qb-acts"><button type="button" class="mini-btn om-main" onclick="qbDone()"><span>${L('হয়ে গেছে', 'Done')}</span></button></div>`;
+        else if (v === 'nosensor') b.innerHTML = `<div class="qb-card qb-hero"><svg viewBox="0 0 320 320" class="qb-static" aria-hidden="true"><circle cx="160" cy="160" r="140" fill="var(--surface-3)" opacity=".5"/><text x="160" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="var(--text)">${L('উ', 'N')}</text><g transform="rotate(${S.qibla.toFixed(1)} 160 160)"><line x1="160" y1="160" x2="160" y2="84" stroke="var(--brand)" stroke-width="5" stroke-linecap="round"/><g transform="translate(160 62)">${kaaba(-19, -18.3, 38)}</g></g><circle cx="160" cy="160" r="8" fill="var(--text)"/></svg><div class="qb-deg">${toBn(Math.round(S.qibla))}°</div><small>${L('উত্তর থেকে ডানে ঘুরে এই দিকে।', 'Turn right from north to this angle.')}</small></div>${info(L('এই ফোনে কম্পাস পাওয়া যায়নি। অন্য কম্পাস দিয়ে এই ডিগ্রি মিলিয়ে নিন।', 'No compass was found on this phone. Match this angle with another compass.'))}${verseRow}<div class="qb-acts"><button type="button" class="mini-btn" onclick="qbBack()"><span>${L('পেছনে', 'Back')}</span></button></div>`;
+        else if (v === 'live') {
+          b.innerHTML = `<div class="qb-top"><div class="qb-deg" id="qbDeg"></div><div class="qb-sub" id="qbTxt"></div></div><div class="qb-dialwrap">${dialSvg()}</div><div class="qb-pillrow"><span class="qb-pill" id="qbPill"></span></div>
+            <div class="qb-stats"><div class="qb-card"><small>${L('ফোন এখন', 'Phone now')}</small><b id="qbHdg"></b></div><div class="qb-card"><small>${L('কাবা দূরে', 'Kaaba is')}</small><b id="qbDist"></b></div></div>
+            ${info(L('ফোনটি সমতলে ধরুন। ধাতব জিনিস আর চুম্বক থেকে দূরে রাখুন।', 'Hold the phone flat. Keep it away from metal and magnets.'))}
+            <button type="button" class="qb-row" onclick="qbCalib()"><span class="ms">refresh</span><span class="qb-t"><b>${L('দিক ঠিক লাগছে না?', 'Direction looks off?')}</b><small>${L('ফোন ৮ আকারে ঘোরান', 'Move the phone in a figure 8')}</small></span><span class="ms">chevron_right</span></button>
+            ${verseRow}<p class="qb-note" id="qbSrc"></p>`;
+          S.al = false; paint();
+        }
+      }
+      function paint() {
+        if (S.view !== 'live' || !$('qbDial')) return;
+        const diff = ((S.qibla - S.heading + 540) % 360) - 180, al = Math.abs(diff) <= 3;
+        $('qbDial').setAttribute('transform', `rotate(${-S.heading.toFixed(1)} 180 190)`);
+        $('qbKb').setAttribute('transform', `translate(${(180 + 176 * Math.sin(rad(S.qibla))).toFixed(1)} ${(190 - 176 * Math.cos(rad(S.qibla))).toFixed(1)}) rotate(${S.heading.toFixed(1)})`);
+        $('qbHdg').textContent = toBn(Math.round(S.heading)) + '°'; $('qbDeg').textContent = toBn(Math.round(S.qibla)) + '°';
+        $('qbTxt').textContent = L('কিবলা ' + dirName(S.qibla) + ' দিকে', 'Qibla is ' + dirName(S.qibla));
+        $('qbDist').textContent = toBn(Math.round(distance(S.lat, S.lon)).toLocaleString('en-US')) + L(' কিমি', ' km');
+        $('qbSrc').textContent = L('অবস্থান: ', 'Location: ') + S.name;
+        $('qbPill').textContent = al ? L('আপনি এখন কিবলামুখী', 'You are facing the qibla') : diff > 0 ? L('আরও ডানে ঘুরুন', 'Turn right') : L('আরও বামে ঘুরুন', 'Turn left');
+        $('qiblaModal').classList.toggle('qb-aligned', al);
+        if (al && !S.al && navigator.vibrate) navigator.vibrate(40);
+        S.al = al;
+      }
+      function onOrient(e) {
+        if (!isOpen()) { stop(); return; }
+        let h = null;
+        if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) h = (360 - e.alpha) % 360;
+        if (h == null) return;
+        S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
+        S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
+        if (typeof e.webkitCompassAccuracy === 'number') { S.acc = e.webkitCompassAccuracy; const el = $('qbAcc'); if (el) { el.hidden = false; const good = S.acc >= 0 && S.acc <= 15; el.innerHTML = L('কম্পাসের সঠিকতা: ', 'Compass accuracy: ') + `<b class="${good ? 'qb-good' : ''}">${good ? L('ভালো', 'good') : S.acc <= 30 ? L('মাঝারি', 'medium') : L('কম', 'low')}</b>`; } }
+        if (!S.raf) S.raf = requestAnimationFrame(() => { S.raf = 0; paint(); });
+      }
+      function listen() { if (S.on) return; S.on = true; S.lastEvt = 0; addEventListener('deviceorientationabsolute', onOrient, true); addEventListener('deviceorientation', onOrient, true); setTimeout(() => { if (isOpen() && S.on && !S.lastEvt && S.view === 'live') view('nosensor'); }, 2500); }
+      function stop() { S.on = false; removeEventListener('deviceorientationabsolute', onOrient, true); removeEventListener('deviceorientation', onOrient, true); }
+      function setLoc(lat, lon, name) { S.lat = lat; S.lon = lon; S.name = name; S.qibla = bearing(lat, lon); }
+      // iPhone asks once; a refusal (or no sensor at all) simply leaves no compass events, which shows the plain degree view
+      async function sensorOk() { try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (_) {} return true; }
+
+      window.openQibla = () => { if (!$('qbDefs').innerHTML) $('qbDefs').innerHTML = defs; $('qiblaModal').classList.remove('qb-aligned'); view('ask'); $('qiblaModal').classList.add('open'); };
+      window.closeQibla = () => { stop(); closeModal('qbVersesModal'); closeModal('qiblaModal'); };
+      window.qbGo = async () => {
+        view('find'); stop(); S.smooth = null;
+        if (!(await sensorOk())) { view('denied'); return; }
+        const pos = await new Promise(res => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => res(p), () => res(null), { timeout: 10000, maximumAge: 600000 }) : res(null));
+        if (!pos) { view('denied'); return; }
+        setLoc(pos.coords.latitude, pos.coords.longitude, L('আপনার বর্তমান অবস্থান', 'your current location')); view('live'); listen();
+      };
+      window.qbCities = from => { S.back = from; view('city'); };
+      window.qbPick = async id => { const c = BD_CITIES.find(x => x.id === id); if (!c) return; stop(); S.smooth = null; setLoc(c.lat, c.lon, c.name); const ok = await sensorOk(); if (!ok) { view('nosensor'); return; } view('live'); listen(); };
+      window.qbBack = () => view('ask');
+      window.qbCalib = () => view('calib');
+      window.qbDone = () => view(S.lat ? 'live' : 'ask');
+      window.qbVerses = async () => {
+        const box = $('qbVerseBody'); box.innerHTML = `<p class="hint">${L('লোড হচ্ছে...', 'Loading...')}</p>`; $('qbVersesModal').classList.add('open');
+        try { await Promise.all([2, 10].map(n => qLoad(n))); } catch (_) { box.innerHTML = `<p class="hint">${L('আয়াত এখন লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Could not load. Check your connection and try again.')}</p>`; return; }
+        box.innerHTML = VERSES.map(([ref, t, te]) => { const [n, a] = ref.split(':').map(Number), d = qData(n), trs = qTrOn().map(k => qTrText(n, a, k, d)).filter(Boolean);
+          return `<div class="qb-vc"><h3>${L(t, te)}</h3><div class="qb-cit">${qFull(n, a)}</div><div class="verse-ar" lang="ar">${qArabic(d, a)}</div>${(trs.length ? trs : [d.t[a - 1]]).map(x => `<p class="verse-bn">${x}</p>`).join('')}</div>`; }).join('');
+      };
+    })();
 /* features/day-periods */
 
 
