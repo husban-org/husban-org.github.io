@@ -3808,6 +3808,17 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           ['আয়াতের বাটনে নোট লিখুন, তাদাব্বুর দেখুন, বা আয়াত সংগ্রহে রাখুন।', 'Use the verse buttons to write a note, open tadabbur, or save the verse to a collection.'],
           ['কুরআনের পাতা থেকে বের হতে উপরের তীর চিহ্নে চাপুন।', 'Use the arrow at the top to leave the reader.']
         ]) +
+        G('sync', 'ডেটা সিঙ্ক', 'Syncing your data', [
+          ['সিঙ্ক চালু করলে ফোন আর পিসির নোট, আমল আর অগ্রগতি দুই জায়গায় একই থাকে। একটায় বদলালে অন্যটায় নিজে থেকেই বদলে যায়।', 'With sync on, your notes, deeds and progress stay the same on phone and PC. A change on one appears on the other by itself.'],
+          ['প্রথম ডিভাইসে: সেটিংসে গিয়ে "সিঙ্ক চালু করুন" চাপুন। একটা QR কোড আর ২০ অক্ষরের কোড তৈরি হবে।', 'On the first device: open settings and tap "Start sync". A QR and a 20 character code are made.'],
+          ['দ্বিতীয় ডিভাইসে সহজ উপায়: সেটিংসে "QR স্ক্যান করুন" চাপুন, ক্যামেরা প্রথম ডিভাইসের QR এর দিকে ধরুন। যুক্ত হয়ে সব ডেটা নেমে আসবে।', 'Easy way on the second device: tap "Scan QR" in settings and point the camera at the QR on the first. It links and the data comes down.'],
+          ['ক্যামেরা না চললে: প্রথম ডিভাইসে "কোড দেখান" চেপে কোডটা দেখুন, দ্বিতীয় ডিভাইসের ঘরে লিখে "যুক্ত হোন" চাপুন। বা কোডের লিংকটা পাঠিয়ে খুলুন।', 'If the camera does not work: tap "Show code" on the first device, type it on the second and tap "Join". Or send the code link and open it.'],
+          ['তালিকায় সব যুক্ত ডিভাইস দেখা যায়, কোনটা এখন অনলাইন তাও। কোনো ডিভাইস সরাতে চাইলে তার পাশের মুছার বোতাম চাপুন।', 'The list shows every linked device and which is online. To remove one, tap the delete button beside it.'],
+          ['ফোন লক থাকলে বা অ্যাপ বন্ধ থাকলে তখন আপডেট আসে না। অ্যাপ খুললেই জমে থাকা সব বদল কয়েক সেকেন্ডে চলে আসে। কিছু হারায় না।', 'While the phone is locked or the app is closed no update arrives. Open the app and all waiting changes come in within seconds. Nothing is lost.'],
+          ['ডেটা ডিভাইসেই এনক্রিপ্ট হয়। সার্ভার শুধু অর্থহীন এনক্রিপ্ট করা ডেটা দেখে, পড়তে পারে না।', 'Data is encrypted on the device. The server only sees scrambled data and can not read it.'],
+          ['QR বা কোড কাউকে দেবেন না। কোড যার কাছে আছে সে যুক্ত হতে পারে। কোড হারালে ডেটা ফিরিয়ে আনা যায় না।', 'Keep the QR and code private. Anyone with the code can join. If the code is lost the data can not be recovered.'],
+          ['দুই ডিভাইসে একই জিনিস বদলালে যেটা পরে বদলানো হয়েছে সেটাই থাকে।', 'If the same thing is changed on two devices, the later change stays.']
+        ]) +
         G('search', 'খোঁজা', 'Searching', [
           ['কুরআনের পাতার উপরের খোঁজার ঘরে বাংলা শব্দ, আরবি শব্দ (হরকত থাকুক বা না থাকুক) বা সূরার নাম লিখুন।', 'In the search box at the top of the Quran, type a Bangla word, an Arabic word (with or without harakat) or a surah name.'],
           ['২:২৫৫ এভাবে লিখলে সোজা সেই আয়াত আসে।', 'Type 2:255 and you go straight to that verse.'],
@@ -3867,10 +3878,16 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.24', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.25', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.25', items: [
+        ['new', 'ডিভাইস সিঙ্ক: ফোন আর পিসির ডেটা নিজে থেকেই মিলে যায়। ডেটা ডিভাইসেই এনক্রিপ্ট হয়, সার্ভার পড়তে পারে না।', 'Device sync: data on your phone and PC stays in step by itself. It is encrypted on the device and the server can not read it.'],
+        ['new', 'QR কোড দেখিয়ে বা ক্যামেরায় স্ক্যান করে এক ধাপে আরেক ডিভাইস যুক্ত করা যায়। যুক্ত হলে বার্তা আসে।', 'Link another device in one step by showing a QR or scanning it with the camera. A message appears when it is linked.'],
+        ['new', 'সিঙ্ক করা ডিভাইসের তালিকা। কোনটা এখন সংযুক্ত দেখা যায়, আর দরকার হলে সরানো যায়।', 'A list of synced devices. See which is online now and remove one when needed.'],
+        ['change', 'সেটিংসের বাটনগুলোর পেছনে এখন ব্যাকগ্রাউন্ড, তাই বোঝা যায় এগুলো চাপা যায়।', 'Buttons in settings now have a background, so it is clear they can be tapped.']
+      ] },
       { d: '2026-12-11', v: '1.24', items: [
         ['new', 'তাদাব্বুরে নতুন তিনটা ফিচার: উপদেশ ও শিক্ষা, ইতিহাস আর বিজ্ঞান। সব লেখা শুধু কুরআন থেকে, গল্পের ঢঙে, খসড়া হিসেবে।', 'Three new Tadabbur features: Lessons, History and Science. Everything comes from the Quran only, told as a story, and is marked as a draft.'],
         ['change', 'করণীয় আর নিষেধাজ্ঞার তালিকা এখন প্রায় সব সূরার আয়াত ধরে, সূরা ফাতিহা থেকে সূরা আন-নাস পর্যন্ত।', 'The Commands and Prohibitions lists now cover verses across almost every surah, from Al-Fatiha to An-Nas.'],
