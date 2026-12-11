@@ -1149,7 +1149,7 @@
     .x-splash-in p { margin: 18px 0 6px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .x-splash-in em { font-style: normal; color: var(--muted); font-size: 0.88rem; }
     .x-splash-bar { display: block; height: 4px; border-radius: 999px; flex: none; width: min(140px, 40vw); background: linear-gradient(90deg, var(--cyan), var(--lime)); transform-origin: left; animation: xBar 3s linear forwards; } @keyframes xBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     .x-splash-prog { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 22px auto 28px; } .x-splash-sec { min-width: 3.4em; text-align: start; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .x-splash-ver { position: absolute; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom)); text-align: center; font-size: 0.72rem; color: var(--muted); opacity: .8; }
+    .x-splash-ver { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px)); padding: 6px 14px; border-radius: 999px; background: var(--surface); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
     .x-splash-foot { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .x-splash-pause { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--surface-3); color: var(--text); display: grid; place-items: center; cursor: pointer; } .x-splash-pause .ms { font-size: 20px; line-height: 1; }
     #xSplash.paused .x-splash-bar { animation-play-state: paused; }
@@ -2142,6 +2142,20 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 #qPage .q-loading:only-child { position: fixed; inset: 0; z-index: 1; padding: 0; gap: 0; pointer-events: none; }
 #qPage .q-loading:only-child .q-loading-logo { width: 168px; height: 168px; opacity: 1; fill: url(#qLoadGrad); animation: none; }
 #qPage .q-loading:only-child .q-bar { position: absolute; left: 0; right: 0; bottom: max(64px, calc(env(safe-area-inset-bottom) + 48px)); margin: 0 auto; width: 200px; }
+
+/* recent searches */
+.q-sh-h { display: flex; align-items: center; justify-content: space-between; margin: 20px 2px 8px; font-size: 0.85rem; color: var(--muted); }
+.q-sh-h button { border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; padding: 4px 0; }
+.q-sh-r { display: flex; align-items: center; gap: 12px; height: 48px; cursor: pointer; }
+.q-sh-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.97rem; }
+.q-sh-x { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted); border-radius: 50%; cursor: pointer; }
+.q-sh-x .ms { font-size: 16px; }
+
+/* Home: lime button under the big now card; the timeline and period cards live in the Tracker tab */
+.tl-go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: var(--lime); color: #000f2f; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.tl-go .ms { font-size: 20px; }
+#tab-tracker #periodsContainer { margin-bottom: 14px; }
+#tab-tracker > .filter-bar:first-of-type { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -2243,6 +2257,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           <div id="nowQuickActions" class="hero-actions-grid"></div>
           <div id="nowQuickTasbih"></div>
         </div>
+        <button type="button" class="tl-go" id="tlGo" onclick="switchTab('tracker'); window.scrollTo(0, 0)"><span id="tlGoT">আজকের টাইমলাইন দেখুন</span><span class="ms ms-sm">arrow_forward</span></button>
 
         <div class="side-col">
           <div class="card x-go" role="button" tabindex="0" onclick="switchTab('tracker'); window.scrollTo(0, 0)" onkeydown="if (event.key === 'Enter') { switchTab('tracker'); window.scrollTo(0, 0); }">
@@ -2277,57 +2292,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         </div>
       </div>
 
-      <div id="timelineDateBar" class="date-entry-bar"></div>
-
-      <div class="card">
-        <div class="card-title">
-          <span class="title-left">
-            <span class="ms">view_timeline</span>
-            <span>দিনের সৌর-চক্র ও সময়সূচি</span>
-          </span>
-        </div>
-        <div class="lang-seg day-view-seg" id="dayViewSeg" role="group">
-          <button type="button" data-v="bar" onclick="setDayView('bar')"><span class="ms ms-sm">view_week</span><span>বার</span></button>
-          <button type="button" data-v="vert" onclick="setDayView('vert')"><span class="ms ms-sm">view_agenda</span><span>২৪ ঘণ্টার টাইমলাইন</span></button>
-        </div>
-        <div id="vTimeline" class="vtl" hidden></div>
-        <div class="day-grid" id="dayGridWrap">
-          <div>
-            <div class="axis-bar" id="timelineBar"></div>
-            <p class="hint">বারের যেকোনো অংশে চাপলে সেই পর্বে চলে যাবেন। দাগটি এখনকার সময়।</p>
-          </div>
-          <div class="legend-list" id="summaryTbody"></div>
-        </div>
-      </div>
-
-
-      <!-- Filter Bar -->
-      <div class="filter-bar">
-        <button class="chip active" data-cat="all">
-          <span class="ms ms-sm">apps</span>
-          <span>সব আমল</span>
-        </button>
-        <button class="chip" data-cat="salat_sujud_dua">
-          <span class="ms ms-sm">folded_hands</span>
-          <span>সালাত</span>
-        </button>
-        <button class="chip" data-cat="quran">
-          <span class="ms ms-sm">menu_book</span>
-          <span>কুরআন অধ্যয়ন</span>
-        </button>
-        <button class="chip" data-cat="tasbih">
-          <span class="ms ms-sm">auto_awesome</span>
-          <span>মহিমা ঘোষণা</span>
-        </button>
-        <button class="chip" data-cat="dhikr">
-          <span class="ms ms-sm">favorite</span>
-          <span>স্মরণ</span>
-        </button>
-        <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="searchInput" placeholder="আমল বা সূরা খুঁজুন" /></label>
-        </div>
-
-      <!-- 8 Timeline Period Cards -->
-      <div id="periodsContainer"></div>
       <div class="card qw-card" data-notr>
         <div class="card-title">
           <span class="title-left"><span class="ms">auto_stories</span><span id="qwHomeTitle">কুরআনভিত্তিক লেখা</span></span>
@@ -2386,6 +2350,58 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     <!-- TAB 3: TRACKER & CALENDAR -->
     <section id="tab-tracker" class="tab-panel">
+      <div id="timelineDateBar" class="date-entry-bar"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="title-left">
+            <span class="ms">view_timeline</span>
+            <span>দিনের সৌর-চক্র ও সময়সূচি</span>
+          </span>
+        </div>
+        <div class="lang-seg day-view-seg" id="dayViewSeg" role="group">
+          <button type="button" data-v="bar" onclick="setDayView('bar')"><span class="ms ms-sm">view_week</span><span>বার</span></button>
+          <button type="button" data-v="vert" onclick="setDayView('vert')"><span class="ms ms-sm">view_agenda</span><span>২৪ ঘণ্টার টাইমলাইন</span></button>
+        </div>
+        <div id="vTimeline" class="vtl" hidden></div>
+        <div class="day-grid" id="dayGridWrap">
+          <div>
+            <div class="axis-bar" id="timelineBar"></div>
+            <p class="hint">বারের যেকোনো অংশে চাপলে সেই পর্বে চলে যাবেন। দাগটি এখনকার সময়।</p>
+          </div>
+          <div class="legend-list" id="summaryTbody"></div>
+        </div>
+      </div>
+
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="chip active" data-cat="all">
+          <span class="ms ms-sm">apps</span>
+          <span>সব আমল</span>
+        </button>
+        <button class="chip" data-cat="salat_sujud_dua">
+          <span class="ms ms-sm">folded_hands</span>
+          <span>সালাত</span>
+        </button>
+        <button class="chip" data-cat="quran">
+          <span class="ms ms-sm">menu_book</span>
+          <span>কুরআন অধ্যয়ন</span>
+        </button>
+        <button class="chip" data-cat="tasbih">
+          <span class="ms ms-sm">auto_awesome</span>
+          <span>মহিমা ঘোষণা</span>
+        </button>
+        <button class="chip" data-cat="dhikr">
+          <span class="ms ms-sm">favorite</span>
+          <span>স্মরণ</span>
+        </button>
+        <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="searchInput" placeholder="আমল বা সূরা খুঁজুন" /></label>
+        </div>
+
+      <!-- 8 Timeline Period Cards -->
+      <div id="periodsContainer"></div>
+
       <div class="grid-4" id="trackerStats"></div>
       <div style="display:flex; justify-content:flex-end; margin:-4px 0 12px"><button type="button" class="mini-btn" onclick="openWeekly()"><span class="ms ms-sm">mail</span><span>সাপ্তাহিক চিঠি দেখুন</span></button></div>
       <div class="card" id="xWeek" data-notr style="margin-bottom:14px"></div>
@@ -4082,10 +4098,16 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.38', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.39', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.39', items: [
+        ['change', 'দিনের টাইমলাইন আর সব সময়ের কার্ড এখন ট্র্যাকার ট্যাবের একদম শুরুতে। হোমে বড় কার্ডের নিচে "আজকের টাইমলাইন দেখুন" বাটন।', 'The day timeline and all period cards now start the Tracker tab. Home has a View today\u2019s timeline button under the big card.'],
+        ['new', 'সার্চ স্ক্রিনে সাম্প্রতিক সার্চ দেখা যায়, একটা একটা করে বা সব মুছে ফেলা যায়।', 'The search screen shows recent searches that you can delete one by one or all at once.'],
+        ['new', 'সার্চ বক্সে লেখা টাইপ হয়ে দেখায় কীভাবে খুঁজতে হয়: শব্দ, সূরার নাম, আর ২:১৭ বা ২ ১৭ বা ২/১৭ এর মতো আয়াত।', 'Search boxes type out how to search: words, surah names and verses like 2:17, 2 17 or 2/17.'],
+        ['change', 'স্প্ল্যাশের সংস্করণ নম্বর একটু ওপরে, পিল ব্যাকগ্রাউন্ডে।', 'The splash version number sits a little higher on a pill background.']
+      ] },
       { d: '2026-12-11', v: '1.38', items: [
         ['change', 'হোম আর কুরআন অ্যাপের সার্চ বক্স একটু উঁচু হলো।', 'The search box on Home and in the Quran app is a little taller.']
       ] },
@@ -7496,7 +7518,7 @@ async function oaSync() {
       const h = document.getElementById('qHomeHist'); if (!h) return;
       document.getElementById('qHomeTitle').textContent = L('আল কুরআনুল কারীম', 'The Noble Quran');
       document.getElementById('qHomeSub').textContent = L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation');
-      document.getElementById('qHomeSearchT').textContent = L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255');
+      const tg = document.getElementById('tlGoT'); if (tg) tg.textContent = L('আজকের টাইমলাইন দেখুন', 'View today\u2019s timeline');
       document.getElementById('qHomeOpenT').textContent = L('কুরআন অ্যাপ খুলুন', 'Open the Quran app');
       const html = qSt().last ? qHistBox(true) : '';
       if (h.dataset.sig !== html) { h.innerHTML = html; h.dataset.sig = html; }  // rewriting every tick would snap the scroll back to the start
@@ -7509,11 +7531,11 @@ async function oaSync() {
     function qSearchView() {
       qv.srch = true;
       document.getElementById('qBody').innerHTML = `<div class="sci-bar q-bar-idx q-bar-srch"><button type="button" class="mini-btn x-btn" onclick="qSearchClose()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
-        `<label class="q-srch-f"><input type="search" id="qSearch" value="${qEsc(qv.q)}" autocomplete="off" enterkeyhint="search" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qSrchIn(this)" />` +
+        `<label class="q-srch-f"><input type="search" id="qSearch" value="${qEsc(qv.q)}" autocomplete="off" enterkeyhint="search" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qSrchIn(this)" onkeydown="if (event.key === 'Enter') { qSrchSave(this.value); this.blur(); }" />` +
         `<button type="button" class="q-srch-x" id="qSrchX" onclick="qSrchClear()" aria-label="${L('মুছুন', 'Clear')}"${qv.q ? '' : ' hidden'}><span class="ms ms-sm">close</span></button></label></div><div id="qList"></div>`;
       qList(); const i = document.getElementById('qSearch'); if (i) i.focus();
     }
-    function qSrchIn(el) { document.getElementById('qSrchX').hidden = !el.value; qOnSearch(el.value); }
+    function qSrchIn(el) { document.getElementById('qSrchX').hidden = !el.value; qOnSearch(el.value); if (!el.value.trim()) { clearTimeout(qv.timer); qList(); } }
     function qSrchClear() { const i = document.getElementById('qSearch'); i.value = ''; qSrchIn(i); i.focus(); }
     function qSearchClose() { qv.q = ''; qv.srch = false; if (qv.fromHome) { qv.fromHome = false; closeQuran(); } else qIndex(); }
 
@@ -7595,7 +7617,7 @@ async function oaSync() {
       const box = document.getElementById('qList'); if (!box) return;
       const tb = document.getElementById('qTabs'); if (tb) tb.style.display = qv.q.trim() ? 'none' : '';
       if (qv.q.trim()) return qRunSearch();
-      if (qv.srch) { box.innerHTML = ''; return; }
+      if (qv.srch) { box.innerHTML = qSrchHist(); return; }
       if (qv.tab === 'surah') box.innerHTML = `<div class="q-surs">` + Q_META.map(m => `<button type="button" class="q-sur" onclick="qOpen(${m.n})"><span class="q-n">${qNum(m.n)}</span><span class="q-sur-t"><strong>${qName(m)}</strong><small>${qMetaLine(m)}</small></span><span class="q-sur-ar">${m.ar}</span></button>`).join('') + `</div>`;
       else if (qv.tab === 'juz') box.innerHTML = `<div class="q-surs">` + Q_JUZ.map(j => `<button type="button" class="q-sur" onclick="qOpen(${j.n}, ${j.a})"><span class="q-n">${qNum(j.j)}</span><span class="q-sur-t"><strong>${L(`পারা ${toBn(j.j)}`, `Juz ${j.j}`)}</strong><small>${L('শুরু', 'Starts at')}: ${qFull(j.n, j.a)}</small></span><span class="ms sci-go">chevron_right</span></button>`).join('') + `</div>`;
       else if (qv.tab === 'note') qNoteList();
@@ -7625,6 +7647,41 @@ async function oaSync() {
       if (ar) arT = qHlAr(arT, ar);
       return `<button type="button" class="q-res" onclick="qOpen(${n}, ${a})"><span class="q-res-h"><span class="badge">${qRef(n, a)}</span><small>${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])}</small></span><span class="q-res-ar" dir="rtl" lang="ar">${arT}</span><span class="q-res-t">${t}</span></button>`;
     }
+
+    const qSh = () => { const q = qSt(); if (!Array.isArray(q.sh)) q.sh = []; return q.sh; };
+    function qSrchSave(t) { t = String(t || '').trim(); if (!t) return; const a = qSh().filter(x => x !== t); a.unshift(t); qSt().sh = a.slice(0, 10); saveState(); }
+    function qSrchHist() {
+      const h = qSh(); if (!h.length) return '';
+      return `<div class="q-sh-h"><span>${L('সাম্প্রতিক সার্চ', 'Recent searches')}</span><button type="button" onclick="qSrchAll()">${L('সব মুছুন', 'Clear all')}</button></div>` +
+        h.map((t, i) => `<div class="q-sh-r" role="button" tabindex="0" onclick="qSrchUse(${i})"><span class="q-hist-ic"><span class="ms">history</span></span><span class="q-sh-t" data-notr>${qEsc(t)}</span><button type="button" class="q-sh-x" onclick="event.stopPropagation(); qSrchDel(${i})" aria-label="${L('মুছুন', 'Delete')}"><span class="ms">delete</span></button></div>`).join('');
+    }
+    function qSrchUse(i) { const t = qSh()[i], el = document.getElementById('qSearch'); if (t == null || !el) return; el.value = t; qSrchIn(el); qSrchSave(t); }
+    function qSrchDel(i) { qSh().splice(i, 1); saveState(); qList(); }
+    function qSrchAll() { qSt().sh = []; saveState(); qList(); }
+
+    // the search boxes type out the ways to search, one after another
+    const qPhList = () => LANG === 'en' ? [null, 'patience', 'الصبر', 'baqarah', '2', '2:17', '2 17', '2/17', '2,17', '2.17', '2-17'] : [null, 'ধৈর্য', 'الصبر', 'বাকারা', 'baqarah', '২', '২:১৭', '২ ১৭', '২/১৭', '২,১৭', '২.১৭', '২-১৭'];
+    const qPhHint = () => L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255');
+    let qPhI = 0, qPhN = 0, qPhDir = 1, qPhTimer = 0;
+    function qPhSplit(t) { try { return Array.from(new Intl.Segmenter(LANG === 'en' ? 'en' : 'bn', { granularity: 'grapheme' }).segment(t), x => x.segment); } catch (e) { return Array.from(t); } }
+    function qPhSet(txt) {
+      document.querySelectorAll('#qHomeSearchT, .q-hero-sb > span:last-child').forEach(e => { e.textContent = txt; });
+      const i = document.getElementById('qSearch'); if (i && !i.value) i.placeholder = txt;
+    }
+    function qPhStep() {
+      clearTimeout(qPhTimer);
+      const home = document.getElementById('qHomeSearchT'), box = document.getElementById('qSearch'), btn = document.querySelector('.q-hero-sb');
+      if (document.hidden || !((home && home.getClientRects().length) || (box && box.getClientRects().length) || (btn && btn.getClientRects().length))) { qPhTimer = setTimeout(qPhStep, 1200); return; }
+      const list = qPhList(), it = list[qPhI % list.length] || qPhHint(), g = qPhSplit(it), first = qPhI % list.length === 0;
+      if (qPhDir > 0) {
+        qPhN = first ? g.length : qPhN + 1; qPhSet(g.slice(0, qPhN).join(''));
+        if (qPhN >= g.length) { qPhDir = -1; qPhTimer = setTimeout(qPhStep, first ? 2600 : 1500); } else qPhTimer = setTimeout(qPhStep, 85);
+      } else {
+        qPhN -= 2; if (qPhN < 0) qPhN = 0; qPhSet(g.slice(0, qPhN).join(''));
+        if (qPhN <= 0) { qPhDir = 1; qPhI++; qPhTimer = setTimeout(qPhStep, 260); } else qPhTimer = setTimeout(qPhStep, 28);
+      }
+    }
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) setTimeout(qPhStep, 2200);
 
     function qOnSearch(v) { qv.q = v; const qx = document.querySelector('.q-idx-extra'); if (qx) qx.hidden = !!v.trim(); clearTimeout(qv.timer); qv.timer = setTimeout(qList, 260); }
 
@@ -7660,6 +7717,7 @@ async function oaSync() {
 
     // ---------- surah view ----------
     function qOpen(n, a, remember = true) {
+      if (qv.srch && qv.q.trim()) qSrchSave(qv.q);
       if (remember) qRemember(n, a || 1);
       clearTimeout(qv.save);
       const need = [n, ...qTrKeys(n)].filter(k => !qData(k));
@@ -12804,7 +12862,7 @@ function pushInit() {
       const hg = document.querySelector('#tab-timeline .hero-grid'), now = document.getElementById('nowCard'), om = document.querySelector('#tab-timeline .om-btn:not(.q-home)'), xh = document.getElementById('xHome');
       if (!hg || !now || !om || !xh || document.getElementById('xAmalHome')) return;
       xh.before(hg); xh.before(om);
-      const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
+      const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now); const tg = document.getElementById('tlGo'); if (tg) col.appendChild(tg);
       const ah = document.createElement('div'); ah.id = 'xAmalHome'; ah.setAttribute('data-notr', ''); xh.after(ah); const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); ah.after(xt);
       om.classList.add('x-om');
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
