@@ -11676,7 +11676,7 @@ function stLive() {
     const d = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'p' : 'c';
     stWs = new WebSocket(ST_URL.replace(/^http/, 'ws') + '/live?u=' + stCfg.u + '&d=' + d);
     stWs.onopen = () => { clearInterval(stPing); stPing = setInterval(() => { try { if (stWs && stWs.readyState === 1) stWs.send('ping'); } catch (e) {} }, 25000); };
-    stWs.onclose = () => { clearInterval(stPing); stWs = null; };
+    stWs.onclose = () => { clearInterval(stPing); const w = stWs; stWs = null; if (w && stOn() && !document.hidden) setTimeout(stLive, 8000); };
     stWs.onerror = () => { try { stWs.close(); } catch (e) {} };
   } catch (e) { stWs = null; }
 }
