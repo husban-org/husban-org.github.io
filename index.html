@@ -1781,10 +1781,15 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-lesson-verse .study-verse-timeline .study-context-step::before,.study-lesson-verse .study-verse-timeline .study-context-step::after{display:none}
 .study-lesson-verse .study-verse-timeline .badge{margin:0 0 6px}
 /* one size for every card in the study sheet */
-.study-ayah-content .study-context-timeline,.study-ayah-content .study-context-reading,.study-ayah-content .study-phrase,.study-ayah-content .study-reading-card,.study-ayah-content .study-journey-note,.study-ayah-content .study-lesson{padding:16px;border-radius:16px}
+.study-ayah-content .study-context-timeline,.study-ayah-content .hint.study-context-reading,.study-ayah-content .study-phrase,.study-ayah-content .study-reading-card,.study-ayah-content .study-journey-note,.study-ayah-content .study-lesson{padding:16px;border-radius:16px}
 .study-ayah-content .study-articles .study-ayah-functions{grid-template-columns:1fr}
 .study-ayah-content .study-articles .study-feature-card{width:100%;box-sizing:border-box}
 .study-ayah-content .hint.study-context-reading,.study-sheet-inner .hint.study-context-reading{border-radius:16px !important}
+/* info icon rows: icon centred on the first line of text, whatever the number of lines */
+.study-ayah-content :is(.study-context-reading,.hint){align-items:flex-start !important;line-height:1.4rem !important}
+.study-ayah-content :is(.study-lesson-note,.study-lesson-src){align-items:flex-start !important;line-height:1.3rem !important}
+.study-ayah-content :is(.study-context-reading,.hint,.study-lesson-note,.study-lesson-src) > .ms{display:grid !important;place-items:center;line-height:inherit !important;height:1lh !important;width:1em;transform:none !important;margin:0 !important}
+.study-ayah-content :is(.study-context-reading,.hint,.study-lesson-note,.study-lesson-src) > span:not(.ms){line-height:inherit !important}
 /* one verse card for every bottom panel: same look as the Prophet Profile cards */
 .modal-box:has(.x-vcard) { background: var(--surface); --vc-surface: var(--surface-2); }
 :root[data-theme="dark"] .modal-box:has(.x-vcard) { --vc-surface: color-mix(in srgb, var(--surface) 20%, var(--surface-2)); }
