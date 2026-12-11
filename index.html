@@ -2116,6 +2116,15 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .qp-ht small { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 .qp-btns .qp-goal { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; background: var(--surface-2); border-radius: 999px; font-size: 0.86rem; }
 .qp-btns .qp-goal .ms { font-size: 16px; }
+
+/* Quran index page lines up exactly with the Home top bar and Quran card */
+#qBody .sci-bar.q-bar-idx { box-sizing: border-box; height: 58px; padding: 12px 0 0; margin-bottom: 16px; gap: 6px; }
+#qBody .q-hero .q-logo { width: 84px; height: 84px; margin: 0; }
+#qBody .q-hero { padding: 6px 0 14px; }
+#qBody .q-hero .q-hero-t { margin: 6px 0 0; }
+#qBody .q-hero p, .q-homecard .qh-hero p { margin: 6px 0 0; line-height: 1.6; font-size: 0.92rem; }
+#qBody .q-hero-s { height: 48px; min-height: 48px; box-sizing: border-box; gap: 10px; margin: 0 0 14px; }
+#qBody .q-hero-s input { height: 46px; min-height: 0; }
 </style>
 </head>
 <body>
@@ -4056,10 +4065,13 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.35', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.36', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.36', items: [
+        ['change', 'কুরআন অ্যাপে ঢুকলে উপরের বাটন, কুরআনের লোগো, লেখা আর সার্চ বক্স হোমের সাথে একই জায়গায় থাকে, তাই আর লাফায় না।', 'Opening the Quran app keeps the top buttons, logo, text and search box in the same place as Home, so nothing jumps.']
+      ] },
       { d: '2026-12-11', v: '1.35', items: [
         ['change', 'হোমের কুরআন অংশ এখন কার্ডের ব্যাকগ্রাউন্ড ছাড়া, অ্যাপের মূল রঙের সাথে মেলানো।', 'The Home Quran section has no card background and blends with the app.'],
         ['change', 'কুরআন অ্যাপের ভেতরে যেখানে থেমেছিলেন এক সারিতে, আমার অধ্যয়নের উপরে।', 'Inside the Quran app, Where you stopped is one row above My study.'],
@@ -7519,8 +7531,8 @@ async function oaSync() {
     function qApplyPrefs() { const s = qSt(), p = document.getElementById('qPage'); p.style.setProperty('--qfs', (1 + (s.fs || 0) * 0.14).toFixed(2)); p.classList.toggle('q-nowbw', !s.wbw); p.classList.toggle('q-notr', !s.tr);
       const fs = (1 + (s.fs || 0) * 0.14).toFixed(2); document.documentElement.style.setProperty('--qfs', fs); document.body.classList.toggle('q-nowbw', !s.wbw); document.body.classList.toggle('q-notr', !s.tr); }
 
-    function qBar(title, extra, reader = false) {
-      return `<div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="qBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
+    function qBar(title, extra, reader = false, idx = false) {
+      return `<div class="sci-bar${idx ? ' q-bar-idx' : ''}"><button type="button" class="mini-btn x-btn" onclick="qBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
         `<div class="sci-bar-t">${title}</div>${extra || ''}<button type="button" class="mini-btn x-btn" onclick="${reader ? 'qReaderHome()' : 'closeQuran()'}" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button></div>`;
     }
 
@@ -7529,7 +7541,7 @@ async function oaSync() {
     function qIndex() {
       const s = qSt(), l = s.last, nb = qCols().length;
       const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
-      document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`) +
+      document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`, false, true) +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<label class="search-box sci-search q-hero-s"><span class="ms ms-sm">search</span><input type="search" id="qSearch" value="${qEsc(qv.q)}" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qOnSearch(this.value)" /></label>` +
         `<div class="q-idx-extra"${qv.q.trim() ? ' hidden' : ''}>${window.caches ? (qSaved() ? (qDlClosed() ? '' : qDlDoneHtml()) : `<button type="button" class="q-dl" onclick="qDownloadOffline(this)"><span class="ms">download</span><span class="q-dl-t">${L('ইন্টারনেট ছাড়া পড়তে ডাউনলোড করুন', 'Download to read the Quran without internet')}</span></button>`) : ''}` +
