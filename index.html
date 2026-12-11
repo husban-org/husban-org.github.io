@@ -2414,22 +2414,52 @@ body.has-pron .q-w-pr { display: block; }
 .sci-chips .chip:not(.active):active { background: var(--cyan); color: #000f2f; }
 
 /* v1.61 reader dock */
-.q-dock { position: fixed; left: 50%; bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); transform: translateX(-50%); z-index: 5; display: flex; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.32); transition: transform 0.28s ease, opacity 0.28s ease; }
-:root[data-theme="dark"] .q-dock { background: rgba(27, 30, 34, 0.3); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-dock { background: rgba(27, 30, 34, 0.3); } }
-.q-dock button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 18px; -webkit-tap-highlight-color: transparent; }
+.q-dock { position: fixed; left: 16px; bottom: calc(55px + env(safe-area-inset-bottom)); z-index: 5; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(242, 245, 249, 0.9); --qd-btn: #e2e7ee; --qd-b1: #c3cad4; --qd-b2: #eef1f5; transition: transform 0.28s ease, opacity 0.28s ease; }
+:root[data-theme="dark"] .q-dock { background: rgba(27, 30, 34, 0.9); --qd-btn: #262a2f; --qd-b1: #565d66; --qd-b2: #2c3036; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-dock { background: rgba(27, 30, 34, 0.9); --qd-btn: #262a2f; --qd-b1: #565d66; --qd-b2: #2c3036; } }
+.q-dock::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 0.75px; background: linear-gradient(135deg, var(--qd-b1) 0%, var(--qd-b2) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.q-dock button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--qd-btn); color: var(--text); display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 18px; -webkit-tap-highlight-color: transparent; }
 .q-dock button .ms { font-size: 18px; }
 .q-dock button:active { background: var(--cyan); color: #000f2f; }
 .q-dock svg { width: 20px; height: 20px; flex: none; }
 #qPage:has(.q-dock) .sci-wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 #qPage .sci-bar { transition: transform 0.28s ease, opacity 0.28s ease; }
 #qPage.q-chrome-off .sci-bar { transform: translateY(-110%); opacity: 0; pointer-events: none; }
-#qPage.q-chrome-off .q-dock { transform: translate(-50%, 170%); opacity: 0; pointer-events: none; }
+#qPage.q-chrome-off .q-dock { transform: translateY(170%); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .q-dock, #qPage .sci-bar { transition: none; } }
 
 /* v1.62 reader toolbar: text sits in the middle of the pill */
 .q-tools2 .q-sel select, .q-tools2 .q-aa { height: 40px; min-height: 40px; line-height: 1.2; padding-top: 0; padding-bottom: 0; }
 .q-tools2 .q-aa .q-fs-t { line-height: 1.2; }
+
+/* v1.62 study sheet */
+#qDockPlan #qPlan { --surface: #f2f5f9; --surface-2: #e2e7ee; --surface-3: #d3dae4; display: flex; flex-direction: column; gap: 16px; }
+:root[data-theme="dark"] #qDockPlan #qPlan { --surface: #1b1e22; --surface-2: #262a2f; --surface-3: #363b42; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #qDockPlan #qPlan { --surface: #1b1e22; --surface-2: #262a2f; --surface-3: #363b42; } }
+#qDockPlan .modal-box { padding-top: 12px; }
+.qs-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.qs-head strong { flex: 1; font-size: 1.12rem; font-weight: 700; }
+.qs-ib { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+#qDockPlan #qPlan .qp-card { margin: 0; }
+.qs-goal { background: var(--surface); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.qs-goal strong { font-size: 1.12rem; font-weight: 700; }
+.qs-goal small { font-size: 0.82rem; color: var(--muted); }
+.qs-bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.qs-bar .qp-bar { flex: 1; height: 6px; background: var(--surface-2); }
+.qs-bar b { font-size: 0.9rem; font-weight: 700; }
+.qs-stats { background: var(--surface); border-radius: 18px; height: 88px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; }
+.qs-stats span { flex: 1; text-align: center; }
+.qs-stats strong { display: block; font-size: 1.2rem; font-weight: 700; }
+.qs-stats small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.qs-today { width: 100%; border: 0; background: var(--surface); color: var(--text); font: inherit; text-align: start; border-radius: 18px; height: 88px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.qs-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.qs-today-t { min-width: 0; } .qs-today-t small { display: block; font-size: 0.8rem; color: var(--muted); } .qs-today-t strong { display: block; font-size: 0.95rem; font-weight: 700; margin-top: 2px; line-height: 1.35; }
+.qs-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.qs-pill { height: 40px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 0.9rem; padding: 0 16px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.qs-pill:active { background: var(--cyan); color: #000f2f; }
+.q-sub-t { font-weight: 700; }
+#qDockPlan .modal-box { background: var(--bg); }
+.q-res:has(.q-res-note) { gap: 12px; padding: 14px; }
 </style>
 </head>
 <body>
@@ -4347,10 +4377,16 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.62', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.63', items: [
+        ['change', 'কুরআন পড়ার বাটন বাম দিকে, প্রতিটার আলাদা ব্যাকগ্রাউন্ড ও বর্ডার সহ', 'Reader buttons moved to the left, each with its own background and a border'],
+        ['change', 'নোট, সংগ্রহ ও শব্দভাণ্ডার এখন আলাদা পেজে, উপরে ব্যাক ও ক্লোজ বাটন', 'Notes, collections and vocabulary open as their own pages with back and close'],
+        ['change', 'আমার অধ্যয়ন শিট নতুন সাজে: লক্ষ্যের কার্ড, অগ্রগতির শতাংশ, সমান উচ্চতার কার্ড', 'New study sheet with a goal card, progress percent and equal cards'],
+        ['change', 'লক্ষ্য ঠিক না থাকলে সব খোলা, ঠিক হলে শুধু সময়ের অংশ গুটানো', 'Everything is open before a goal is set; after that only the time options fold'],
+      ] },
       { d: '2026-12-11', v: '1.62', items: [
         ['change', 'সূরার উপরের সারি: আয়াতে যান, রুকুতে যান, তারপর সেটিংস', 'Reader top row order: go to verse, go to ruku, then settings'],
       ] },
@@ -7226,7 +7262,7 @@ async function oaSync() {
       const box = document.getElementById('qList'), cols = qCols(), c = qv.col && qColById(qv.col);
       if (!c) {
         qv.col = null;
-        box.innerHTML = `<form class="q-new q-new-top" onsubmit="event.preventDefault(); const i = document.getElementById('qColName'); if (qColNew(i.value)) qIndex(); else i.focus();"><label class="search-box"><span class="ms ms-sm">add</span><input type="text" id="qColName" maxlength="60" placeholder="${L('নতুন সংগ্রহের নাম', 'Name of a new collection')}" /></label><button type="submit" class="mini-btn">${L('বানান', 'Create')}</button></form>` +
+        box.innerHTML = `<form class="q-new q-new-top" onsubmit="event.preventDefault(); const i = document.getElementById('qColName'); if (qColNew(i.value)) qRefreshView(); else i.focus();"><label class="search-box"><span class="ms ms-sm">add</span><input type="text" id="qColName" maxlength="60" placeholder="${L('নতুন সংগ্রহের নাম', 'Name of a new collection')}" /></label><button type="submit" class="mini-btn">${L('বানান', 'Create')}</button></form>` +
           (cols.length ? `<div class="q-surs">` + cols.map(x => `<button type="button" class="q-sur" onclick="qv.col = '${x.id}'; qv.edit = false; qv.del = false; qColList()"><span class="q-n"><span class="ms ms-sm">collections_bookmark</span></span><span class="q-sur-t"><strong>${qEsc(x.name)}</strong><small>${L(`${toBn(x.v.length)}টি আয়াত`, `${x.v.length} verses`)}</small></span><span class="ms sci-go">chevron_right</span></button>`).join('') + `</div>`
             : `<div class="sci-empty">${L('এখনো কোনো সংগ্রহ নেই। উপরে নাম লিখে একটা বানান, অথবা যেকোনো আয়াতের বুকমার্ক বাটনে চাপ দিন।', 'No collection yet. Type a name above to make one, or tap the bookmark button on any verse.')}</div>`);
         return;
@@ -7244,7 +7280,7 @@ async function oaSync() {
 
     function qColRename() { const c = qColById(qv.col), v = document.getElementById('qColEdit').value.trim().slice(0, 60); if (c && v) { c.name = v; saveState(); } qv.edit = false; qColList(); }
 
-    function qColDelete() { const s = qSt(); s.col = qCols().filter(c => c.id !== qv.col); saveState(); qv.col = null; qv.del = false; qIndex(); }
+    function qColDelete() { const s = qSt(); s.col = qCols().filter(c => c.id !== qv.col); saveState(); qv.col = null; qv.del = false; qRefreshView(); }
 
     function qColRemove(k) { const c = qColById(qv.col); if (!c) return; c.v = c.v.filter(x => x !== k); saveState(); qColList(); }
 
@@ -7323,6 +7359,7 @@ async function oaSync() {
 
     function qpCard() {
       const p = qpSt();
+      if (qv.sheet && p.years && document.getElementById('qDockPlan')) return qpSheetHtml();
       if (!p.years) return `<div class="qp-card"><div class="qp-h"><span class="ms">flag</span><strong>${L('পুরো কুরআন, বুঝে বুঝে', 'The whole Quran, with understanding')}</strong></div><p class="qp-p">${L('কত দিনে শেষ করতে চান ঠিক করুন। প্রতিদিন সেই হিসাবে অল্প কিছু আয়াত আসবে, সকালে আর রাতে একই আয়াত।', 'Choose how long you want to take. Each day a few verses will come, the same ones in the morning and at night.')}</p>${qpFromUI(false)}${qpChoices()}</div>`;
       const st = qpStats(), d = qpToday(), fin = p.pos >= QP_TOTAL;
       const doneSurahs = Q_META.filter(m => Q_CUM[m.n] <= p.pos);
@@ -7342,9 +7379,9 @@ async function oaSync() {
 
     // opened from the home rows (with the action id) or from the Quran page
     function qpOpen(actId) {
-      const dm = document.getElementById('qDockPlan'); if (dm) dm.classList.remove('open');
+      const dm = document.getElementById('qDockPlan'); if (dm) { dm.classList.remove('open'); qv.sheet = false; }
       const page = document.getElementById('qPage'); page.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
-      qv.n = null; qv.study = true; qv.qpAct = actId || qv.qpAct || null; const p = qpSt();
+      qv.n = null; qv.sub = null; qv.study = true; qv.qpAct = actId || qv.qpAct || null; const p = qpSt();
       if (!p.years) { document.getElementById('qBody').innerHTML = qBar(L('কুরআন অধ্যয়ন', 'Quran study')) + `<div id="qPlan">${qpCard()}</div>`; page.scrollTop = 0; return; }
       const d = qpToday(), s = qSt(), st = qpStats(); let h = '';
       const pending = Q_META.filter(m => Q_CUM[m.n] > d.f && Q_CUM[m.n - 1] < d.f + d.n && !qData(m.n));
@@ -7907,6 +7944,7 @@ async function oaSync() {
     }
 
     function qBack() {
+      if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
       if (qv.n || qv.opening) {
         const previous = qv.back.pop();
         if (previous) qOpen(previous[0], previous[1], false);
@@ -7930,7 +7968,7 @@ async function oaSync() {
 
     // ---------- index: surah list, juz list, marked verses, search ----------
     function qIndex() {
-      qv.srch = false; qv.fromHome = false;
+      qv.sub = null; qv.srch = false; qv.fromHome = false;
       const s = qSt(), l = s.last, nb = qCols().length;
       const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
       document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`, false, true) +
@@ -8059,7 +8097,7 @@ async function oaSync() {
         return;
       }
       qv.opening = false;
-      const m = Q_META[n - 1], s = qSt(), page = document.getElementById('qPage'); qv.n = n; qv.done = 0;
+      const m = Q_META[n - 1], s = qSt(), page = document.getElementById('qPage'); qv.n = n; qv.done = 0; qv.sub = null;
       const sel = (id, label, opts) => `<label class="q-sel"><select id="${id}" onchange="if (this.value) { qGo(+this.value); this.value = ''; }"><option value="">${label}</option>${opts}</select><span class="ms ms-sm">expand_more</span></label>`;
       const rk = m.r.map((v, i) => `<option value="${v}">${L(`রুকু ${toBn(i + 1)} (আয়াত ${toBn(v)})`, `Ruku ${i + 1} (verse ${v})`)}</option>`).join('');
       let av = ''; for (let i = 1; i <= m.v; i++) av += `<option value="${i}">${qNum(i)}</option>`;
@@ -8206,21 +8244,48 @@ async function oaSync() {
     function qDockGo(k) {
       if (k === 'set') return openFontPanel();
       if (k === 'plan') { qpPaintDock(); return; }
+      qv.subFrom = qv.n ? qReadingPlace() : null;
       if (qv.n) { try { qSt().last = qReadingPlace(); qHistSync(); saveState(); } catch (e) { /* keep going */ } }
-      qv.n = null; qv.q = ''; qv.tab = k; qv.col = null; qIndex();
+      qSubPage(k);
     }
+
+    // notes, collections and vocabulary each get their own page, with back and close buttons
+    function qSubPage(k) {
+      qv.n = null; qv.q = ''; qv.tab = k; qv.col = null; qv.sub = k; qv.srch = false;
+      const page = document.getElementById('qPage'); page.classList.remove('q-chrome-off');
+      const t = { note: L('নোট', 'Notes'), col: L('সংগ্রহ', 'Collections'), voc: L('শব্দভাণ্ডার', 'Vocabulary') }[k];
+      document.getElementById('qBody').innerHTML = qBar(`<span class="q-sub-t">${t}</span>`) + `<div id="qList"></div>`;
+      page.scrollTop = 0; qList();
+    }
+    function qRefreshView() { if (qv.sub) qSubPage(qv.sub); else qIndex(); }
 
     // the study plan rises from the bottom like the other sheets
     function qpPaintDock() {
       let m = document.getElementById('qDockPlan');
       if (!m) {
         m = document.createElement('div'); m.className = 'modal-backdrop'; m.id = 'qDockPlan';
-        m.setAttribute('onclick', "if (event.target.id === 'qDockPlan') closeModal('qDockPlan')");
-        m.innerHTML = `<div class="modal-box"><div class="card-title"><span class="title-left"><span class="ms">event_available</span><span>${L('আমার অধ্যয়ন', 'My study')}</span></span><button type="button" class="mini-btn x-btn" onclick="closeModal('qDockPlan')" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button></div><div id="qPlan"></div></div>`;
+        m.setAttribute('onclick', "if (event.target.id === 'qDockPlan') qpSheetClose()");
+        m.innerHTML = `<div class="modal-box"><div class="qs-head"><button type="button" class="qs-ib" onclick="qpSheetClose()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button><strong>${L('আমার অধ্যয়ন', 'My study')}</strong><button type="button" class="qs-ib" onclick="qpSheetClose()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button></div><div id="qPlan"></div></div>`;
         document.body.appendChild(m);
       }
+      m.classList.add('open'); qv.sheet = true;
       document.getElementById('qPlan').innerHTML = qpCard();
-      m.classList.add('open');
+    }
+    function qpSheetClose() { qv.sheet = false; closeModal('qDockPlan'); }
+
+    // the sheet's own layout: goal card, statistics, today, and the time options
+    function qpSheetHtml() {
+      const p = qpSt(), st = qpStats(), d = qpToday(), fin = p.pos >= QP_TOTAL;
+      const done = Q_META.filter(m => Q_CUM[m.n] <= p.pos), re = "document.getElementById('qPlan').innerHTML = qpCard()";
+      const stat = (v, l) => `<span><strong>${v}</strong><small>${l}</small></span>`;
+      return `<div class="qs-goal"><strong>${L(`${toBn(p.years)} বছরের লক্ষ্য`, `${p.years} year goal`)}</strong><small>${L('আপনার কুরআন অধ্যয়নের অগ্রগতি দেখুন', 'See your Quran study progress')}</small><div class="qs-bar"><div class="qp-bar"><i style="width:${Math.max(0.5, st.pct)}%"></i></div><b>${qNum(st.pct)}%</b></div></div>` +
+        `<div class="qs-stats">${stat(qNum(st.pct) + '%', L('শেষ হয়েছে', 'complete'))}${stat(qNum(st.pos), L(`/${toBn(QP_TOTAL)} আয়াত`, `of ${QP_TOTAL} verses`))}${stat(qNum(st.surahs), L(`/${toBn(114)} সূরা`, 'of 114 surahs'))}${stat(qNum(st.streak), L('দিন টানা', 'day streak'))}</div>` +
+        (fin ? `<p class="qp-p">${L('আলহামদুলিল্লাহ, পুরো কুরআন একবার শেষ হয়েছে।', 'Alhamdulillah, you have completed the whole Quran once.')}</p>`
+          : `<button type="button" class="qs-today" onclick="qpOpen()"><span class="qs-ico"><span class="ms">${d.d ? 'check_circle' : 'auto_stories'}</span></span><span class="qs-today-t"><small>${d.d ? L('আজকের অংশ পড়া হয়েছে', "Today's part is done") : L(`আজকের ${toBn(d.n)}টি আয়াত`, `Today's ${d.n} verses`)}</small><strong>${qpRange(d)}</strong></span></button>`) +
+        `<div class="qs-btns"><button type="button" class="qs-pill" onclick="qv.planEdit = !qv.planEdit; qv.planDel = false; ${re}" aria-expanded="${qv.planEdit ? 'true' : 'false'}"><span class="ms ms-sm">tune</span><span>${L('সময় বাড়ান বা কমান', 'Extend or shorten')}</span><span class="ms ms-sm">${qv.planEdit ? 'expand_less' : 'expand_more'}</span></button>` +
+        (done.length ? `<button type="button" class="qs-pill" onclick="qv.planSur = !qv.planSur; ${re}"><span class="ms ms-sm">done_all</span><span>${L(`শেষ হওয়া সূরা ${toBn(done.length)}`, `Finished surahs ${done.length}`)}</span></button>` : '') + `</div>` +
+        (qv.planSur && done.length ? `<div class="qp-surs">${done.map(m => `<span class="badge">${qNum(m.n)}. ${qName(m)}</span>`).join('')}</div>` : '') +
+        (qv.planEdit ? `<p class="qp-p">${L(`লক্ষ্য কঠিন লাগলে সময় বাড়িয়ে নিন। যা পড়েছেন (${toBn(p.pos)}টি আয়াত) সব ঠিক থাকবে। বাকি ${toBn(QP_TOTAL - p.pos)}টি আয়াত আজ থেকে নতুন সময়ে ভাগ হবে।`, `If the goal feels hard, take more time. Everything you have read (${p.pos} verses) stays. The remaining ${QP_TOTAL - p.pos} verses are spread over the new time, counting from today.`)}</p>${qpChoices()}${qpFromUI(true)}<div class="qs-btns">` + (qv.planDel ? `<button type="button" class="qs-pill q-del" onclick="qpReset()">${L('হ্যাঁ, শুরু থেকে', 'Yes, start over')}</button><button type="button" class="qs-pill" onclick="qv.planDel = false; ${re}">${L('থাক', 'Keep')}</button>` : `<button type="button" class="qs-pill" onclick="qv.planDel = true; ${re}"><span class="ms ms-sm">restart_alt</span><span>${L('শুরু থেকে আবার', 'Start over')}</span></button>`) + `</div>` : '');
     }
 
     // top bar and dock hide while reading down, and come back on a scroll up
