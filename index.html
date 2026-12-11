@@ -2465,7 +2465,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       <div class="set-row"><span class="set-lbl">১৯ মিনিট পর ফোন রাখার সংকেত</span>
         <button type="button" class="ctrl-btn" onclick="toggleBreakNudge()"><span class="ms ms-sm">timer</span><span id="breakToggleLabel">চালু</span></button>
       </div>
-      <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
       <div class="set-row sx-row"><span class="set-lbl" id="stLbl">ডেটা ও গোপনীয়তা</span><div id="stBox"></div></div>
       <div class="set-row"><span class="set-lbl">অ্যালার্ম</span>
         <button id="alarmSettingsBtn" class="ctrl-btn" title="অ্যালার্ম সেটিংস"><span class="ms ms-sm" id="topAlarmIcon">alarm</span><span id="topAlarmLabel" data-notr>০টি চালু</span></button>
@@ -2489,6 +2488,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         </div>
         <p>সব তারিখভিত্তিক মূল আমল, তাসবিহ রেকর্ড ও অ্যালার্ম সেটিংস আপনার ব্রাউজারে সেভ থাকে। অন্য ডিভাইসে নিতে ব্যাকআপ ডাউনলোড করুন।</p>
       </div>
+      <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
     </div>
   </div>
 
@@ -2800,7 +2800,39 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script>
+  <script>// Address move: husban-org.github.io -> husban.org. Local data lives per address, so the old
+// address carries it to the new one once, inside the URL fragment (never sent to any server).
+(function () {
+  const NEW = 'https://husban.org', OLD = 'husban-org.github.io', KEY = 'husban_moved';
+  const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64 = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  const pipe = async (u8, S) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new S('gzip'))).arrayBuffer());
+  try {
+    if (location.host === 'husban.org' && /^#hm=/.test(location.hash)) {
+      const p = location.hash.slice(4); history.replaceState(null, '', location.pathname + location.search);
+      pipe(unb64(p), DecompressionStream).then(u => {
+        const o = JSON.parse(new TextDecoder().decode(u)); let n = 0;
+        Object.keys(o).forEach(k => { if (localStorage.getItem(k) === null) { localStorage.setItem(k, o[k]); n++; } });
+        if (n) location.reload();
+      }).catch(() => {});
+      return;
+    }
+    if (location.host !== OLD || !window.CompressionStream) return;
+    const go = async () => {
+      try { const r = await fetch(NEW + '/sw.js', { cache: 'no-store' }); if (!r.ok) return; } catch (e) { return; }
+      let frag = '';
+      if (!localStorage.getItem(KEY)) {
+        const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); }
+        const t = b64(await pipe(new TextEncoder().encode(JSON.stringify(o)), CompressionStream));
+        if (t.length > 1800000) return;
+        localStorage.setItem(KEY, '1'); frag = '#hm=' + t;
+      }
+      location.replace(NEW + '/' + frag);
+    };
+    go();
+  } catch (e) {}
+})();
+
 
     const BD_CITIES = [
       { id:'dhaka', name:'ঢাকা', lat:23.8103, lon:90.4125 },
