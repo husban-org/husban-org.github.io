@@ -2055,7 +2055,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 .st-row .switch{flex:none}
 .st-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.st-btn{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 14px;font:inherit;font-weight:500;color:var(--text);background:var(--surface-3);cursor:pointer}
+.st-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;line-height:1.3;font-weight:500;width:auto;min-height:0;height:auto;color:var(--text);background:var(--surface-3);cursor:pointer}
 .st-btn .ms{font-size:16px}
 .st-btn:disabled{cursor:not-allowed}
 .st-danger{width:100%;margin-top:12px;background:var(--surface-3)}
@@ -2465,7 +2465,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       <div class="set-row"><span class="set-lbl">১৯ মিনিট পর ফোন রাখার সংকেত</span>
         <button type="button" class="ctrl-btn" onclick="toggleBreakNudge()"><span class="ms ms-sm">timer</span><span id="breakToggleLabel">চালু</span></button>
       </div>
-      <div class="set-row sx-row"><span class="set-lbl" id="stLbl">ডেটা ও গোপনীয়তা</span><div id="stBox"></div></div>
       <div class="set-row"><span class="set-lbl">অ্যালার্ম</span>
         <button id="alarmSettingsBtn" class="ctrl-btn" title="অ্যালার্ম সেটিংস"><span class="ms ms-sm" id="topAlarmIcon">alarm</span><span id="topAlarmLabel" data-notr>০টি চালু</span></button>
       </div>
@@ -2489,6 +2488,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <p>সব তারিখভিত্তিক মূল আমল, তাসবিহ রেকর্ড ও অ্যালার্ম সেটিংস আপনার ব্রাউজারে সেভ থাকে। অন্য ডিভাইসে নিতে ব্যাকআপ ডাউনলোড করুন।</p>
       </div>
       <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
+      <div class="set-row sx-row"><span class="set-lbl" id="stLbl">ডেটা ও গোপনীয়তা</span><div id="stBox"></div></div>
     </div>
   </div>
 
