@@ -2039,6 +2039,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 /* every full page uses the same container width as Home */
 .sci-wrap{max-width:1140px;padding-left:16px;padding-right:16px}
 @media (max-width:720px){.sci-wrap{padding-left:18px;padding-right:18px}}
+
+@media (min-width:721px){
+  .q-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .q-toolbar .q-tools,.q-toolbar .q-tools:not(.q-tools2){margin-bottom:0;flex-wrap:nowrap;flex:none}
+  .q-toolbar .q-tools2{flex:1;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -3857,7 +3863,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           ['দু\'আ: কুরআনের দু\'আ। প্রতিটার সাথে আয়াত আর অর্থ আছে।', 'Dua: duas from the Quran, each with its verse and meaning.'],
           ['নিদর্শন: আল্লাহর নিদর্শন নিয়ে আয়াত, বিষয় ধরে সাজানো।', 'Signs: verses about the signs of Allah, arranged by topic.']
         ]) +
-        G('monitoring', 'ট্র্যাকার', 'Tracker', [
+        G('footprint', 'ট্র্যাকার', 'Tracker', [
           ['এখানে দেখবেন কোন দিন কোন পর্বের আমল কতটা করেছেন।', 'Here you see how much of each part of the day you kept on each day.'],
           ['ক্যালেন্ডারে কোনো দিনে চাপলে সেই দিনের বিস্তারিত আসে। পুরোনো দিনের আমলও যোগ করা যায়।', 'Tap a day on the calendar to see its details. You can also add deeds for past days.']
         ]) +
@@ -3890,6 +3896,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ['new', 'QR কোড দেখিয়ে বা ক্যামেরায় স্ক্যান করে এক ধাপে আরেক ডিভাইস যুক্ত করা যায়। যুক্ত হলে বার্তা আসে।', 'Link another device in one step by showing a QR or scanning it with the camera. A message appears when it is linked.'],
         ['new', 'সিঙ্ক করা ডিভাইসের তালিকা। কোনটা এখন সংযুক্ত দেখা যায়, আর দরকার হলে সরানো যায়।', 'A list of synced devices. See which is online now and remove one when needed.'],
         ['change', 'ডেস্কটপে সব পাতার কন্টেনারের চওড়া এখন হোমের সমান।', 'On desktop every page now has the same container width as Home.'],
+        ['change', 'ইংরেজি ভার্সনে সব বোল্ড লেখা এখন Outfit Medium। কুরআনের সূরা পাতায় ডেস্কটপে বাটনগুলো এক সারিতে।', 'In English every bold text is now Outfit Medium. On the surah page the controls sit in one row on desktop.'],
         ['change', 'সেটিংসের বাটনগুলোর পেছনে এখন ব্যাকগ্রাউন্ড, তাই বোঝা যায় এগুলো চাপা যায়।', 'Buttons in settings now have a background, so it is clear they can be tapped.']
       ] },
       { d: '2026-12-11', v: '1.24', items: [
@@ -7363,9 +7370,9 @@ async function oaSync() {
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
       document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qv.tab = 'col'; qv.col = null; qIndex()" aria-label="${L('সংগ্রহ', 'Collections')}"><span class="ms ms-sm">collections_bookmark</span></button><button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
-        `<div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button></div>` +
+        `<div class="q-toolbar"><div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button></div>` +
         `<div class="q-tools q-tools2"><span class="q-fs"><button type="button" class="mini-btn x-btn" onclick="qFont(-1)" aria-label="${L('ছোট', 'Smaller')}"><span class="q-fs-t">A-</span></button><button type="button" class="mini-btn x-btn" onclick="qFont(1)" aria-label="${L('বড়', 'Larger')}"><span class="q-fs-t">A+</span></button></span>` +
-        sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div>` +
+        sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div></div>` +
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
         `<div id="qVerses"></div><div class="sci-nav" id="qNav" hidden>` +
         (n > 1 ? `<button type="button" class="sci-nav-b" onclick="qOpen(${n - 1})"><small><span class="ms ms-sm">arrow_back</span>${L('আগের সূরা', 'Previous surah')}</small><strong>${qName(Q_META[n - 2])}</strong></button>` : '<span></span>') +
@@ -11545,6 +11552,28 @@ async function sxScan() {
   };
   tick();
 }
+// English version: every semibold or bold text uses Outfit Medium (500)
+function enWeightBuild() {
+  const heavy = v => /^(bold|bolder|[6-9]00)$/.test(String(v || '').trim());
+  const sels = new Set();
+  const walk = rules => {
+    for (const r of rules) {
+      try {
+        if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue; }
+        if (r.selectorText && r.style && heavy(r.style.fontWeight) && !/:root\[lang=.?en/.test(r.selectorText)) {
+          r.selectorText.split(',').forEach(s => { s = s.trim(); if (s) sels.add(':root[lang="en"] ' + s); });
+        }
+      } catch (e) {}
+    }
+  };
+  for (const sh of Array.from(document.styleSheets)) { try { if (sh.ownerNode && sh.ownerNode.id === 'enWeightStyle') continue; walk(sh.cssRules); } catch (e) {} }
+  const base = ':root[lang="en"] b,:root[lang="en"] strong,:root[lang="en"] th,:root[lang="en"] h1,:root[lang="en"] h2,:root[lang="en"] h3,:root[lang="en"] h4,:root[lang="en"] h5,:root[lang="en"] h6{font-weight:500}';
+  const inl = ['600', '700', '800', '900', 'bold'].map(w => `:root[lang="en"] [style*="font-weight:${w}"],:root[lang="en"] [style*="font-weight: ${w}"]`).join(',');
+  let el = document.getElementById('enWeightStyle');
+  if (!el) { el = document.createElement('style'); el.id = 'enWeightStyle'; document.head.appendChild(el); }
+  el.textContent = base + (sels.size ? '\n' + Array.from(sels).join(',') + '{font-weight:500 !important}' : '') + '\n' + inl + '{font-weight:500 !important}';
+}
+try { enWeightBuild(); } catch (e) {}
 
 
     function calcStreak() {
