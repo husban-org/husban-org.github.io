@@ -2315,6 +2315,17 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 body.has-pron .q-w-pr { display: block; }
 .fp-chip.wide { width: auto; min-width: 96px; border-radius: 999px; padding: 0 20px; }
 .fp-prev .fp-pa { margin-bottom: 4px; }
+
+/* v1.46 phone: moon card without outer background, taller tab pills */
+@media (max-width: 699px) {
+  .mn-card { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+  .mn-card .mn-pager { margin-top: 0; }
+  .mn-card .mn-big { margin-top: 12px; background: transparent; padding: 8px 0 0; }
+  .mn-card .mn-strip { margin-top: 12px; }
+}
+.tr-seg { height: 60px; }
+.dh-subs { gap: 8px; }
+.dh-subs .chip { height: 60px; padding: 0 20px; border-radius: 999px; font-size: 1rem; flex: 1; justify-content: center; }
 </style>
 </head>
 <body>
@@ -4232,11 +4243,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.45', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.46', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.45', items: [
+      { d: '2026-12-11', v: '1.46', items: [
+        ['change', 'ফোনে চাঁদের পাতায় বাইরের কার্ডের ব্যাকগ্রাউন্ড সরানো হয়েছে। জায়গা আর সাজ ঠিক করা হয়েছে।', 'On phones the moon page no longer has the outer card background. Spacing and alignment were tidied.'],
+        ['change', 'আজ ও অগ্রগতি বাটন আর হামদ, দু\'আ, নিদর্শন বাটন এখন একই উচ্চতার, একটু বড়।', 'The Today and Progress buttons and the Hamd, Dua and Signs buttons now share one slightly taller height.'],
         ['new', 'কুরআন পাঠে শব্দে শব্দে বাংলা উচ্চারণ। "ফন্ট ও সাইজ" থেকে চালু বা বন্ধ করা যায়।', 'Word by word Bangla pronunciation in the Quran reader. Turn it on or off from "Font and size".'],
         ['change', 'কুরআন পাঠে এখন "ফন্ট ও সাইজ" লেখা বাটন। বাংলা আর আরবির আরও দুটি করে বড় মাপ যোগ হয়েছে।', 'The Quran reader has a clear "Font and size" button. Two larger sizes were added for Bangla and Arabic.'],
         ['change', 'সালাতের পর্বে "চলছে" এখন নামের পাশে, ভেতরে জ্বলনিভা বিন্দু সহ।', 'The "Now" badge sits beside the period name, with a blinking dot.'],
