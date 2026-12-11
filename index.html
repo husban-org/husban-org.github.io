@@ -1143,13 +1143,13 @@
     .x-asma-grid button { border: 0; background: var(--surface); color: var(--text); font: inherit; border-radius: 16px; padding: 8px 10px 12px; cursor: pointer; text-align: center; } .x-asma-grid button:hover { background: var(--surface-3); }
     .x-asma-grid .verse-ar { display: block; font-size: 1.5rem; line-height: 1.9; text-align: center; } .x-asma-grid strong { display: block; font-weight: 600; font-size: 0.92rem; } .x-asma-grid small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
     .hide-ar .x-asma-grid .verse-ar, .hide-ar .x-asma-ar, .hide-ar .x-name-line .verse-ar { display: none !important; }
-    #xSplash { position: fixed; inset: 0; z-index: 1900; background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: pointer; transition: opacity .38s ease; animation: xFade .5s ease; }
+    #xSplash { position: fixed; inset: 0; z-index: 1900; background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity .38s ease; animation: xFade .5s ease; }
     #xSplash.out { opacity: 0; }
     .x-splash-in { max-width: 460px; text-align: center; } .x-splash-in small { color: var(--muted); } .x-splash-in strong { display: block; font-size: 1.4rem; font-weight: 600; }
     .x-splash-in p { margin: 18px 0 6px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .x-splash-in em { font-style: normal; color: var(--muted); font-size: 0.88rem; }
     .x-splash-bar { display: block; height: 4px; border-radius: 999px; margin: 22px auto 10px; width: 120px; background: linear-gradient(90deg, var(--cyan), var(--lime)); transform-origin: left; animation: xBar 4.5s linear forwards; } @keyframes xBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     .x-splash-foot { display: flex; align-items: center; justify-content: center; gap: 12px; }
-    .x-splash-pause { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface-3); color: var(--text); display: grid; place-items: center; cursor: pointer; } .x-splash-pause .ms { font-size: 24px; line-height: 1; }
+    .x-splash-pause { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface-3); color: var(--text); display: grid; place-items: center; cursor: pointer; } .x-splash-pause .ms { font-size: 20px; line-height: 1; }
     #xSplash.paused .x-splash-bar { animation-play-state: paused; }
     .x-splash-in u { text-decoration: none; color: var(--muted); font-size: 0.8rem; }
     .x-pair { border-radius: 20px; padding: 14px 16px 2px; margin-bottom: 10px; } .x-pair.a { background: var(--primary-soft); } .x-pair.b { background: var(--surface); }
@@ -6222,7 +6222,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       if (!state.settings.tour || !popupsAllowed() || xS().splash === false || document.getElementById('xSplash')) return;
       const a = ASMA[xAsmaNow()], el = document.createElement('div');
       el.id = 'xSplash'; el.setAttribute('data-notr', '');
-      el.innerHTML = `<div class="x-splash-in"><small>${L('আল্লাহকে চিনুন', 'Know Allah')}</small><div class="verse-ar x-asma-ar">${a[0]}</div><strong>${a[1]}</strong><span class="x-asma-mean">${L(a[2], a[3])}</span><p>${a[6]}</p><em>${xRefLabel(a[4])}</em><i class="x-splash-bar"></i><div class="x-splash-foot"><u>${L('চাপলে বন্ধ হবে', 'Tap to close')}</u><button type="button" class="x-splash-pause" aria-label="${L('থামান', 'Pause')}"><span class="ms">pause</span></button></div></div>`;
+      el.innerHTML = `<div class="x-splash-in"><small>${L('আল্লাহকে চিনুন', 'Know Allah')}</small><div class="verse-ar x-asma-ar">${a[0]}</div><strong>${a[1]}</strong><span class="x-asma-mean">${L(a[2], a[3])}</span><p>${a[6]}</p><em>${xRefLabel(a[4])}</em><i class="x-splash-bar"></i><div class="x-splash-foot"><button type="button" class="x-splash-pause" aria-label="${L('থামান', 'Pause')}"><span class="ms">pause</span></button><button type="button" class="x-splash-pause x-splash-skip" aria-label="${L('স্কিপ করুন', 'Skip')}"><span class="ms">skip_next</span></button></div></div>`;
       const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 380); };
       let timer = setTimeout(close, 4500), paused = false, left = 4500, t0 = Date.now();
       const pb = el.querySelector('.x-splash-pause'), ic = pb.querySelector('.ms');
@@ -6232,7 +6232,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         else { t0 = Date.now(); timer = setTimeout(close, left); }
         ic.textContent = paused ? 'play_arrow' : 'pause'; pb.setAttribute('aria-label', paused ? L('চালু করুন', 'Resume') : L('থামান', 'Pause'));
       };
-      el.onclick = () => { clearTimeout(timer); close(); }; document.body.appendChild(el);
+      el.querySelector('.x-splash-skip').onclick = e => { e.stopPropagation(); clearTimeout(timer); close(); }; document.body.appendChild(el);
     }
 
 
