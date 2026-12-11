@@ -2088,7 +2088,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .credit-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 3px; text-decoration-thickness: 2px; } .credit-link:hover { color: var(--primary); } .ab-sign { margin-top: 14px; }
 .up-mile { margin: 0 0 16px; margin-top: 8px; } .up-mile p { margin: 0 0 6px; } .up-mile p:last-child { margin-bottom: 0; }
 
-.hd-note { display: flex; gap: 12px; align-items: flex-start; background: var(--primary-soft); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; } .hd-note[hidden] { display: none; } .hd-note-ic { font-size: 20px; flex-shrink: 0; margin-top: 2px; } .hd-note-b { flex: 1; min-width: 0; } .hd-note-b p { margin: 0 0 10px; line-height: 1.7; } .hd-note-ok { background: var(--lime); color: #000f2f; border-radius: 999px; }
+.hd-note { display: block; background: var(--primary-soft); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; } .hd-note[hidden] { display: none; } .hd-note-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; } .hd-note-ic { font-size: 20px; flex-shrink: 0; } .hd-note p { margin: 0 0 12px; line-height: 1.7; } .hd-note-ok { background: var(--lime); color: #000f2f; border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -5585,7 +5585,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       ['hdNoteHamd', 'hdNoteDua'].forEach(id => {
         const el = document.getElementById(id); if (!el) return;
         el.hidden = ok; if (ok) { el.innerHTML = ''; return; }
-        el.innerHTML = `<span class="ms hd-note-ic">info</span><div class="hd-note-b"><p><strong>${L('তথ্য নির্দেশিকা:', 'Note:')}</strong> ${L('আল্লাহর সামনে দাঁড়িয়ে হামদ, তাসবিহ, জিকির ও দোয়া করার উপযুক্ত মূল অংশটুকুই এখান থেকে চয়ন করা হয়েছে। তবে কুরআন তিলাওয়াত হিসেবে পড়তে চাইলে অবশ্যই সম্পূর্ণ আয়াতটি পড়তে হবে।', 'Only the core part suited to praise, tasbih, dhikr and dua before Allah has been chosen here. To read it as Quran recitation, the whole verse must be read.')}</p><button type="button" class="mini-btn hd-note-ok" onclick="hdNoteOk()"><span>${L('বুঝেছি', 'Got it')}</span></button></div>`;
+        el.innerHTML = `<div class="hd-note-h"><span class="ms hd-note-ic">info</span><strong>${L('তথ্য নির্দেশিকা', 'Note')}</strong></div><p>${L('আল্লাহর সামনে দাঁড়িয়ে হামদ, তাসবিহ, জিকির ও দোয়া করার উপযুক্ত মূল অংশটুকুই এখান থেকে চয়ন করা হয়েছে। তবে কুরআন তিলাওয়াত হিসেবে পড়তে চাইলে অবশ্যই সম্পূর্ণ আয়াতটি পড়তে হবে।', 'Only the core part suited to praise, tasbih, dhikr and dua before Allah has been chosen here. To read it as Quran recitation, the whole verse must be read.')}</p><button type="button" class="mini-btn hd-note-ok" onclick="hdNoteOk()"><span>${L('জি, আমি বুঝতে পেরেছি', 'Yes, I understand')}</span></button>`;
       });
     }
     function hdNoteOk() { state.settings.hdNote = 1; saveState(); hdNotePaint(); }
