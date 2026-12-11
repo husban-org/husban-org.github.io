@@ -2098,7 +2098,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .qh-search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--muted); font: inherit; font-size: 0.94rem; text-align: start; cursor: pointer; width: 100%; }
 .q-homecard .q-hist { background: var(--surface-2); margin: 0; padding: 12px 0; }
 .q-homecard .q-hist-p { background: var(--surface-3); }
-.qh-open { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 0; border-radius: 999px; background: var(--lime); color: #000f2f; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; width: 100%; }
+.qh-open { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 0; border-radius: 999px; background: var(--cyan); color: #000f2f; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; width: 100%; }
 .qh-open .ms { font-size: 20px; }
 #qHomeHist:empty { display: none; }
 </style>
@@ -4041,10 +4041,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.31', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.32', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.32', items: [
+        ['fix', 'হোমে "যেখানে থেমেছিলেন" তালিকা স্ক্রল করলে আর শুরুতে ফিরে যায় না।', 'The "Where you stopped" list on Home no longer jumps back to the start while you scroll it.'],
+        ['change', '"কুরআন অ্যাপ খুলুন" বাটন এখন সায়ান রঙের।', 'The "Open the Quran app" button is now cyan.']
+      ] },
       { d: '2026-12-11', v: '1.31', items: [
         ['change', 'হোমের কুরআন অংশ নতুন রূপে: কুরআনের লোগো, সার্চ বক্স, যেখানে থেমেছিলেন আর "কুরআন অ্যাপ খুলুন" বাটন।', 'The Quran section on Home is redesigned: logo, search, where you stopped, and an "Open the Quran app" button.'],
         ['change', 'যেখানে থেমেছিলেন তালিকার প্রথম আয়াত আর আলাদা রঙে নেই।', 'The first place in "Where you stopped" is no longer highlighted.']
@@ -7421,7 +7425,8 @@ async function oaSync() {
       document.getElementById('qHomeSub').textContent = L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation');
       document.getElementById('qHomeSearchT').textContent = L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255');
       document.getElementById('qHomeOpenT').textContent = L('কুরআন অ্যাপ খুলুন', 'Open the Quran app');
-      h.innerHTML = qSt().last ? qHistBox(true) : '';
+      const html = qSt().last ? qHistBox(true) : '';
+      if (h.dataset.sig !== html) { h.innerHTML = html; h.dataset.sig = html; }  // rewriting every tick would snap the scroll back to the start
     }
     function openQuranSearch() { openQuran(0); qv.q = ''; setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 350); }
 
