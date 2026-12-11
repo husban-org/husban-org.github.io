@@ -3980,7 +3980,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     const HUSBAN_LOG = [
       { d: '2026-12-11', v: '1.28', items: [
         ['new', 'নোটিফিকেশনে এখন বেছে নেওয়া যায় কোন বার্তা ব্রাউজারেও দেখাবে: সাপ্তাহিক চিঠি, জুমার তালিকা, অ্যালার্ম আর রিমাইন্ডার, ফোন রাখার সংকেত।', 'You can now choose which messages also show as browser notifications: weekly letter, Friday list, alarms and reminders, the put-the-phone-down nudge.'],
-        ['new', 'অ্যাপ বন্ধ থাকলেও অ্যালার্ম, সাপ্তাহিক চিঠি আর জুমার তালিকা সময়মতো নোটিফিকেশনে আসবে। এজন্য আগামী কয়েক দিনের সময়গুলো সার্ভারে জমা থাকে, সময় পার হলেই মুছে যায়।', 'Alarms, the weekly letter and the Friday list now arrive on time even when the app is closed. The next few days of times are kept on the server and removed once they pass.']
+        ['new', 'অ্যাপ বন্ধ থাকলেও অ্যালার্ম, সাপ্তাহিক চিঠি আর জুমার তালিকা সময়মতো নোটিফিকেশনে আসবে। এজন্য আগামী কয়েক দিনের সময়গুলো সার্ভারে জমা থাকে, সময় পার হলেই মুছে যায়।', 'Alarms, the weekly letter and the Friday list now arrive on time even when the app is closed. The next few days of times are kept on the server and removed once they pass.'],
+        ['fix', 'নোটিফিকেশন চালু না হলে এখন কারণ বলে দেয়। ব্রেভ ব্রাউজারে কী করতে হবে তাও লেখা থাকে।', 'When notifications cannot be turned on, the app now says why, including what to do in Brave.']
       ] },
       { d: '2026-12-11', v: '1.27', items: [
         ['new', 'নোটিফিকেশন: সেটিংসে চালু করলে নতুন লেখা আর খবর ফোনে ও পিসিতে আসবে। আপনি অনুমতি দিলে তবেই, আর যেকোনো সময় বন্ধ করা যায়।', 'Notifications: turn them on in Settings to get new writings and news on your phone and PC. Only if you allow it, and you can turn it off any time.'],
@@ -11876,14 +11877,17 @@ async function pushSend(sub) {
   stLoad();
   return stPost({ u: stCfg.u, sub: sub.toJSON(), d: /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'p' : 'c' }, false, '/push/sub');
 }
+let pushWhy = '';
 async function pushEnable() {
+  pushWhy = '';
   if (!pushOk()) return false;
   try {
     const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
     if (perm !== 'granted') return false;
     const reg = await navigator.serviceWorker.ready;
-    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() });
-    if (!(await pushSend(sub))) return false;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) { try { sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() }); } catch (e) { pushWhy = 'sub'; return false; } }
+    if (!(await pushSend(sub))) { pushWhy = 'srv'; return false; }
     localStorage.setItem(PUSH_KEY, '1'); try { localStorage.removeItem('husban_pn_h'); } catch (e) {} pnSync(); return true;
   } catch (e) { return false; }
 }
@@ -11896,7 +11900,14 @@ async function pushToggle() {
   const on = pushIsOn();
   if (on) { await pushDisable(); pushPaint(); return; }
   const ok = await pushEnable(); pushPaint();
-  if (!ok) showToast(L(Notification.permission === 'denied' ? 'ব্রাউজারে নোটিফিকেশন বন্ধ করা আছে। ব্রাউজারের সাইট সেটিংস থেকে অনুমতি দিন।' : 'নোটিফিকেশন চালু করা গেল না।', Notification.permission === 'denied' ? 'Notifications are blocked. Allow them in the browser site settings.' : 'Could not turn notifications on.'));
+  if (!ok) {
+    const den = Notification.permission === 'denied', brave = !!(navigator.brave);
+    showToast(den ? L('ব্রাউজারে নোটিফিকেশন বন্ধ করা আছে। ব্রাউজারের সাইট সেটিংস থেকে অনুমতি দিন।', 'Notifications are blocked. Allow them in the browser site settings.')
+      : pushWhy === 'sub' ? (brave ? L('ব্রাউজারের গোপনীয়তা সেটিংসে "পুশ মেসেজিংয়ের জন্য গুগল সেবা ব্যবহার" চালু করে ব্রাউজার আবার খুলুন।', 'Turn on "Use Google Services for push messaging" in the browser privacy settings, then reopen the browser.') : L('এই ব্রাউজারে পুশ নোটিফিকেশন চালু করা যাচ্ছে না। ব্রাউজারের নোটিফিকেশন সেটিংস দেখুন।', 'Push is not available in this browser. Check its notification settings.'))
+      : pushWhy === 'srv' ? L('সার্ভারের সাথে যুক্ত হওয়া গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Could not reach the server. Check your connection and try again.')
+      : L('নোটিফিকেশন চালু করা গেল না।', 'Could not turn notifications on.'));
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => document.getElementById('toastEl').classList.remove('show'), 9000);
+  }
 }
 function pushPaint() {
   const el = document.getElementById('pushBox'); if (!el) return;
