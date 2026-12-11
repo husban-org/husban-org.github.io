@@ -4026,7 +4026,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     const HUSBAN_LOG = [
       { d: '2026-12-11', v: '1.29', items: [
         ['new', 'অ্যাপটি সম্পর্কে পাতায় নতুন ট্যাব "নির্মাতা সম্পর্কে"। ফুটারে নির্মাতার নামে চাপ দিলেও একই লেখা পপআপে খোলে।', 'A new "About the builder" tab on the About page. Tapping the builder\'s name in the footer opens the same text in a popup.'],
-        ['new', 'যাত্রার তারিখ: কাজ শুরু ও আনুষ্ঠানিক লঞ্চের দিন অ্যাপটি সম্পর্কে পাতায় আর আপডেটের উপরে যোগ হলো।', 'Dates of the journey: the day work began and the official launch day are now on the About page and on top of Updates.']
+        ['new', 'যাত্রার তারিখ: কাজ শুরু ও আনুষ্ঠানিক লঞ্চের দিন অ্যাপটি সম্পর্কে পাতায় যোগ হলো।', 'Dates of the journey: the day work began and the official launch day are now on the About page.']
       ] },
       { d: '2026-12-11', v: '1.28', items: [
         ['new', 'নোটিফিকেশনে এখন বেছে নেওয়া যায় কোন বার্তা ব্রাউজারেও দেখাবে: সাপ্তাহিক চিঠি, জুমার তালিকা, অ্যালার্ম আর রিমাইন্ডার, ফোন রাখার সংকেত।', 'You can now choose which messages also show as browser notifications: weekly letter, Friday list, alarms and reminders, the put-the-phone-down nudge.'],
@@ -4122,7 +4122,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     function openUpdates() {
       const T = { new: ['নতুন', 'New'], change: ['বদল', 'Changed'], fix: ['ঠিক করা', 'Fixed'] };
       xOpen('update', L('আপডেট', 'Updates'), `<p class="x-lead">${L(`এখন আপনার কাছে আছে সংস্করণ ${toBn(HUSBAN_VERSION)}। কোন দিন কী নতুন এসেছে, কী বদলেছে আর কী ঠিক করা হয়েছে, নিচে দেখুন।`, `You have version ${HUSBAN_VERSION}. See below what came, changed and was fixed on each day.`)}</p>
-        <div class="ab-ayah up-mile"><p>${L('কাজ শুরু: ৩ ডিসেম্বর ২০২৬, বৃহস্পতিবার', 'Work began: Thursday, 3 December 2026')}</p><p>${L('আনুষ্ঠানিক লঞ্চ: ১১ ডিসেম্বর ২০২৬, শুক্রবার, সকাল ১০টা ৪০ মিনিটে husban.org এ লাইভ (বাংলাদেশ সময়)', 'Official launch: Friday, 11 December 2026, live on husban.org at 10:40 AM (Bangladesh time)')}</p></div>
         <div class="up-tl">${HUSBAN_LOG.map((g, i) => `<div class="up-day${i === 0 ? ' now' : ''}"><div class="up-dot"></div><div class="up-body"><div class="up-h"><b>${xLogDay(g.d)}${g.upto ? L(' ও তার আগে', ' and before') : ''}</b>${g.v ? `<span class="up-v">${L(`সংস্করণ ${toBn(g.v)}`, `Version ${g.v}`)}</span>` : ''}</div>
           <ul class="ab-news">${g.items.map(n => `<li><span class="ab-tag ab-${n[0]}">${L(T[n[0]][0], T[n[0]][1])}</span><span>${L(n[1], n[2])}</span></li>`).join('')}</ul></div></div>`).join('')}</div>
         <p class="hint">${L('এর আগের পরিবর্তনগুলো এই তালিকায় নেই।', 'Earlier changes are not in this list.')}</p>`);
