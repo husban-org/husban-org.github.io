@@ -1809,7 +1809,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 /* character mission v2 */
 .x-mis-card0 { position: relative; margin-bottom: 14px; }
-.x-mis-badge { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; margin-inline-start: auto; border-radius: 99px; background: var(--cyan, #00ccff); color: var(--navy, #000f2f); font-size: 0.82rem; font-weight: 700; line-height: 1; }
+.x-mis-badge { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; margin-inline-start: auto; border-radius: 99px; background: var(--lime, #afe910); color: var(--navy, #000f2f); font-size: 0.82rem; font-weight: 700; line-height: 1; }
 .x-mis-card0 .om-go { margin-inline-start: auto; }
 .x-mis-card .x-mis-dots { display: flex; gap: 2px; align-items: center; grid-template-columns: none; padding: 4px 0; }
 .x-mis-card .x-mis-dots i, .xmr-row .x-mis-dots i { flex: 1 1 0; min-width: 0; aspect-ratio: 1; border-radius: 50%; background: var(--surface-3); transition: background .5s ease, transform .3s ease; }
@@ -1988,6 +1988,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .tab-btn .ms{font-size:20px}
 .tab-btn .tab-svg,.tab-btn .tab-lu{width:1em;height:1em}
 .tab-svg{stroke-width:4.3}
+
+/* same icon size on the remaining home cards and period cards */
+#tab-timeline button.x-amal-empty > .ms:first-child,#tab-timeline .x-amal-hd .ms,#tab-timeline .x-mis-card0 > .ms:first-child{font-size:20px}
+#periodsContainer .period-title .p-ico.lg .ms{font-size:20px}
 </style>
 </head>
 <body>
@@ -3116,7 +3120,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       'দিনের সৌর-চক্র ও সময়সূচি': 'Daily solar cycle and schedule',
       'বারের যেকোনো অংশে চাপলে সেই পর্বে চলে যাবেন। দাগটি এখনকার সময়।': 'Tap any part of the bar to go to that period. The line marks the current time.',
       'সারা দিন ও সর্বাবস্থায়': 'All day, in every state', 'শেষ রাত': 'Late night', 'ভোর-সকাল': 'Dawn to morning', 'মধ্যবর্তী': 'In between', 'রাত (১ম অংশ)': 'Night (first part)', 'মধ্যরাত+': 'After midnight',
-      'ভোর-সকাল': 'Dawn to morning', 'দুপুর': 'Noon', 'জুমআ': 'Jumu’ah', 'জুমআ (সূর্য ঢলে পড়া)': 'Jumu’ah (sun declines)', 'শেষ বিকেল': 'Late afternoon', 'সূর্যাস্তের আগে': 'Before sunset', 'সন্ধ্যা': 'Evening',
+      'ভোর-সকাল': 'Dawn to morning', 'দুপুর': 'Noon', 'জুমআ': 'Jumu’ah', 'জুমআ (সূর্য ঢলে পড়া)': 'Jumu’ah (sun declines)', 'বিকাল': 'Late afternoon', 'সূর্যাস্তের আগে': 'Before sunset', 'সন্ধ্যা': 'Evening',
       'রাত (প্রথম অংশ)': 'Night (first part)', 'মধ্যরাত ও শেষ রাত': 'Midnight to end of night', 'অন্যান্য সময় (সারা দিন ও সর্বাবস্থায়)': 'Other times (all day, every state)',
       'এখন চলমান': 'Now', 'তথ্য': 'Note',
       'সালাত': 'Salat', 'কুরআন অধ্যয়ন': 'Quran study', 'মহিমা ঘোষণা': 'Glorification', 'স্মরণ': 'Remembrance',
@@ -3165,7 +3169,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       'ট্যাব খোলা থাকলে অ্যালার্ম নিজে থেকেই বাজবে। প্রতি সেশনে একবার পেজে ক্লিক করুন অথবা “অডিও সক্রিয় ও টেস্ট করুন” চাপুন। ট্যাব বন্ধ বা ফোন লক থাকলেও রিমাইন্ডার পেতে প্রতিটি সময়ের পাশের “ক্যালেন্ডারে যোগ করুন” লিংক দিয়ে Google Calendar-এ ৭ দিনের রিমাইন্ডার বসিয়ে নিন।': 'Alarms ring on their own while this tab is open. Click the page once per session, or press "Activate and test audio". To get reminders with the tab closed or the phone locked, use the "Add to calendar" link beside each time to set a 7 day reminder in Google Calendar.',
       'মূল সময়': 'Base time', 'অ্যালার্ম বাজবে': 'Rings at', 'লিড টাইম': 'Lead time', 'ক্যালেন্ডারে যোগ করুন': 'Add to calendar', 'Google Calendar-এ ৭ দিনের দৈনিক রিমাইন্ডার': 'Daily reminder in Google Calendar for 7 days',
       'ঠিক সময়ে (০ মি.)': 'On time', 'মি. আগে': 'min before',
-      'ভোর-সকাল (ফজর শুরু)': 'Dawn to morning (Fajr begins)', 'দুপুর (সূর্য ঢলে পড়া)': 'Noon (sun declines)', 'শেষ বিকেল (আসিল শুরু)': 'Late afternoon (asil begins)',
+      'ভোর-সকাল (ফজর শুরু)': 'Dawn to morning (Fajr begins)', 'দুপুর (সূর্য ঢলে পড়া)': 'Noon (sun declines)', 'বিকাল (আসিল শুরু)': 'Late afternoon (asil begins)',
       'সূর্যাস্তের আগে (কাবলাল গুরূব)': 'Before sunset (qablal ghurub)', 'সন্ধ্যা (সূর্যাস্ত)': 'Evening (sunset)', 'রাত — প্রথম অংশ (ইশা / অন্ধকার শুরু)': 'Night, first part (Isha / darkness begins)',
       'মধ্যরাত থেকে শেষ রাত (রাতের অর্ধেক)': 'Midnight to end of night (half of the night)', 'রাতের শেষ ১/৩ (রাত্রি জাগরণ — সূরা ৭৩:২০)': 'Last third of the night (night vigil, Surah 73:20)', 'রাতের শেষ প্রহর (আসহার — সূরা ৫১:১৮)': 'Last watch of the night (ashar, Surah 51:18)',
       'ফজরের সালাত, প্রত্যক্ষিত কুরআন পাঠ (১৭:৭৮), সকালে স্মরণ ও সূর্যোদয়ের পূর্বে মহিমা ঘোষণা (২০:১৩০, ৫০:৩৯)।': 'Fajr salat, the witnessed Quran recitation (17:78), remembrance in the morning and glorification before sunrise (20:130, 50:39).',
@@ -3902,7 +3906,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     const ALARM_DEFS = [
       { id:'morning', name:'ভোর-সকাল (ফজর শুরু)', icon:'wb_twilight', reminder:'ফজরের সালাত, প্রত্যক্ষিত কুরআন পাঠ (১৭:৭৮), সকালে স্মরণ ও সূর্যোদয়ের পূর্বে মহিমা ঘোষণা (২০:১৩০, ৫০:৩৯)।' },
       { id:'noon', name:'দুপুর (সূর্য ঢলে পড়া)', icon:'wb_sunny', reminder:'সূর্য ঢলে পড়ার পর সালাত প্রতিষ্ঠা (১৭:৭৮) এবং দুপুরে প্রবেশে আল্লাহর প্রশংসা ও মহিমা ঘোষণা (৩০:১৮)।' },
-      { id:'late_afternoon', name:'শেষ বিকেল (আসিল শুরু)', icon:'partly_cloudy_day', reminder:'দিনের দ্বিতীয় প্রান্তে সালাত (১১:১১৪), শেষ বিকেলে (আসাল/আসিল) স্মরণ ও মহিমা ঘোষণা (৭:২০৫, ৩৩:৪২)।' },
+      { id:'late_afternoon', name:'বিকাল (আসিল শুরু)', icon:'partly_cloudy_day', reminder:'দিনের দ্বিতীয় প্রান্তে সালাত (১১:১১৪), শেষ বিকেলে (আসাল/আসিল) স্মরণ ও মহিমা ঘোষণা (৭:২০৫, ৩৩:৪২)।' },
       { id:'pre_sunset', name:'সূর্যাস্তের আগে (কাবলাল গুরূব)', icon:'brightness_6', reminder:'সূর্যাস্তের পূর্বে (কাবলাল গুরূব) আল্লাহর সপ্রশংস পবিত্রতা ও মহিমা ঘোষণা (২০:১৩০, ৫০:৩৯)।' },
       { id:'evening', name:'সন্ধ্যা (সূর্যাস্ত)', icon:'nights_stay', reminder:'সন্ধ্যায় (আশিয়্য/তুমসুন) সালাত, আল্লাহকে ডাকা এবং মহিমা ঘোষণা (৩০:১৭, ৪০:৫৫, ৬:৫২)।' },
       { id:'night', name:'রাত — প্রথম অংশ (ইশা / অন্ধকার শুরু)', icon:'bedtime', reminder:'রাতের প্রথম অংশে সালাত প্রতিষ্ঠা (১১:১১৪, ১৭:৭৮, ২৪:৫৮)।' },
@@ -4437,7 +4441,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         ]
       },
       {
-        id: 'late_afternoon', icon: 'partly_cloudy_day', name: 'শেষ বিকেল', color: '#8CC40A',
+        id: 'late_afternoon', icon: 'partly_cloudy_day', name: 'বিকাল', color: '#8CC40A',
         arTerms: 'آصال • أصيل • طرفي النهار',
         rangeKey: 'late_afternoon', alarmId: 'late_afternoon',
         info: 'তারাফায়িন নাহার অর্থ "দিনের দুই প্রান্ত।" এটি কোনো নির্দিষ্ট সময় নয়, বরং একটি কাঠামোগত ধারণা — দিনের শুরু ও শেষ। দ্বিতীয় প্রান্তটি আসিলকেই অন্তর্ভুক্ত করে কিন্তু আরও ব্যাপক। কাবলাল গুরূব এর চেয়ে সামান্য বিস্তৃত — দুপুর থেকেও শুরু হতে পারে। তারাফায়িন নাহার সবচেয়ে ব্যাপক — শুধু সময় নয়, দিনের কাঠামোর কথা বলে।',
@@ -4881,7 +4885,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const raw = [
         ['late_night', 'শেষ রাত', 0, s.fajr], ['morning', 'ভোর-সকাল', s.fajr, s.ranges.morning[1]],
         ['other', 'সকাল', s.ranges.morning[1], Math.max(s.ranges.morning[1], s.noon)], ['noon', xNoonName(), s.noon, s.asil],
-        ['late_afternoon', 'শেষ বিকেল', s.asil, s.preSunset], ['pre_sunset', 'সূর্যাস্তের আগে', s.preSunset, s.sunset],
+        ['late_afternoon', 'বিকাল', s.asil, s.preSunset], ['pre_sunset', 'সূর্যাস্তের আগে', s.preSunset, s.sunset],
         ['evening', 'সন্ধ্যা', s.sunset, s.isha], ['night', 'রাত (১ম অংশ)', s.isha, Math.max(s.isha, mid)], ['late_night', 'মধ্যরাত+', mid, 1440]
       ];
       const segs = raw.map(([id, name, a, b]) => ({ len: Math.max(0, b - a), color: col(id), title: `${name}: ${fmtRange(a, b)}`, click: id === 'other' ? '' : `scrollToPeriod('${id}')` }));
@@ -8900,7 +8904,7 @@ const qStudy = (() => {
           <span style="font-size:0.82rem; color:var(--muted)">${w.label}</span>
         </div>`).join('');
 
-      const SALAT5 = [['act_m_salat', 'ভোর'], ['act_n_salat', 'দুপুর'], ['act_la_salat', 'শেষ বিকেল'], ['act_e_salat', 'সন্ধ্যা'], ['act_nt_salat', 'রাত']];
+      const SALAT5 = [['act_m_salat', 'ভোর'], ['act_n_salat', 'দুপুর'], ['act_la_salat', 'বিকাল'], ['act_e_salat', 'সন্ধ্যা'], ['act_nt_salat', 'রাত']];
       document.getElementById('salatBars').innerHTML = weekDays.map(w => {
         const c = state.checks[w.key] || {}, n = SALAT5.filter(x => c[x[0]]).length;
         return `<div class="w-col" onclick="selectTrackerDay('${w.key}')">
