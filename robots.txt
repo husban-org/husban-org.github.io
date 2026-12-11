@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin-panel/
+
+Sitemap: https://husban.org/sitemap.xml
