@@ -9404,7 +9404,7 @@ const qStudy = (() => {
         if (al && !S.al && navigator.vibrate) navigator.vibrate(40);
         S.al = al;
       }
-      const dbg = t => { S.dbg = t; const el = $('qbDbg'); if (el) el.textContent = t; };
+      S.dl = {}; const dbg = (k, t) => { S.dl[k] = t; const el = $('qbDbg'); if (el) el.innerHTML = Object.values(S.dl).join('<br>'); };
       function feed(h) {
         S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
         S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
@@ -9419,15 +9419,14 @@ const qStudy = (() => {
             if (!isOpen()) { stop(); return; }
             const [x, y, z, w] = sn.quaternion, upright = Math.abs(2 * (y * z + x * w)) > 0.77;
             const e = upright ? -(2 * (x * z + y * w)) : 2 * (x * y - z * w), n = upright ? -(2 * (y * z - x * w)) : 1 - 2 * (x * x + z * z);
-            S.src = 'sensor'; feed((deg(Math.atan2(e, n)) + 360) % 360);
-            dbg('sensor q ' + sn.quaternion.map(v => v.toFixed(2)).join(' ') + ' | calc ' + Math.round(S.heading));
+            dbg('s', 'SENSOR ' + Math.round((deg(Math.atan2(e, n)) + 360) % 360));
           });
           sn.addEventListener('error', () => { S.sensor = null; S.src = ''; });
           sn.start(); S.sensor = sn; return true;
         } catch (_) { return false; }
       }
       function onOrient(e) {
-        if (S.src === 'sensor' && Date.now() - S.lastEvt < 1500) return;
+        if (!e.absolute && typeof e.webkitCompassHeading !== 'number') { dbg('r', `REL a${Math.round(e.alpha)} b${Math.round(e.beta)} g${Math.round(e.gamma)}`); return; }
         if (!isOpen()) { stop(); return; }
         let h = null;
         if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
@@ -9438,7 +9437,7 @@ const qStudy = (() => {
           h = (deg(Math.atan2(east, north)) + 360) % 360;
         }
         if (h == null) return;
-        S.src = 'events'; dbg(`${e.type === 'deviceorientationabsolute' ? 'abs' : 'dev'} a${Math.round(e.alpha)} b${Math.round(e.beta)} g${Math.round(e.gamma)} | 360-a ${Math.round((360 - e.alpha) % 360)} | calc ${Math.round(h)}`);
+        S.src = 'events'; dbg('a', `ABS a${Math.round(e.alpha)} b${Math.round(e.beta)} g${Math.round(e.gamma)} | 360-a ${Math.round((360 - e.alpha) % 360)} | calc ${Math.round(h)} | ${e.type}`);
         S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
         S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
         if (typeof e.webkitCompassAccuracy === 'number') { S.acc = e.webkitCompassAccuracy; const el = $('qbAcc'); if (el) { el.hidden = false; const good = S.acc >= 0 && S.acc <= 15; el.innerHTML = L('কম্পাসের সঠিকতা: ', 'Compass accuracy: ') + `<b class="${good ? 'qb-good' : ''}">${good ? L('ভালো', 'good') : S.acc <= 30 ? L('মাঝারি', 'medium') : L('কম', 'low')}</b>`; } }
