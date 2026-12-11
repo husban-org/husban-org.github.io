@@ -2491,6 +2491,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         </div>
         <p>সব তারিখভিত্তিক মূল আমল, তাসবিহ রেকর্ড ও অ্যালার্ম সেটিংস আপনার ব্রাউজারে সেভ থাকে। অন্য ডিভাইসে নিতে ব্যাকআপ ডাউনলোড করুন।</p>
       </div>
+      <div class="set-row sx-row"><span class="set-lbl" id="pushLbl">নোটিফিকেশন</span><div id="pushBox"></div></div>
       <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
       <div class="set-row sx-row"><span class="set-lbl" id="stLbl">ডেটা ও গোপনীয়তা</span><div id="stBox"></div></div>
     </div>
@@ -3972,10 +3973,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.26', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.27', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.27', items: [
+        ['new', 'নোটিফিকেশন: সেটিংসে চালু করলে নতুন লেখা আর খবর ফোনে ও পিসিতে আসবে। আপনি অনুমতি দিলে তবেই, আর যেকোনো সময় বন্ধ করা যায়।', 'Notifications: turn them on in Settings to get new writings and news on your phone and PC. Only if you allow it, and you can turn it off any time.'],
+        ['change', 'সেটিংসের সব বাটন এখন একই মাপের। "ডিভাইস সিঙ্ক" আর "ডেটা ও গোপনীয়তা" সেটিংসের একদম শেষে।', 'All Settings buttons now share one size. Device sync and Data and privacy are last in Settings.']
+      ] },
       { d: '2026-12-11', v: '1.26', items: [
         ['new', 'সেটিংসে "ডেটা ও গোপনীয়তা": নাম-পরিচয় গোপন রেখে ডেটা শেয়ারের একটা টগল (আমলের কিছু সংখ্যাসহ), "কী ডেটা নেওয়া হয়" আর "ডেটা মুছে ফেলুন"। মুছলে Cloudflare থেকেও সব মুছে যায়।', 'New "Data and privacy" in Settings: one toggle to share data with your identity hidden (a few deed counts included), "What data is collected" and "Delete data". Deleting removes everything from Cloudflare too.'],
         ['change', 'অ্যাপটি সম্পর্কে পাতার নিচে নতুন গোপনীয়তা নীতি।', 'A new privacy policy at the bottom of the About page.']
@@ -11694,8 +11699,8 @@ function stDeeds() {
     return { fajr: c.act_m_salat ? 1 : 0, salat: ['act_m_salat', 'act_n_salat', 'act_la_salat', 'act_e_salat', 'act_nt_salat'].filter(x => c[x]).length, tasbih: Object.keys(t).filter(x => t[x]).length, deeds: Object.keys(c).filter(x => c[x]).length, quran: qd && qd.d ? 1 : 0 };
   } catch (e) { return null; }
 }
-async function stPost(b, keep) {
-  try { await fetch(ST_URL + '/e', { method: 'POST', body: JSON.stringify(b), headers: { 'content-type': 'text/plain' }, keepalive: !!keep, credentials: 'omit' }); return true; } catch (e) { return false; }
+async function stPost(b, keep, path) {
+  try { const r = await fetch(ST_URL + (path || '/e'), { method: 'POST', body: JSON.stringify(b), headers: { 'content-type': 'text/plain' }, keepalive: !!keep, credentials: 'omit' }); return path ? r.ok : true; } catch (e) { return false; }
 }
 function stFlush(keep) {
   if (!stOn()) return;
@@ -11736,6 +11741,8 @@ function stPolicyHtml() {
     + P('শেয়ার চালু থাকলে আমলের কিছু সংখ্যাও যায়, নামবিহীনভাবে। বোঝা যায় না এটা কার আমল।', 'While sharing is on, a few deed counts go too, with no name. No one can tell whose deeds they are.')
     + U([['প্রতিদিন ফজর হয়েছে কি না, কত ওয়াক্ত সালাত, তাসবিহ, আমল আর কুরআন পড়া হয়েছে কি না', 'Each day: whether fajr was done, how many salat, tasbih, deeds, and whether Quran was read'], ['কোন আমল বা কী লিখেছেন, কিছুই যায় না', 'Which deed or what you wrote is never sent']])
     + P('আমরা শুধু দেখি কতজন মানুষের আমল বাড়ল, আর কোন আমলগুলো বেশি হচ্ছে। উদ্দেশ্য একটাই: অ্যাপ আমলে সাহায্য করছে কি না বোঝা।', 'We only look at how many people improved and which deeds are done more. The only aim is to learn whether the app helps.')
+    + H('নোটিফিকেশন', 'Notifications')
+    + P('আপনি টগল চালু করে ব্রাউজারের অনুমতি দিলে তবেই নোটিফিকেশন আসে। তখন সার্ভারে আপনার ডিভাইসের একটা নোটিফিকেশন ঠিকানা জমা থাকে, আর কিছু নয়। এটা দিয়ে নতুন লেখা বা খবর পাঠানো হয়। বন্ধ করলে বা ডেটা মুছলে ঠিকানাটাও মুছে যায়।', 'Notifications come only after you turn the switch on and allow the browser prompt. The server then keeps a notification address for your device and nothing else. It is used to send new writings or news. Turning it off or deleting your data removes it.')
     + H('যা কখনো জমা হয় না', 'What is never stored')
     + U([['নাম, ইমেইল, ফোন নম্বর', 'Name, email, phone number'], ['আইপি ঠিকানা', 'IP address'], ['আপনার নোট, ভাবনা বা কোনো লেখা', 'Your notes, thoughts or any text'], ['সঠিক অবস্থান', 'Exact location']])
     + H('বিজ্ঞাপন ও তৃতীয় পক্ষ', 'Ads and third parties')
@@ -11774,7 +11781,7 @@ async function stDoDelete() {
     ok = r.ok;
   } catch (e) { ok = false; }
   if (!ok) { b.disabled = false; stDelCheck(); showToast(L('মোছা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Could not delete. Check the internet and try again.'), 'error'); return; }
-  stLiveStop(); stPend = {}; stSecs = 0; stNew = 1;
+  try { pushDisable(); } catch (e) {} stLiveStop(); stPend = {}; stSecs = 0; stNew = 1;
   const nb = new Uint8Array(8); try { crypto.getRandomValues(nb); } catch (e) { for (let k = 0; k < 8; k++) nb[k] = Math.random() * 256; }
   stCfg = { u: Array.from(nb).map(x => x.toString(16).padStart(2, '0')).join(''), use: 0, act: 0 }; stSave();
   document.getElementById('stDelModal').classList.remove('open'); stPaint();
@@ -11805,6 +11812,51 @@ function stInit() {
   stTimer = setInterval(() => { if (!document.hidden) stFlush(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { stFlush(true); stLiveStop(); } else { stLast = Date.now(); stLive(); } });
   window.addEventListener('pagehide', () => stFlush(true));
+}
+// Push notifications. Only after the person turns the switch on and allows the browser prompt.
+// The server keeps one subscription per random device id, nothing else.
+const PUSH_KEY = 'husban_push_v1', PUSH_PUB = 'BIRm2ea2z7dw-9FQPDz4-ZMDIf_R7HDREd2zguEDC93GibxviUFaI1hsunIV1eASVKZB7jLOOjxTLqQRm9GwPNo';
+const pushOk = () => /^https:$/.test(location.protocol) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const pushIsOn = () => { try { return localStorage.getItem(PUSH_KEY) === '1' && Notification.permission === 'granted'; } catch (e) { return false; } };
+const pushIos = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) && !(window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
+function pushKeyBytes() { const s = atob(PUSH_PUB.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+async function pushSend(sub) {
+  stLoad();
+  return stPost({ u: stCfg.u, sub: sub.toJSON(), d: /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'p' : 'c' }, false, '/push/sub');
+}
+async function pushEnable() {
+  if (!pushOk()) return false;
+  try {
+    const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if (perm !== 'granted') return false;
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() });
+    if (!(await pushSend(sub))) return false;
+    localStorage.setItem(PUSH_KEY, '1'); return true;
+  } catch (e) { return false; }
+}
+async function pushDisable(quiet) {
+  try { localStorage.setItem(PUSH_KEY, '0'); } catch (e) {}
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+  stLoad(); await stPost({ u: stCfg.u }, false, '/push/off');
+}
+async function pushToggle() {
+  const on = pushIsOn();
+  if (on) { await pushDisable(); pushPaint(); return; }
+  const ok = await pushEnable(); pushPaint();
+  if (!ok) showToast(L(Notification.permission === 'denied' ? 'ব্রাউজারে নোটিফিকেশন বন্ধ করা আছে। ব্রাউজারের সাইট সেটিংস থেকে অনুমতি দিন।' : 'নোটিফিকেশন চালু করা গেল না।', Notification.permission === 'denied' ? 'Notifications are blocked. Allow them in the browser site settings.' : 'Could not turn notifications on.'));
+}
+function pushPaint() {
+  const el = document.getElementById('pushBox'); if (!el) return;
+  const row = el.closest('.set-row'); if (!pushOk()) { if (row) row.style.display = 'none'; return; }
+  const lb = document.getElementById('pushLbl'); if (lb) lb.textContent = L('নোটিফিকেশন', 'Notifications');
+  const on = pushIsOn(), ios = pushIos();
+  const t = L('নতুন লেখা ও খবরের নোটিফিকেশন', 'Notifications for new writings and news'), h = ios ? L('আইফোনে আগে অ্যাপটা হোম স্ক্রিনে যোগ করুন, তারপর চালু করুন।', 'On iPhone, add the app to the Home Screen first, then turn this on.') : L('আপনি অনুমতি দিলে তবেই আসবে। যেকোনো সময় বন্ধ করতে পারবেন।', 'Only after you allow it. You can turn it off any time.');
+  el.innerHTML = `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><label class="switch"><input type="checkbox" ${on ? 'checked' : ''} ${ios ? 'disabled' : ''} onchange="pushToggle()" aria-label="${t}"><span class="slider-round"></span></label></div>`;
+}
+function pushInit() {
+  pushPaint();
+  if (pushIsOn()) { try { navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => { if (s) { const d = new Date().toDateString(); if (localStorage.getItem('husban_push_d') !== d) { localStorage.setItem('husban_push_d', d); pushSend(s); } } else { localStorage.setItem(PUSH_KEY, '0'); pushPaint(); } }).catch(() => {}); } catch (e) {} }
 }
 
 
@@ -12739,6 +12791,7 @@ setTimeout(() => document.getElementById('nowCard')?.classList.remove('is-loadin
 try { qApplyPrefs(); } catch (e) {}
 try { sxInit(); } catch (e) {}
 try { stInit(); } catch (e) {}
+try { pushInit(); } catch (e) {}
 </script>
 </body>
 </html>

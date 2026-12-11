@@ -1,5 +1,5 @@
 /* The release builder replaces the revision using the public file checksums. */
-const SHELL = 'husban-shell-d58af3d852131729';
+const SHELL = 'husban-shell-7e405025f0aea6d5';
 const QURAN = 'husban-quran-v1';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
@@ -49,4 +49,24 @@ self.addEventListener('fetch', event => {
     (url.hostname === 'miracles-of-quran.com' || url.hostname.endsWith('.miracles-of-quran.com'))) {
     event.respondWith(cacheFirst(request, IMAGES).catch(() => Response.error()));
   }
+});
+
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch { d = { b: event.data ? event.data.text() : '' }; }
+  const icon = new URL('./icons/husban-icon.png', scope).href;
+  event.waitUntil(self.registration.showNotification(d.t || 'হুসবান', { body: d.b || '', icon, badge: icon, lang: 'bn', data: { u: d.u || '' } }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  let target = scope.href;
+  try { const u = new URL((event.notification.data && event.notification.data.u) || '', scope); if (u.origin === scope.origin) target = u.href; } catch { /* keep the app address */ }
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) {
+      if (c.url.startsWith(scope.origin) && 'focus' in c) { try { await c.focus(); if ('navigate' in c && target !== scope.href) await c.navigate(target); } catch { /* ignore */ } return; }
+    }
+    await self.clients.openWindow(target);
+  })());
 });
