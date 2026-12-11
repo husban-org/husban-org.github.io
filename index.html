@@ -2376,6 +2376,13 @@ body.has-pron .q-w-pr { display: block; }
 #periodsContainer .period-title .p-ico.lg { border-radius: 50% !important; }
 #periodsContainer .period-title .p-ico.lg .ms { font-size: 22px; }
 #periodsContainer .period-title .p-ico.lg svg { width: 22px; height: 22px; }
+
+/* v1.54 moon twilight cards on phones: alarm button at far right, vertically centred */
+@media (max-width: 720px) {
+  #twLegend .lg-row { padding-right: 58px; }
+  #twLegend .lg-time { padding-right: 0; }
+  #twLegend .tw-al { top: 50%; bottom: auto; right: 10px; transform: translateY(-50%); }
+}
 </style>
 </head>
 <body>
@@ -4293,11 +4300,12 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.53', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.54', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.53', items: [
+      { d: '2026-12-11', v: '1.54', items: [
+        ['change', 'ফোনে চন্দ্র ও সূর্য মেনুর রাত আর টোয়াইলাইট কার্ডে অ্যালার্ম বাটন এখন একেবারে ডানে, মাঝ বরাবর।', 'On phones the alarm button on the night and twilight cards in the Moon and Sun menu is at the far right, vertically centred.'],
         ['change', 'গাঢ় থিমে চাঁদের পাতার সব ব্যাকগ্রাউন্ড এখন #1b1e22। সায়ান, লাইম আর গ্রেডিয়েন্ট আগের মতোই।', 'In the dark theme every background on the moon page is now #1b1e22. Cyan, lime and gradients are unchanged.'],
         ['change', 'ট্র্যাকারের পর্বের আইকনের ব্যাকগ্রাউন্ড এখন পুরো গোল, আইকন ২ পিক্সেল বড়।', 'Period icons in the Tracker are fully round and 2 px larger.'],
         ['new', 'হোমের সার্চ বাক্সে ভয়েস আইকন। "৭ নম্বর সূরায় যাও", "৬ নম্বর সূরার ৭ নম্বর আয়াত দেখাও" বা "বাকারা ২৫৫" বললে সরাসরি সেখানে যায়। কোনো শব্দ বললে সার্চের ফলাফল দেখায়।', 'A voice icon in the Home search box. Saying "go to surah 7", "show surah 6 verse 7" or "Baqarah 255" goes straight there. Any other word opens search results.'],
