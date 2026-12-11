@@ -4306,17 +4306,28 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.56', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.57', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.57', items: [
+        ['change', 'ভয়েস সার্চ এখন সংখ্যা অনেক ভালো বোঝে: "৭-এর ১৪", "সাতের চৌদ্দ", "একুশের ছয়", "বাকারা দুইশো পঞ্চান্ন", "৭এর১৪"। ইংরেজিতে "26/9", "6 by 7", "chapter 6 verse 7", "six seven", "two hundred fifty five" ও কাজ করে। "১৯১৮" একসাথে বললে ১৯:১৮ ধরা হয়।', 'Voice search understands numbers much better: Bangla words and digits, "7-er 14", English forms like 26/9, 6 by 7, chapter 6 verse 7, and long numbers said together such as 1918 for 19:18.'],
+      ] },
       { d: '2026-12-11', v: '1.56', items: [
         ['change', 'ফোনে "রাতের ভাগ" কার্ডে অ্যালার্ম বাটন এখন ডানে, মাঝ বরাবর।', 'On phones the alarm button on the Night parts cards is at the far right, vertically centred.'],
+      ] },
+      { d: '2026-12-11', v: '1.55', items: [
         ['change', 'গাঢ় থিমের #1b1e22 এখন শুধু "চাঁদের ২৮ দিন ও আলোর পরিমাণ" অংশে। পেজের বাকি অংশ আগের রঙে ফিরেছে।', 'The dark #1b1e22 now applies only to the 28 days and illumination section; the rest of the page is back to its earlier colours.'],
         ['change', 'দিনের তালিকা আর তারিখ বদলানোর বারের মাঝে উপরে নিচে সমান ফাঁক।', 'Equal spacing between the day strip and the date pager.'],
+      ] },
+      { d: '2026-12-11', v: '1.54', items: [
         ['change', 'ফোনে চন্দ্র ও সূর্য মেনুর রাত আর টোয়াইলাইট কার্ডে অ্যালার্ম বাটন এখন একেবারে ডানে, মাঝ বরাবর।', 'On phones the alarm button on the night and twilight cards in the Moon and Sun menu is at the far right, vertically centred.'],
-        ['change', 'গাঢ় থিমে চাঁদের পাতার সব ব্যাকগ্রাউন্ড এখন #1b1e22। সায়ান, লাইম আর গ্রেডিয়েন্ট আগের মতোই।', 'In the dark theme every background on the moon page is now #1b1e22. Cyan, lime and gradients are unchanged.'],
+      ] },
+      { d: '2026-12-11', v: '1.53', items: [
+        ['change', 'গাঢ় থিমে চাঁদের দিনের কার্ডের ব্যাকগ্রাউন্ড #1b1e22 (১.৫৫ তে শুধু এই কার্ডে সীমিত)। সায়ান, লাইম আর গ্রেডিয়েন্ট আগের মতোই।', 'In the dark theme every background on the moon page is now #1b1e22. Cyan, lime and gradients are unchanged.'],
         ['change', 'ট্র্যাকারের পর্বের আইকনের ব্যাকগ্রাউন্ড এখন পুরো গোল, আইকন ২ পিক্সেল বড়।', 'Period icons in the Tracker are fully round and 2 px larger.'],
+      ] },
+      { d: '2026-12-11', v: '1.52', items: [
         ['new', 'হোমের সার্চ বাক্সে ভয়েস আইকন। "৭ নম্বর সূরায় যাও", "৬ নম্বর সূরার ৭ নম্বর আয়াত দেখাও" বা "বাকারা ২৫৫" বললে সরাসরি সেখানে যায়। কোনো শব্দ বললে সার্চের ফলাফল দেখায়।', 'A voice icon in the Home search box. Saying "go to surah 7", "show surah 6 verse 7" or "Baqarah 255" goes straight there. Any other word opens search results.'],
         ['change', 'কুরআনের সার্চ বারে সার্চ আইকন যোগ হয়েছে।', 'The Quran search bar now has a search icon.'],
         ['change', 'ট্র্যাকারের আজ ও অগ্রগতি আর জিকরের হামদ, দু\'আ, নিদর্শন এখন একই জায়গায়, একই ধরনের ট্যাব বারে, সমান উচ্চতায়। নির্বাচিত ট্যাবের চারপাশে সামান্য ফাঁক।', 'The Tracker tabs and the Dhikr tabs now sit at the same spot as the same tab bar, with equal height and a small gap around the selected tab.'],
@@ -8322,9 +8333,35 @@ async function oaSync() {
     }
 
     // ---------- voice search ----------
-    const Q_VNUM = { 'শূন্য': 0, 'এক': 1, 'দুই': 2, 'দুটি': 2, 'তিন': 3, 'চার': 4, 'পাঁচ': 5, 'ছয়': 6, 'সাত': 7, 'আট': 8, 'নয়': 9, 'দশ': 10, 'এগারো': 11, 'বারো': 12, 'তেরো': 13, 'চৌদ্দ': 14, 'পনেরো': 15, 'ষোল': 16, 'সতেরো': 17, 'আঠারো': 18, 'উনিশ': 19, 'বিশ': 20,
-      one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-    const Q_VFILL = new Set(['সূরা', 'সুরা', 'আয়াত', 'নম্বর', 'নাম্বার', 'নং', 'থেকে', 'এর', 'ও', 'to', 'surah', 'ayah', 'verse', 'number', 'and', 'এবং', 'নম্বরে', 'এবং']);
+    // Spoken numbers: Bangla and English words, 1 to 299, with endings like "সাতের", "দুইয়ের"
+    const Q_VBN = ('এক|দুই|তিন|চার|পাঁচ|ছয়|সাত|আট|নয়|দশ|এগারো|বারো|তেরো|চৌদ্দ|পনেরো|ষোলো|সতেরো|আঠারো|ঊনিশ|বিশ|' +
+      'একুশ|বাইশ|তেইশ|চব্বিশ|পঁচিশ|ছাব্বিশ|সাতাশ|আটাশ|ঊনত্রিশ|ত্রিশ|' +
+      'একত্রিশ|বত্রিশ|তেত্রিশ|চৌত্রিশ|পঁয়ত্রিশ|ছত্রিশ|সাঁইত্রিশ|আটত্রিশ|ঊনচল্লিশ|চল্লিশ|' +
+      'একচল্লিশ|বিয়াল্লিশ|তেতাল্লিশ|চুয়াল্লিশ|পঁয়তাল্লিশ|ছেচল্লিশ|সাতচল্লিশ|আটচল্লিশ|ঊনপঞ্চাশ|পঞ্চাশ|' +
+      'একান্ন|বায়ান্ন|তিপ্পান্ন|চুয়ান্ন|পঞ্চান্ন|ছাপ্পান্ন|সাতান্ন|আটান্ন|ঊনষাট|ষাট|' +
+      'একষট্টি|বাষট্টি|তেষট্টি|চৌষট্টি|পঁয়ষট্টি|ছেষট্টি|সাতষট্টি|আটষট্টি|ঊনসত্তর|সত্তর|' +
+      'একাত্তর|বাহাত্তর|তিয়াত্তর|চুয়াত্তর|পঁচাত্তর|ছিয়াত্তর|সাতাত্তর|আটাত্তর|ঊনআশি|আশি|' +
+      'একাশি|বিরাশি|তিরাশি|চুরাশি|পঁচাশি|ছিয়াশি|সাতাশি|আটাশি|ঊননব্বই|নব্বই|' +
+      'একানব্বই|বিরানব্বই|তিরানব্বই|চুরানব্বই|পঁচানব্বই|ছিয়ানব্বই|সাতানব্বই|আটানব্বই|নিরানব্বই').split('|');
+    const Q_VNUM = { 'শূন্য': 0, 'জিরো': 0 };
+    Q_VBN.forEach((w, i) => { Q_VNUM[w.normalize('NFC')] = i + 1; });
+    // other spellings and common mishearings of the same words
+    const Q_VALT = { 'পাচ': 5, 'ছয়': 6, 'ছয়': 6, 'ছ': 6, 'নয়': 9, 'নয়': 9, 'এগার': 11, 'বার': 12, 'তের': 13, 'চৌদ্দো': 14, 'চোদ্দ': 14, 'চোদ্দো': 14, 'চৌদ্দ': 14, 'চৌদ': 14, 'চোদ': 14, 'পনের': 15, 'পনরো': 15, 'ষোল': 16, 'সোল': 16, 'সোলো': 16, 'সতের': 17, 'আঠার': 18, 'উনিশ': 19, 'ঊনিশ': 19, 'বিস': 20, 'উনত্রিশ': 29, 'উনচল্লিশ': 39, 'উনপঞ্চাশ': 49, 'উনষাট': 59, 'উনসত্তর': 69, 'উনআশি': 79, 'উননব্বই': 89, 'পঁচিস': 25, 'পচিশ': 25, 'পঁচিশ': 25, 'ছাব্বিস': 26, 'সাতাস': 27, 'আটাস': 28, 'ত্রিস': 30, 'পঞ্চাস': 50, 'আসি': 80, 'নব্বুই': 90, 'দুটি': 2, 'দুটো': 2, 'দু': 2, 'দুইটা': 2, 'তিনটি': 3, 'তিনটা': 3, 'সাথ': 7, 'সাথের': 7, 'দিনের': 3, 'জিন': 3, 'সাতটি': 7,
+      'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fourty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90 };
+    Object.keys(Q_VALT).forEach(k => { Q_VNUM[k.normalize('NFC')] = Q_VALT[k]; });
+    const Q_VHUN = { 'একশো': 100, 'একশ': 100, 'একশত': 100, 'শো': 100, 'দুইশো': 200, 'দুশো': 200, 'দুইশ': 200, 'দুশ': 200, 'দুইশত': 200, 'তিনশো': 300, 'তিনশ': 300, 'hundred': 100 };
+    const Q_VSUF = ['য়ের', 'ের', 'য়ে', 'টির', 'টার', 'টি', 'টা', 'তম', 'এর', 'তে', 'কে', 'র', 'ে', 'ই'].map(s => s.normalize('NFC'));
+    // a word to a number, or null
+    function qVWord(w) {
+      w = w.normalize('NFC');
+      if (w in Q_VNUM) return Q_VNUM[w];
+      if (w in Q_VHUN) return Q_VHUN[w];
+      for (const s of Q_VSUF) if (w.length > s.length + 1 && w.endsWith(s)) { const b = w.slice(0, -s.length); if (b in Q_VNUM && b.length > 1) return Q_VNUM[b]; if (b in Q_VHUN) return Q_VHUN[b]; }
+      return null;
+    }
+    const Q_VFILL = new Set(['থেকে', 'ও', 'এবং', 'এ', 'এর', 'এই', 'এটা', 'টি', 'to', 'and', 'of', 'the', 'in', 'from', 'by', 'no', 'number', 'colon', 'dot', 'point', 'dash', 'slash', 'বাই', 'কোলন', 'ডট', 'পয়েন্ট', 'ড্যাশ', 'স্ল্যাশ', 'ভার্স', 'ভারস', 'চ্যাপ্টার', 'চ্যাপটার', 'ভার্সে', 'নাম্বার', 'নম্বর']);
+    const Q_VSL = /^(সূরা|সুরা|সূরাটি|surah|sura|surat|chapter|সূরার|সুরার|সূরায়|সুরায়|সূরায়|চ্যাপ্টার|চ্যাপটার)/;
+    const Q_VAL = /^(আয়াত|আয়াতে|আয়াতের|verse|verses|ayah|ayat|aya|ভার্স|ভারস)/;
     // a surah name said in any way ("বাকারা", "আল বাকারা", "সূরা আল-বাকারা", "baqarah") folded to a plain key
     function qSurFold(s) {
       s = String(s).toLowerCase().replace(/সূরা|সুরা|surah|sura|surat/g, '').replace(/[\s\-–—'’‘`"ঁ্ঃ.]/g, '');
@@ -8349,28 +8386,69 @@ async function oaSync() {
     // What was said: a verse ("বাকারা ২৫৫", "৬ নম্বর সূরার ৭ নম্বর আয়াতে যাও"), a surah ("৭ নম্বর সূরায় যাও", "সূরা বাকারা"), or plain words to search
     const Q_VGO = new Set(['যাও', 'যান', 'যাই', 'দেখাও', 'দেখান', 'দেখি', 'দেখাবে', 'খোলো', 'খোল', 'খুলুন', 'খুলো', 'চলো', 'চল', 'ওপেন', 'open', 'go', 'show', 'দাও', 'দিন', 'নিয়ে', 'চাই']);
     function qVoiceIntent(txt) {
-      const t = toEnDigits(String(txt || '').trim()).replace(/[।.?!]+$/, ''), nums = [], rest = [];
-      let sw = false, go = false;
-      for (const w of t.toLowerCase().split(/[\s\-–—:,/.;|]+/).filter(Boolean)) {
-        if (/^\d{1,3}$/.test(w)) nums.push(+w);
-        else if (w in Q_VNUM) nums.push(Q_VNUM[w]);
-        else if (/^(সূরা|সুরা|surah|sura)/.test(w)) sw = true;
-        else if (/^(আয়াত|verse|ayah|ayat)/.test(w) && !/কুরসি|কুরসী|কুরছি|কুর্সি/.test(t)) { }
-        else if (/^(নম্বর|নাম্বার|নং)/.test(w) || Q_VFILL.has(w)) { }
+      let t = toEnDigits(String(txt || '').normalize('NFC')).toLowerCase().replace(/[​-‏⁠﻿]/g, '').trim().replace(/[।.?!]+$/, '');
+      const raw = t;
+      // split digits from letters ("৭এর১৪"), treat every dash and slash as a gap
+      t = t.replace(/[‐-―−\-–—:,/.;|\\]+/g, ' ').replace(/(\d)(?=[^\d\s])/g, '$1 ').replace(/([^\d\s])(?=\d)/g, '$1 ');
+      const items = [], rest = []; let go = false, sw = false;
+      for (const w of t.split(/\s+/).filter(Boolean)) {
+        const hx = Q_VHUN[w.normalize('NFC')];
+        if (/^\d{1,4}$/.test(w)) items.push({ k: 'n', v: +w, d: w.length });
+        else if (qVWord(w) != null) items.push({ k: 'n', v: qVWord(w), d: 0, hun: hx != null || /^(hundred)$/.test(w), w: 1, en: /^[a-z]+$/.test(w) });
+        else if (Q_VSL.test(w)) { items.push({ k: 'l', l: 's' }); sw = true; }
+        else if (Q_VAL.test(w) && !/কুরসি|কুরসী|কুরছি|কুর্সি/.test(raw)) items.push({ k: 'l', l: 'a' });
+        else if (/^(নম্বর|নাম্বার|নং|নাম্বারে)/.test(w) || Q_VFILL.has(w)) { }
         else if (Q_VGO.has(w)) go = true;
         else rest.push(w);
       }
-      const text = go ? (rest.join(' ') || t) : t, ok = (n, a) => { const m = Q_META[n - 1]; return !!m && (a == null || (a >= 1 && a <= m.v)); };
+      // join word numbers: "দুইশো পঞ্চান্ন", "twenty one", "two hundred five"
+      const seq = [];
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i], p = seq[seq.length - 1];
+        if (it.k === 'n' && it.w && p && p.k === 'n' && p.w) {
+          if (it.hun && it.v === 100 && p.v >= 1 && p.v <= 9) { p.v *= 100; p.hun = true; continue; }
+          if (p.hun && p.v % 100 === 0 && it.v < 100 && !it.hun) { p.v += it.v; p.hun = false; p.tail = it.en && it.v >= 20 && it.v % 10 === 0; continue; }
+          if (((p.v >= 20 && p.v <= 90 && p.v % 10 === 0) || p.tail) && it.v >= 1 && it.v <= 9 && p.en && it.en) { p.v += it.v; p.tail = false; continue; }
+        }
+        seq.push(Object.assign({}, it));
+      }
+      const nums = seq.filter(x => x.k === 'n');
+      const ok = (n, a) => { const m = Q_META[n - 1]; return !!m && n >= 1 && (a == null || (a >= 1 && a <= m.v)); };
+      const text = go ? (rest.join(' ') || t) : t;
+      const verse = (n, a) => ({ k: 'verse', n, a, q: n + ':' + a });
+      // one long number said whole: "1918" is 19:18, "357" is 3:57 when only one split fits
+      if (!rest.length && nums.length === 1 && nums[0].d >= 3) {
+        const s = String(nums[0].v), c = [];
+        for (let i = 1; i < s.length; i++) { const n = +s.slice(0, i), a = +s.slice(i); if (s[i] !== '0' && ok(n, a)) c.push([n, a]); }
+        if (c.length === 1) return verse(c[0][0], c[0][1]);
+        if (!c.length && ok(nums[0].v)) return { k: 'surah', n: nums[0].v, q: s };
+        return { k: 'text', q: raw };
+      }
       if (!rest.length) {
-        if (nums.length >= 2 && ok(nums[0], nums[1])) return { k: 'verse', n: nums[0], a: nums[1], q: nums[0] + ':' + nums[1] };
-        if (nums.length === 1 && ok(nums[0])) return { k: 'surah', n: nums[0], q: String(nums[0]) };
-        return { k: 'text', q: t };
+        if (nums.length >= 2) {
+          // labels decide when they are there: "chapter 6 verse 7", "আয়াত ১৪ সূরা ৭", "৬ নম্বর সূরার ৭ নম্বর আয়াতে"
+          let sn = null, an = null, pre = seq.length && seq[0].k === 'l';
+          seq.forEach((x, i) => {
+            if (x.k !== 'n') return;
+            const lab = pre ? (seq[i - 1] && seq[i - 1].k === 'l' ? seq[i - 1].l : null) : (seq[i + 1] && seq[i + 1].k === 'l' ? seq[i + 1].l : null);
+            if (lab === 's' && sn == null) sn = x; else if (lab === 'a' && an == null) an = x;
+          });
+          let a = nums[0].v, b = nums[1].v;
+          if (sn && an) { a = sn.v; b = an.v; }
+          else if (sn) { a = sn.v; b = nums.find(x => x !== sn).v; }
+          else if (an) { b = an.v; a = nums.find(x => x !== an).v; }
+          if (ok(a, b)) return verse(a, b);
+          if (!sn && !an && ok(b, a)) return verse(b, a);
+          return { k: 'text', q: raw };
+        }
+        if (nums.length === 1 && ok(nums[0].v)) return { k: 'surah', n: nums[0].v, q: String(nums[0].v) };
+        return { k: 'text', q: raw };
       }
       const name = rest.join('');
-      if (/কুরসি|কুরসী|কুরছি|কুরছী|কুর্সি|কুর্সী|kursi|kursy|kursee/.test(name)) return { k: 'verse', n: 2, a: 255, q: '2:255' };
-      const s = qSurahByName(name);
-      if (s && nums.length && ok(s.n, nums[nums.length - 1])) return { k: 'verse', n: s.n, a: nums[nums.length - 1], q: s.n + ':' + nums[nums.length - 1] };
-      if (s && !nums.length && (sw || go)) return { k: 'surah', n: s.n, q: String(s.n) };
+      if (/কুরসি|কুরসী|কুরছি|কুরছী|কুর্সি|কুর্সী|kursi|kursy|kursee/.test(name)) return verse(2, 255);
+      const s = qSurahByName(name), last = nums.length ? nums[nums.length - 1].v : null;
+      if (s && last != null && ok(s.n, last)) return verse(s.n, last);
+      if (s && last == null && (sw || go)) return { k: 'surah', n: s.n, q: String(s.n) };
       return { k: 'text', q: text };
     }
     // one recognizer for both places: onText(interim text), onDone(final text)
