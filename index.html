@@ -2296,6 +2296,19 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
   #periodsContainer .period-head .period-time { display: block; grid-column: 1; min-width: 0; line-height: 1.9; white-space: normal; }
   #periodsContainer .period-head .info-btn, #periodsContainer .period-head .alarm-pill-btn { grid-row: 1 / span 2; align-self: center; }
 }
+
+/* v1.44 */
+.q-aa { width: auto; padding: 0 14px; gap: 6px; border-radius: 999px; height: 40px; flex: none; }
+.q-aa .q-fs-t { font-size: 0.9rem; white-space: nowrap; }
+.period-title .badge.now-b { display: inline-flex !important; align-items: center; gap: 6px; margin: 0; padding: 2px 10px; font-size: 0.8rem; }
+.period-title .badge.now-b i { width: 7px; height: 7px; border-radius: 50%; background: var(--navy); animation: hxBlink 1.2s ease-in-out infinite; }
+@keyframes hxBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .period-title .badge.now-b i { animation: none; } }
+@media (max-width: 720px) { .period-title { flex-wrap: nowrap; } .period-title > .badge.now-b { flex: none; } }
+.hero-range { padding-inline-start: 32px; }
+.hero-actions-grid { flex-direction: column; align-items: stretch; gap: 8px; }
+.hero-act-pill, .hero-act-pill.done { width: 100%; min-height: 52px; background: var(--surface-2); border-color: var(--hero-line); color: inherit; box-sizing: border-box; }
+.q-aa .q-fs-t { font-family: inherit; font-weight: 500; letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -2539,7 +2552,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           <span class="ms ms-sm">favorite</span>
           <span>স্মরণ</span>
         </button>
-        <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="searchInput" placeholder="আমল বা সূরা খুঁজুন" /></label>
         </div>
 
       <!-- 8 Timeline Period Cards -->
@@ -4214,11 +4226,15 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.43', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.44', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.43', items: [
+      { d: '2026-12-11', v: '1.44', items: [
+        ['change', 'কুরআন পাঠে এখন "ফন্ট ও সাইজ" লেখা বাটন। বাংলা আর আরবির আরও দুটি করে বড় মাপ যোগ হয়েছে।', 'The Quran reader has a clear "Font and size" button. Two larger sizes were added for Bangla and Arabic.'],
+        ['change', 'সালাতের পর্বে "চলছে" এখন নামের পাশে, ভেতরে জ্বলনিভা বিন্দু সহ।', 'The "Now" badge sits beside the period name, with a blinking dot.'],
+        ['change', 'ট্র্যাকারে আমল খোঁজার বাক্স সরানো হয়েছে।', 'The practice search box is removed from the Tracker.'],
+        ['change', 'হোমে প্রতিটি আমল আলাদা সারিতে। শেষ হলে শুধু টিক চিহ্ন লাইম রঙের হয়।', 'On Home each practice has its own row. When done, only the tick turns lime.'],
         ['change', 'ট্র্যাকারের উপরের শিরোনাম আর ব্যাক বাটন সরানো হয়েছে। আজ আর অগ্রগতি বাটন আরও বড়, আর খুললেই আজ দেখা যায়।', 'The Tracker title and back button are gone. The Today and Progress buttons are taller, and Today opens first.'],
         ['change', 'এন্ট্রির তারিখ বাছাইয়ের অংশ সরানো হয়েছে।', 'The entry date picker is removed.'],
         ['change', 'মোবাইলে পুরনো চাঁদের দশা কার্ড আর নেই। নতুন কার্ডটিই থাকছে।', 'The old moon phase card no longer shows on phones. The new card stays.'],
@@ -5312,7 +5328,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       const rem = Math.max(0, act.end - act.cur);
 
       document.getElementById('nowPeriodName').innerHTML = `<span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span>`;
-      document.getElementById('nowPeriodRange').textContent = `সময় পরিসর: ${fmtRange(act.start, act.end)}`;
+      document.getElementById('nowPeriodRange').textContent = `পরিসর: ${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
       document.getElementById('nowCountdown').textContent = L(`এই পর্বের ${toBn(Math.round(pct))}% পেরিয়েছে`, `${Math.round(pct)}% of this period has passed`);
@@ -5500,10 +5516,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
             <div class="period-title">
               <span class="p-ico lg" style="background:${p.color}; color:${inkFor(p.color)}"><span class="ms">${p.icon}</span></span>
               <span>${p.name.split(' (')[0]}</span>
-              ${isToday && act.id === p.id ? '<span class="badge">এখন চলমান</span>' : ''}
+              ${isToday && act.id === p.id ? '<span class="badge now-b"><i></i>চলছে</span>' : ''}
             </div>
             <div class="period-head-right">
-              <span class="period-time">${rangeTxt}<span class="p-count${pDone === p.actions.length ? ' all' : ''}" data-notr>${toBn(pDone)}/${toBn(p.actions.length)}</span>${isToday && act.id === p.id ? '<span class="badge now-m">চলছে</span>' : ''}</span>
+              <span class="period-time">${rangeTxt}<span class="p-count${pDone === p.actions.length ? ' all' : ''}" data-notr>${toBn(pDone)}/${toBn(p.actions.length)}</span></span>
               ${p.alarmId ? renderAlarmBellButton(p.alarmId) : ''}
               ${p.info ? `<button type="button" class="info-btn solo" onclick="openInfoModal('${p.id}')" title="তথ্য" aria-label="তথ্য"><span class="ms">info</span></button>` : ''}
             </div>
@@ -7871,7 +7887,7 @@ async function oaSync() {
       document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qv.tab = 'col'; qv.col = null; qIndex()" aria-label="${L('সংগ্রহ', 'Collections')}"><span class="ms ms-sm">collections_bookmark</span></button><button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
         `<div class="q-toolbar"><div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button></div>` +
-        `<div class="q-tools q-tools2"><span class="q-fs"><button type="button" class="mini-btn x-btn q-aa" onclick="openFontPanel()" aria-label="${L('অক্ষর ও ফন্ট', 'Text size and font')}"><span class="q-fs-t">Aa</span></button></span>` +
+        `<div class="q-tools q-tools2"><span class="q-fs"><button type="button" class="mini-btn q-aa" onclick="openFontPanel()" aria-label="${L('অক্ষর ও ফন্ট', 'Text size and font')}"><span class="ms ms-sm">text_increase</span><span class="q-fs-t">${L('ফন্ট ও সাইজ', 'Font and size')}</span></button></span>` +
         sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div></div>` +
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
         `<div id="qVerses"></div><div class="sci-nav" id="qNav" hidden>` +
@@ -12842,7 +12858,7 @@ function pushInit() {
       document.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) mnStep(dx < 0 ? 1 : -1); }, { passive: true });
     })();
     // ==================== v1.42: font sizes and Arabic font ====================
-    const FP_BN = [14, 15, 16, 17, 18, 20], FP_AR = [24, 28, 32, 36, 40, 48];
+    const FP_BN = [14, 15, 16, 17, 18, 20, 22, 24], FP_AR = [24, 28, 32, 36, 40, 48, 56, 64];
     const FP_FONTS = [
       { id: 'hafs', css: "'KFGQPC Hafs'", style: ['উসমানী', 'Uthmani'], name: 'KFGQPC Hafs' },
       { id: 'mequran', css: "'Me Quran'", style: ['উসমানী', 'Uthmani'], name: 'Me-Quran' },
@@ -13240,7 +13256,7 @@ function pushInit() {
 
       document.getElementById('duaSearch').oninput = e => { duaSearchTerm = e.target.value; renderDuaTab(); };
       document.querySelectorAll('input[type=range]').forEach(el => { el._fill = () => el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); el.addEventListener('input', el._fill); el._fill(); });
-      document.getElementById('searchInput').oninput = e => { searchTerm = e.target.value; renderPeriods(); };
+      { const si = document.getElementById('searchInput'); if (si) si.oninput = e => { searchTerm = e.target.value; renderPeriods(); }; }
       document.getElementById('hamdSearch').oninput = e => { hamdSearchTerm = e.target.value; renderHamdTab(); };
       document.getElementById('signsSearch').oninput = e => { signSearchTerm = e.target.value; renderSignsTab(); };
 
