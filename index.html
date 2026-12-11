@@ -2383,6 +2383,12 @@ body.has-pron .q-w-pr { display: block; }
   #twLegend .lg-time { padding-right: 0; }
   #twLegend .tw-al { top: 50%; bottom: auto; right: 10px; transform: translateY(-50%); }
 }
+
+/* v1.56 night parts card on phones: alarm bell at far right, vertically centred */
+@media (max-width: 720px) {
+  #nightDivCards .night-div-card { position: relative; padding-right: 66px; }
+  #nightDivCards .night-div-card > div:nth-child(2) { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); margin: 0 !important; }
+}
 </style>
 </head>
 <body>
@@ -4300,11 +4306,12 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.55', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.56', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.55', items: [
+      { d: '2026-12-11', v: '1.56', items: [
+        ['change', 'ফোনে "রাতের ভাগ" কার্ডে অ্যালার্ম বাটন এখন ডানে, মাঝ বরাবর।', 'On phones the alarm button on the Night parts cards is at the far right, vertically centred.'],
         ['change', 'গাঢ় থিমের #1b1e22 এখন শুধু "চাঁদের ২৮ দিন ও আলোর পরিমাণ" অংশে। পেজের বাকি অংশ আগের রঙে ফিরেছে।', 'The dark #1b1e22 now applies only to the 28 days and illumination section; the rest of the page is back to its earlier colours.'],
         ['change', 'দিনের তালিকা আর তারিখ বদলানোর বারের মাঝে উপরে নিচে সমান ফাঁক।', 'Equal spacing between the day strip and the date pager.'],
         ['change', 'ফোনে চন্দ্র ও সূর্য মেনুর রাত আর টোয়াইলাইট কার্ডে অ্যালার্ম বাটন এখন একেবারে ডানে, মাঝ বরাবর।', 'On phones the alarm button on the night and twilight cards in the Moon and Sun menu is at the far right, vertically centred.'],
