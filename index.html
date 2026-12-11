@@ -1147,7 +1147,7 @@
     #xSplash.out { opacity: 0; }
     .x-splash-in { max-width: 460px; text-align: center; } .x-splash-in small { color: var(--muted); } .x-splash-in strong { display: block; font-size: 1.4rem; font-weight: 600; }
     .x-splash-in p { margin: 18px 0 6px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .x-splash-in em { font-style: normal; color: var(--muted); font-size: 0.88rem; }
-    .x-splash-bar { display: block; height: 4px; border-radius: 999px; margin: 22px auto 10px; width: 120px; background: linear-gradient(90deg, var(--cyan), var(--lime)); transform-origin: left; animation: xBar 4.5s linear forwards; } @keyframes xBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .x-splash-bar { display: block; height: 4px; border-radius: 999px; margin: 22px auto 28px; width: min(240px, 72%); background: linear-gradient(90deg, var(--cyan), var(--lime)); transform-origin: left; animation: xBar 4.5s linear forwards; } @keyframes xBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     .x-splash-foot { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .x-splash-pause { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface-3); color: var(--text); display: grid; place-items: center; cursor: pointer; } .x-splash-pause .ms { font-size: 20px; line-height: 1; }
     #xSplash.paused .x-splash-bar { animation-play-state: paused; }
@@ -4056,10 +4056,13 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.33', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.34', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.34', items: [
+        ['change', 'আল্লাহকে চিনুন স্ক্রিনের প্রোগ্রেস বার দুই পাশে লম্বা হলো, নিচে বাড়তি ফাঁকাও।', 'The progress bar on the Know Allah screen is wider, with more space below it.']
+      ] },
       { d: '2026-12-11', v: '1.33', items: [
         ['change', 'হোমের কুরআন কার্ডের যেকোনো জায়গায় চাপলেই কুরআন অ্যাপ খোলে।', 'Tapping anywhere on the Home Quran card opens the Quran app.'],
         ['change', 'যেখানে থেমেছিলেন এখন এক সারিতে: হিস্ট্রি আইকন আর আয়াতের রেফারেন্স।', '"Where you stopped" is now one slim row: a history icon and verse references.'],
