@@ -1992,6 +1992,17 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 /* same icon size on the remaining home cards and period cards */
 #tab-timeline button.x-amal-empty > .ms:first-child,#tab-timeline .x-amal-hd .ms,#tab-timeline .x-mis-card0 > .ms:first-child{font-size:20px}
 #periodsContainer .period-title .p-ico.lg .ms{font-size:20px}
+
+/* device sync */
+.sx-row{display:block}
+.sx-row .set-lbl{display:block;margin-bottom:10px}
+.sx-join{display:flex;gap:8px;margin-top:12px;align-items:center}
+.sx-join .search-input{flex:1;min-width:0;text-transform:uppercase}
+.sx-state{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600}
+.sx-state i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.sx-state.on i{background:var(--lime)}
+.sx-state small{margin-inline-start:auto;font-weight:400;color:var(--muted)}
+.sx-code{background:var(--surface-3);border-radius:14px;padding:14px;text-align:center;font-weight:700;letter-spacing:.08em;font-size:1.05rem;margin-bottom:10px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -2394,6 +2405,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       <div class="set-row"><span class="set-lbl">১৯ মিনিট পর ফোন রাখার সংকেত</span>
         <button type="button" class="ctrl-btn" onclick="toggleBreakNudge()"><span class="ms ms-sm">timer</span><span id="breakToggleLabel">চালু</span></button>
       </div>
+      <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
       <div class="set-row"><span class="set-lbl">অ্যালার্ম</span>
         <button id="alarmSettingsBtn" class="ctrl-btn" title="অ্যালার্ম সেটিংস"><span class="ms ms-sm" id="topAlarmIcon">alarm</span><span id="topAlarmLabel" data-notr>০টি চালু</span></button>
       </div>
@@ -3386,6 +3398,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     function saveState() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      try { sxKick(); } catch (e) {}
     }
 
 
@@ -3718,7 +3731,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         H('নিজেকে দেখার আয়না', 'A mirror for yourself') +
         P('ট্র্যাকার আর সাপ্তাহিক চিঠি আপনাকে বিচার করার জন্য নয়। এগুলো শুধু দেখায় দিনের কোন সময়ে আপনি নিয়মিত, আর কোন সময়টা বাদ পড়ছে। যা বাদ পড়েছে তা পুষিয়ে নেওয়ার সুযোগও থাকে।', 'The tracker and the weekly letter are not there to judge you. They only show which parts of the day you keep, and which you miss. And there is always a chance to make up what was missed.') +
         H('আপনার তথ্য আপনারই', 'Your data stays yours') +
-        P('আপনার টিক চিহ্ন, ভাবনা আর সেটিংস শুধু এই ব্রাউজারেই সেভ থাকে। কোনো সার্ভারে যায় না, কেউ দেখে না। তাই মাঝে মাঝে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।', 'Your ticks, thoughts and settings are saved in this browser only. They go to no server, and no one sees them. So download a backup from Settings now and then.') +
+        P('আপনার টিক চিহ্ন, ভাবনা আর সেটিংস এই ব্রাউজারেই সেভ থাকে, কেউ দেখে না। একাধিক ডিভাইসে মেলাতে চাইলে সেটিংস থেকে সিঙ্ক চালু করতে পারেন। তখনও ডেটা আপনার ডিভাইসেই এনক্রিপ্ট হয়, তাই আমরাও পড়তে পারি না। মাঝে মাঝে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।', 'Your ticks, thoughts and settings are saved in this browser, and no one sees them. To match several devices you can turn on sync in Settings. Even then the data is encrypted on your device, so we can not read it either. Download a backup from Settings now and then.') +
         H('সময়ের হিসাব যেভাবে হয়', 'How the times are worked out') +
         P('সৌর-সময় NOAA সূত্রে আর চাঁদ ও সূর্যের অবস্থান জ্যোতির্বিজ্ঞানের সূত্রে এই পেজেই গণনা হয়, তাই সময়ে এক মিনিটের মতো হেরফের থাকতে পারে।', 'Solar times use the NOAA formulas, and the positions of the sun and moon use astronomical formulas, all calculated on this page. So times can be off by about a minute.') +
         '';
@@ -8843,6 +8856,210 @@ const qStudy = (() => {
     }
 
     function replayTour() { closeModal('settingsModal'); setTimeout(() => startTour(true), 120); }
+// ==================== device sync (end to end encrypted) ====================
+// Data is encrypted on the device with a key made from the sync code.
+// The relay on Cloudflare only stores encrypted blobs and can not read them.
+const SX_URL = 'wss://sync.husban-sync.workers.dev/ws/';
+const SX_KEY = 'husban_sync_v1', SX_SEP = '\u0001';
+const SX_SKIP = p => p === 'alarms' || p.startsWith('alarms' + SX_SEP) || p === 'settings' + SX_SEP + 'dark';
+const sx = { cfg: null, meta: null, ws: null, key: null, room: null, up: false, timer: null, retry: 0, pushing: false, pulling: false, head: 0, snapAt: 0, ping: null, last: 0, err: '' };
+
+function sxLoad() {
+  try { sx.cfg = JSON.parse(localStorage.getItem(SX_KEY) || 'null'); } catch { sx.cfg = null; }
+  if (sx.cfg && !sx.cfg.m) sx.cfg.m = {};
+  sx.meta = sx.cfg ? sx.cfg.m : null;
+}
+function sxSave() { try { if (sx.cfg) localStorage.setItem(SX_KEY, JSON.stringify(sx.cfg)); } catch (e) {} }
+const sxOn = () => !!(sx.cfg && sx.cfg.code);
+
+// ---- crypto ----
+const sxB64 = b => { let s = ''; new Uint8Array(b).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const sxUnB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const sxNorm = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function sxNewCode() {
+  const al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(20));
+  let s = ''; r.forEach((x, i) => { s += al[x % 32]; if (i % 5 === 4 && i < 19) s += '-'; }); return s;
+}
+async function sxDerive(code) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(sxNorm(code)), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('husban-sync-v1'), iterations: 150000 }, base, 384));
+  sx.room = [...bits.slice(0, 16)].map(x => x.toString(16).padStart(2, '0')).join('');
+  sx.key = await crypto.subtle.importKey('raw', bits.slice(16, 48), 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function sxEnc(obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, sx.key, new TextEncoder().encode(JSON.stringify(obj)));
+  const out = new Uint8Array(12 + ct.byteLength); out.set(iv); out.set(new Uint8Array(ct), 12); return sxB64(out);
+}
+async function sxDec(b) {
+  try { const raw = sxUnB64(b); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, sx.key, raw.slice(12)); return JSON.parse(new TextDecoder().decode(pt)); } catch { return null; }
+}
+
+// ---- state <-> leaves ----
+function sxFlat(o, p, out) {
+  Object.keys(o).forEach(k => {
+    const v = o[k]; if (v === undefined || v === null) return;
+    const path = p ? p + SX_SEP + k : k;
+    if (SX_SKIP(path)) return;
+    if (v && typeof v === 'object' && !Array.isArray(v)) { sxFlat(v, path, out); } else out[path] = v;
+  });
+  return out;
+}
+function sxSet(path, val, del) {
+  const ks = path.split(SX_SEP); let o = state;
+  for (let i = 0; i < ks.length - 1; i++) { const k = ks[i]; if (!o[k] || typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = {}; o = o[k]; }
+  const last = ks[ks.length - 1];
+  if (del) delete o[last]; else o[last] = val;
+}
+const sxNewer = (a, b) => !b || a.t > b.t || (a.t === b.t && a.d > b.d);
+
+// local changes -> meta entries {p, t, d, v, x(deleted)}
+function sxDiff(first) {
+  const m = sx.meta, cur = sxFlat(state, '', {}), now = first ? 0 : Date.now(); let n = 0;
+  Object.keys(cur).forEach(p => {
+    const e = m[p], js = JSON.stringify(cur[p]);
+    if (!e || e.x || JSON.stringify(e.v) !== js) { m[p] = { t: now, d: sx.cfg.dev, v: cur[p], pend: 1 }; n++; }
+  });
+  Object.keys(m).forEach(p => { if (!m[p].x && !(p in cur) && !SX_SKIP(p)) { m[p] = { t: Math.max(now, Date.now()), d: sx.cfg.dev, x: 1, pend: 1 }; n++; } });
+  return n;
+}
+
+// remote entries -> state
+function sxApply(list) {
+  let changed = 0;
+  list.forEach(e => {
+    if (!e || typeof e.p !== 'string' || SX_SKIP(e.p)) return;
+    const cur = sx.meta[e.p];
+    if (!sxNewer(e, cur)) return;
+    sx.meta[e.p] = { t: e.t, d: e.d, v: e.x ? undefined : e.v, x: e.x ? 1 : 0 };
+    sxSet(e.p, e.v, e.x); changed++;
+  });
+  return changed;
+}
+function sxRefresh() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  try { updateAllViews(); } catch (e) {}
+  try { if (typeof renderNowCard === 'function') renderNowCard(); } catch (e) {}
+}
+
+// ---- connection ----
+function sxStatus(s) { sx.up = s === 'on'; sxPaint(); }
+async function sxStart() {
+  if (!sxOn() || sx.ws) return;
+  try { if (!sx.key) await sxDerive(sx.cfg.code); } catch (e) { sx.err = 'crypto'; sxPaint(); return; }
+  let ws; try { ws = new WebSocket(SX_URL + sx.room); } catch (e) { sxLater(); return; }
+  sx.ws = ws;
+  ws.onopen = () => { sx.retry = 0; };
+  ws.onmessage = ev => { sxMsg(ev.data).catch(() => {}); };
+  ws.onclose = () => { sx.ws = null; clearInterval(sx.ping); sxStatus('off'); sxLater(); };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+function sxLater() { if (!sxOn()) return; clearTimeout(sx.timer); sx.timer = setTimeout(sxStart, Math.min(30000, 1500 * Math.pow(2, sx.retry++))); }
+function sxStop() { clearTimeout(sx.timer); clearInterval(sx.ping); if (sx.ws) { const w = sx.ws; sx.ws = null; try { w.close(); } catch (e) {} } sx.up = false; }
+const sxSend = o => { if (sx.ws && sx.ws.readyState === 1) sx.ws.send(JSON.stringify(o)); };
+
+async function sxMsg(raw) {
+  if (raw === 'pong') return;
+  const m = JSON.parse(raw);
+  if (m.t === 'hello') {
+    sx.head = m.head; sx.snapAt = m.snap; sx.cnt = m.n;
+    sx.ping = setInterval(() => { if (sx.ws && sx.ws.readyState === 1) sx.ws.send('ping'); }, 25000);
+    sxStatus('on');
+    sxSend({ t: 'pull', after: sx.cfg.seq || 0 });
+  } else if (m.t === 'batch') {
+    let changed = 0;
+    if (m.snap) { const d = await sxDec(m.snap.b); if (d && d.e) changed += sxApply(d.e); sx.cfg.seq = Math.max(sx.cfg.seq || 0, m.snap.upto); }
+    for (const it of m.items) { const d = await sxDec(it.b); if (d && d.e) changed += sxApply(d.e); sx.cfg.seq = Math.max(sx.cfg.seq || 0, it.s); }
+    sx.head = m.head;
+    if (m.more) sxSend({ t: 'pull', after: sx.cfg.seq });
+    else { sx.last = Date.now(); sx.cfg.synced = sx.last; sxSave(); if (changed) sxRefresh(); sxPush(); sxMaybeSnap(); sxPaint(); }
+    if (changed && m.more) sxSave();
+  } else if (m.t === 'ops') {
+    let changed = 0;
+    for (const it of m.items) {
+      if (it.s <= (sx.cfg.seq || 0)) continue;
+      const d = await sxDec(it.b); if (d && d.e) changed += sxApply(d.e);
+      sx.cfg.seq = it.s;
+    }
+    sx.head = m.head; sx.last = Date.now(); sx.cfg.synced = sx.last; sxSave();
+    if (changed) sxRefresh(); sxPaint();
+  } else if (m.t === 'snapok') { /* compacted */ }
+  else if (m.t === 'err') { sx.err = m.e; sxPaint(); }
+}
+
+// push pending local entries
+async function sxPush() {
+  if (!sxOn() || sx.pushing || !sx.up) return;
+  sx.pushing = true;
+  try {
+    const pend = Object.keys(sx.meta).filter(p => sx.meta[p].pend);
+    for (let i = 0; i < pend.length; i += 120) {
+      const part = pend.slice(i, i + 120);
+      const e = part.map(p => { const x = sx.meta[p]; return { p, t: x.t, d: x.d, v: x.v, x: x.x ? 1 : 0 }; });
+      sxSend({ t: 'push', b: [await sxEnc({ e })] });
+      part.forEach(p => { delete sx.meta[p].pend; });
+    }
+    if (pend.length) sxSave();
+  } finally { sx.pushing = false; }
+}
+// when the log grows, upload one encrypted snapshot so new devices start fast
+async function sxMaybeSnap() {
+  if (!sx.up || (sx.cnt || 0) < 300) return;
+  const e = Object.keys(sx.meta).map(p => { const x = sx.meta[p]; return { p, t: x.t, d: x.d, v: x.v, x: x.x ? 1 : 0 }; });
+  const b = await sxEnc({ e });
+  if (b.length < 1400000 && (sx.cfg.seq || 0) >= sx.head) { sxSend({ t: 'snap', upto: sx.cfg.seq, b }); sx.cnt = 0; }
+}
+
+// called from saveState
+let sxTick = null;
+function sxKick() {
+  if (!sxOn()) return;
+  clearTimeout(sxTick);
+  sxTick = setTimeout(() => { try { if (sxDiff(false)) { sxSave(); sxPush(); } } catch (e) {} }, 900);
+}
+
+// ---- turn on / off ----
+async function sxEnable(code, joining) {
+  const c = code || sxNewCode();
+  sx.cfg = { code: sxNorm(c), dev: Math.random().toString(36).slice(2, 10), seq: 0, m: {}, since: Date.now() };
+  sx.meta = sx.cfg.m; sx.key = null; sxStop();
+  sxDiff(true);                   // what is on this device now counts as oldest, so shared data wins on joining
+  sxSave(); await sxStart(); sxPaint();
+  return c;
+}
+function sxDisable() { sxStop(); sx.cfg = null; sx.meta = null; sx.key = null; try { localStorage.removeItem(SX_KEY); } catch (e) {} sxPaint(); }
+const sxShow = c => { const s = sxNorm(c); return s.replace(/(.{5})(?=.)/g, '$1-'); };
+
+// ---- settings UI ----
+function sxPaint() {
+  const el = document.getElementById('sxBox'); if (!el) return;
+  const on = sxOn();
+  if (!on) {
+    el.innerHTML = `<p class="hint" style="margin:0 0 10px">${L('এক ডিভাইসের পরিবর্তন অন্য ডিভাইসে নিজে থেকেই চলে যায়। ডেটা ডিভাইসেই এনক্রিপ্ট হয়, সার্ভার পড়তে পারে না।', 'Changes on one device appear on the others by themselves. Data is encrypted on the device and the server can not read it.')}</p>
+      <div class="om-actions" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="mini-btn om-main" onclick="sxUiNew()"><span class="ms ms-sm">sync</span><span>${L('সিঙ্ক চালু করুন', 'Start sync')}</span></button></div>
+      <div class="sx-join"><input id="sxCode" class="search-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${L('অন্য ডিভাইসের কোড লিখুন', 'Code from the other device')}"><button type="button" class="mini-btn" onclick="sxUiJoin()"><span class="ms ms-sm">link</span><span>${L('যুক্ত হোন', 'Join')}</span></button></div><p class="hint" id="sxMsg" style="margin:8px 0 0"></p>`;
+    return;
+  }
+  const t = sx.cfg.synced ? new Date(sx.cfg.synced).toLocaleTimeString('bn-BD', { hour: 'numeric', minute: '2-digit' }) : '';
+  el.innerHTML = `<div class="sx-state ${sx.up ? 'on' : ''}"><i></i><span>${sx.up ? L('সংযুক্ত', 'Connected') : L('অফলাইন, সংযোগের চেষ্টা চলছে', 'Offline, trying to connect')}</span>${t ? `<small>${L('সর্বশেষ', 'Last')} ${t}</small>` : ''}</div>
+    <div class="sx-code" id="sxCodeBox" data-notr><span id="sxCodeTxt">••••• ••••• ••••• •••••</span></div>
+    <div class="om-actions" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="mini-btn" onclick="sxUiReveal()"><span class="ms ms-sm">visibility</span><span>${L('কোড দেখান', 'Show code')}</span></button><button type="button" class="mini-btn" onclick="sxUiCopy()"><span class="ms ms-sm">content_copy</span><span>${L('কপি', 'Copy')}</span></button><button type="button" class="mini-btn" onclick="sxUiOff()"><span class="ms ms-sm">close</span><span>${L('সিঙ্ক বন্ধ করুন', 'Turn off')}</span></button></div>
+    <p class="hint" style="margin:8px 0 0">${L('কোডটা কাউকে দেবেন না। হারালে ডেটা ফিরিয়ে আনা যাবে না। এটা নতুন ডিভাইসে "যুক্ত হোন" এ লিখুন।', 'Keep the code private. It can not be recovered if lost. Enter it on a new device under Join.')}</p>`;
+}
+async function sxUiNew() {
+  const c = await sxEnable(null, false);
+  const m = document.getElementById('sxCodeTxt'); if (m) m.textContent = sxShow(c);
+}
+async function sxUiJoin() {
+  const v = sxNorm((document.getElementById('sxCode') || {}).value), msg = document.getElementById('sxMsg');
+  if (v.length !== 20) { if (msg) msg.textContent = L('কোডে ২০টি অক্ষর থাকে। আবার দেখুন।', 'The code has 20 characters. Check it again.'); return; }
+  await sxEnable(v, true);
+}
+function sxUiReveal() { const m = document.getElementById('sxCodeTxt'); if (!m || !sxOn()) return; m.textContent = m.textContent.includes('•') ? sxShow(sx.cfg.code) : '••••• ••••• ••••• •••••'; }
+async function sxUiCopy() { try { await navigator.clipboard.writeText(sxShow(sx.cfg.code)); showToast(L('কোড কপি হয়েছে', 'Code copied'), 'content_copy'); } catch (e) {} }
+function sxUiOff() { if (confirm(L('সিঙ্ক বন্ধ করবেন? এই ডিভাইসের ডেটা থেকে যাবে।', 'Turn sync off? Data on this device stays.'))) sxDisable(); }
+
+function sxInit() { sxLoad(); sxPaint(); if (sxOn()) { sxStart(); document.addEventListener('visibilitychange', () => { if (!document.hidden && sxOn() && !sx.ws) { sx.retry = 0; sxStart(); } }); window.addEventListener('online', () => { if (sxOn() && !sx.ws) { sx.retry = 0; sxStart(); } }); } }
 
 
     function calcStreak() {
@@ -9774,6 +9991,7 @@ const qStudy = (() => {
 setTimeout(() => document.getElementById('nowCard')?.classList.remove('is-loading'), 4000);
 
 try { qApplyPrefs(); } catch (e) {}
+try { sxInit(); } catch (e) {}
 </script>
 </body>
 </html>
