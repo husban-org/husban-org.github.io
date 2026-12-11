@@ -9382,11 +9382,11 @@ const qStudy = (() => {
         else if (v === 'calib') b.innerHTML = `<div class="qb-card qb-hero"><svg class="qb-eight" viewBox="0 0 240 150" aria-hidden="true"><path id="qbEight" d="M120 70C150 10 215 10 215 70C215 130 150 130 120 70C90 10 25 10 25 70C25 130 90 130 120 70Z" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 6" opacity=".55"/><path d="M120 70C150 10 215 10 215 70C215 130 150 130 120 70C90 10 25 10 25 70C25 130 90 130 120 70Z" fill="none" stroke="url(#qbGrad)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="5s" repeatCount="indefinite"/></path><g><g transform="translate(-17 -9)"><rect width="34" height="18" rx="5" fill="var(--text)" opacity=".9"/><rect x="2.5" y="2.5" width="29" height="13" rx="3" fill="var(--surface)"/><rect x="5" y="5" width="12" height="3" rx="1.5" fill="var(--brand)"/><rect x="5" y="10" width="20" height="2.4" rx="1.2" fill="var(--surface-3)"/></g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#qbEight"/></animateMotion></g></svg><b>${L('ফোন ৮ আকারে ঘোরান', 'Move the phone in a figure 8')}</b><small>${L('সামনে পেছনে কাত করে কয়েকবার ঘোরান।', 'Tilt it as you go, a few times.')}</small><span class="qb-accl" id="qbAcc" hidden></span></div><div class="qb-acts"><button type="button" class="mini-btn om-main" onclick="qbDone()"><span>${L('হয়ে গেছে', 'Done')}</span></button></div>`;
         else if (v === 'nosensor') b.innerHTML = `<div class="qb-card qb-hero"><svg viewBox="0 0 320 320" class="qb-static" aria-hidden="true"><circle cx="160" cy="160" r="140" fill="var(--surface-3)" opacity=".5"/><text x="160" y="50" text-anchor="middle" font-size="26" font-weight="700" fill="var(--text)">${L('উ', 'N')}</text><g transform="rotate(${S.qibla.toFixed(1)} 160 160)"><line x1="160" y1="160" x2="160" y2="84" stroke="var(--brand)" stroke-width="5" stroke-linecap="round"/><g transform="translate(160 62)">${kaaba(-19, -18.3, 38)}</g></g><circle cx="160" cy="160" r="8" fill="var(--text)"/></svg><div class="qb-deg">${toBn(Math.round(S.qibla))}°</div><small>${L('উত্তর থেকে ডানে ঘুরে এই দিকে।', 'Turn right from north to this angle.')}</small></div>${info(L('এই ফোনে কম্পাস পাওয়া যায়নি। অন্য কম্পাস দিয়ে এই ডিগ্রি মিলিয়ে নিন।', 'No compass was found on this phone. Match this angle with another compass.'))}${verseRow}<div class="qb-acts"><button type="button" class="mini-btn" onclick="qbBack()"><span>${L('পেছনে', 'Back')}</span></button></div>`;
         else if (v === 'live') {
-          b.innerHTML = `<div class="qb-top"><div class="qb-deg" id="qbDeg"></div><div class="qb-sub" id="qbTxt"></div></div><div class="qb-dialwrap">${dialSvg()}</div><div class="qb-pillrow"><span class="qb-pill" id="qbPill"></span></div>
+          b.innerHTML = `<div class="qb-top"><div class="qb-deg" id="qbDeg"></div><div class="qb-sub" id="qbTxt"></div><div class="qb-note" id="qbDbg" style="opacity:.8;margin-top:6px"></div></div><div class="qb-dialwrap">${dialSvg()}</div><div class="qb-pillrow"><span class="qb-pill" id="qbPill"></span></div>
             <div class="qb-stats"><div class="qb-card"><small>${L('ফোন এখন', 'Phone now')}</small><b id="qbHdg"></b></div><div class="qb-card"><small>${L('কাবা দূরে', 'Kaaba is')}</small><b id="qbDist"></b></div></div>
             ${info(L('ফোনটি সমতলে ধরুন। ধাতব জিনিস আর চুম্বক থেকে দূরে রাখুন।', 'Hold the phone flat. Keep it away from metal and magnets.'))}
             <button type="button" class="qb-row" onclick="qbCalib()"><span class="ms">refresh</span><span class="qb-t"><b>${L('দিক ঠিক লাগছে না?', 'Direction looks off?')}</b><small>${L('ফোন ৮ আকারে ঘোরান', 'Move the phone in a figure 8')}</small></span><span class="ms">chevron_right</span></button>
-            ${verseRow}<p class="qb-note" id="qbSrc"></p><p class="qb-note" id="qbDbg" style="opacity:.7"></p>`;
+            ${verseRow}<p class="qb-note" id="qbSrc"></p>`;
           S.al = false; paint();
         }
       }
@@ -9420,7 +9420,7 @@ const qStudy = (() => {
             const [x, y, z, w] = sn.quaternion, upright = Math.abs(2 * (y * z + x * w)) > 0.77;
             const e = upright ? -(2 * (x * z + y * w)) : 2 * (x * y - z * w), n = upright ? -(2 * (y * z - x * w)) : 1 - 2 * (x * x + z * z);
             S.src = 'sensor'; feed((deg(Math.atan2(e, n)) + 360) % 360);
-            dbg('sensor · ' + Math.round(S.heading) + '°');
+            dbg('sensor q ' + sn.quaternion.map(v => v.toFixed(2)).join(' ') + ' | calc ' + Math.round(S.heading));
           });
           sn.addEventListener('error', () => { S.sensor = null; S.src = ''; });
           sn.start(); S.sensor = sn; return true;
@@ -9438,7 +9438,7 @@ const qStudy = (() => {
           h = (deg(Math.atan2(east, north)) + 360) % 360;
         }
         if (h == null) return;
-        S.src = 'events'; dbg(`${e.type === 'deviceorientationabsolute' ? 'abs' : 'rel'} a${Math.round(e.alpha)} b${Math.round(e.beta)} g${Math.round(e.gamma)} · ${Math.round(h)}°`);
+        S.src = 'events'; dbg(`${e.type === 'deviceorientationabsolute' ? 'abs' : 'dev'} a${Math.round(e.alpha)} b${Math.round(e.beta)} g${Math.round(e.gamma)} | 360-a ${Math.round((360 - e.alpha) % 360)} | calc ${Math.round(h)}`);
         S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
         S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
         if (typeof e.webkitCompassAccuracy === 'number') { S.acc = e.webkitCompassAccuracy; const el = $('qbAcc'); if (el) { el.hidden = false; const good = S.acc >= 0 && S.acc <= 15; el.innerHTML = L('কম্পাসের সঠিকতা: ', 'Compass accuracy: ') + `<b class="${good ? 'qb-good' : ''}">${good ? L('ভালো', 'good') : S.acc <= 30 ? L('মাঝারি', 'medium') : L('কম', 'low')}</b>`; } }
