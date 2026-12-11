@@ -2097,7 +2097,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .q-homecard .qh-hero .q-logo { width: 84px; height: 84px; margin: 0; }
 .q-homecard .q-hero-t { margin: 6px 0 0; }
 .q-homecard .qh-hero p { margin: 6px 0 0; font-size: 0.92rem; color: var(--muted); }
-.qh-search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); color: var(--muted); font: inherit; font-size: 0.94rem; text-align: start; cursor: pointer; width: 100%; }
+.qh-search { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); color: var(--muted); font: inherit; font-size: 0.94rem; text-align: start; cursor: pointer; width: 100%; }
 .qh-open { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 0; border-radius: 999px; background: var(--cyan); color: #000f2f; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; width: 100%; }
 .qh-open .ms { font-size: 20px; }
 #qHomeHist:empty { display: none; }
@@ -2124,7 +2124,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 #qBody .q-hero { padding: 6px 0 14px; }
 #qBody .q-hero .q-hero-t { margin: 6px 0 0; }
 #qBody .q-hero p, .q-homecard .qh-hero p { margin: 6px 0 0; line-height: 1.6; font-size: 0.92rem; }
-#qBody .q-hero-s { height: 48px; min-height: 48px; box-sizing: border-box; gap: 10px; margin: 0 0 14px; }
+#qBody .q-hero-s { height: 52px; min-height: 52px; box-sizing: border-box; gap: 10px; margin: 0 0 14px; }
 #qBody .q-hero-s input { height: 46px; min-height: 0; }
 
 /* search view: back arrow + query field in the top bar */
@@ -4082,10 +4082,13 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.37', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.38', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.38', items: [
+        ['change', 'হোম আর কুরআন অ্যাপের সার্চ বক্স একটু উঁচু হলো।', 'The search box on Home and in the Quran app is a little taller.']
+      ] },
       { d: '2026-12-11', v: '1.37', items: [
         ['change', 'সার্চে চাপলে এখন উপরের বারে পেছনে যাওয়ার বাটনের পাশে সার্চ ফিল্ড খোলে। নিচে খালি, লিখলে ফল আসে।', 'Tapping search now opens a query field in the top bar next to the back button, with an empty page until you type.'],
         ['change', 'কুরআন লোড হওয়ার সময় মাঝখানে বড় ধূসর লোগোয় ঝলক চলে, লোডিং বার থাকে নিচে।', 'While the Quran loads, a large grey logo shimmers in the middle and the loading bar sits at the bottom.'],
