@@ -3526,6 +3526,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     function saveState() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
       try { sxKick(); } catch (e) {}
+      try { if (typeof pnSync === 'function' && pushIsOn()) pnSync(); } catch (e) {}
     }
 
 
@@ -3973,10 +3974,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.27', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.28', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.28', items: [
+        ['new', 'নোটিফিকেশনে এখন বেছে নেওয়া যায় কোন বার্তা ব্রাউজারেও দেখাবে: সাপ্তাহিক চিঠি, জুমার তালিকা, অ্যালার্ম আর রিমাইন্ডার, ফোন রাখার সংকেত।', 'You can now choose which messages also show as browser notifications: weekly letter, Friday list, alarms and reminders, the put-the-phone-down nudge.'],
+        ['new', 'অ্যাপ বন্ধ থাকলেও অ্যালার্ম, সাপ্তাহিক চিঠি আর জুমার তালিকা সময়মতো নোটিফিকেশনে আসবে। এজন্য আগামী কয়েক দিনের সময়গুলো সার্ভারে জমা থাকে, সময় পার হলেই মুছে যায়।', 'Alarms, the weekly letter and the Friday list now arrive on time even when the app is closed. The next few days of times are kept on the server and removed once they pass.']
+      ] },
       { d: '2026-12-11', v: '1.27', items: [
         ['new', 'নোটিফিকেশন: সেটিংসে চালু করলে নতুন লেখা আর খবর ফোনে ও পিসিতে আসবে। আপনি অনুমতি দিলে তবেই, আর যেকোনো সময় বন্ধ করা যায়।', 'Notifications: turn them on in Settings to get new writings and news on your phone and PC. Only if you allow it, and you can turn it off any time.'],
         ['change', 'সেটিংসের সব বাটন এখন একই মাপের। "ডিভাইস সিঙ্ক" আর "ডেটা ও গোপনীয়তা" সেটিংসের একদম শেষে।', 'All Settings buttons now share one size. Device sync and Data and privacy are last in Settings.']
@@ -4221,7 +4226,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       }
 
       // Native Browser Notification if permitted
-      if ('Notification' in window && Notification.permission === 'granted') {
+      if (pnWants('alarm')) {
         try {
           new Notification(`হুসবান: ${def.name}`, {
             body: `${leadTxt}\n${def.reminder}`,
@@ -4260,7 +4265,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           if (!firedAlarmKeys[fKey]) {
             firedAlarmKeys[fKey] = true;
             triggerAlarm(def, baseMins, lead, false);
-            inboxAdd(`al-${tKey}-${def.id}`, 'alarm', ['রিমাইন্ডার', 'Reminder'], [`${def.name.split(' (')[0]}, ${fmtTime(effectiveMins)}`, `${trText(def.name.split(' (')[0])}, ${fmtTime(effectiveMins)}`]);
+            inboxAdd(`al-${tKey}-${def.id}`, 'alarm', ['রিমাইন্ডার', 'Reminder'], [`${def.name.split(' (')[0]}, ${fmtTime(effectiveMins)}`, `${trText(def.name.split(' (')[0])}, ${fmtTime(effectiveMins)}`], true);
           }
         }
       });
@@ -4482,7 +4487,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       ks.forEach(k => { const t = E[k]; if (t == null) return; const m = Math.floor(t) % 1440; if (m !== nm) return; const key = day + '_tw' + k; if (twFired[key]) return; twFired[key] = 1;
         const name = L(TW_NAMES[k][0], TW_NAMES[k][1]);
         triggerAlarm({ id: 'tw_' + k, name, icon: 'wb_twilight', reminder: L(`এখন ${TW_NAMES[k][0]} শুরু হলো। “তিনিই রাত ও দিনকে পরস্পরের অনুগামী করেছেন, তার জন্য যে উপদেশ নিতে চায় বা কৃতজ্ঞ হতে চায়।” সূরা আল-ফুরকান (২৫:৬২)`, `${TW_NAMES[k][1]} begins now. “It is He who made the night and the day follow one another, for whoever wishes to remember or to be grateful.” Surah Al-Furqan (25:62)`) }, m, 0, false);
-        try { inboxAdd(`tw-${day}-${k}`, 'alarm', ['রিমাইন্ডার', 'Reminder'], [`${TW_NAMES[k][0]}, ${fmtTime(m)}`, `${TW_NAMES[k][1]}, ${fmtTime(m)}`]); } catch (e) {} });
+        try { inboxAdd(`tw-${day}-${k}`, 'alarm', ['রিমাইন্ডার', 'Reminder'], [`${TW_NAMES[k][0]}, ${fmtTime(m)}`, `${TW_NAMES[k][1]}, ${fmtTime(m)}`], true); } catch (e) {} });
     }
 
 
@@ -5869,9 +5874,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // ==================== v20: inbox, urge log, mood anchor, tadabbur cards ====================
     const IB_ICON = { weekly: 'mail', catchup: 'playlist_add_check', alarm: 'alarm', nudge: 'timer' };
 
-    function inboxAdd(id, type, title, body) {
+    function inboxAdd(id, type, title, body, noPop) {
       state.inbox = state.inbox || [];
       if (state.inbox.some(x => x.id === id)) return;
+      try { if (!noPop && pnWants(type)) pnShow(L(title[0], title[1]), L(body[0], body[1]), id); } catch (e) {}
       state.inbox.unshift({ id, type, title, body, t: Date.now(), read: false });
       state.inbox = state.inbox.slice(0, 40);
       saveState(); renderInboxBadge();
@@ -11743,6 +11749,7 @@ function stPolicyHtml() {
     + P('আমরা শুধু দেখি কতজন মানুষের আমল বাড়ল, আর কোন আমলগুলো বেশি হচ্ছে। উদ্দেশ্য একটাই: অ্যাপ আমলে সাহায্য করছে কি না বোঝা।', 'We only look at how many people improved and which deeds are done more. The only aim is to learn whether the app helps.')
     + H('নোটিফিকেশন', 'Notifications')
     + P('আপনি টগল চালু করে ব্রাউজারের অনুমতি দিলে তবেই নোটিফিকেশন আসে। তখন সার্ভারে আপনার ডিভাইসের একটা নোটিফিকেশন ঠিকানা জমা থাকে, আর কিছু নয়। এটা দিয়ে নতুন লেখা বা খবর পাঠানো হয়। বন্ধ করলে বা ডেটা মুছলে ঠিকানাটাও মুছে যায়।', 'Notifications come only after you turn the switch on and allow the browser prompt. The server then keeps a notification address for your device and nothing else. It is used to send new writings or news. Turning it off or deleting your data removes it.')
+    + P('অ্যাপ বন্ধ থাকলেও অ্যালার্ম, সাপ্তাহিক চিঠি আর জুমার তালিকা সময়মতো পাঠাতে আগামী কয়েক দিনের সময়গুলো (যেমন সকাল ৫:১০) আর সেই বার্তার লেখা সার্ভারে জমা থাকে। সময় পার হলেই মুছে যায়, আর নোটিফিকেশন বন্ধ করলে সঙ্গে সঙ্গে মুছে যায়। কোন ধরনের বার্তা ব্রাউজারে দেখাবে, সে পছন্দ শুধু আপনার ডিভাইসে থাকে।', 'To ring alarms, the weekly letter and the Friday list on time while the app is closed, the next few days of times (for example 5:10 am) and the message text are kept on the server. They are removed as soon as the time passes, and at once if you turn notifications off. Which kinds of messages show in the browser is kept only on your device.')
     + H('যা কখনো জমা হয় না', 'What is never stored')
     + U([['নাম, ইমেইল, ফোন নম্বর', 'Name, email, phone number'], ['আইপি ঠিকানা', 'IP address'], ['আপনার নোট, ভাবনা বা কোনো লেখা', 'Your notes, thoughts or any text'], ['সঠিক অবস্থান', 'Exact location']])
     + H('বিজ্ঞাপন ও তৃতীয় পক্ষ', 'Ads and third parties')
@@ -11816,6 +11823,51 @@ function stInit() {
 // Push notifications. Only after the person turns the switch on and allows the browser prompt.
 // The server keeps one subscription per random device id, nothing else.
 const PUSH_KEY = 'husban_push_v1', PUSH_PUB = 'BIRm2ea2z7dw-9FQPDz4-ZMDIf_R7HDREd2zguEDC93GibxviUFaI1hsunIV1eASVKZB7jLOOjxTLqQRm9GwPNo';
+
+// Which kinds of inbox messages also show as a browser notification. Stored on this device only.
+const PN_KEY = 'husban_pn_v1', PN_TYPES = [['weekly', 'সাপ্তাহিক চিঠি', 'Weekly letter'], ['catchup', 'জুমার দিনে পুষিয়ে নেওয়া', 'Friday catch-up'], ['alarm', 'অ্যালার্ম ও রিমাইন্ডার', 'Alarms and reminders'], ['nudge', 'ফোন রাখার সংকেত', 'Put-the-phone-down nudge']];
+function pnPrefs() { let o = {}; try { o = JSON.parse(localStorage.getItem(PN_KEY) || '{}') || {}; } catch (e) {} return Object.assign({ weekly: 1, catchup: 1, alarm: 1, nudge: 0 }, o); }
+function pnSet(t, v) { const o = pnPrefs(); o[t] = v ? 1 : 0; try { localStorage.setItem(PN_KEY, JSON.stringify(o)); } catch (e) {} pnSync(); }
+function pnWants(t) { try { return 'Notification' in window && Notification.permission === 'granted' && !!pnPrefs()[t]; } catch (e) { return false; } }
+async function pnShow(title, body, tag) {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification(title, { body, tag, icon: './icons/husban-icon.png', data: { u: './' } });
+  } catch (e) { try { new Notification(title, { body, tag }); } catch (e2) {} }
+}
+// Tell the server when to ring while the app is closed: alarm times for the next 3 days, the weekly letter and the Friday list.
+// Only sent when notifications are on; the server keeps these times only until they pass.
+let pnTimer = 0;
+function pnSync() { clearTimeout(pnTimer); pnTimer = setTimeout(pnSyncNow, 4000); }
+function pnItems() {
+  const out = [], now = Date.now(), nb = getBDNow(), ep = (y, m, d, mins) => Date.UTC(y, m, d, 0, 0) + mins * 60000 - 6 * 3600000;
+  const city = BD_CITIES.find(c => c.id === state.settings.city) || BD_CITIES[0];
+  if (pnWants('alarm') && state.alarms && state.alarms.master) {
+    for (let k = 0; k < 3; k++) {
+      const day = new Date(nb.getFullYear(), nb.getMonth(), nb.getDate() + k), sol = calcSolarTimes(day, city.lat, city.lon, state.settings.mode);
+      ALARM_DEFS.forEach(def => {
+        const cfg = state.alarms.items[def.id]; if (!cfg || !cfg.enabled) return;
+        const base = getAlarmBaseMins(def.id, sol), lead = cfg.lead || 0, eff = Math.round(base - lead), t = ep(day.getFullYear(), day.getMonth(), day.getDate(), eff);
+        if (t < now + 20000 || t > now + 50 * 3600000) return;
+        out.push({ t, g: 'quranic_alarm_' + def.id, ti: 'হুসবান: ' + def.name, b: (lead > 0 ? `${toBn(lead)} মিনিট পূর্বের সতর্কতা • মূল সময়: ${fmtTime(base)}\n` : '') + def.reminder });
+      });
+    }
+  }
+  const back = (nb.getDay() + 2) % 7, fri = new Date(nb.getFullYear(), nb.getMonth(), nb.getDate() + (back === 0 ? 0 : 7 - back)), fk = dateKey(fri);
+  const add = (type, id, hr, ti, b) => { if (!pnWants(type)) return; const t = ep(fri.getFullYear(), fri.getMonth(), fri.getDate(), hr * 60); if (t > now + 20000) out.push({ t, g: id + fk, ti, b }); };
+  add('weekly', 'wk-', 9, 'সাপ্তাহিক চিঠি এসেছে', 'এই সপ্তাহের সারাংশ দেখতে খুলুন');
+  add('catchup', 'cu-', 16, 'জুমার দিনে পুষিয়ে নিন', 'সপ্তাহে যা বাকি আছে, আজ পড়ে নেওয়ার সুযোগ');
+  return out.slice(0, 40);
+}
+async function pnSyncNow() {
+  try {
+    if (!pushIsOn()) return;
+    stLoad(); const items = pnItems(), h = JSON.stringify(items);
+    if (localStorage.getItem('husban_pn_h') === h && localStorage.getItem('husban_pn_d') === new Date().toDateString()) return;
+    if (await stPost({ u: stCfg.u, items }, false, '/push/sched')) { localStorage.setItem('husban_pn_h', h); localStorage.setItem('husban_pn_d', new Date().toDateString()); }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pnSyncNow(); });
 const pushOk = () => /^https:$/.test(location.protocol) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const pushIsOn = () => { try { return localStorage.getItem(PUSH_KEY) === '1' && Notification.permission === 'granted'; } catch (e) { return false; } };
 const pushIos = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) && !(window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
@@ -11832,7 +11884,7 @@ async function pushEnable() {
     const reg = await navigator.serviceWorker.ready;
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() });
     if (!(await pushSend(sub))) return false;
-    localStorage.setItem(PUSH_KEY, '1'); return true;
+    localStorage.setItem(PUSH_KEY, '1'); try { localStorage.removeItem('husban_pn_h'); } catch (e) {} pnSync(); return true;
   } catch (e) { return false; }
 }
 async function pushDisable(quiet) {
@@ -11852,10 +11904,11 @@ function pushPaint() {
   const lb = document.getElementById('pushLbl'); if (lb) lb.textContent = L('নোটিফিকেশন', 'Notifications');
   const on = pushIsOn(), ios = pushIos();
   const t = L('নতুন লেখা ও খবরের নোটিফিকেশন', 'Notifications for new writings and news'), h = ios ? L('আইফোনে আগে অ্যাপটা হোম স্ক্রিনে যোগ করুন, তারপর চালু করুন।', 'On iPhone, add the app to the Home Screen first, then turn this on.') : L('আপনি অনুমতি দিলে তবেই আসবে। যেকোনো সময় বন্ধ করতে পারবেন।', 'Only after you allow it. You can turn it off any time.');
-  el.innerHTML = `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><label class="switch"><input type="checkbox" ${on ? 'checked' : ''} ${ios ? 'disabled' : ''} onchange="pushToggle()" aria-label="${t}"><span class="slider-round"></span></label></div>`;
+  el.innerHTML = `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><label class="switch"><input type="checkbox" ${on ? 'checked' : ''} ${ios ? 'disabled' : ''} onchange="pushToggle()" aria-label="${t}"><span class="slider-round"></span></label></div>`
+    + (on ? `<div class="hint" style="margin:8px 0 2px">${L('কোন বার্তা ব্রাউজার নোটিফিকেশনেও দেখাবে', 'Show in the browser as well')}</div>` + PN_TYPES.map(x => { const n = L(x[1], x[2]), c = pnPrefs()[x[0]]; return `<div class="st-row"><span class="st-t"><strong>${n}</strong></span><label class="switch"><input type="checkbox" ${c ? 'checked' : ''} onchange="pnSet('${x[0]}', this.checked)" aria-label="${n}"><span class="slider-round"></span></label></div>`; }).join('') + `<div class="hint" style="margin:8px 0 0">${L('ডিভাইস কোড', 'Device code')}: <span dir="ltr">${(stLoad(), stCfg.u)}</span></div>` : '');
 }
 function pushInit() {
-  pushPaint();
+  pushPaint(); pnSync();
   if (pushIsOn()) { try { navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => { if (s) { const d = new Date().toDateString(); if (localStorage.getItem('husban_push_d') !== d) { localStorage.setItem('husban_push_d', d); pushSend(s); } } else { localStorage.setItem(PUSH_KEY, '0'); pushPaint(); } }).catch(() => {}); } catch (e) {} }
 }
 

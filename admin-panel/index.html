@@ -113,7 +113,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px
 <div class="card"><h2>নোটিফিকেশন পাঠান<small id="pushN"></small></h2><p class="l" id="pushSt">লোড হচ্ছে</p>
 <input id="pTitle" class="inp" maxlength="80" placeholder="শিরোনাম"><input id="pBody" class="inp" maxlength="240" placeholder="বার্তা (সর্বোচ্চ ২৪০ অক্ষর)"><input id="pUrl" class="inp" maxlength="300" placeholder="লিংক (ঐচ্ছিক)। ফাঁকা থাকলে অ্যাপ খুলবে">
 <div class="row2"><select id="pTarget" class="chip"><option value="all">সবাই</option><option value="phone">শুধু ফোন</option><option value="bd">শুধু বাংলাদেশ</option></select><button class="pb p" id="pSend">পাঠান</button></div></div>
-<div class="grid g2"><div class="card"><h2>সাপ্তাহিক ইমেইল রিপোর্ট</h2><p class="l" id="mailSt">লোড হচ্ছে</p><div class="row2"><button class="pb" id="rpBtn">রিপোর্ট দেখুন</button><button class="pb" id="sendBtn">এখনই পাঠান</button></div></div>
+<div class="grid g2"><div class="card"><h2>সাপ্তাহিক ইমেইল রিপোর্ট</h2><p class="l" id="mailSt">লোড হচ্ছে</p><div class="row2"><button class="pb" id="rpBtn">রিপোর্ট দেখুন</button><button class="pb" id="sendBtn">এখনই পাঠান</button></div><p class="l" style="margin-top:14px" id="repDevSt">ফোনে নোটিফিকেশন: ডিভাইস কোড দিন</p><input id="repDev" class="inp" maxlength="16" dir="ltr" placeholder="অ্যাপের সেটিংসে দেখা ডিভাইস কোড"><div class="row2"><button class="pb" id="repDevBtn">সংরক্ষণ</button></div></div>
 <div class="card"><h2>অ্যাডমিন কী</h2><p class="l">কী বদলালে পুরোনো কী আর চলবে না। নতুন কী নিজে লিখুন, অথবা এলোমেলো কী তৈরি করুন।</p><div class="row2"><button class="pb p" id="keyBtn">কী বদলান</button></div></div></div>
 <p class="note" id="foot"></p>
 </div>
@@ -149,7 +149,7 @@ $('foot').textContent='হালনাগাদ: '+new Date(d.generated).toLocal
 async function load(){const r=await fetch('/api/summary?days='+$('days').value,{headers:{authorization:'Bearer '+KEY}});if(r.status===401){localStorage.removeItem('hx_key');KEY='';show(false);$('lerr').textContent='কী ঠিক নয়';return}fill(await r.json())}
 async function liveTick(){if(!KEY||document.hidden)return;try{const r=await fetch('/api/live',{headers:{authorization:'Bearer '+KEY}});if(r.ok){const d=await r.json();$('liveN').textContent=bn(d.n||0);$('liveSub').textContent=d.n?`${bn(d.phone||0)} ফোন, ${bn(d.pc||0)} পিসি`:'এই মুহূর্তে কেউ নেই'}}catch(e){}}
 function show(ok){$('login').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);$('acts').classList.toggle('hide',!ok)}
-$('go').onclick=async()=>{KEY=$('key').value.trim();if(!KEY)return;localStorage.setItem('hx_key',KEY);$('lerr').textContent='';show(true);await load();mailLoad(false);pushLoad()};
+$('go').onclick=async()=>{KEY=$('key').value.trim();if(!KEY)return;localStorage.setItem('hx_key',KEY);$('lerr').textContent='';show(true);await load();repDevLoad();mailLoad(false);pushLoad()};
 $('key').onkeydown=e=>{if(e.key==='Enter')$('go').click()};$('days').onchange=load;$('ref').onclick=load;$('out').onclick=()=>{localStorage.removeItem('hx_key');KEY='';show(false)};
 if(KEY){show(true);load()}setInterval(liveTick,10000);setInterval(()=>KEY&&!document.hidden&&load(),120000);
 
@@ -163,6 +163,8 @@ const r=await fetch('/api/key',{method:'POST',headers:{authorization:'Bearer '+K
 if(!r.ok){$('keyErr').textContent=r.status===400?'এই কী চলবে না। স্পেস ছাড়া ১৬ থেকে ১২৮ অক্ষর দিন':'বদলানো যায়নি, আবার চেষ্টা করুন';return}
 KEY=k;localStorage.setItem('hx_key',k);closeM('keyModal');toast('কী বদলানো হয়েছে। নতুন কী এখনই নিরাপদ জায়গায় লিখে রাখুন।')};
 $('cpKey').onclick=async()=>{try{await navigator.clipboard.writeText($('newKey').value);toast('কপি হয়েছে')}catch(e){}};
+async function repDevLoad(){try{const r=await fetch('/api/pushrep',{headers:{authorization:'Bearer '+KEY}});if(!r.ok)return;const d=await r.json();$('repDev').value=d.u||'';$('repDevSt').textContent=d.u?(d.has?'প্রতি শুক্রবার সকালে এই ডিভাইসে সংক্ষিপ্ত রিপোর্ট নোটিফিকেশন যাবে':'কোডটি পাওয়া যায়নি। অ্যাপে নোটিফিকেশন চালু আছে কি না দেখুন'):'ফোনে নোটিফিকেশন: ডিভাইস কোড দিন'}catch(e){}}
+$('repDevBtn').onclick=async()=>{const v=$('repDev').value.trim();const r=await fetch('/api/pushrep',{method:'POST',headers:{authorization:'Bearer '+KEY},body:JSON.stringify({u:v})});if(!r.ok){$('repDevSt').textContent='কোড ঠিক নেই। ১৬ অক্ষরের কোড দিন';return}repDevLoad()};
 async function pushLoad(){try{const r=await fetch('/api/push',{headers:{authorization:'Bearer '+KEY}});if(!r.ok)return;const d=await r.json();$('pushN').textContent=bn(d.n)+' জন';$('pushSt').textContent=d.ready?(d.n?bn(d.phone)+' জন ফোনে, '+bn(d.bd)+' জন বাংলাদেশে। যারা অনুমতি দিয়েছে শুধু তাদের কাছে যায়।':'এখনো কেউ নোটিফিকেশন চালু করেনি।'):'নোটিফিকেশনের কী এখনো বসেনি।'}catch(e){}}
 $('pSend').onclick=async()=>{const t=$('pTitle').value.trim(),b=$('pBody').value.trim(),u=$('pUrl').value.trim();if(!t&&!b){toast('শিরোনাম বা বার্তা লিখুন');return}
 if(!confirm('এই নোটিফিকেশন এখনই পাঠানো হবে। ফেরত নেওয়া যাবে না। পাঠাব?'))return;
@@ -175,5 +177,5 @@ $('sendBtn').onclick=async()=>{$('sendBtn').disabled=true;try{const r=await fetc
 $('thm').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;localStorage.setItem('hx_theme',n)};
 (()=>{const t=localStorage.getItem('hx_theme');if(t)document.documentElement.dataset.theme=t})();
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-if(KEY)mailLoad(false),pushLoad();
+if(KEY)mailLoad(false),pushLoad(),repDevLoad();
 </script></body></html>

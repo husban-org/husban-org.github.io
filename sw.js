@@ -1,5 +1,5 @@
 /* The release builder replaces the revision using the public file checksums. */
-const SHELL = 'husban-shell-7e405025f0aea6d5';
+const SHELL = 'husban-shell-04b297faa9dfd6c4';
 const QURAN = 'husban-quran-v1';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
@@ -55,7 +55,13 @@ self.addEventListener('push', event => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch { d = { b: event.data ? event.data.text() : '' }; }
   const icon = new URL('./icons/husban-icon.png', scope).href;
-  event.waitUntil(self.registration.showNotification(d.t || 'হুসবান', { body: d.b || '', icon, badge: icon, lang: 'bn', data: { u: d.u || '' } }));
+  event.waitUntil((async () => {
+    // Scheduled reminders (they carry a tag) are rung by the open app itself, so skip them while it is on screen.
+    if (d.g) { try { const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); if (all.some(c => c.visibilityState === 'visible')) return; } catch { /* show it */ } }
+    const o = { body: d.b || '', icon, badge: icon, lang: 'bn', data: { u: d.u || '' } };
+    if (d.g) o.tag = d.g;
+    await self.registration.showNotification(d.t || 'হুসবান', o);
+  })());
 });
 
 self.addEventListener('notificationclick', event => {
