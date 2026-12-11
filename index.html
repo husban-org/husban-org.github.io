@@ -2341,6 +2341,13 @@ body.has-pron .q-w-pr { display: block; }
 .q-toolbar .q-tools2 .q-aa .q-fs-t { font-family: inherit; font-weight: 500; }
 .fp-prev { margin-top: 14px; }
 #qTrBox { display: flex; flex-direction: column; gap: 8px; }
+
+/* v1.49 */
+.q-cn { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; margin-inline-start: 8px; border-radius: 999px; background: var(--surface-3); color: var(--text); font-size: 12px; font-weight: 700; line-height: 1; }
+.q-stabs button.active .q-cn { background: rgba(0, 15, 47, 0.16); color: #000f2f; }
+.q-srch-mic { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--text); border-radius: 50%; cursor: pointer; }
+.q-srch-mic.on { background: #00ccff; color: #000f2f; animation: hxBlink 1.1s ease-in-out infinite; }
+.qh-open, .qh-open:hover { background: var(--hg); color: #000f2f; }
 </style>
 </head>
 <body>
@@ -4258,11 +4265,14 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.48', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.49', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.48', items: [
+      { d: '2026-12-11', v: '1.49', items: [
+        ['new', 'কুরআনের সার্চে ভয়েসে খোঁজা। মাইক আইকনে চাপ দিয়ে বলুন। "৩ ৬" বা "৩-৬" বললে ৩ নম্বর সূরার ৬ নম্বর আয়াত খোলে।', 'Voice search in Quran search. Tap the microphone and speak. Saying "3 6" or "3-6" opens verse 6 of surah 3.'],
+        ['change', 'সার্চের আয়াত, বিষয়, আর্টিকেল ট্যাবে এখন ফলাফলের সংখ্যা দেখায়। ফল না থাকলে সংখ্যা দেখায় না।', 'The Verses, Topics and Articles tabs show how many results each has. No number shows when there is none.'],
+        ['change', 'হোমে "কুরআন অ্যাপ খুলুন" বাটনে গ্রেডিয়েন্ট।', 'The "Open the Quran app" button on Home now has a gradient.'],
         ['change', 'কুরআন পাঠে চারটি বাটন এখন একটি "সেটিংস" বাটন। ভেতরে শব্দে শব্দে, অনুবাদ, অনুবাদ নির্বাচন, ফন্ট ও সাইজ, নমুনা আর বাংলা উচ্চারণ একসাথে।', 'Four reading buttons are now one "Settings" button holding word by word, translation, choice of translations, font and size, preview and pronunciation.'],
         ['new', 'কুরআনের সার্চে এখন তিনটি ট্যাব: আয়াত, বিষয় আর আর্টিকেল। বিষয় ধরে আয়াত খোঁজা যায়, আর কুরআন ও বিজ্ঞান ও লেখাগুলোও খোঁজা যায়।', 'Quran search now has three tabs: Verses, Topics and Articles. Find verses by topic, and search the science articles and writings.'],
         ['change', 'ফোনে চাঁদের পাতায় বাইরের কার্ডের ব্যাকগ্রাউন্ড সরানো হয়েছে। জায়গা আর সাজ ঠিক করা হয়েছে।', 'On phones the moon page no longer has the outer card background. Spacing and alignment were tidied.'],
@@ -7720,6 +7730,7 @@ async function oaSync() {
       qv.srch = true;
       document.getElementById('qBody').innerHTML = `<div class="sci-bar q-bar-idx q-bar-srch"><button type="button" class="mini-btn x-btn" onclick="qSearchClose()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
         `<label class="q-srch-f"><input type="search" id="qSearch" value="${qEsc(qv.q)}" autocomplete="off" enterkeyhint="search" placeholder="${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}" oninput="qSrchIn(this)" onkeydown="if (event.key === 'Enter') { qSrchSave(this.value); this.blur(); }" />` +
+        `<button type="button" class="q-srch-mic" id="qMic" onclick="qVoice()" aria-label="${L('ভয়েসে খুঁজুন', 'Search by voice')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` +
         `<button type="button" class="q-srch-x" id="qSrchX" onclick="qSrchClear()" aria-label="${L('মুছুন', 'Clear')}"${qv.q ? '' : ' hidden'}><span class="ms ms-sm">close</span></button></label></div><div id="qList"></div>`;
       qList(); const i = document.getElementById('qSearch'); if (i) i.focus();
     }
@@ -8164,9 +8175,18 @@ async function oaSync() {
       if (raw.length < 2 || /^\d{1,3}$/.test(q) || /^(\d{1,3})\s*(?:[:,/.।\-،，٫;]|\s)\s*(\d{1,3})$/.test(q)) return qRunVerseSearch(list);
       const tab = qv.stab || 'ayah', tabs = [['ayah', 'আয়াত', 'Verses'], ['topic', 'বিষয়', 'Topics'], ['art', 'আর্টিকেল', 'Articles']];
       qv.sTok = (qv.sTok || 0) + 1;
-      list.innerHTML = `<div class="tr-seg q-stabs" role="tablist">` + tabs.map(x => `<button type="button" role="tab" class="${x[0] === tab ? 'active' : ''}" onclick="qStab('${x[0]}')"><span>${L(x[1], x[2])}</span></button>`).join('') + `</div><div id="qStBody"></div>`;
+      const cn = qSearchCounts(raw, q);
+      list.innerHTML = `<div class="tr-seg q-stabs" role="tablist">` + tabs.map(x => `<button type="button" role="tab" class="${x[0] === tab ? 'active' : ''}" onclick="qStab('${x[0]}')"><span>${L(x[1], x[2])}</span>${cn[x[0]] > 0 ? `<span class="q-cn">${LANG === 'en' ? cn[x[0]] : toBn(cn[x[0]])}</span>` : ''}</button>`).join('') + `</div><div id="qStBody"></div>`;
       const body = document.getElementById('qStBody');
       if (tab === 'topic') qTopicSearch(body, raw, q); else if (tab === 'art') qArtSearch(body, raw, q); else qRunVerseSearch(body);
+    }
+    function qSearchCounts(raw, q) {
+      const out = { ayah: 0, topic: Q_TOPICS.filter(t => t.bn.includes(raw) || t.en.toLowerCase().includes(q) || t.kw.some(k => k.includes(raw))).length, art: qArtFind(raw, q).length };
+      const search = qData('search');
+      if (!search) { qDeferredMarkup(['search'], () => { qRunSearch(); return ''; }); return out; }
+      const isAr = /[؀-ۿ]/.test(raw), key = isAr ? qNorm(raw).replace(/\s+/g, ' ') : q;
+      for (let i = 0; i < 114; i++) { const arr = isAr ? search[i].x : search[i].t; for (let a = 0; a < arr.length; a++) if ((isAr ? arr[a] : arr[a].toLowerCase()).includes(key)) out.ayah++; }
+      return out;
     }
     function qStab(t) { qv.stab = t; qRunSearch(); }
 
@@ -8219,7 +8239,7 @@ async function oaSync() {
       return qArtTxt;
     }
     function qArtOpen(lib, id) { if (typeof closeQuran === 'function') { try { closeQuran(); } catch (e) { } } openSci(id, lib); }
-    function qArtSearch(body, raw, q) {
+    function qArtFind(raw, q) {
       const txt = qArtText(), res = [];
       for (const k of ['sci', 'qw']) {
         const lib = SCI_LIBS[k], lb = k === 'sci' ? L('কুরআন ও বিজ্ঞান', 'Quran and science') : L('কুরআনভিত্তিক লেখা', 'Writings');
@@ -8233,8 +8253,43 @@ async function oaSync() {
         }
       }
       res.sort((a, b) => b.score - a.score);
+      return res;
+    }
+    function qArtSearch(body, raw, q) {
+      const res = qArtFind(raw, q);
       if (!res.length) { body.innerHTML = `<div class="sci-empty">${L('এই খোঁজে কোনো আর্টিকেল মেলেনি', 'No article matches this search')}</div>`; return; }
       body.innerHTML = `<div class="sci-count">${L(`${toBn(res.length)}টি আর্টিকেল পাওয়া গেছে`, `Found ${res.length} articles`)}</div><div class="q-results">` + res.slice(0, 60).map(r => `<button type="button" class="q-res q-art" onclick="qArtOpen('${r.k}','${r.m.id}')"><span class="q-res-h"><span class="badge">${r.lb}</span><small>${qEsc(r.cn)}</small></span><span class="q-art-t">${qMk(LANG === 'en' ? r.m.e : r.m.t, q)}</span><span class="q-art-g">${qMk(r.snip, q)}</span></button>`).join('') + `</div>`;
+    }
+
+    // ---------- voice search ----------
+    const Q_VNUM = { 'শূন্য': 0, 'এক': 1, 'দুই': 2, 'দুটি': 2, 'তিন': 3, 'চার': 4, 'পাঁচ': 5, 'ছয়': 6, 'সাত': 7, 'আট': 8, 'নয়': 9, 'দশ': 10, 'এগারো': 11, 'বারো': 12, 'তেরো': 13, 'চৌদ্দ': 14, 'পনেরো': 15, 'ষোল': 16, 'সতেরো': 17, 'আঠারো': 18, 'উনিশ': 19, 'বিশ': 20,
+      one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+    const Q_VFILL = new Set(['সূরা', 'সুরা', 'আয়াত', 'নম্বর', 'নাম্বার', 'নং', 'থেকে', 'এর', 'ও', 'to', 'surah', 'ayah', 'verse', 'number', 'and', 'এবং', 'নম্বরে', 'এবং']);
+    // "3-6", "৩ ৬", "সূরা তিন আয়াত ছয়" → "3:6" (first number is the surah, second the verse)
+    function qVoiceParse(txt) {
+      let t = toEnDigits(String(txt || '').trim()).replace(/[।.]+$/, '');
+      const toks = t.toLowerCase().split(/[\s\-–—:,/.;|]+/).filter(Boolean), nums = [];
+      for (const w of toks) {
+        if (/^\d{1,3}$/.test(w)) nums.push(+w);
+        else if (w in Q_VNUM) nums.push(Q_VNUM[w]);
+        else if (!Q_VFILL.has(w)) return t;
+      }
+      if (nums.length === 1) return String(nums[0]);
+      if (nums.length >= 2) return nums[0] + ':' + nums[1];
+      return t;
+    }
+    function qVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = document.getElementById('qMic');
+      if (!SR) { showToast(L('এই ব্রাউজারে ভয়েস সার্চ চলে না। কিবোর্ডের মাইক ব্যবহার করুন।', 'Voice search is not supported in this browser. Use the keyboard microphone.'), 'info'); return; }
+      if (qv.rec) { try { qv.rec.stop(); } catch (e) { } return; }
+      const r = qv.rec = new SR(), el = document.getElementById('qSearch'); let last = '';
+      r.lang = LANG === 'en' ? 'en-US' : 'bn-BD'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+      const set = txt => { if (!el) return; el.value = txt; qSrchIn(el); };
+      r.onstart = () => { if (btn) btn.classList.add('on'); };
+      r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; last = t; set(qVoiceParse(t)); };
+      r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') showToast(L('মাইক্রোফোনের অনুমতি দিন', 'Allow the microphone'), 'info'); else if (e.error === 'no-speech') showToast(L('কিছু শোনা যায়নি', 'Nothing was heard'), 'info'); };
+      r.onend = () => { qv.rec = null; const b = document.getElementById('qMic'); if (b) b.classList.remove('on'); if (last && el) qSrchSave(el.value); };
+      try { r.start(); } catch (e) { qv.rec = null; }
     }
 
     const Q_TD = {"1:1": [[1, 2, "q", "কোনো কাজ আল্লাহর নামে শুরু করা মানে কী? আমার কোন কাজগুলো তাঁর নাম নিয়ে শুরু করার মতো নয়?"], [3, 4, "q", "শুরুতেই তিনি নিজের পরিচয় দিলেন দয়া দিয়ে, শক্তি বা শাস্তি দিয়ে নয়। কেন?"], [3, 4, "p", "আর-রহমান ও আর-রহীম, দুটো শব্দই একই মূল \"রহমত\" থেকে এসেছে।"], [3, 4, "q", "একই দয়ার কথা দুইবার, দুই রূপে কেন বলা হলো? দুটোর মধ্যে পার্থক্য কী হতে পারে?"]], "1:2": [[1, 1, "q", "প্রশংসা আর কৃতজ্ঞতার মধ্যে পার্থক্য কী? \"সকল\" প্রশংসা বলতে কী বোঝায়?"], [1, 2, "q", "কোনো মানুষ বা জিনিসের প্রশংসা করলে শেষ পর্যন্ত সেটা কার প্রশংসা হয়?"], [3, 3, "q", "রব কে? যিনি শুধু সৃষ্টি করেন, নাকি ধাপে ধাপে লালন পালনও করেন? আমার জীবনে তাঁর লালন পালনের চিহ্ন কোথায়?"], [4, 4, "p", "শব্দটি বহুবচন। একটা জগত নয়, অনেক জগত।"], [4, 4, "q", "কোন কোন জগত? যা আমি দেখি না, জানি না, তারও রব কি তিনি?"]], "1:3": [[1, 2, "q", "আগের আয়াতে বলা হলো তিনি রব, তার পরপরই আবার দয়ার কথা। রব হওয়া আর দয়ালু হওয়ার মধ্যে সম্পর্ক কী?"], [1, 2, "q", "বিসমিল্লাহর পর এখানে আবার একই দুটি নাম। এই পুনরাবৃত্তি আমাকে কী মনে করাতে চায়?"], [0, 0, "q", "তাঁর দয়ার কোন চিহ্নটা আমি প্রতিদিন পাই, অথচ খেয়াল করি না?"]], "1:4": [[1, 1, "q", "বিচারের দিনে অধিপতি শুধু তিনি। তাহলে আজ যাদের ক্ষমতাবান ভাবি, সেদিন তাদের কী অবস্থা হবে?"], [2, 3, "q", "সেদিন কীসের বিচার হবে, কীসের প্রতিদান দেওয়া হবে?"], [0, 0, "q", "দয়ার কথার ঠিক পরেই বিচারের কথা এল কেন? দয়া আর বিচার কি একে অপরের বিপরীত?"], [0, 0, "q", "সেই দিনটা সত্যিই আসবে, এটা মনে রাখলে আজ আমার কোন কাজটা বদলাত?"]], "1:5": [[1, 1, "p", "সাধারণ বাক্যে \"আমরা আপনার ইবাদত করি\" বলা যেত। এখানে \"আপনারই\" শব্দটা আগে আনা হয়েছে, তাই অর্থ দাঁড়ায়: শুধু আপনারই।"], [1, 2, "q", "ইবাদত মানে কি শুধু সালাত? নাকি পুরো জীবন তাঁর কথামতো চালানো?"], [1, 2, "q", "আল্লাহ ছাড়া আর কীসের ইবাদত মানুষ না জেনেই করে? প্রবৃত্তি, টাকা, মানুষের খুশি?"], [2, 2, "q", "\"আমি\" নয়, \"আমরা\"। একা দাঁড়িয়েও কেন বহুবচন?"], [3, 4, "q", "ইবাদতের কথা আগে, সাহায্য চাওয়ার কথা পরে। এই ক্রমের মধ্যে কী শিক্ষা?"], [0, 0, "p", "আগের আয়াতগুলোতে আল্লাহর কথা বলা হচ্ছিল \"তিনি\" হিসেবে। এই আয়াত থেকে সরাসরি \"আপনি\" বলে সম্বোধন শুরু।"]], "1:6": [[1, 1, "q", "মানুষ কত কিছু চাইতে পারত। অথচ এই সূরায় চাওয়া একটাই: পথ। কেন পথই সবচেয়ে বড় চাওয়া?"], [2, 3, "q", "সরল পথ কোনটা? সেটা জানার উপায় কী? (সূরা আল-বাকারা ২:২ দেখুন)"], [2, 2, "p", "\"পথ\" শব্দটি একবচন।"], [2, 3, "q", "পথ একটাই বলা হলো কেন? অনেকগুলো পথ কি একসাথে সরল হতে পারে?"], [1, 1, "q", "যে আগে থেকেই বিশ্বাসী, সেও প্রতিদিন পথ চাইছে। তাহলে হিদায়াত কি একবার পেলেই শেষ?"]], "1:7": [[2, 4, "q", "কাদের উপর আল্লাহ অনুগ্রহ করেছেন? কুরআন নিজে কোথায় তাদের পরিচয় দিয়েছে? (সূরা আন-নিসা ৪:৬৯ দেখুন)"], [2, 4, "p", "পথটা চেনানো হলো মানুষ দিয়ে, যারা এই পথে চলেছে।"], [5, 7, "q", "কোন কাজ মানুষকে আল্লাহর ক্রোধের পাত্র বানায়?"], [8, 9, "q", "পথ হারানো আর ক্রোধের পাত্র হওয়ার মধ্যে পার্থক্য কী?"], [0, 0, "q", "আমি এখন কোন দলের মতো জীবন কাটাচ্ছি?"]], "2:1": [[1, 1, "q", "কুরআনের বেশ কিছু সূরা এরকম আলাদা আলাদা অক্ষর দিয়ে শুরু। এর অর্থ আল্লাহ স্পষ্ট করে বলেননি। যা জানি না, তার সামনে আমার অবস্থান কী হওয়া উচিত?"], [1, 1, "q", "এগুলো আরবদের চেনা বর্ণমালারই অক্ষর। চেনা অক্ষর দিয়েই এমন কিতাব, এটা কী ইঙ্গিত দেয়?"]], "2:2": [[1, 2, "p", "কাছের জিনিসকে \"এই\" বলা হয়। অথচ এখানে শব্দটা দূরের ইঙ্গিত: \"ঐ\" বা \"সেই\"।"], [1, 2, "q", "হাতের কাছের কিতাবকে দূরের ইঙ্গিতে বলা হলো কেন? এতে কি মর্যাদার উচ্চতা বোঝায়?"], [2, 2, "q", "কিতাব মানে লিখিত জিনিস। নাযিলের সময় তো পুরোটা লেখা ছিল না। তবু কিতাব বলা হলো কেন?"], [3, 5, "q", "কোনো সন্দেহ নেই। কুরআন নিয়ে মানুষের কী কী ধরনের সন্দেহ হতে পারে? উৎস নিয়ে, সংরক্ষণ নিয়ে, বক্তব্য নিয়ে, নাকি নিজের জীবনে কাজে লাগবে কি না তা নিয়ে?"], [3, 5, "q", "আমার নিজের মনে কোন সন্দেহটা আছে? সেটা দূর করতে আমি কী করেছি?"], [6, 6, "p", "\"হুদান\" শব্দটি একবচন ও অনির্দিষ্ট রূপে এসেছে।"], [6, 6, "q", "পথনির্দেশ কি তাহলে একটাই? হিদায়াতের জন্য এই কিতাবের বাইরে আর কিছু কি লাগবে?"], [7, 7, "q", "পথনির্দেশ মুত্তাকীদের জন্য। কিন্তু মুত্তাকী কারা? (পরের তিন আয়াতে উত্তর খুঁজুন)"], [7, 7, "q", "কুরআন তো সব মানুষের জন্য পথনির্দেশ (২:১৮৫)। তবু এখানে শুধু মুত্তাকীদের কথা কেন? উপকার পেতে হলে পাঠকের ভিতরে কী থাকতে হয়?"]], "2:3": [[1, 3, "q", "গায়েব মানে যা চোখে দেখা যায় না। কী কী এর মধ্যে পড়ে?"], [2, 3, "q", "না দেখে বিশ্বাস করা কি অন্ধ বিশ্বাস? নাকি নিদর্শন দেখে বুঝেশুনে বিশ্বাস?"], [4, 5, "p", "শব্দটা \"পড়ে\" নয়, \"প্রতিষ্ঠিত করে\"।"], [4, 5, "q", "সালাত পড়া আর সালাত প্রতিষ্ঠা করার মধ্যে পার্থক্য কী?"], [6, 7, "q", "\"আমরা যা দিয়েছি\"। রিযিক কি শুধু টাকা? সময়, জ্ঞান, শক্তি, দক্ষতাও কি রিযিক?"], [6, 8, "p", "\"তা থেকে\" ব্যয় করে। সবটা নয়, একটা অংশ।"], [6, 8, "q", "যা দিচ্ছি তা আমার নিজের, নাকি তাঁরই দেওয়া থেকে দিচ্ছি? এই বোধ থাকলে দেওয়াটা কেমন হয়?"], [0, 0, "q", "বিশ্বাস, সালাত, ব্যয়: মন, শরীর আর সম্পদ। মুত্তাকীর এই তিন চিহ্নের কোনটায় আমি সবচেয়ে পিছিয়ে?"]], "2:4": [[3, 5, "q", "যা নাযিল হয়েছে তা আমি নিজে পড়ে, বুঝে বিশ্বাস করি, নাকি শুধু শুনে?"], [6, 9, "q", "আগের কিতাবগুলোর উপর বিশ্বাস কেন জরুরি? এতে কি বোঝা যায়, আল্লাহর বার্তা সব যুগে মূলত একই?"], [10, 12, "p", "অন্যগুলোর বেলায় শব্দ \"বিশ্বাস করে\"। আখিরাতের বেলায় শব্দ আলাদা: দৃঢ়, নিশ্চিত বিশ্বাস।"], [10, 12, "q", "আখিরাতের জন্য আলাদা করে দৃঢ় বিশ্বাসের কথা কেন? আখিরাতে বিশ্বাস দুর্বল হলে মানুষের জীবনে কী ঘটে?"], [0, 0, "q", "আমার প্রতিদিনের সিদ্ধান্ত দেখে কি বোঝা যায়, আমি আখিরাতে নিশ্চিত?"]], "2:5": [[1, 3, "p", "শব্দটা হিদায়াতের \"উপর\"। যেন একটা বাহনের উপর আছে, যা তাকে গন্তব্যে নিয়ে যাচ্ছে।"], [4, 5, "q", "হিদায়াত আসে \"তাদের রবের পক্ষ থেকে\"। তাহলে হিদায়াত কি নিজে নিজে অর্জন করা যায়, নাকি চাইতে হয়?"], [6, 8, "q", "সফল কারা? মানুষ সাধারণত কাকে সফল বলে, আর কুরআন কাকে বলছে?"], [6, 8, "q", "\"তারাই\" সফল। তাহলে এই গুণগুলো ছাড়া কি সফলতা সম্ভব?"], [0, 0, "q", "আয়াত ২ থেকে ৫ মিলিয়ে মুত্তাকীর কয়টা গুণ পেলাম? নিজের সাথে মিলিয়ে দেখি।"]], "2:255": [[1, 5, "q", "ইলাহ মানে কী? যার ইবাদত করা হয়, যার উপর শেষ ভরসা? আমার জীবনে সেই জায়গাটা আসলে কার?"], [6, 7, "q", "তিনি চিরঞ্জীব এবং সব কিছুর ধারক। আমি যাদের উপর ভরসা করি, তারা কি এই দুই গুণের কোনোটা রাখে?"], [8, 12, "q", "তন্দ্রা ও ঘুম তাঁকে স্পর্শ করে না, এ কথা আলাদা করে বলা হলো কেন? যিনি এক মুহূর্তও অমনোযোগী হন না, তাঁর কাছে আমার কোন অবস্থা গোপন?"], [13, 19, "q", "আকাশ ও পৃথিবীর সব কিছু তাঁর। তাহলে যা আমার বলে ভাবি, তার উপর আমার অধিকার কতটুকু?"], [20, 26, "q", "তাঁর অনুমতি ছাড়া কেউ সুপারিশ করতে পারবে না। তাহলে কারও সুপারিশের ভরসায় বসে থাকা কতটা নিরাপদ?"], [27, 32, "q", "সামনের ও পিছনের সব কিছু তিনি জানেন। আমার অতীত আর ভবিষ্যৎ নিয়ে দুশ্চিন্তা তাঁর এই জ্ঞানের সামনে কেমন দেখায়?"], [33, 40, "q", "তিনি যতটুকু চান, মানুষ ততটুকুই জানতে পারে। তাহলে জ্ঞান নিয়ে অহংকারের জায়গা কোথায়?"], [41, 44, "q", "তাঁর কর্তৃত্ব আকাশ ও পৃথিবীকে ঘিরে আছে। এত বিশাল কর্তৃত্বের মালিকের সামনে দাঁড়িয়ে আমি কেমন থাকি?"], [45, 47, "q", "এত কিছুর রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তাহলে আমার একটা প্রয়োজন কি তাঁর কাছে ভারী?"], [48, 50, "q", "পুরো আয়াত পড়ার পর তাঁর সম্পর্কে আমার ধারণা কি আগের মতোই আছে?"]], "103:1": [[1, 1, "q", "আল্লাহ সময়ের শপথ করলেন কেন? সময় কীসের সাক্ষী?"], [1, 1, "q", "শপথ করা হয় গুরুত্বপূর্ণ কিছু বলার আগে। পরের কথাটা তাহলে কত গুরুত্বপূর্ণ?"], [1, 1, "q", "আমার সময় প্রতি মুহূর্তে কমছে। আজ কোথায় কোথায় খরচ করলাম?"]], "103:2": [[1, 3, "p", "কথাটা জোর দিয়ে বলা হয়েছে। \"নিশ্চয়ই\" এবং \"অবশ্যই\", জোরের দুটো শব্দ একসাথে।"], [2, 2, "q", "\"মানুষ\"। কোনো বিশেষ দল নয়, সব মানুষ। আমি কি নিজেকে এর বাইরে ভাবি?"], [3, 4, "p", "শব্দটা ক্ষতির \"মধ্যে\"। যেন ক্ষতিতে ডুবে আছে।"], [3, 4, "q", "এই ক্ষতি কীসের? টাকার, নাকি জীবনের মূলধন অর্থাৎ সময়ের?"], [0, 0, "q", "কিছু না করে বসে থাকলেও মানুষ ক্ষতিতে। কেন? বরফ বিক্রেতার বরফ কি বসে থাকলে টেকে?"]], "103:3": [[1, 1, "q", "ক্ষতি থেকে বাঁচার পথ আছে। সেটা কয়টা শর্তে? গুনে দেখুন।"], [2, 5, "q", "ঈমানের সাথে সাথেই সৎকর্মের কথা। কাজ ছাড়া শুধু বিশ্বাস কি যথেষ্ট?"], [6, 7, "q", "নিজে ভালো হওয়াই কি যথেষ্ট? অন্যকে সত্যের কথা বলা কেন শর্তের মধ্যে পড়ল?"], [6, 6, "p", "শব্দটা একতরফা উপদেশ নয়, \"পরস্পরকে\" উপদেশ। দেওয়া এবং নেওয়া, দুটোই।"], [6, 6, "q", "আমি কি উপদেশ নিতেও প্রস্তুত, নাকি শুধু দিতে?"], [8, 9, "q", "সত্যের পরপরই ধৈর্যের কথা কেন? সত্যের পথে চললে কী কী সইতে হয়?"], [0, 0, "q", "চারটা শর্তের কোনটা আমার জীবনে সবচেয়ে দুর্বল?"]], "112:1": [[1, 1, "q", "\"বলো\"। শুধু মনে বিশ্বাস রাখা নয়, ঘোষণা করার আদেশ। কেন?"], [2, 3, "q", "কেউ যদি জিজ্ঞেস করে \"তোমার রব কে?\", আমি কী উত্তর দেব?"], [4, 4, "p", "এখানে শব্দটা \"আহাদ\"। গোনার সংখ্যা এক (ওয়াহিদ) থেকে এটা আলাদা। এমন এক, যাঁর কোনো দ্বিতীয়, অংশ বা জোড়া নেই।"], [4, 4, "q", "সংখ্যার এক আর অদ্বিতীয় এক, এ দুটোর মধ্যে পার্থক্য কী?"]], "112:2": [[2, 2, "q", "তিনি কারও মুখাপেক্ষী নন, অথচ সবাই তাঁর মুখাপেক্ষী। আমি প্রয়োজনে প্রথমে কার কাছে যাই?"], [2, 2, "q", "যার নিজেরই প্রয়োজন আছে, সে কি আমার সব প্রয়োজন মেটাতে পারে?"]], "112:3": [[1, 2, "q", "তাঁর কোনো সন্তান নেই। এই কথায় কোন কোন বিশ্বাস নাকচ হয়?"], [3, 4, "q", "তিনি কারও থেকে জন্ম নেননি। যার শুরু আছে, সে কি ইলাহ হতে পারে?"], [0, 0, "q", "জন্ম দেওয়া ও জন্ম নেওয়া, দুটোই সৃষ্টির বৈশিষ্ট্য। আমি কি কখনো আল্লাহকে মানুষের মতো করে কল্পনা করি?"]], "112:4": [[4, 5, "q", "তাঁর সমতুল্য কেউ নেই। ক্ষমতায়, জ্ঞানে, দয়ায়, কোনো দিকেই না। তাহলে ভয় আর আশা কার প্রতি সবচেয়ে বেশি হওয়া উচিত?"], [0, 0, "q", "চার আয়াতের এই ছোট সূরা থেকে আল্লাহ সম্পর্কে কয়টা কথা জানলাম?"], [0, 0, "q", "আমার জীবনে এমন কিছু কি আছে, যাকে আমি অজান্তে তাঁর সমান গুরুত্ব দিই?"]]};
