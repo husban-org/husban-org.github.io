@@ -11920,7 +11920,17 @@ function pushPaint() {
 }
 function pushInit() {
   pushPaint(); pnSync();
-  if (pushIsOn()) { try { navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => { if (s) { const d = new Date().toDateString(); if (localStorage.getItem('husban_push_d') !== d) { localStorage.setItem('husban_push_d', d); pushSend(s); } } else { localStorage.setItem(PUSH_KEY, '0'); pushPaint(); } }).catch(() => {}); } catch (e) {} }
+  // If the browser lost the subscription (it happens after a restart or a service worker refresh), quietly subscribe again.
+  // The switch is only turned off when that fails too.
+  let want = false; try { want = localStorage.getItem(PUSH_KEY) === '1' && 'Notification' in window && Notification.permission === 'granted'; } catch (e) {}
+  if (!want || !pushOk()) return;
+  navigator.serviceWorker.ready.then(async r => {
+    let s = await r.pushManager.getSubscription(), fresh = false;
+    if (!s) { try { s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes() }); fresh = true; } catch (e) { s = null; } }
+    if (!s) { localStorage.setItem(PUSH_KEY, '0'); pushPaint(); return; }
+    const d = new Date().toDateString();
+    if (fresh || localStorage.getItem('husban_push_d') !== d) { if (await pushSend(s)) { localStorage.setItem('husban_push_d', d); if (fresh) { try { localStorage.removeItem('husban_pn_h'); } catch (e) {} pnSync(); } } }
+  }).catch(() => {});
 }
 
 
