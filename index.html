@@ -2083,7 +2083,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       <button type="button" class="wk-home" id="weeklyHome" onclick="openWeekly()" hidden><span class="ms">mail</span><span><strong>সাপ্তাহিক চিঠি এসেছে</strong><span class="wk-sub" id="weeklyHomeSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <button type="button" class="om-btn q-home" onclick="openQuran(0)" data-notr><svg class="q-logo" viewBox="0 0 388.111 386.522" aria-hidden="true"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><span><strong id="qHomeTitle">কুরআন</strong><span class="om-sub" id="qHomeSub"></span></span><span class="ms om-go">arrow_forward</span></button>
       <button type="button" class="om-btn" onclick="openOneMinute()"><span class="ms">hourglass_top</span><span><strong>এক মিনিট</strong><span class="om-sub" id="omSub" data-notr>অস্থির লাগছে? এক মিনিট থামুন, ভাবুন।<br class="mbr"> তারপর ফোনটা রেখে দিন।</span></span><span class="ms om-go">arrow_forward</span></button>
-      <button type="button" class="om-btn" onclick="openQibla()"><span class="ms">explore</span><span><strong>কিবলা</strong><span class="om-sub">কাবার দিক খুঁজে নিন।<br class="mbr"> ফোনের কম্পাস দিয়ে।</span></span><span class="ms om-go">arrow_forward</span></button>
       <div class="quick-row">
         <button type="button" class="quick-tile" onclick="openTadabbur()"><span class="ms">swipe_up</span><span><strong>তাদাব্বুর কার্ড</strong><small>আয়াত নিয়ে একটু ভাবুন</small></span></button>
         <button type="button" class="quick-tile" onclick="openMood()"><span class="ms">mood</span><span><strong>মনের অবস্থা</strong><small>এখন কেমন লাগছে?</small></span></button>
@@ -2195,6 +2194,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         </div>
         <div class="sci-home" id="qwHome"></div>
       </div>
+      <button type="button" class="om-btn" style="margin-top:14px" onclick="openQibla()"><span class="ms">explore</span><span><strong>কিবলা</strong><span class="om-sub">কাবার দিক খুঁজে নিন।<br class="mbr"> ফোনের কম্পাস দিয়ে।</span></span><span class="ms om-go">arrow_forward</span></button>
     </section>
 
     <!-- TAB 2: TASBIH & HAMD (69) -->
@@ -9395,7 +9395,7 @@ const qStudy = (() => {
         const diff = ((S.qibla - S.heading + 540) % 360) - 180, al = Math.abs(diff) <= 3;
         $('qbDial').setAttribute('transform', `rotate(${-S.heading.toFixed(1)} 180 190)`);
         $('qbKb').setAttribute('transform', `translate(${(180 + 176 * Math.sin(rad(S.qibla))).toFixed(1)} ${(190 - 176 * Math.cos(rad(S.qibla))).toFixed(1)}) rotate(${S.heading.toFixed(1)})`);
-        $('qbHdg').textContent = toBn(Math.round(S.heading)) + '°'; $('qbDeg').textContent = toBn(Math.round(S.qibla)) + '°';
+        $('qbHdg').textContent = toBn(Math.round(S.heading) % 360) + '°'; $('qbDeg').textContent = toBn(Math.round(S.qibla)) + '°';
         $('qbTxt').textContent = L('কিবলা ' + dirName(S.qibla) + ' দিকে', 'Qibla is ' + dirName(S.qibla));
         $('qbDist').textContent = toBn(Math.round(distance(S.lat, S.lon)).toLocaleString('en-US')) + L(' কিমি', ' km');
         $('qbSrc').textContent = L('অবস্থান: ', 'Location: ') + S.name;
@@ -9407,7 +9407,13 @@ const qStudy = (() => {
       function onOrient(e) {
         if (!isOpen()) { stop(); return; }
         let h = null;
-        if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) h = (360 - e.alpha) % 360;
+        if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+        else if (e.absolute && e.alpha != null) {
+          // tilt-aware heading: the top edge when the phone is fairly flat, the back camera direction when it is held upright
+          const A = rad(e.alpha), B = rad(e.beta || 0), G = rad(e.gamma || 0), cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B), cG = Math.cos(G), sG = Math.sin(G);
+          const east = Math.abs(sB) > 0.77 ? -(cA * sG + sA * sB * cG) : -sA * cB, north = Math.abs(sB) > 0.77 ? -(sA * sG - cA * sB * cG) : cA * cB;
+          h = (deg(Math.atan2(east, north)) + 360) % 360;
+        }
         if (h == null) return;
         S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
         S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
