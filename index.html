@@ -2052,6 +2052,17 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .st-t small{color:var(--muted);line-height:1.5}
 .st-row .ctrl-btn{background:var(--surface-2) !important;flex:none}
 .st-row .ctrl-btn:disabled{opacity:.5}
+
+.st-row .switch{flex:none}
+.st-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.st-btn{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 14px;font:inherit;font-weight:500;color:var(--text);background:var(--surface-3);cursor:pointer}
+.st-btn .ms{font-size:16px}
+.st-btn:disabled{cursor:not-allowed}
+.st-danger{width:100%;margin-top:12px;background:var(--surface-3)}
+.st-in{width:100%;border:0;border-radius:14px;padding:12px 14px;font:inherit;color:var(--text);background:var(--surface-3);margin-top:4px}
+.ab-pl{margin:6px 0 12px;padding-inline-start:20px;line-height:1.7}
+.ab-pl li{margin:4px 0}
+.ab-h2{font-size:1rem;margin:16px 0 4px;font-weight:700}
 </style>
 </head>
 <body>
@@ -2455,7 +2466,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <button type="button" class="ctrl-btn" onclick="toggleBreakNudge()"><span class="ms ms-sm">timer</span><span id="breakToggleLabel">চালু</span></button>
       </div>
       <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
-      <div class="set-row sx-row"><span class="set-lbl">বেনামী পরিসংখ্যান</span><div id="stBox"></div></div>
+      <div class="set-row sx-row"><span class="set-lbl" id="stLbl">ডেটা ও গোপনীয়তা</span><div id="stBox"></div></div>
       <div class="set-row"><span class="set-lbl">অ্যালার্ম</span>
         <button id="alarmSettingsBtn" class="ctrl-btn" title="অ্যালার্ম সেটিংস"><span class="ms ms-sm" id="topAlarmIcon">alarm</span><span id="topAlarmLabel" data-notr>০টি চালু</span></button>
       </div>
@@ -2623,6 +2634,35 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <button class="mini-btn x-btn" onclick="closeModal('aboutModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
       </div>
       <div id="aboutBody" class="about-body" data-notr></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="stInfoModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span class="title-left"><span class="ms">info</span><span>কী ডেটা নেওয়া হয়</span></span>
+        <button class="mini-btn x-btn" onclick="closeModal('stInfoModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
+      </div>
+      <div id="stInfoBody" class="about-body" data-notr></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="stDelModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span class="title-left"><span class="ms">delete</span><span>ডেটা মুছে ফেলুন</span></span>
+        <button class="mini-btn x-btn" onclick="closeModal('stDelModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
+      </div>
+      <div class="about-body">
+        <p>এতে যা হবে:</p>
+        <ul class="ab-pl">
+          <li>আপনার ডিভাইসের জন্য Cloudflare এ জমা থাকা সব সংখ্যা চিরতরে মুছে যাবে।</li>
+          <li>ডেটা শেয়ার করা বন্ধ হয়ে যাবে।</li>
+          <li>আপনার ফোনের টিক চিহ্ন, ভাবনা বা নোট মুছবে না।</li>
+          <li>এটা ফেরানো যাবে না।</li>
+        </ul>
+        <p>নিশ্চিত করতে নিচের ঘরে <b>মুছে ফেলুন</b> লিখুন।</p>
+        <input type="text" id="stDelIn" class="st-in" autocomplete="off" oninput="stDelCheck()" placeholder="মুছে ফেলুন" />
+        <button type="button" class="st-btn st-danger" id="stDelGo" onclick="stDoDelete()" disabled><span class="ms ms-sm">delete</span><span>চিরতরে মুছে ফেলুন</span></button>
+      </div>
     </div>
   </div>
   <div class="modal-backdrop" id="inboxModal">
@@ -3782,10 +3822,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         P('ট্র্যাকার আর সাপ্তাহিক চিঠি আপনাকে বিচার করার জন্য নয়। এগুলো শুধু দেখায় দিনের কোন সময়ে আপনি নিয়মিত, আর কোন সময়টা বাদ পড়ছে। যা বাদ পড়েছে তা পুষিয়ে নেওয়ার সুযোগও থাকে।', 'The tracker and the weekly letter are not there to judge you. They only show which parts of the day you keep, and which you miss. And there is always a chance to make up what was missed.') +
         H('আপনার তথ্য আপনারই', 'Your data stays yours') +
         P('আপনার টিক চিহ্ন, ভাবনা আর সেটিংস এই ব্রাউজারেই সেভ থাকে, কেউ দেখে না। একাধিক ডিভাইসে মেলাতে চাইলে সেটিংস থেকে সিঙ্ক চালু করতে পারেন। তখনও ডেটা আপনার ডিভাইসেই এনক্রিপ্ট হয়, তাই আমরাও পড়তে পারি না। মাঝে মাঝে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।', 'Your ticks, thoughts and settings are saved in this browser, and no one sees them. To match several devices you can turn on sync in Settings. Even then the data is encrypted on your device, so we can not read it either. Download a backup from Settings now and then.') +
-        P('অ্যাপ কীভাবে ব্যবহার হচ্ছে তা বুঝতে আমরা বেনামী সংখ্যা গুনি: কোন ফিচার খোলা হলো, কত সময়, কোন দেশ। নাম, আইপি ঠিকানা, নোট বা কোনো লেখা জমা হয় না। আমলের দৈনিক সংখ্যা (ফজর, সালাত, তাসবিহ, কুরআন) শুধু তখনই যায় যখন আপনি সেটিংসে নিজে চালু করেন। দুটোই যেকোনো সময় সেটিংস থেকে বন্ধ করা যায়, আর বন্ধ করলে জমা থাকা সংখ্যাও মুছে যায়।', 'To understand how the app is used we count anonymous numbers: which features open, for how long, and which country. No name, IP address, note or text is stored. Daily deed counts (fajr, salat, tasbih, Quran) are sent only when you turn them on yourself in Settings. Both can be turned off any time in Settings, and turning off also deletes the numbers already stored.') +
+        P('অ্যাপ উন্নত করতে আমরা নাম-পরিচয় গোপন রেখে কিছু সংখ্যা গুনি। সেটিংসের "ডেটা ও গোপনীয়তা" অংশে এটা বন্ধ করা যায়, আর সব ডেটা মুছেও ফেলা যায়। বিস্তারিত এই পাতার নিচে গোপনীয়তা নীতিতে আছে।', 'To improve the app we count a few numbers with your identity hidden. You can turn this off in the "Data and privacy" part of Settings, and delete all of it. Details are in the privacy policy at the bottom of this page.') +
         H('সময়ের হিসাব যেভাবে হয়', 'How the times are worked out') +
         P('সৌর-সময় NOAA সূত্রে আর চাঁদ ও সূর্যের অবস্থান জ্যোতির্বিজ্ঞানের সূত্রে এই পেজেই গণনা হয়, তাই সময়ে এক মিনিটের মতো হেরফের থাকতে পারে।', 'Solar times use the NOAA formulas, and the positions of the sun and moon use astronomical formulas, all calculated on this page. So times can be off by about a minute.') +
-        '';
+        `<h3 class="ab-h"><span class="ms ms-sm">info</span>${L('গোপনীয়তা নীতি', 'Privacy policy')}</h3>` + stPolicyHtml();
       const partCredit =
         `<h3 class="ab-h">${L('আল্লাহর প্রতি কৃতজ্ঞতা', 'Gratitude to Allah')}</h3>` + P('সব প্রশংসা আল্লাহর, যিনি এই কাজটুকু করার তাওফীক দিয়েছেন। তাঁর সাহায্য ছাড়া একটা অক্ষরও লেখা হতো না। কোনো ভালো থাকলে তা তাঁর দান। কোনো ভুল থাকলে তা আমাদের দুর্বলতা। তিনি যেন ক্ষমা করেন আর কবুল করেন।', 'All praise belongs to Allah, who gave the ability to do this work. Without His help not one letter would be written. Whatever is good is His gift. Whatever is wrong is our weakness. May He forgive and accept.') +
         `<h3 class="ab-h">${L('যিনি অ্যাপটি গড়েছেন', 'The one who built it')}</h3>` + P('মহান আল্লাহর করুণায় এআই প্রযুক্তি ব্যবহার করে এই অ্যাপটি নির্মাণ করেছেন রকিবুর রহমান, আল-কুরআনের একজন ছাত্র।', 'By the mercy of Allah the Most High, this app was built with AI technology by Rokibur Rahman, a student of the Quran.') +
@@ -3901,8 +3941,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
       { d: '2026-12-11', v: '1.26', items: [
-        ['new', 'সেটিংসে বেনামী পরিসংখ্যান: ব্যবহারের হিসাব চালু থাকে, আমলের পরিসংখ্যান আপনি নিজে চালু করলে তবেই যায়। দুটোই বন্ধ করা যায়, আর বন্ধ করলে জমা সংখ্যা মুছে যায়।', 'Anonymous statistics in Settings: usage counts are on, deed counts are sent only if you turn them on. Both can be turned off, and turning off deletes the stored numbers.'],
-        ['change', 'অ্যাপটি সম্পর্কে নতুন লেখা: কী গোনা হয় আর কী কখনো গোনা হয় না।', 'New text in About: what is counted and what is never counted.']
+        ['new', 'সেটিংসে "ডেটা ও গোপনীয়তা": নাম-পরিচয় গোপন রেখে ডেটা শেয়ারের টগল, "কী ডেটা নেওয়া হয়" আর "ডেটা মুছে ফেলুন"। মুছলে Cloudflare থেকেও সব মুছে যায়।', 'New "Data and privacy" in Settings: a toggle to share data with your identity hidden, "What data is collected" and "Delete data". Deleting removes everything from Cloudflare too.'],
+        ['change', 'অ্যাপটি সম্পর্কে পাতার নিচে নতুন গোপনীয়তা নীতি।', 'A new privacy policy at the bottom of the About page.']
       ] },
       { d: '2026-12-11', v: '1.25', items: [
         ['new', 'ডিভাইস সিঙ্ক: ফোন আর পিসির ডেটা নিজে থেকেই মিলে যায়। ডেটা ডিভাইসেই এনক্রিপ্ট হয়, সার্ভার পড়তে পারে না।', 'Device sync: data on your phone and PC stays in step by itself. It is encrypted on the device and the server can not read it.'],
@@ -11587,8 +11627,8 @@ function enWeightBuild() {
   el.textContent = base + (sels.size ? '\n' + Array.from(sels).join(',') + '{font-weight:500 !important}' : '') + '\n' + inl + '{font-weight:500 !important}';
 }
 try { enWeightBuild(); } catch (e) {}
-// Anonymous usage numbers. Never names, notes or text. Two switches in settings:
-// usage (on by default) and deed statistics (off until the person agrees).
+// Anonymous usage numbers. Never names, notes or text. Settings: a share toggle (on by default),
+// a deed counts toggle (off until the person agrees), an info page and a delete menu.
 const ST_URL = 'https://stats.husban-sync.workers.dev', ST_KEY = 'husban_stats_v1';
 let stCfg = null, stPend = {}, stSecs = 0, stNew = 1, stWs = null, stPing = null, stLast = 0, stTimer = null;
 function stLoad() {
@@ -11649,14 +11689,72 @@ function stSet(k, v) {
 }
 function stUiUse() { stSet('use', !stCfg.use); }
 function stUiAct() {
-  if (!stCfg.act) { if (!confirm(L('ফজর, সালাত, তাসবিহ আর কুরআন পড়ার দিনের সংখ্যা বেনামে পাঠানো হবে। নাম, নোট বা কোনো লেখা যাবে না। চালু করবেন?', 'Daily counts of fajr, salat, tasbih and Quran reading will be sent anonymously. No names, notes or text. Turn on?'))) return; }
+  if (!stCfg.act) { if (!confirm(L('ফজর, সালাত, তাসবিহ আর কুরআন পড়ার দিনের সংখ্যা নাম-পরিচয় গোপন রেখে পাঠানো হবে। নাম, নোট বা কোনো লেখা যাবে না। চালু করবেন?', 'Daily counts of fajr, salat, tasbih and Quran reading will be sent with your identity hidden. No names, notes or text will be sent. Turn on?'))) { stPaint(); return; } }
   stSet('act', !stCfg.act);
+}
+function stPolicyHtml() {
+  const P = (bn, en) => `<p>${L(bn, en)}</p>`, H = (bn, en) => `<h4 class="ab-h2">${L(bn, en)}</h4>`;
+  const U = items => `<ul class="ab-pl">${items.map(i => `<li>${L(i[0], i[1])}</li>`).join('')}</ul>`;
+  return H('আপনার ডেটা আপনার', 'Your data is yours')
+    + P('আপনার টিক চিহ্ন, ভাবনা, নোট আর সেটিংস আপনার ডিভাইসেই থাকে। আমরা এগুলো দেখি না, পড়তেও পারি না।', 'Your ticks, thoughts, notes and settings stay on your device. We do not see them and we can not read them.')
+    + P('সিঙ্ক চালু করলেও ডেটা আপনার ডিভাইসেই এনক্রিপ্ট হয়। সার্ভার শুধু অর্থহীন হিজিবিজি দেখে।', 'Even with sync on, data is encrypted on your device. The server only sees meaningless scramble.')
+    + H('আমরা কী গুনি', 'What we count')
+    + P('আপনার নাম-পরিচয় গোপন রেখেই কিছু সংখ্যা গুনি, যাতে অ্যাপটা আরও সমৃদ্ধ করতে পারি।', 'With your identity kept hidden we count a few numbers, so we can make the app richer.')
+    + U([['আপনার ডিভাইসের জন্য একটা এলোমেলো আইডি। এর সাথে আপনার নামের কোনো সম্পর্ক নেই', 'A random ID for your device. It has no link to your name'], ['কোন ফিচার কতবার খোলা হলো', 'Which feature was opened how many times'], ['কতবার আর কত সময় অ্যাপ ব্যবহার হলো', 'How many times and for how long the app was used'], ['ফোন না পিসি, ব্রাউজার, অপারেটিং সিস্টেম, ভাষা, থিম, অ্যাপের সংস্করণ', 'Phone or PC, browser, operating system, language, theme, app version'], ['আনুমানিক দেশ ও শহর', 'Approximate country and city'], ['দিনের কোন ঘণ্টায় অ্যাপ খোলা হলো', 'Which hour of the day the app was opened']])
+    + H('আমলের সংখ্যা', 'Deed counts')
+    + P('এটা আপনি নিজে চালু করলে তবেই যায়। প্রতিদিন শুধু এই সংখ্যাগুলো যায়: ফজর হয়েছে কি না, কত ওয়াক্ত সালাত, তাসবিহ, আমল আর কুরআন পড়া হয়েছে কি না। কোন আমল বা কী লিখেছেন, কিছুই যায় না। উদ্দেশ্য একটাই: অ্যাপ মানুষের আমলে সাহায্য করছে কি না বোঝা।', 'This is sent only if you turn it on yourself. Each day only these numbers go: whether fajr was done, how many salat, tasbih, deeds, and whether Quran was read. Which deed or what you wrote is never sent. The only aim is to learn whether the app helps people in their deeds.')
+    + H('যা কখনো জমা হয় না', 'What is never stored')
+    + U([['নাম, ইমেইল, ফোন নম্বর', 'Name, email, phone number'], ['আইপি ঠিকানা', 'IP address'], ['আপনার নোট, ভাবনা বা কোনো লেখা', 'Your notes, thoughts or any text'], ['সঠিক অবস্থান', 'Exact location']])
+    + H('বিজ্ঞাপন ও তৃতীয় পক্ষ', 'Ads and third parties')
+    + P('কোনো বিজ্ঞাপন নেই। ডেটা বিক্রি বা শেয়ার করা হয় না। গুগল অ্যানালিটিক্স বা অন্য কোনো ট্র্যাকার নেই। সংখ্যাগুলো শুধু Cloudflare এ রাখা হয়।', 'There are no ads. Data is never sold or shared. There is no Google Analytics or any other tracker. The numbers are kept only on Cloudflare.')
+    + H('কে দেখে, কীভাবে দেখে', 'Who sees it, and how')
+    + P('শুধু অ্যাপ নির্মাতা একটা গোপন কী দিয়ে দেখতে পারেন। সেখানে শুধু মোট হিসাব আসে, কারো আলাদা তথ্য নয়। ১০ জনের কম হলে কোনো ভাগ দেখানো হয় না।', 'Only the app builder can see it, with a secret key. Only totals show, never one person. A group under 10 people is not shown.')
+    + H('কতদিন থাকে', 'How long it stays')
+    + P('৪০০ দিন পরে পুরোনো সংখ্যা নিজে থেকে মুছে যায়।', 'Numbers older than 400 days are deleted automatically.')
+    + H('আপনার নিয়ন্ত্রণ', 'Your control')
+    + P('এই অ্যাপের উন্নয়নে নাম-পরিচয়হীন ডেটা শেয়ার করতে রাজি না হলে সেটিংসে টগল বন্ধ করে দিন। বন্ধ করলে আর কিছু যাবে না, আর জমা থাকা সংখ্যাও মুছে যায়। সেটিংসে "ডেটা মুছে ফেলুন" মেনু দিয়ে যেকোনো সময় আপনার সব ডেটা Cloudflare থেকেও মুছে ফেলতে পারেন।', 'If you do not agree to share identity free data for improving this app, turn the toggle off in Settings. Nothing is sent after that and the stored numbers are deleted too. With "Delete data" in Settings you can remove all your data from Cloudflare at any time.')
+    + H('বদল হলে', 'If this changes')
+    + P('নিয়ম বদলালে এখানে জানানো হবে, আর আপডেট লগেও থাকবে।', 'If the rules change we will say so here and in the update log.')
+    + H('যোগাযোগ', 'Contact')
+    + P('প্রশ্ন থাকলে লিখুন: husban@ummah.email', 'For questions write to: husban@ummah.email')
+    + `<p class="ab-ver">${L('হালনাগাদ: ১১ ডিসেম্বর ২০২৬', 'Updated: 11 December 2026')}</p>`;
+}
+function stOpenInfo() {
+  const b = document.getElementById('stInfoBody'); if (b) b.innerHTML = stPolicyHtml();
+  document.getElementById('stInfoModal').classList.add('open');
+}
+const ST_WORD = 'মুছে ফেলুন';
+function stOpenDel() {
+  const i = document.getElementById('stDelIn'); if (i) i.value = '';
+  stDelCheck(); document.getElementById('stDelModal').classList.add('open');
+}
+function stDelCheck() {
+  const i = document.getElementById('stDelIn'), b = document.getElementById('stDelGo'); if (!i || !b) return;
+  b.disabled = i.value.trim() !== ST_WORD; b.style.opacity = b.disabled ? '.5' : '1';
+}
+async function stDoDelete() {
+  const i = document.getElementById('stDelIn'); if (!i || i.value.trim() !== ST_WORD) return;
+  const b = document.getElementById('stDelGo'); b.disabled = true;
+  stLoad(); let ok = false;
+  try {
+    const r = await fetch(ST_URL + '/e', { method: 'POST', body: JSON.stringify({ u: stCfg.u, del: 'all' }), headers: { 'content-type': 'text/plain' }, credentials: 'omit' });
+    ok = r.ok;
+  } catch (e) { ok = false; }
+  if (!ok) { b.disabled = false; stDelCheck(); showToast(L('মোছা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Could not delete. Check the internet and try again.'), 'error'); return; }
+  stLiveStop(); stPend = {}; stSecs = 0; stNew = 1;
+  const nb = new Uint8Array(8); try { crypto.getRandomValues(nb); } catch (e) { for (let k = 0; k < 8; k++) nb[k] = Math.random() * 256; }
+  stCfg = { u: Array.from(nb).map(x => x.toString(16).padStart(2, '0')).join(''), use: 0, act: 0 }; stSave();
+  document.getElementById('stDelModal').classList.remove('open'); stPaint();
+  showToast(L('আপনার সব ডেটা মুছে ফেলা হয়েছে। শেয়ার করাও বন্ধ আছে।', 'All your data is deleted. Sharing is off too.'));
 }
 function stPaint() {
   const el = document.getElementById('stBox'); if (!el) return; stLoad();
-  const row = (t, h, on, fn) => `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><button type="button" class="ctrl-btn" onclick="${fn}()"><span class="ms ms-sm">${on ? 'check' : 'close'}</span><span>${on ? L('চালু', 'On') : L('বন্ধ', 'Off')}</span></button></div>`;
-  el.innerHTML = row(L('বেনামী ব্যবহারের হিসাব', 'Anonymous usage'), L('কোন ফিচার খোলা হলো, কত সময়, কোন দেশ। নাম বা আইপি জমা হয় না।', 'Which features open, how long, which country. No name or IP is stored.'), stCfg.use, 'stUiUse')
-    + row(L('আমলের বেনামী পরিসংখ্যান', 'Anonymous deed counts'), L('অ্যাপ আমল বাড়াতে সাহায্য করছে কিনা বোঝার জন্য। শুধু দৈনিক সংখ্যা যায়, কোনো লেখা নয়।', 'To learn whether the app helps. Only daily counts are sent, no text.'), stCfg.act && stCfg.use, 'stUiAct').replace(stCfg.use ? '' : 'class="ctrl-btn"', stCfg.use ? '' : 'class="ctrl-btn" disabled');
+  const lb = document.getElementById('stLbl'); if (lb) lb.textContent = L('ডেটা ও গোপনীয়তা', 'Data and privacy');
+  const sw = (t, h, on, fn, dis) => `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><label class="switch"><input type="checkbox" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''} onchange="${fn}()" aria-label="${t}"><span class="slider-round"></span></label></div>`;
+  const bt = (ic, t, fn) => `<button type="button" class="st-btn" onclick="${fn}()"><span class="ms ms-sm">${ic}</span><span>${t}</span></button>`;
+  el.innerHTML = sw(L('অ্যাপের উন্নয়নে ডেটা শেয়ার', 'Share data to improve the app'), L('আপনার নাম-পরিচয় গোপন রেখেই। আমরা শুধু সংখ্যা গুনি, কোনো লেখা নয়।', 'With your identity hidden. We only count numbers, never text.'), stCfg.use, 'stUiUse')
+    + sw(L('আমলের সংখ্যা শেয়ার', 'Share deed counts'), L('অ্যাপ আমল বাড়াতে সাহায্য করছে কি না বোঝার জন্য। শুধু দৈনিক সংখ্যা যায়।', 'To learn whether the app helps. Only daily counts are sent.'), stCfg.act, 'stUiAct', !stCfg.use)
+    + `<div class="st-btns">` + bt('info', L('কী ডেটা নেওয়া হয়', 'What data is collected'), 'stOpenInfo') + bt('delete', L('ডেটা মুছে ফেলুন', 'Delete data'), 'stOpenDel') + `</div>`;
 }
 function stWrap() {
   const m = { openQuran: 'quran', openSci: 'science', openSf: 'flash', openTadabbur: 'tadabbur', xOpenSabr: 'oneminute', xOpenMis: 'mission', xOpenAmal: 'amalus', xOpenTf: 'tafakkur', xOpenAsma: 'know_allah', xOpenUrge: 'scroll', openInbox: 'inbox', openWeekly: 'weekly', openAbout: 'about', openUpdates: 'updates', qpOpen: 'study', setLang: 'lang', sxScan: 'sync_scan' };
