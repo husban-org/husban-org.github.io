@@ -3802,10 +3802,20 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.23', HUSBAN_DATE = ['১০ ডিসেম্বর ২০২৬', '10 December 2026'];
+    const HUSBAN_VERSION = '1.24', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.24', items: [
+        ['new', 'তাদাব্বুরে নতুন তিনটা ফিচার: উপদেশ ও শিক্ষা, ইতিহাস আর বিজ্ঞান। সব লেখা শুধু কুরআন থেকে, গল্পের ঢঙে, খসড়া হিসেবে।', 'Three new Tadabbur features: Lessons, History and Science. Everything comes from the Quran only, told as a story, and is marked as a draft.'],
+        ['change', 'করণীয় আর নিষেধাজ্ঞার তালিকা এখন প্রায় সব সূরার আয়াত ধরে, সূরা ফাতিহা থেকে সূরা আন-নাস পর্যন্ত।', 'The Commands and Prohibitions lists now cover verses across almost every surah, from Al-Fatiha to An-Nas.'],
+        ['change', 'সব জায়গায় ডিফল্ট অনুবাদ এখন ইসলামিক ফাউন্ডেশন: তাদাব্বুরের কার্ড, সার্চ, সংরক্ষিত আয়াত আর বিজ্ঞান নিবন্ধের আয়াতেও। অন্য অনুবাদ চালু করলে সেটাই আসবে।', 'The default translation is now Islamic Foundation everywhere: Tadabbur cards, search, saved verses and verses in science articles. Another translation shows if you switch it on.'],
+        ['change', 'নিচ থেকে ওঠা সব প্যানেলের পেছনের রং, কার্ড, ফাঁকা আর গোলাকার ভাব এক। আই আইকনের সারিতে আইকন প্রথম লাইনের মাঝ বরাবর।', 'Every bottom panel now shares the same background, cards, spacing and corner radius. In info rows the icon sits at the middle of the first line.'],
+        ['change', '"আজকের স্মরণ" আয়াত কার্ড এখন উপরের কার্ডের মতো পুরো চওড়া।', 'The "Today\u2019s reminder" verse card is now full width like the cards above it.'],
+        ['change', 'সাপ্তাহিক চিঠির শেষে নতুন বোতাম, যা চিঠিটা সরিয়ে রাখে। লাইম কার্ডের উপর নিচের ফাঁকা সমান।', 'The weekly letter ends with a new button that puts it away. The lime card has equal space above and below.'],
+        ['new', 'অফলাইন ডাউনলোড শেষের বার্তায় বন্ধ করার বোতাম। একবার বন্ধ করলে আর আসে না।', 'The offline download done message has a close button. Once closed, it stays away.'],
+        ['fix', 'রিলোডে প্রথমে হোম দেখিয়ে তারপর "আল্লাহকে চিনুন" আসার ঝলক ঠিক করা হয়েছে।', 'Fixed the flash of Home showing before "Know Allah" on reload.']
+      ] },
       { d: '2026-12-10', v: '1.23', items: [
         ['new', 'শব্দ ঝালাই: সেভ করা শব্দ কার্ডে ঘুরে ঘুরে ঝালাই করা যায়। আবার, কঠিন, ভালো, সহজ বেছে নিলে কার্ড ফিরে আসার দিন ঠিক হয়।', 'Word review: saved words come back as flashcards. Again, Hard, Good or Easy decides when a card returns.'],
         ['new', 'জিকর ট্যাবে এখন তিনটা অংশ: হামদ (বিষয় ধরে সাজানো), দু\'আ আর নতুন নিদর্শন।', 'The Dhikr tab now has three parts: Hamd (by theme), Dua, and the new Signs.'],
