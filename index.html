@@ -1480,7 +1480,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .up-h { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px; }
 .up-v { font-size: 0.78rem; background: var(--surface-3); border-radius: 999px; padding: 2px 10px; }
 .up-day.now .up-v { background: var(--cyan); color: #000f2f; }
-      .tab-ic { display: inline-flex; align-items: center; justify-content: center; } .tab-svg { width: 1.08em; height: 1.08em; fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; overflow: visible; }
+      .tab-ic { display: inline-flex; align-items: center; justify-content: center; } .tab-svg { width: 1.15em; height: 1.15em; fill: currentColor; stroke: currentColor; stroke-width: 5.2; stroke-linejoin: round; overflow: visible; }
       /* v89: Arabic grammar book */
     .sci-thumb.sf-no { font-family: 'Outfit', 'SolaimanLipi', sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--text); }
     .sf-book { background: var(--surface); border-radius: 22px; padding: 18px 20px 16px; text-align: center; margin: 4px 0 14px; }
@@ -4920,6 +4920,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <ul class="ref-list">
           ${g.items.map((it, ii) => `<li class="ref-item"><div>${styleRefText(refText(a, gi, ii))}${it.warn ? ` <span class="warn-pill" title="বিশেষ দৃষ্টি আকর্ষণ"><span class="ms ms-sm">warning_amber</span> বিশেষ উল্লেখ</span>` : ''}</div></li>`).join('')}
         </ul>`).join('');
+      if (actionId === 'act_n_salat' && getBDNow().getDay() === 5) {
+        document.getElementById('refModalBody').insertAdjacentHTML('afterbegin', `
+        <div class="ref-subhead"><span class="ms ms-sm">bookmark</span><span>জুমআর সালাত</span></div>
+        <ul class="ref-list">
+          <li class="ref-item"><div>${styleRefText('জুমআর দিনে সালাতের জন্য আহ্বান শুনলে আল্লাহর স্মরণের দিকে ধাবিত হওয়া এবং ক্রয়বিক্রয় ছেড়ে দেওয়ার আদেশ (৬২:৯)')}</div></li>
+          <li class="ref-item"><div>${styleRefText('সালাত শেষ হলে জমিনে ছড়িয়ে পড়া, আল্লাহর অনুগ্রহ সন্ধান করা এবং বেশি বেশি আল্লাহকে স্মরণ করা (৬২:১০)')}</div></li>
+        </ul>`);
+      }
       document.getElementById('refModal').classList.add('open');
     }
 
@@ -5036,6 +5044,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
       if (!act) return false;
       if (act.cat === 'quran') { qpOpen(actionId); showToast(L('আয়াতগুলো পড়ুন। সব পড়া হলে নিজে থেকেই টিক পড়বে।', 'Read the verses. It ticks itself once all are read.'), 'auto_stories'); return true; }
       if (act.tasbihKey && (tasbihFor(act.tasbihKey, k) || []).length) {
+        const fromHero = !!(window.event && window.event.target && window.event.target.closest && window.event.target.closest('#nowCard'));
+        if (fromHero) {
+          openTasbihAcc['hero_' + per.id] = true; updateAllViews();
+          setTimeout(() => { const b = document.querySelector('#nowQuickTasbih .tasbih-acc'); if (b) { const r = b.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 80);
+          showToast(L('প্রতিটি আয়াতে "পাঠ করেছি" দিন। সব হলে নিজে থেকেই টিক পড়বে।', 'Mark each verse as read. It ticks itself once all are done.'), 'auto_stories'); return true;
+        }
         openRefCards[actionId] = true; if (typeof pOpenSel !== 'undefined') pOpenSel = per.id; updateAllViews();
         setTimeout(() => { const i = document.querySelector(`#periodsContainer input[onchange*="'${actionId}'"]`), c = i && i.closest('.action-card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
         showToast(L('প্রতিটি আয়াতে "পাঠ করেছি" দিন। সব হলে নিজে থেকেই টিক পড়বে।', 'Mark each verse as read. It ticks itself once all are done.'), 'auto_stories'); return true;
@@ -6949,7 +6963,7 @@ async function oaSync() {
 
     function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
 
-    const Q_ASSET_PATH = 'quran/84e1c2f45b39cad6/';
+    const Q_ASSET_PATH = 'quran/65c2378cdebd4970/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
@@ -7514,6 +7528,7 @@ const qStudy = (() => {
     L('তাদাব্বুর','Tadabbur')+'</span><b>'+bn(count)+'</b></button></div>' : '';
   };
   function showMenu() {
+    trail=[];
     sheet.classList.remove('is-detail');
     sheet.classList.add('is-menu');
     sheetTitle.textContent=L('তাদাব্বুর','Tadabbur');
@@ -7576,8 +7591,9 @@ const qStudy = (() => {
     return '<section class="study-feature-section study-articles"><h3>এই আয়াত নিয়ে নিবন্ধ</h3><div class="study-ayah-functions">'+cards+'</div></section>';
   }
   const lessonFiles = () => [...new Set(Object.entries(lessonIdx).filter(([,k])=>Object.keys(k).some(x=>x!=='art')).map(([r])=>'l'+r.split(':')[0]))];
+  let trail=[],activeId=null;
   function openFeature(key,profileId) {
-    active=key;
+    active=key; activeId=profileId||null;
     const rid = profileId || data.index[selectedRef][key]?.[0];
     const ruling = (key==='commands' || key==='prohibitions') && rid ? rulings.topics[rid] : null;
     const profile=key==='prophet' ? data.profiles[profileId || data.index[selectedRef].prophet[0]] : null;
@@ -7586,14 +7602,14 @@ const qStudy = (() => {
     sheetTitle.textContent=(ruling && (profileId || data.index[selectedRef][key].length<2) ? ruling.title_bn : '') || profile?.name ||
       (key==='context'?'নির্বাচিত '+bn(selectedRef)+' আয়াতের প্রসঙ্গ':cards[key][0]);
     const glyph=titleIcon.firstElementChild;
-    titleIcon.classList.toggle('has-arabic-name',Boolean(profile?.arabic));
+    titleIcon.classList.remove('has-arabic-name');
     glyph.className=profile?.arabic?'':'ms';
     glyph.textContent=profile?.arabic || cards[key][2];
     if(profile?.arabic){glyph.lang='ar';glyph.dir='rtl';}
     else {glyph.removeAttribute('lang');glyph.removeAttribute('dir');}
     profileSubtitle.hidden=!profile?.subtitle;
     profileSubtitle.textContent=profile?.subtitle || '';
-    titleIcon.hidden=!profile?.arabic; backBtn.hidden=false;
+    titleIcon.hidden=true; backBtn.hidden=false;
     menu.hidden=true;
     details.hidden=false;
     const lesson = !profileId && hasLesson(selectedRef,key);
@@ -7613,6 +7629,8 @@ const qStudy = (() => {
     if(card) openFeature(card.dataset.feature);
   });
   const goBack=()=>{
+    const prev=trail.pop();
+    if(prev){openFeature(prev[0],prev[1]);return;}
     showMenu();
     (menu.querySelector('[data-feature="'+active+'"]') || close).focus({preventScroll:true});
   };
@@ -7789,9 +7807,9 @@ const qStudy = (() => {
       const groups = section.groups || [section];
       const cards = groups.map(group=>{
         const headingTag = group.title && section.groups ? 'h5' : 'h4';
-        const items = group.rows.map(([title,description,refs,mistake])=>{
+        const items = group.rows.map(([title,description,refs,mistake,blocks])=>{
           const titleMarkup = section.kind==='duas'
-            ? '<p class="arabic" dir="rtl" lang="ar">'+esc(title)+'</p>'
+            ? (blocks?.length ? blocks.map(([ar,tr])=>'<p class="arabic" dir="rtl" lang="ar">'+esc(ar)+'</p><p class="study-dua-tr">'+esc(tr)+'</p>').join('') : '<p class="arabic" dir="rtl" lang="ar">'+esc(title)+'</p>')
             : '<'+headingTag+'>'+esc(title)+'</'+headingTag+'>';
           return '<li class="study-context-step">'+titleMarkup+
             (mistake?'<span class="study-context-kind">ভুল ও উপলব্ধি</span>':'')+
@@ -7868,11 +7886,11 @@ const qStudy = (() => {
   },true);
   details.addEventListener('click',event=>{
     const ruling=event.target.closest('[data-ruling]');
-    if(ruling){openFeature(active,ruling.dataset.ruling);return;}
+    if(ruling){trail.push([active,activeId]);openFeature(active,ruling.dataset.ruling);return;}
     const art=event.target.closest('[data-article]');
-    if(art){ const id=art.dataset.article; sheet.close(); openSci(id,'sci'); return; }
+    if(art){ const id=art.dataset.article; sci.ret={n:+selectedRef.split(':')[0],a:+selectedRef.split(':')[1],key:active,id:activeId}; sheet.close(); openSci(id,'sci'); return; }
     const picker=event.target.closest('[data-study-profile]');
-    if(picker){openFeature('prophet',picker.dataset.studyProfile);return;}
+    if(picker){trail.push([active,activeId]);openFeature('prophet',picker.dataset.studyProfile);return;}
     const profileTab=event.target.closest('[data-profile-target]');
     if(profileTab){
       const heading=details.querySelector('[data-profile-section="'+profileTab.dataset.profileTarget+'"]');
@@ -7891,7 +7909,13 @@ const qStudy = (() => {
       else qOpen(n,a);
     }
   });
-  return {button,open,lessonFiles};
+  const reopen=r=>{
+    const el=document.getElementById('qtdb'+r.n+'_'+r.a);
+    if(!el||sheet.open) return;
+    open(r.n,r.a,el);
+    if(r.key && sheet.classList.contains('is-menu')) openFeature(r.key,r.id||undefined);
+  };
+  return {button,open,lessonFiles,reopen};
 })();
 
 
@@ -8129,7 +8153,7 @@ const qStudy = (() => {
 
     const sciThumb = m => `<span class="sci-thumb"><span class="ms">${m.ic || SL().icons[m.c]}</span>${m.th ? `<img data-src="${sciEsc(SL().img + m.th)}" alt="" referrerpolicy="no-referrer">` : ''}</span>`;
 
-    const sci = { lib: 'sci', cat: -1, q: '', id: null, top: 0, open: {}, idx: null };
+    const sci = { ret: null, lib: 'sci', cat: -1, q: '', id: null, top: 0, open: {}, idx: null };
 
     const SL = () => SCI_LIBS[sci.lib];
 
@@ -8211,9 +8235,9 @@ const qStudy = (() => {
       if (id) sciShow(id, true); else { sci.id = null; sciList(); p.scrollTop = 0; }
     }
 
-    function closeSci() { sci.id = null; saveState(); document.getElementById('sciPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderSciHome(); }
+    function closeSci() { sci.ret = null; sci.id = null; saveState(); document.getElementById('sciPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderSciHome(); }
 
-    function sciBack() { if (sci.id) { sci.id = null; saveState(); sciList(); document.getElementById('sciPage').scrollTop = sci.top; } else closeSci(); }
+    function sciBack() { if (sci.ret) { const r = sci.ret; closeSci(); if (typeof qStudy !== 'undefined') qStudy.reopen(r); return; } if (sci.id) { sci.id = null; saveState(); sciList(); document.getElementById('sciPage').scrollTop = sci.top; } else closeSci(); }
 
     function sciHead(title, extra) {
       return `<div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="sciBack()" aria-label="${sciL('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
