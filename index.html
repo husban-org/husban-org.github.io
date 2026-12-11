@@ -9386,7 +9386,7 @@ const qStudy = (() => {
             <div class="qb-stats"><div class="qb-card"><small>${L('ফোন এখন', 'Phone now')}</small><b id="qbHdg"></b></div><div class="qb-card"><small>${L('কাবা দূরে', 'Kaaba is')}</small><b id="qbDist"></b></div></div>
             ${info(L('ফোনটি সমতলে ধরুন। ধাতব জিনিস আর চুম্বক থেকে দূরে রাখুন।', 'Hold the phone flat. Keep it away from metal and magnets.'))}
             <button type="button" class="qb-row" onclick="qbCalib()"><span class="ms">refresh</span><span class="qb-t"><b>${L('দিক ঠিক লাগছে না?', 'Direction looks off?')}</b><small>${L('ফোন ৮ আকারে ঘোরান', 'Move the phone in a figure 8')}</small></span><span class="ms">chevron_right</span></button>
-            ${verseRow}<p class="qb-note" id="qbSrc"></p>`;
+            ${verseRow}<p class="qb-note" id="qbSrc"></p><p class="qb-note" id="qbDbg" style="opacity:.7"></p>`;
           S.al = false; paint();
         }
       }
@@ -9404,7 +9404,30 @@ const qStudy = (() => {
         if (al && !S.al && navigator.vibrate) navigator.vibrate(40);
         S.al = al;
       }
+      const dbg = t => { S.dbg = t; const el = $('qbDbg'); if (el) el.textContent = t; };
+      function feed(h) {
+        S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
+        S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
+        if (!S.raf) S.raf = requestAnimationFrame(() => { S.raf = 0; paint(); });
+      }
+      // preferred on Android: the browser's fused absolute orientation sensor (quaternion), which is steadier than raw Euler angles
+      function startSensor() {
+        try {
+          if (typeof AbsoluteOrientationSensor === 'undefined') return false;
+          const sn = new AbsoluteOrientationSensor({ frequency: 30, referenceFrame: 'screen' });
+          sn.addEventListener('reading', () => {
+            if (!isOpen()) { stop(); return; }
+            const [x, y, z, w] = sn.quaternion, upright = Math.abs(2 * (y * z + x * w)) > 0.77;
+            const e = upright ? -(2 * (x * z + y * w)) : 2 * (x * y - z * w), n = upright ? -(2 * (y * z - x * w)) : 1 - 2 * (x * x + z * z);
+            S.src = 'sensor'; feed((deg(Math.atan2(e, n)) + 360) % 360);
+            dbg('sensor · ' + Math.round(S.heading) + '°');
+          });
+          sn.addEventListener('error', () => { S.sensor = null; S.src = ''; });
+          sn.start(); S.sensor = sn; return true;
+        } catch (_) { return false; }
+      }
       function onOrient(e) {
+        if (S.src === 'sensor' && Date.now() - S.lastEvt < 1500) return;
         if (!isOpen()) { stop(); return; }
         let h = null;
         if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
@@ -9415,13 +9438,14 @@ const qStudy = (() => {
           h = (deg(Math.atan2(east, north)) + 360) % 360;
         }
         if (h == null) return;
+        S.src = 'events'; dbg(`${e.type === 'deviceorientationabsolute' ? 'abs' : 'rel'} a${Math.round(e.alpha)} b${Math.round(e.beta)} g${Math.round(e.gamma)} · ${Math.round(h)}°`);
         S.lastEvt = Date.now(); if (S.smooth == null) S.smooth = h;
         S.smooth = (S.smooth + (((h - S.smooth + 540) % 360) - 180) * 0.25 + 360) % 360; S.heading = S.smooth;
         if (typeof e.webkitCompassAccuracy === 'number') { S.acc = e.webkitCompassAccuracy; const el = $('qbAcc'); if (el) { el.hidden = false; const good = S.acc >= 0 && S.acc <= 15; el.innerHTML = L('কম্পাসের সঠিকতা: ', 'Compass accuracy: ') + `<b class="${good ? 'qb-good' : ''}">${good ? L('ভালো', 'good') : S.acc <= 30 ? L('মাঝারি', 'medium') : L('কম', 'low')}</b>`; } }
         if (!S.raf) S.raf = requestAnimationFrame(() => { S.raf = 0; paint(); });
       }
-      function listen() { if (S.on) return; S.on = true; S.lastEvt = 0; addEventListener('deviceorientationabsolute', onOrient, true); addEventListener('deviceorientation', onOrient, true); setTimeout(() => { if (isOpen() && S.on && !S.lastEvt && S.view === 'live') view('nosensor'); }, 2500); }
-      function stop() { S.on = false; removeEventListener('deviceorientationabsolute', onOrient, true); removeEventListener('deviceorientation', onOrient, true); }
+      function listen() { if (S.on) return; S.on = true; S.lastEvt = 0; startSensor(); addEventListener('deviceorientationabsolute', onOrient, true); addEventListener('deviceorientation', onOrient, true); setTimeout(() => { if (isOpen() && S.on && !S.lastEvt && S.view === 'live') view('nosensor'); }, 2500); }
+      function stop() { S.on = false; try { if (S.sensor) S.sensor.stop(); } catch (_) {} S.sensor = null; S.src = ''; removeEventListener('deviceorientationabsolute', onOrient, true); removeEventListener('deviceorientation', onOrient, true); }
       function setLoc(lat, lon, name) { S.lat = lat; S.lon = lon; S.name = name; S.qibla = bearing(lat, lon); }
       // iPhone asks once; a refusal (or no sensor at all) simply leaves no compass events, which shows the plain degree view
       async function sensorOk() { try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (_) {} return true; }
