@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" href="icons/husban-icon.png" />
 <link rel="apple-touch-icon" href="icons/husban-icon.png" />
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)" />
   <title>হুসবান: কুরআনমুখী জীবনের ছোট্ট সঙ্গী</title>
   <meta name="description" content="এক অ্যাপেই সালাত, তাসবিহ, জিকর, কুরআন অধ্যয়ন। প্রতিদিন একটু একটু করে কুরআনের সাথে সম্পর্ক গড়ার বিশ্বস্ত সহযোগী। মুসলিমদের জন্য সুপার অ্যাপ।" />
   <link rel="canonical" href="https://husban.org/" />
@@ -1222,8 +1222,8 @@
     #timelineDateBar:not(.is-backdate) { display: none; }
     .period-head .alarm-pill-btn { padding: 0; width: 36px; justify-content: center; gap: 0; } @media (max-width: 720px) { .period-head .alarm-pill-btn { width: 40px; } }
     /* dark mode: slightly lifted surfaces and brighter secondary text for easier reading */
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #101214; --surface: #1b1e22; --surface-2: #262a2f; --surface-3: #363b42; --text: #eceef0; --muted: #b6bcc4; --faint: #9ba3ae; --border: #31353b; --primary-soft: #2d3b12; --accent-soft: #11333e; --hero-bg: #1b1e22; --hero-line: #1b1e22; } }
-    :root[data-theme="dark"] { --bg: #101214; --surface: #1b1e22; --surface-2: #262a2f; --surface-3: #363b42; --text: #eceef0; --muted: #b6bcc4; --faint: #9ba3ae; --border: #31353b; --primary-soft: #2d3b12; --accent-soft: #11333e; --hero-bg: #1b1e22; --hero-line: #1b1e22; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111417; --surface: #1b1e22; --surface-2: #262a2f; --surface-3: #363b42; --text: #eceef0; --muted: #b6bcc4; --faint: #9ba3ae; --border: #31353b; --primary-soft: #2d3b12; --accent-soft: #11333e; --hero-bg: #1b1e22; --hero-line: #1b1e22; } }
+    :root[data-theme="dark"] { --bg: #111417; --surface: #1b1e22; --surface-2: #262a2f; --surface-3: #363b42; --text: #eceef0; --muted: #b6bcc4; --faint: #9ba3ae; --border: #31353b; --primary-soft: #2d3b12; --accent-soft: #11333e; --hero-bg: #1b1e22; --hero-line: #1b1e22; }
     .wk-quran { margin-top: 6px; } .wk-quran .x-verse { background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; } .wk-quran .x-vfoot .q-acts .x-btn, .wk-quran .q-note, .wk-quran .q-td-it { background: var(--bg); }
     .qp-years { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)) !important; }
     .now-left { background: var(--lime); } .now-left::after { border-top-color: var(--lime); }
@@ -4098,10 +4098,13 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.39', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.40', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.40', items: [
+        ['change', 'ডার্ক থিমের ব্যাকগ্রাউন্ড কালার আপডেট হয়েছে।', 'The dark theme background colour is updated.']
+      ] },
       { d: '2026-12-11', v: '1.39', items: [
         ['change', 'দিনের টাইমলাইন আর সব সময়ের কার্ড এখন ট্র্যাকার ট্যাবের একদম শুরুতে। হোমে বড় কার্ডের নিচে "আজকের টাইমলাইন দেখুন" বাটন।', 'The day timeline and all period cards now start the Tracker tab. Home has a View today\u2019s timeline button under the big card.'],
         ['new', 'সার্চ স্ক্রিনে সাম্প্রতিক সার্চ দেখা যায়, একটা একটা করে বা সব মুছে ফেলা যায়।', 'The search screen shows recent searches that you can delete one by one or all at once.'],
