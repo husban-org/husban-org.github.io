@@ -2319,7 +2319,7 @@ body.has-pron .q-w-pr { display: block; }
 /* v1.46 phone: moon card without outer background, taller tab pills */
 @media (max-width: 699px) {
   .mn-card { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
-  .mn-card .mn-pager { margin-top: 0; }
+  .mn-card .mn-pager { margin-top: 12px; }
   .mn-card .mn-big { margin-top: 12px; background: transparent; padding: 8px 0 0; }
   .mn-card .mn-strip { margin-top: 12px; }
 }
@@ -2369,10 +2369,10 @@ body.has-pron .q-w-pr { display: block; }
 .q-srch-f { gap: 8px; padding-inline-start: 14px; }
 .q-srch-ic { flex: none; color: var(--muted); }
 
-/* v1.53 dark moon page: every surface #1b1e22 (cyan, lime and gradients stay); round tracker period icons, 2px larger */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #tab-moon { --surface: #1b1e22; --surface-2: #1b1e22; --surface-3: #1b1e22; --mn-box: #1b1e22; } :root:not([data-theme="light"]) #tab-moon .mn-lbar { background: rgba(255, 255, 255, 0.1); } }
-:root[data-theme="dark"] #tab-moon { --surface: #1b1e22; --surface-2: #1b1e22; --surface-3: #1b1e22; --mn-box: #1b1e22; }
-:root[data-theme="dark"] #tab-moon .mn-lbar { background: rgba(255, 255, 255, 0.1); }
+/* v1.53 dark moon day card only: every surface #1b1e22 (cyan, lime and gradients stay); round tracker period icons, 2px larger */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #mnCard { --surface: #1b1e22; --surface-2: #1b1e22; --surface-3: #1b1e22; --mn-box: #1b1e22; } :root:not([data-theme="light"]) #mnCard .mn-lbar { background: rgba(255, 255, 255, 0.1); } }
+:root[data-theme="dark"] #mnCard { --surface: #1b1e22; --surface-2: #1b1e22; --surface-3: #1b1e22; --mn-box: #1b1e22; }
+:root[data-theme="dark"] #mnCard .mn-lbar { background: rgba(255, 255, 255, 0.1); }
 #periodsContainer .period-title .p-ico.lg { border-radius: 50% !important; }
 #periodsContainer .period-title .p-ico.lg .ms { font-size: 22px; }
 #periodsContainer .period-title .p-ico.lg svg { width: 22px; height: 22px; }
@@ -4300,11 +4300,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.54', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.55', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.54', items: [
+      { d: '2026-12-11', v: '1.55', items: [
+        ['change', 'গাঢ় থিমের #1b1e22 এখন শুধু "চাঁদের ২৮ দিন ও আলোর পরিমাণ" অংশে। পেজের বাকি অংশ আগের রঙে ফিরেছে।', 'The dark #1b1e22 now applies only to the 28 days and illumination section; the rest of the page is back to its earlier colours.'],
+        ['change', 'দিনের তালিকা আর তারিখ বদলানোর বারের মাঝে উপরে নিচে সমান ফাঁক।', 'Equal spacing between the day strip and the date pager.'],
         ['change', 'ফোনে চন্দ্র ও সূর্য মেনুর রাত আর টোয়াইলাইট কার্ডে অ্যালার্ম বাটন এখন একেবারে ডানে, মাঝ বরাবর।', 'On phones the alarm button on the night and twilight cards in the Moon and Sun menu is at the far right, vertically centred.'],
         ['change', 'গাঢ় থিমে চাঁদের পাতার সব ব্যাকগ্রাউন্ড এখন #1b1e22। সায়ান, লাইম আর গ্রেডিয়েন্ট আগের মতোই।', 'In the dark theme every background on the moon page is now #1b1e22. Cyan, lime and gradients are unchanged.'],
         ['change', 'ট্র্যাকারের পর্বের আইকনের ব্যাকগ্রাউন্ড এখন পুরো গোল, আইকন ২ পিক্সেল বড়।', 'Period icons in the Tracker are fully round and 2 px larger.'],
