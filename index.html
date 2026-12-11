@@ -4306,10 +4306,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.57', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.58', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.58', items: [
+        ['change', 'ফোনে চাঁদের দিন বেছে নিলে নিচে চাঁদের ছবি এখন অনেক বড়।', 'On phones the moon picture shown for the selected day is now much larger.'],
+      ] },
       { d: '2026-12-11', v: '1.57', items: [
         ['change', 'ভয়েস সার্চ এখন সংখ্যা অনেক ভালো বোঝে: "৭-এর ১৪", "সাতের চৌদ্দ", "একুশের ছয়", "বাকারা দুইশো পঞ্চান্ন", "৭এর১৪"। ইংরেজিতে "26/9", "6 by 7", "chapter 6 verse 7", "six seven", "two hundred fifty five" ও কাজ করে। "১৯১৮" একসাথে বললে ১৯:১৮ ধরা হয়।', 'Voice search understands numbers much better: Bangla words and digits, "7-er 14", English forms like 26/9, 6 by 7, chapter 6 verse 7, and long numbers said together such as 1918 for 19:18.'],
       ] },
@@ -13309,7 +13312,7 @@ function pushInit() {
       if (chip) strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2, behavior: rebuildStrip ? 'auto' : 'smooth' });
       document.getElementById('mnPager').innerHTML = `<button type="button" onclick="mnStep(-1)" aria-label="${L('আগের দিন', 'Previous day')}" ${k <= 1 ? 'disabled' : ''}><span class="ms">chevron_left</span></button><div class="mn-pt"><b>${mnDay(k)}</b><small>${f.en}</small></div><button type="button" onclick="mnStep(1)" aria-label="${L('পরের দিন', 'Next day')}" ${k >= 28 ? 'disabled' : ''}><span class="ms">chevron_right</span></button>`;
       const big = document.getElementById('mnBig'), nm = LANG === 'en' ? EN_MANSIONS[k - 1] : MANSIONS[k - 1][0];
-      big.innerHTML = `<div class="mn-top">${mnMoon(k, 76)}<span class="mn-pill${k === cur ? ' now' : ''}">${k === cur ? `<i></i><span>${L('এখন', 'Now')}</span>` : `<span>${mnDay(k)}</span>`}</span><div class="mn-nm">${nm}</div><div class="mn-en">${MN_PHASE_EN(k)}</div></div>` +
+      big.innerHTML = `<div class="mn-top">${mnMoon(k, window.matchMedia && matchMedia('(max-width: 699px)').matches ? 128 : 76)}<span class="mn-pill${k === cur ? ' now' : ''}">${k === cur ? `<i></i><span>${L('এখন', 'Now')}</span>` : `<span>${mnDay(k)}</span>`}</span><div class="mn-nm">${nm}</div><div class="mn-en">${MN_PHASE_EN(k)}</div></div>` +
         `<div class="mn-box first"><div class="mn-lite"><span>${L('আলোর পরিমাণ', 'Illumination')}</span><b>${toBn(il)}%</b></div><div class="mn-lbar"><i style="width:${il}%"></i></div></div>` +
         `<div class="mn-two"><div class="mn-box"><div class="mn-k">${L('ইংরেজি তারিখ', 'Gregorian date')}</div><div class="mn-v">${f.en}</div></div><div class="mn-box"><div class="mn-k">${L('হিজরি তারিখ', 'Hijri date')}</div><div class="mn-v">${f.hj}</div></div></div>` +
         `<div class="mn-box mn-start"><span class="mn-k"><span class="ms">schedule</span>${L('শুরুর সময়', 'Starts')}</span><b>${f.time}</b></div>`;
