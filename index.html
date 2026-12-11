@@ -2426,6 +2426,10 @@ body.has-pron .q-w-pr { display: block; }
 #qPage.q-chrome-off .sci-bar { transform: translateY(-110%); opacity: 0; pointer-events: none; }
 #qPage.q-chrome-off .q-dock { transform: translate(-50%, 170%); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .q-dock, #qPage .sci-bar { transition: none; } }
+
+/* v1.62 reader toolbar: text sits in the middle of the pill */
+.q-tools2 .q-sel select, .q-tools2 .q-aa { height: 40px; min-height: 40px; line-height: 1.2; padding-top: 0; padding-bottom: 0; }
+.q-tools2 .q-aa .q-fs-t { line-height: 1.2; }
 </style>
 </head>
 <body>
@@ -4343,10 +4347,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.61', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.62', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.62', items: [
+        ['change', 'সূরার উপরের সারি: আয়াতে যান, রুকুতে যান, তারপর সেটিংস', 'Reader top row order: go to verse, go to ruku, then settings'],
+      ] },
       { d: '2026-12-11', v: '1.61', items: [
         ['new', 'কুরআন পড়ার সময় নিচে ভাসমান বাটন: নোট, সংগ্রহ, শব্দ ভাণ্ডার, প্ল্যানার ও সেটিংস', 'Reader floating buttons: notes, collections, vocabulary, planner and settings'],
         ['change', 'নিচে স্ক্রল করলে উপরের বার ও বাটন লুকায়, উপরে স্ক্রল করলে আবার আসে', 'Top bar and buttons hide while scrolling down and return on scroll up'],
@@ -8060,7 +8067,8 @@ async function oaSync() {
       document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qv.tab = 'col'; qv.col = null; qIndex()" aria-label="${L('সংগ্রহ', 'Collections')}"><span class="ms ms-sm">collections_bookmark</span></button><button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
         `<div class="q-toolbar"><div class="q-tools q-tools2">` +
-        sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div></div>` +
+        sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) +
+        `<button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button></div></div>` +
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
         `<div id="qVerses"></div><div class="sci-nav" id="qNav" hidden>` +
         (n > 1 ? `<button type="button" class="sci-nav-b" onclick="qOpen(${n - 1})"><small><span class="ms ms-sm">arrow_back</span>${L('আগের সূরা', 'Previous surah')}</small><strong>${qName(Q_META[n - 2])}</strong></button>` : '<span></span>') +
