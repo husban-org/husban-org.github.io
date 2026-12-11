@@ -2334,6 +2334,13 @@ body.has-pron .q-w-pr { display: block; }
 .q-art-t { font-weight: 700; line-height: 1.4; }
 .q-art-g { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 .q-more { display: block; width: 100%; height: 48px; margin-top: 12px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+
+/* v1.48 one settings button */
+.q-toolbar .q-tools2 .q-aa { height: 40px; border-radius: 999px; background: var(--surface); color: var(--text); padding: 0 16px; gap: 6px; }
+.q-toolbar .q-tools2 .q-aa:hover { background: var(--surface-3); }
+.q-toolbar .q-tools2 .q-aa .q-fs-t { font-family: inherit; font-weight: 500; }
+.fp-prev { margin-top: 14px; }
+#qTrBox { display: flex; flex-direction: column; gap: 8px; }
 </style>
 </head>
 <body>
@@ -2682,7 +2689,7 @@ body.has-pron .q-w-pr { display: block; }
   <div class="modal-backdrop" id="fontModal" onclick="if (event.target.id === 'fontModal') closeModal('fontModal')">
     <div class="modal-box">
       <div class="card-title">
-        <span class="title-left"><span class="ms">text_increase</span><span>অক্ষরের মাপ ও ফন্ট</span></span>
+        <span class="title-left"><span class="ms">settings</span><span>পাঠের সেটিংস</span></span>
         <button class="mini-btn x-btn" onclick="closeModal('fontModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
       </div>
       <div id="fontBody" data-notr></div>
@@ -4251,11 +4258,12 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.47', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.48', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.47', items: [
+      { d: '2026-12-11', v: '1.48', items: [
+        ['change', 'কুরআন পাঠে চারটি বাটন এখন একটি "সেটিংস" বাটন। ভেতরে শব্দে শব্দে, অনুবাদ, অনুবাদ নির্বাচন, ফন্ট ও সাইজ, নমুনা আর বাংলা উচ্চারণ একসাথে।', 'Four reading buttons are now one "Settings" button holding word by word, translation, choice of translations, font and size, preview and pronunciation.'],
         ['new', 'কুরআনের সার্চে এখন তিনটি ট্যাব: আয়াত, বিষয় আর আর্টিকেল। বিষয় ধরে আয়াত খোঁজা যায়, আর কুরআন ও বিজ্ঞান ও লেখাগুলোও খোঁজা যায়।', 'Quran search now has three tabs: Verses, Topics and Articles. Find verses by topic, and search the science articles and writings.'],
         ['change', 'ফোনে চাঁদের পাতায় বাইরের কার্ডের ব্যাকগ্রাউন্ড সরানো হয়েছে। জায়গা আর সাজ ঠিক করা হয়েছে।', 'On phones the moon page no longer has the outer card background. Spacing and alignment were tidied.'],
         ['change', 'আজ ও অগ্রগতি বাটন আর হামদ, দু\'আ, নিদর্শন বাটন এখন একই উচ্চতার, একটু বড়।', 'The Today and Progress buttons and the Hamd, Dua and Signs buttons now share one slightly taller height.'],
@@ -7915,8 +7923,7 @@ async function oaSync() {
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
       document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qv.tab = 'col'; qv.col = null; qIndex()" aria-label="${L('সংগ্রহ', 'Collections')}"><span class="ms ms-sm">collections_bookmark</span></button><button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
-        `<div class="q-toolbar"><div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<button type="button" class="chip q-trbtn" onclick="qTrOpen()"><span class="ms ms-sm">translate</span> ${L('অনুবাদ নির্বাচন', 'Choose translation')}</button></div>` +
-        `<div class="q-tools q-tools2"><span class="q-fs"><button type="button" class="mini-btn q-aa" onclick="openFontPanel()" aria-label="${L('অক্ষর ও ফন্ট', 'Text size and font')}"><span class="ms ms-sm">text_increase</span><span class="q-fs-t">${L('ফন্ট ও সাইজ', 'Font and size')}</span></button></span>` +
+        `<div class="q-toolbar"><div class="q-tools q-tools2"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button>` +
         sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) + sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + `</div></div>` +
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
         `<div id="qVerses"></div><div class="sci-nav" id="qNav" hidden>` +
@@ -13081,7 +13088,7 @@ function pushInit() {
       { id: 'mequran', css: "'Me Quran'", style: ['উসমানী', 'Uthmani'], name: 'Me-Quran' },
       { id: 'noorehuda', css: "'Noorehuda'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'Noorehuda' }
     ];
-    Object.assign(EN_UI, { 'অক্ষর ও ফন্ট': 'Text size and font', 'অক্ষরের মাপ ও ফন্ট': 'Text size and font', 'বাংলা অনুবাদের মাপ': 'Bangla translation size', 'আরবি লেখার মাপ': 'Arabic text size', 'আরবি ফন্ট': 'Arabic font', 'নমুনা': 'Preview', 'বাংলায় আরবি উচ্চারণ': 'Arabic pronunciation in Bangla', 'উসমানী: মাদানী মুসহাফের লেখাশৈলী।': 'Uthmani: the Madinah mushaf style.', 'ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।': 'Indo-Pak: the style common in the subcontinent.', 'সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।': 'All praise is for Allah, Lord of all the worlds.' });
+    Object.assign(EN_UI, { 'পাঠে যা দেখাবে': 'Show in reading', 'পাঠের সেটিংস': 'Reading settings', 'সেটিংস': 'Settings', 'অক্ষর ও ফন্ট': 'Text size and font', 'অক্ষরের মাপ ও ফন্ট': 'Text size and font', 'বাংলা অনুবাদের মাপ': 'Bangla translation size', 'আরবি লেখার মাপ': 'Arabic text size', 'আরবি ফন্ট': 'Arabic font', 'নমুনা': 'Preview', 'বাংলায় আরবি উচ্চারণ': 'Arabic pronunciation in Bangla', 'উসমানী: মাদানী মুসহাফের লেখাশৈলী।': 'Uthmani: the Madinah mushaf style.', 'ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।': 'Indo-Pak: the style common in the subcontinent.', 'সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।': 'All praise is for Allah, Lord of all the worlds.' });
     const fpNum = n => LANG === 'en' ? String(n) : toBn(n);
 
     function fpGet() {
@@ -13111,13 +13118,19 @@ function pushInit() {
       const s = fpGet(), box = document.getElementById('fontBody'); if (!box) return;
       const chips = (arr, cur, key) => `<div class="fp-chips">${arr.map(v => `<button type="button" class="fp-chip${v === cur ? ' on' : ''}" onclick="fpSet('${key}', ${v})" aria-pressed="${v === cur}">${fpNum(v)}</button>`).join('')}</div>`;
       const rows = FP_FONTS.map(f => `<button type="button" class="fp-font${f.id === s.arFont ? ' on' : ''}" onclick="fpSet('arFont', '${f.id}')" role="radio" aria-checked="${f.id === s.arFont}"><span class="fp-radio"><i></i></span><span class="fp-fn"><b>${L(f.style[0], f.style[1])}</b> <small data-notr>(${f.name})</small></span><span class="fp-fa" dir="rtl" lang="ar" style="font-family:${f.css}, 'KFGQPC Hafs', serif">بِسْمِ ٱللَّهِ</span></button>`).join('');
+      const q = qSt(), tgl = (k, label) => `<button type="button" class="fp-chip wide${q[k] ? ' on' : ''}" onclick="fpTgl('${k}')" aria-pressed="${!!q[k]}">${label}</button>`;
       box.innerHTML =
+        `<div class="fp-h">${L('পাঠে যা দেখাবে', 'Show in reading')}</div><div class="fp-chips">${tgl('wbw', L('শব্দে শব্দে', 'Word by word'))}${tgl('tr', L('অনুবাদ', 'Translation'))}</div>` +
+        `<div class="fp-h">${L('অনুবাদ নির্বাচন', 'Choose translations')}</div><p class="fp-note">${L('এক বা একাধিক অনুবাদ বেছে নিন। অন্তত একটা চালু থাকবে।', 'Pick one or more. At least one stays on.')}</p><div id="qTrBox"></div>` +
         `<div class="fp-h">${L('বাংলা অনুবাদের মাপ', 'Bangla translation size')}</div>${chips(FP_BN, s.bnSize, 'bnSize')}` +
         `<div class="fp-h">${L('আরবি লেখার মাপ', 'Arabic text size')}</div>${chips(FP_AR, s.arSize, 'arSize')}` +
         `<div class="fp-h">${L('আরবি ফন্ট', 'Arabic font')}</div><p class="fp-note">${L('উসমানী: মাদানী মুসহাফের লেখাশৈলী।', 'Uthmani: the Madinah mushaf style.')}<br>${L('ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।', 'Indo-Pak: the style common in the subcontinent.')}</p><div class="fp-fonts" role="radiogroup">${rows}</div>` +
-        `<div class="fp-h">${L('বাংলায় আরবি উচ্চারণ', 'Arabic pronunciation in Bangla')}</div><p class="fp-note">${L('কুরআন পাঠে প্রতিটি শব্দের নিচে বাংলা হরফে উচ্চারণ দেখায়। এটি নিয়ম মেনে তৈরি, তাই কঠিন শব্দে শিক্ষকের কাছে মিলিয়ে নিন।', 'Shows each word with its sound in Bangla letters. It is built by rules, so check hard words with a teacher.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.pron ? ' on' : ''}" onclick="fpSet('pron', true)" aria-pressed="${!!s.pron}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.pron ? '' : ' on'}" onclick="fpSet('pron', false)" aria-pressed="${!s.pron}">${L('বন্ধ', 'Off')}</button></div>` +
-        `<div class="fp-prev"><small>${L('নমুনা', 'Preview')}</small><div class="fp-pa" dir="rtl" lang="ar" style="font-size:${s.arSize}px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><div class="fp-pb" style="font-size:${s.bnSize}px">${L('সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।', 'All praise is for Allah, Lord of all the worlds.')}</div></div>`;
+        `<div class="fp-prev"><small>${L('নমুনা', 'Preview')}</small><div class="fp-pa" dir="rtl" lang="ar" style="font-size:${s.arSize}px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><div class="fp-pb" style="font-size:${s.bnSize}px">${L('সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।', 'All praise is for Allah, Lord of all the worlds.')}</div></div>` +
+        `<div class="fp-h">${L('বাংলায় আরবি উচ্চারণ', 'Arabic pronunciation in Bangla')}</div><p class="fp-note">${L('কুরআন পাঠে প্রতিটি শব্দের নিচে বাংলা হরফে উচ্চারণ দেখায়। এটি নিয়ম মেনে তৈরি, তাই কঠিন শব্দে শিক্ষকের কাছে মিলিয়ে নিন।', 'Shows each word with its sound in Bangla letters. It is built by rules, so check hard words with a teacher.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.pron ? ' on' : ''}" onclick="fpSet('pron', true)" aria-pressed="${!!s.pron}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.pron ? '' : ' on'}" onclick="fpSet('pron', false)" aria-pressed="${!s.pron}">${L('বন্ধ', 'Off')}</button></div>`;
+      qTrPaint();
     }
+
+    function fpTgl(k) { qToggle(k); renderFontPanel(); }
 
     function openFontPanel() { renderFontPanel(); document.getElementById('fontModal').classList.add('open'); }
 /* features/day-periods */
