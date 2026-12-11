@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>হুসবান অ্যাডমিন</title>
+<style>
+@font-face{font-family:'Outfit';src:url(https://husban-org.github.io/admin-fonts/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'SolaimanLipi';src:url(https://husban-org.github.io/admin-fonts/solaiman-lipi-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'SolaimanLipi';src:url(https://husban-org.github.io/admin-fonts/solaiman-lipi-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--navy:#000f2f;--cyan:#00ccff;--lime:#afe910;--bg:#ffffff;--surface:#f2f5f9;--surface-2:#ffffff;--surface-3:#e2e7ee;--text:#000f2f;--muted:#626b7a;--faint:#8e96a3;--border:#dfe4eb;--primary:#afe910;--on-primary:#000f2f;--brand:#00ccff;--accent:#006f8c;--danger:#c5221f;--hero-bg:#e6f9ff;--hero-line:#bdeefc;--radius:20px;--font-body:'SolaimanLipi','Outfit',sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000f2f;--surface:#081b42;--surface-2:#10264f;--surface-3:#1c3566;--text:#f3f7fc;--muted:#a9b2c1;--border:#1c3566;--accent:#00ccff;--danger:#ff8a80;--hero-bg:#06284f;--hero-line:#0d4470;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000f2f;--surface:#081b42;--surface-2:#10264f;--surface-3:#1c3566;--text:#f3f7fc;--muted:#a9b2c1;--border:#1c3566;--accent:#00ccff;--danger:#ff8a80;--hero-bg:#06284f;--hero-line:#0d4470;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;overflow-x:hidden}
+strong,b{font-weight:600}h1,h2{font-weight:500;text-wrap:balance}
+select,button,input{font-family:inherit;font-size:.94rem;color:inherit}button,select{cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.container{max-width:1140px;margin:0 auto;padding:20px 16px 48px}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{height:46px;width:auto;display:block;flex-shrink:0}.logo .cls-2{fill:var(--text)}.logo .cls-1{fill:url(#hxg)}
+.tag{background:var(--primary);color:var(--on-primary);border-radius:10px;padding:2px 10px;font-size:.78rem;font-weight:700;line-height:1.6}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:6px 14px;border-radius:10px;border:0;background:var(--surface);color:var(--text);font-size:.9rem;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.pb{padding:9px 16px;border-radius:999px;border:0;background:var(--surface-3);color:var(--text);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}
+.pb:hover{filter:brightness(1.08)}.pb.p{background:var(--brand);color:var(--navy)}.pb:disabled{opacity:.5}
+.card{background:var(--surface);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;min-width:0}
+.card h2{font-size:1.06rem;font-weight:500;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.card h2 small{font-weight:400;color:var(--muted);font-size:.84rem}
+.grid{display:grid;gap:14px}.grid>.card{margin-bottom:0}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.gap{margin-top:14px}
+@media(max-width:860px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.container{padding:12px 12px 48px}.logo{height:38px}}
+.hero{background:var(--hero-bg)}
+.k{font-size:2rem;font-weight:700;line-height:1.2}.l{color:var(--muted);font-size:.88rem}
+.live .k{display:flex;align-items:center;gap:10px}.dot{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(175,233,16,.7);animation:p 1.6s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(175,233,16,0)}100%{box-shadow:0 0 0 0 rgba(175,233,16,0)}}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.94rem}.row .n{flex:none;min-width:42px;text-align:end;font-variant-numeric:tabular-nums}
+.row .b{flex:1;height:8px;background:var(--surface-3);border-radius:99px;overflow:hidden}.row .b i{display:block;height:100%;background:linear-gradient(90deg,#00ccff,#52db8c,#afe910);border-radius:99px}
+.row .t{flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+svg{width:100%;height:auto;display:block}.logo{width:auto}.muted{color:var(--muted)}
+.sec{margin:24px 0 12px;font-size:1.06rem;font-weight:500}.sec small{color:var(--muted);font-size:.84rem;font-weight:400}
+.note{font-size:.86rem;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px;text-align:end}td:first-child,th:first-child{text-align:start}th{color:var(--muted);font-weight:400}tr+tr td{border-top:1px solid var(--surface-3)}
+.hide{display:none}.err{color:var(--danger);margin-top:8px;font-size:.9rem}
+#login{max-width:400px;margin:10vh auto 0}#login .card{padding:24px 20px;text-align:center}#login .brand{justify-content:center;margin-bottom:14px}
+.inp{width:100%;border:0;border-radius:14px;padding:12px 14px;background:var(--surface-2);color:var(--text);margin:12px 0}
+.card .inp{background:var(--surface-2)}.modal-box .inp{background:var(--surface-2)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,15,47,.38);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}.modal-backdrop.open{display:flex}
+.modal-box{background:var(--surface);border-radius:24px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal-box.wide{max-width:720px}
+.mt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:1.06rem;font-weight:500;margin-bottom:12px}
+@media(max-width:720px){.modal-backdrop{align-items:flex-end;padding:0}.modal-box{border-radius:24px 24px 0 0;max-width:none}}
+#rpFrame{width:100%;height:60vh;border:0;border-radius:14px;background:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;font-size:.92rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<div class="container"><header class="topbar"><div class="brand"><svg class="logo" aria-label="Husban" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1273.991 489">
+  <defs>
+    
+    <linearGradient id="hxg" x1="54" y1="26" x2="454" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00ccff"/>
+      <stop offset="0.32" stop-color="#00ccff"/>
+      <stop offset="0.64" stop-color="#52db8c"/>
+      <stop offset="1" stop-color="#afe910"/>
+    </linearGradient>
+  </defs>
+  
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="rosette_cyan_lime_gradient.svg">
+      <polygon points="252,0 215,37 253,74 290,37" class="cls-1"/>
+      <polygon points="190,49 169,72 170,151 221,172 249,106" class="cls-1"/>
+      <polygon points="314,49 257,106 285,172 335,151 335,71" class="cls-1"/>
+      <polygon points="78,80 78,141 144,139 144,79" class="cls-1"/>
+      <polygon points="361,79 362,140 428,141 427,80" class="cls-1"/>
+      <polygon points="161,164 74,166 53,187 110,242 182,212" class="cls-1"/>
+      <polygon points="325,212 397,242 453,186 432,166 346,164" class="cls-1"/>
+      <polygon points="37,209 0,245 39,282 76,245" class="cls-1"/>
+      <polygon points="467,209 430,245 468,282 506,245" class="cls-1"/>
+      <polygon points="453,303 397,248 325,278 346,326 432,325" class="cls-1"/>
+      <polygon points="54,303 76,325 161,326 182,278 109,249" class="cls-1"/>
+      <polygon points="221,318 170,339 170,418 191,440 249,383" class="cls-1"/>
+      <polygon points="286,318 258,383 316,440 336,419 336,339" class="cls-1"/>
+      <polygon points="428,349 363,351 362,413 428,411" class="cls-1"/>
+      <polygon points="78,350 79,411 145,413 144,351" class="cls-1"/>
+      <polygon points="253,414 216,451 253,489 290,451" class="cls-1"/>
+    </g>
+    <g>
+      <path d="M731.596 156.567 L566.49 156.567 L549.341 139.754 L714.783 139.754 Z M733.614 373.458 C732.045 371.888 729.13 369.198 724.871 365.387 C715.231 356.644 702.902 347.117 687.882 336.805 C668.827 323.578 646.97 312.482 622.31 303.514 C612.446 299.928 603.592 297.35 595.745 295.78 L579.268 253.747 C594.512 260.473 610.205 263.835 626.345 263.835 C634.416 263.835 641.141 262.826 646.521 260.809 L659.299 256.101 C679.027 246.237 688.891 235.253 688.891 223.147 C688.891 220.233 688.33 217.319 687.209 214.404 C682.502 201.402 678.803 194.901 676.113 194.901 C675.888 194.901 675.664 195.013 675.44 195.237 L650.893 227.182 C651.117 226.734 648.763 225.389 643.831 223.147 L636.433 219.785 C637.554 216.422 638.115 213.508 638.115 211.042 C637.666 202.523 633.743 197.479 626.345 195.91 C624.104 195.461 622.086 195.237 620.293 195.237 C615.809 195.237 611.55 196.694 607.515 199.609 C603.479 202.523 601.574 206.11 601.798 210.369 C601.798 210.817 603.592 211.042 607.178 211.042 C614.576 211.266 619.508 214.628 621.974 221.13 C624.44 227.855 623.543 233.459 619.284 237.943 C615.025 242.426 609.308 244.668 602.134 244.668 C594.737 244.668 588.179 242.538 582.463 238.279 C576.746 234.02 573.216 228.303 571.871 221.13 C570.525 214.628 571.086 207.231 573.552 198.936 C577.587 185.261 588.908 176.631 607.515 173.044 C615.809 171.475 621.974 172.371 626.009 175.734 C636.097 184.253 642.038 190.978 643.831 195.91 L668.379 166.318 L678.466 176.406 C697.297 195.237 706.04 213.844 704.695 232.226 C703.574 247.246 697.521 259.464 686.537 268.879 C678.691 275.604 666.361 282.106 649.548 288.383 L649.211 288.719 C649.211 290.064 653.919 293.875 663.335 300.152 C674.319 307.55 680.708 312.033 682.502 313.602 L727.225 352.945 Z" class="cls-2"/>
+      <path d="M902.082 156.567 L861.058 156.567 L861.058 329.071 L844.581 309.903 L844.245 232.563 C843.348 228.079 840.322 223.708 835.166 219.448 C830.01 215.189 825.19 213.059 820.706 213.059 C814.205 213.059 808.377 216.87 803.221 224.492 C785.062 251.842 773.517 265.965 768.585 266.862 C767.24 267.086 765.223 267.198 762.533 267.198 C754.686 267.198 750.203 266.189 749.082 264.171 C744.374 263.499 738.209 256.437 730.587 242.987 C729.467 240.969 727.225 236.822 723.862 230.545 L734.959 219.785 C735.183 222.026 736.416 225.389 738.658 229.872 C740.9 234.356 742.805 237.382 744.374 238.952 C746.616 241.193 748.858 242.314 751.1 242.314 C754.911 242.314 760.291 237.607 767.24 228.191 L781.7 208.688 C781.027 201.066 780.13 195.573 779.01 192.211 C774.526 178.76 765.223 171.811 751.1 171.362 C741.012 170.914 734.735 170.354 732.269 169.681 C727.561 168.336 722.853 164.077 718.146 156.903 L713.438 154.549 L698.306 139.754 L885.269 139.754 Z M844.581 216.086 L844.581 156.567 L768.585 156.567 L778.001 164.301 C786.071 171.026 790.106 180.666 790.106 193.22 C790.106 195.461 789.882 197.591 789.434 199.609 C791.227 199.16 794.814 196.919 800.194 192.883 C805.575 188.848 809.498 186.831 811.964 186.831 C815.999 186.831 820.819 189.297 826.423 194.228 C829.561 197.143 835.614 204.428 844.581 216.086 Z" class="cls-2"/>
+      <polygon points="879.216,371.776 873.836,379.51 816.335,343.53 828.777,329.743" class="cls-2"/>
+      <path d="M1052.057 156.567 L1010.696 156.567 L1010.696 330.416 L1001.953 317.638 C992.089 293.202 977.406 275.268 957.902 263.835 C944.003 255.765 929.88 251.169 915.533 250.048 L894.012 219.448 C909.929 208.015 923.716 199.272 935.373 193.22 C957.79 181.787 977.406 173.38 994.219 168 L994.219 156.567 L885.606 156.567 L869.129 139.754 L1035.58 139.754 Z M994.219 283.339 L994.219 194.901 C974.267 201.85 952.634 213.059 929.32 228.527 C958.239 241.081 979.872 259.352 994.219 283.339 Z" class="cls-2"/>
+      <path d="M1119.982 156.567 L1077.949 156.567 L1077.949 333.106 L1061.808 315.62 L1061.808 189.521 C1061.808 182.123 1060.239 176.182 1057.101 171.699 C1049.927 161.387 1040.96 156.231 1030.199 156.231 C1028.854 156.231 1027.397 156.343 1025.828 156.567 L1008.678 139.754 C1018.766 138.633 1027.621 138.633 1035.243 139.754 C1047.125 141.547 1055.643 149.169 1060.799 162.62 C1062.593 166.206 1065.171 173.044 1068.534 183.132 C1065.843 170.802 1063.714 155.334 1062.144 136.727 C1061.472 128.881 1061.136 119.802 1061.136 109.49 L1067.861 114.87 C1068.758 121.595 1070.327 127.648 1072.569 133.028 C1073.69 134.822 1075.483 137.063 1077.949 139.754 L1103.169 139.754 Z" class="cls-2"/>
+      <path d="M1273.991 156.567 L1231.286 156.567 L1231.286 332.097 L1224.897 323.69 C1226.017 316.517 1224.336 304.523 1219.853 287.71 C1215.817 272.69 1211.67 260.921 1207.411 252.402 C1202.703 242.538 1196.314 234.02 1188.244 226.846 C1178.604 218.327 1169.077 214.292 1159.661 214.741 C1157.868 214.741 1156.971 215.077 1156.971 215.749 L1162.351 223.483 C1164.593 226.846 1166.162 230.433 1167.059 234.244 C1168.852 242.538 1167.676 249.208 1163.528 254.252 C1159.381 259.296 1153.16 261.818 1144.866 261.818 C1126.707 261.818 1116.283 253.747 1113.593 237.607 C1113.145 234.916 1112.92 232.338 1112.92 229.872 C1112.92 218.888 1116.956 209.809 1125.026 202.635 C1133.096 195.461 1142.624 191.875 1153.608 191.875 C1173.784 191.875 1191.27 204.765 1206.066 230.545 C1211.67 240.409 1214.472 245.677 1214.472 246.349 L1214.472 156.567 L1099.806 156.567 L1082.993 139.754 L1256.505 139.754 Z" class="cls-2"/>
+    </g>
+  </g>
+</svg><span class="tag">অ্যাডমিন</span></div><div class="actions hide" id="acts"><select id="days" class="chip"><option value="7">৭ দিন</option><option value="30" selected>৩০ দিন</option><option value="90">৯০ দিন</option><option value="180">১৮০ দিন</option></select><button class="pb" id="ref">রিফ্রেশ</button><button class="pb" id="thm">থিম বদল</button><button class="pb" id="out">বের হোন</button></div></header>
+<div id="login"><div class="card"><p class="muted">অ্যাডমিন কী দিয়ে ঢুকুন</p><input id="key" class="inp" type="password" autocomplete="current-password" placeholder="অ্যাডমিন কী"><button id="go" class="pb p" style="width:100%">ঢুকুন</button><p class="err" id="lerr"></p></div></div>
+<div id="app" class="hide">
+<div class="grid g4">
+<div class="card hero live"><div class="l">এখন লাইভ</div><div class="k"><i class="dot"></i><span id="liveN">0</span></div><div class="l" id="liveSub"></div></div>
+<div class="card"><div class="l">মোট ইউজার</div><div class="k" id="tUsers">0</div><div class="l" id="tNew"></div></div>
+<div class="card"><div class="l">আজ সক্রিয়</div><div class="k" id="tDau">0</div><div class="l">৭ দিনে <b id="tWau"></b>, ৩০ দিনে <b id="tMau"></b></div></div>
+<div class="card"><div class="l">সিঙ্ক চালু</div><div class="k" id="tSync">0</div><div class="l">আমলের সংখ্যা দেন: <b id="tAct"></b></div></div>
+</div>
+<div class="sec">ব্যবহার</div>
+<div class="grid g2"><div class="card"><h2>প্রতিদিন সক্রিয় ইউজার</h2><div id="chDau"></div></div><div class="card"><h2>নতুন ইউজার</h2><div id="chNew"></div></div></div>
+<div class="grid g3 gap"><div class="card"><h2>ফিরে আসা ইউজার</h2><div id="ret"></div><p class="note">পরের দিন, ৭ দিন ও ৩০ দিন পরে কতজন আবার এসেছে।</p></div><div class="card"><h2>দিনের কোন সময়ে<small>বাংলাদেশ সময়</small></h2><div id="chHr"></div></div><div class="card"><h2>সেশন ও সময়</h2><div id="sess"></div></div></div>
+<div class="sec">কারা ব্যবহার করছে<small> গত ৩০ দিন</small></div>
+<div class="grid g3"><div class="card"><h2>দেশ</h2><div id="ctry"></div></div><div class="card"><h2>শহর</h2><div id="city"></div></div><div class="card"><h2>ডিভাইস ও ব্রাউজার</h2><div id="dev"></div></div></div>
+<div class="grid g3 gap"><div class="card"><h2>অপারেটিং সিস্টেম</h2><div id="os"></div></div><div class="card"><h2>ভাষা</h2><div id="lang"></div></div><div class="card"><h2>থিম</h2><div id="theme"></div></div></div>
+<div class="sec">কোন ফিচার বেশি ব্যবহার হচ্ছে</div>
+<div class="grid g2"><div class="card"><h2>ফিচার<small>মোট ব্যবহার</small></h2><div id="feat"></div></div><div class="card"><h2>সবচেয়ে পড়া সূরা</h2><div id="sur"></div></div></div>
+<div class="sec">আমলে প্রভাব<small> যারা ডেটা শেয়ার চালু রেখেছেন, শুধু তাদের নাম-পরিচয়হীন সংখ্যা</small></div>
+<div class="grid g2"><div class="card"><h2>থাকার সময়ের সাথে আমল<small>সপ্তাহ ধরে, গড়</small></h2><div id="wk"></div><p class="note" id="wkn"></p></div><div class="card"><h2>নতুন করে শুরু ও নিয়মিত</h2><div id="st"></div><p class="note">শুরু করেছে: প্রথম সপ্তাহে ১ দিনের বেশি করেনি, এখন গত ৭ দিনে ৪ দিন বা বেশি করছে। নিয়মিত: গত ৭ দিনে ৫ দিন বা বেশি। এটা সম্পর্ক দেখায়, অ্যাপই কারণ তা প্রমাণ নয়।</p></div></div>
+<div class="sec">অ্যাডমিন সেটিংস</div>
+<div class="grid g2"><div class="card"><h2>সাপ্তাহিক ইমেইল রিপোর্ট</h2><p class="l" id="mailSt">লোড হচ্ছে</p><div class="row2"><button class="pb" id="rpBtn">রিপোর্ট দেখুন</button><button class="pb" id="sendBtn">এখনই পাঠান</button></div></div>
+<div class="card"><h2>অ্যাডমিন কী</h2><p class="l">কী বদলালে পুরোনো কী আর চলবে না। নতুন কী নিজে লিখুন, অথবা এলোমেলো কী তৈরি করুন।</p><div class="row2"><button class="pb p" id="keyBtn">কী বদলান</button></div></div></div>
+<p class="note" id="foot"></p>
+</div>
+</div>
+<div class="modal-backdrop" id="keyModal"><div class="modal-box"><div class="mt"><span>অ্যাডমিন কী বদলান</span><button class="pb" onclick="closeM('keyModal')">বন্ধ</button></div>
+<p class="l">কমপক্ষে ১৬ অক্ষর, স্পেস ছাড়া। কী বদলের পর এটা আর দেখা যাবে না, তাই এখনই লিখে রাখুন।</p><input id="newKey" class="inp" type="password" autocomplete="new-password" placeholder="নতুন কী"><div class="row2"><button class="pb" id="genBtn">এলোমেলো কী তৈরি করুন</button><button class="pb" id="cpKey">কপি</button></div><p class="err" id="keyErr"></p><div class="row2"><button class="pb p" id="saveKey" style="flex:1">বদলান</button></div></div></div>
+<div class="modal-backdrop" id="rpModal"><div class="modal-box wide"><div class="mt"><span>সাপ্তাহিক রিপোর্ট, যেভাবে ইমেইলে যাবে</span><button class="pb" onclick="closeM('rpModal')">বন্ধ</button></div><iframe id="rpFrame" sandbox></iframe></div></div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),bn=n=>String(Math.round(n*10)/10).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const CN={BD:'বাংলাদেশ',SA:'সৌদি আরব',AE:'আরব আমিরাত',US:'যুক্তরাষ্ট্র',GB:'যুক্তরাজ্য',IN:'ভারত',MY:'মালয়েশিয়া',QA:'কাতার',KW:'কুয়েত',CA:'কানাডা',AU:'অস্ট্রেলিয়া',SG:'সিঙ্গাপুর',OM:'ওমান',IT:'ইতালি',DE:'জার্মানি',XX:'অজানা'};
+const FN={tab_timeline:'কাহাফ ট্যাব',tab_dhikr:'জিকর ট্যাব',tab_tracker:'ট্র্যাকার ট্যাব',tab_moon:'চন্দ্র ও সূর্য ট্যাব',quran:'কুরআন খোলা',quran_surah:'সূরা খোলা',quran_search:'কুরআনে খোঁজা',tadabbur:'তাদাব্বুর',science:'কুরআন ও বিজ্ঞান',flash:'শব্দ ঝালাই',oneminute:'এক মিনিট',mission:'চরিত্র সংশোধন',intent:'আজকের সংকল্প',scroll:'স্ক্রল স্টপার',settings:'সেটিংস',about:'অ্যাপটি সম্পর্কে',updates:'আপডেট',inbox:'ইনবক্স',weekly:'সাপ্তাহিক চিঠি',sync_on:'সিঙ্ক চালু',sync_scan:'QR স্ক্যান',alarm:'অ্যালার্ম',backup:'ব্যাকআপ',dark:'থিম বদল',lang:'ভাষা বদল',study:'কুরআন অধ্যয়ন',prophets:'নবী পরিচিতি',know_allah:'আল্লাহকে চিনুন',tafakkur:'তাফাক্কুর',amalus:'আমালুস সালিহা',tasbih:'তাসবিহ',deed:'আমল টিক',salat:'সালাত টিক'};
+let KEY=localStorage.getItem('hx_key')||'',T=null;
+const col=(a,k)=>a.map(x=>x[k]);
+function bars(el,rows,fmt){const m=Math.max(1,...rows.map(r=>r.n));$(el).innerHTML=rows.length?rows.map(r=>`<div class="row"><span class="t" title="${r.t}">${r.t}</span><span class="b"><i style="width:${r.n/m*100}%"></i></span><span class="n">${(fmt||bn)(r.n)}</span></div>`).join(''):'<p class="muted">এখনো ডেটা নেই</p>'}
+function line(el,days,vals){const W=520,H=170,p=26,m=Math.max(1,...vals);const x=i=>p+(W-2*p)*(vals.length<2?0.5:i/(vals.length-1)),y=v=>H-p-(H-2*p)*v/m;
+const pts=vals.map((v,i)=>x(i)+','+y(v)).join(' ');const area=vals.length?`M${x(0)},${H-p} L${pts.replace(/ /g,' L')} L${x(vals.length-1)},${H-p}Z`:'';
+$(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g${el}" x1="0" x2="1"><stop offset="0" stop-color="#00ccff"/><stop offset=".5" stop-color="#52db8c"/><stop offset="1" stop-color="#afe910"/></linearGradient><linearGradient id="a${el}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52db8c" stop-opacity=".35"/><stop offset="1" stop-color="#52db8c" stop-opacity="0"/></linearGradient></defs><line x1="${p}" x2="${W-p}" y1="${H-p}" y2="${H-p}" stroke="currentColor" opacity=".15"/><text x="${p}" y="14" font-size="11" fill="currentColor" opacity=".6">${bn(m)}</text>${area?`<path d="${area}" fill="url(#a${el})"/>`:''}<polyline points="${pts}" fill="none" stroke="url(#g${el})" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${vals.length?`<text x="${p}" y="${H-6}" font-size="11" fill="currentColor" opacity=".6">${days[0].slice(5)}</text><text x="${W-p}" y="${H-6}" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">${days[days.length-1].slice(5)}</text>`:''}</svg>`}
+function colsChart(el,vals,labels){const W=520,H=150,p=22,m=Math.max(1,...vals),bw=(W-2*p)/vals.length;$(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="h${el}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#00ccff"/><stop offset="1" stop-color="#afe910"/></linearGradient></defs>${vals.map((v,i)=>`<rect x="${p+i*bw+1.5}" y="${H-p-(H-2*p)*v/m}" width="${bw-3}" height="${(H-2*p)*v/m}" rx="3" fill="url(#h${el})"/>`).join('')}${labels.map((l,i)=>i%3===0?`<text x="${p+i*bw+bw/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${l}</text>`:'').join('')}</svg>`}
+function fill(d){T=d;const t=d.totals;$('liveN').textContent=bn(d.live.n||0);$('liveSub').textContent=d.live.n?`${bn(d.live.phone||0)} ফোন, ${bn(d.live.pc||0)} পিসি`:'এই মুহূর্তে কেউ নেই';
+$('tUsers').textContent=bn(t.users);$('tNew').textContent='আজ নতুন '+bn(t.newToday);$('tDau').textContent=bn(t.dau);$('tWau').textContent=bn(t.wau);$('tMau').textContent=bn(t.mau);$('tSync').textContent=bn(t.sync);$('tAct').textContent=bn(t.act);
+const days=d.series.map(s=>s.day);line('chDau',days,col(d.series,'users'));const nm={};d.newSeries.forEach(x=>nm[x.day]=x.n);const nd=[];for(let i=d.days-1;i>=0;i--)nd.push(new Date(Date.now()+6*36e5-i*864e5).toISOString().slice(0,10));line('chNew',nd,nd.map(x=>nm[x]||0));
+const r=d.retention,pc=(o)=>o.base>=1?bn(100*(o.back||0)/o.base)+'% ('+bn(o.back||0)+'/'+bn(o.base)+')':'এখনো ডেটা নেই';$('ret').innerHTML=`<div class="row"><span class="t">পরের দিন</span><span class="n" style="min-width:0">${pc(r.d1)}</span></div><div class="row"><span class="t">৭ দিন পরে</span><span class="n" style="min-width:0">${pc(r.d7)}</span></div><div class="row"><span class="t">৩০ দিন পরে</span><span class="n" style="min-width:0">${pc(r.d30)}</span></div>`;
+const hv=Array(24).fill(0);d.hours.forEach(x=>hv[x.h]=x.n);colsChart('chHr',hv,hv.map((_,i)=>bn(i)));
+const ss=d.series,sc=ss.reduce((a,x)=>a+x.sessions,0),sec=ss.reduce((a,x)=>a+x.secs,0),ud=ss.reduce((a,x)=>a+x.users,0);$('sess').innerHTML=`<div class="k">${bn(sc)}</div><div class="l">মোট সেশন</div><div class="k" style="font-size:1.4rem;margin-top:10px">${sc?bn(sec/sc/60):'০'} মিনিট</div><div class="l">প্রতি সেশনে গড় সময়</div><div class="k" style="font-size:1.4rem;margin-top:10px">${ud?bn(sc/ud):'০'}</div><div class="l">প্রতি সক্রিয় দিনে গড় সেশন</div>`;
+bars('ctry',d.countries.map(x=>({t:CN[x.k]||x.k,n:x.n})));bars('city',d.cities.map(x=>({t:x.k+(x.c&&x.c!=='BD'?', '+x.c:''),n:x.n})));
+bars('dev',[...d.devices.map(x=>({t:x.k==='p'?'ফোন':'পিসি',n:x.n})),...d.browsers.map(x=>({t:x.k,n:x.n}))]);bars('os',d.os.map(x=>({t:x.k,n:x.n})));bars('lang',d.langs.map(x=>({t:x.k==='bn'?'বাংলা':'English',n:x.n})));bars('theme',d.themes.map(x=>({t:x.k==='dark'?'ডার্ক':'লাইট',n:x.n})));
+bars('feat',d.features.map(x=>({t:FN[x.k]||x.k,n:x.n})));bars('sur',d.surahs.map(x=>({t:'সূরা '+bn(x.n),n:x.c})));
+const im=d.impact,mg=d.minGroup;$('wk').innerHTML=im.weeks.length?`<table><tr><th>সপ্তাহ</th><th>ইউজার</th><th>ফজর</th><th>সালাত</th><th>তাসবিহ</th><th>কুরআন</th></tr>${im.weeks.map(w=>w.hidden?`<tr><td>${bn(w.w+1)}</td><td colspan="5" class="muted">${bn(mg)} জনের কম, দেখানো হচ্ছে না</td></tr>`:`<tr><td>${bn(w.w+1)}</td><td>${bn(w.users)}</td><td>${bn(w.fajr*100)}%</td><td>${bn(w.salat)}/৫</td><td>${bn(w.tasbih*100)}%</td><td>${bn(w.quran*100)}%</td></tr>`).join('')}</table>`:'<p class="muted">এখনো ডেটা নেই</p>';
+$('wkn').textContent='ইউজার প্রথম যেদিন এসেছে সেদিন থেকে সপ্তাহ গোনা। শতাংশ মানে সেই সপ্তাহের দিনগুলোর কত শতাংশে করা হয়েছে।';
+const nmz={fajr:'ফজর',tasbih:'তাসবিহ',quran:'কুরআন অধ্যয়ন'};$('st').innerHTML=Object.keys(im.started).map(k=>{const s=im.started[k];return s.hidden?`<div class="row"><span class="t">${nmz[k]}</span><span class="muted">${bn(mg)} জনের কম ইউজার, দেখানো হচ্ছে না</span></div>`:`<div class="row"><span class="t">${nmz[k]}</span><span>নতুন শুরু <b>${bn(s.began)}</b>, নিয়মিত <b>${bn(s.regular)}</b>, মোট ${bn(s.eligible)} জনের মধ্যে</span></div>`}).join('');
+$('foot').textContent='হালনাগাদ: '+new Date(d.generated).toLocaleTimeString('bn-BD')+'. কোনো নাম, আইপি বা লেখা জমা হয় না, শুধু নাম-পরিচয়হীন সংখ্যা। ব্লকার ব্যবহারকারীরা গোনা পড়েন না, তাই সংখ্যা প্রায় সঠিক।'}
+async function load(){const r=await fetch('/api/summary?days='+$('days').value,{headers:{authorization:'Bearer '+KEY}});if(r.status===401){localStorage.removeItem('hx_key');KEY='';show(false);$('lerr').textContent='কী ঠিক নয়';return}fill(await r.json())}
+async function liveTick(){if(!KEY||document.hidden)return;try{const r=await fetch('/api/live',{headers:{authorization:'Bearer '+KEY}});if(r.ok){const d=await r.json();$('liveN').textContent=bn(d.n||0);$('liveSub').textContent=d.n?`${bn(d.phone||0)} ফোন, ${bn(d.pc||0)} পিসি`:'এই মুহূর্তে কেউ নেই'}}catch(e){}}
+function show(ok){$('login').classList.toggle('hide',ok);$('app').classList.toggle('hide',!ok);$('acts').classList.toggle('hide',!ok)}
+$('go').onclick=async()=>{KEY=$('key').value.trim();if(!KEY)return;localStorage.setItem('hx_key',KEY);$('lerr').textContent='';show(true);await load();mailLoad(false)};
+$('key').onkeydown=e=>{if(e.key==='Enter')$('go').click()};$('days').onchange=load;$('ref').onclick=load;$('out').onclick=()=>{localStorage.removeItem('hx_key');KEY='';show(false)};
+if(KEY){show(true);load()}setInterval(liveTick,10000);setInterval(()=>KEY&&!document.hidden&&load(),120000);
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3600)}
+function openM(id){$(id).classList.add('open')}function closeM(id){$(id).classList.remove('open')}
+function genKey(){const a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+$('keyBtn').onclick=()=>{$('newKey').value='';$('keyErr').textContent='';openM('keyModal')};
+$('genBtn').onclick=()=>{$('newKey').value=genKey();$('newKey').type='text'};
+$('saveKey').onclick=async()=>{const k=$('newKey').value.trim();if(k.length<16){$('keyErr').textContent='কী কমপক্ষে ১৬ অক্ষরের হতে হবে';return}
+const r=await fetch('/api/key',{method:'POST',headers:{authorization:'Bearer '+KEY,'content-type':'application/json'},body:JSON.stringify({key:k})});
+if(!r.ok){$('keyErr').textContent=r.status===400?'এই কী চলবে না। স্পেস ছাড়া ১৬ থেকে ১২৮ অক্ষর দিন':'বদলানো যায়নি, আবার চেষ্টা করুন';return}
+KEY=k;localStorage.setItem('hx_key',k);closeM('keyModal');toast('কী বদলানো হয়েছে। নতুন কী এখনই নিরাপদ জায়গায় লিখে রাখুন।')};
+$('cpKey').onclick=async()=>{try{await navigator.clipboard.writeText($('newKey').value);toast('কপি হয়েছে')}catch(e){}};
+async function mailLoad(show){const r=await fetch('/api/report',{headers:{authorization:'Bearer '+KEY}});if(!r.ok)return;const d=await r.json();
+$('mailSt').textContent=d.mailReady?('প্রতি শনিবার সকাল ৯টায় '+d.to+' ঠিকানায় যায়।'+(d.last?' শেষ অবস্থা: '+d.last:'')):'সাপ্তাহিক ইমেইল এখনো চালু হয়নি। ডোমেইন Cloudflare এ যোগ হলে চালু করা যাবে।'+(d.last?' ('+d.last+')':'');
+if(show){$('rpFrame').srcdoc=d.html;openM('rpModal')}}
+$('rpBtn').onclick=()=>mailLoad(true);
+$('sendBtn').onclick=async()=>{$('sendBtn').disabled=true;try{const r=await fetch('/api/report/send',{method:'POST',headers:{authorization:'Bearer '+KEY}});const d=await r.json();toast(d.ok?'ইমেইল পাঠানো হয়েছে':(d.error==='not_ready'?'ইমেইল এখনো চালু হয়নি':'পাঠানো যায়নি'));mailLoad(false)}catch(e){toast('পাঠানো যায়নি')}$('sendBtn').disabled=false};
+$('thm').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;localStorage.setItem('hx_theme',n)};
+(()=>{const t=localStorage.getItem('hx_theme');if(t)document.documentElement.dataset.theme=t})();
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+if(KEY)mailLoad(false);
+</script></body></html>

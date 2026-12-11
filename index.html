@@ -3941,7 +3941,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
       { d: '2026-12-11', v: '1.26', items: [
-        ['new', 'সেটিংসে "ডেটা ও গোপনীয়তা": নাম-পরিচয় গোপন রেখে ডেটা শেয়ারের টগল, "কী ডেটা নেওয়া হয়" আর "ডেটা মুছে ফেলুন"। মুছলে Cloudflare থেকেও সব মুছে যায়।', 'New "Data and privacy" in Settings: a toggle to share data with your identity hidden, "What data is collected" and "Delete data". Deleting removes everything from Cloudflare too.'],
+        ['new', 'সেটিংসে "ডেটা ও গোপনীয়তা": নাম-পরিচয় গোপন রেখে ডেটা শেয়ারের একটা টগল (আমলের কিছু সংখ্যাসহ), "কী ডেটা নেওয়া হয়" আর "ডেটা মুছে ফেলুন"। মুছলে Cloudflare থেকেও সব মুছে যায়।', 'New "Data and privacy" in Settings: one toggle to share data with your identity hidden (a few deed counts included), "What data is collected" and "Delete data". Deleting removes everything from Cloudflare too.'],
         ['change', 'অ্যাপটি সম্পর্কে পাতার নিচে নতুন গোপনীয়তা নীতি।', 'A new privacy policy at the bottom of the About page.']
       ] },
       { d: '2026-12-11', v: '1.25', items: [
@@ -11627,8 +11627,8 @@ function enWeightBuild() {
   el.textContent = base + (sels.size ? '\n' + Array.from(sels).join(',') + '{font-weight:500 !important}' : '') + '\n' + inl + '{font-weight:500 !important}';
 }
 try { enWeightBuild(); } catch (e) {}
-// Anonymous usage numbers. Never names, notes or text. Settings: a share toggle (on by default),
-// a deed counts toggle (off until the person agrees), an info page and a delete menu.
+// Anonymous usage numbers. Never names, notes or text. Settings: one share toggle (on by default,
+// it covers the daily deed counts too), an info page and a delete menu.
 const ST_URL = 'https://stats.husban-sync.workers.dev', ST_KEY = 'husban_stats_v1';
 let stCfg = null, stPend = {}, stSecs = 0, stNew = 1, stWs = null, stPing = null, stLast = 0, stTimer = null;
 function stLoad() {
@@ -11665,7 +11665,7 @@ function stFlush(keep) {
   if (!stOn()) return;
   const now = Date.now(); if (!document.hidden && stLast) stSecs += Math.round((now - stLast) / 1000); stLast = document.hidden ? 0 : now;
   const b = { u: stCfg.u, v: (typeof HUSBAN_VERSION !== 'undefined' ? HUSBAN_VERSION : ''), s: stNew, t: stSecs, d: stDevice(), f: stPend };
-  if (stCfg.act) { const a = stDeeds(); if (a) b.a = a; }
+  const a = stDeeds(); if (a) b.a = a;
   const sent = { s: stNew, t: stSecs, f: stPend }; stNew = 0; stSecs = 0; stPend = {};
   stPost(b, keep).then(ok => { if (!ok) { stNew = Math.max(stNew, sent.s); stSecs += sent.t; Object.keys(sent.f).forEach(k => { stPend[k] = (stPend[k] || 0) + sent.f[k]; }); } });
 }
@@ -11684,14 +11684,9 @@ function stLiveStop() { clearInterval(stPing); if (stWs) { const w = stWs; stWs 
 function stSet(k, v) {
   stLoad(); const was = stCfg[k]; stCfg[k] = v ? 1 : 0; stSave();
   if (k === 'use') { if (!v) { stLiveStop(); stPend = {}; stPost({ u: stCfg.u, del: 'all' }); stCfg.act = 0; stSave(); } else { stNew = 1; stLast = Date.now(); stLive(); stFlush(); } }
-  if (k === 'act') { if (v && stCfg.use) stFlush(); else if (!v && was) stPost({ u: stCfg.u, del: 'act' }); }
   stPaint();
 }
 function stUiUse() { stSet('use', !stCfg.use); }
-function stUiAct() {
-  if (!stCfg.act) { if (!confirm(L('ফজর, সালাত, তাসবিহ আর কুরআন পড়ার দিনের সংখ্যা নাম-পরিচয় গোপন রেখে পাঠানো হবে। নাম, নোট বা কোনো লেখা যাবে না। চালু করবেন?', 'Daily counts of fajr, salat, tasbih and Quran reading will be sent with your identity hidden. No names, notes or text will be sent. Turn on?'))) { stPaint(); return; } }
-  stSet('act', !stCfg.act);
-}
 function stPolicyHtml() {
   const P = (bn, en) => `<p>${L(bn, en)}</p>`, H = (bn, en) => `<h4 class="ab-h2">${L(bn, en)}</h4>`;
   const U = items => `<ul class="ab-pl">${items.map(i => `<li>${L(i[0], i[1])}</li>`).join('')}</ul>`;
@@ -11701,8 +11696,10 @@ function stPolicyHtml() {
     + H('আমরা কী গুনি', 'What we count')
     + P('আপনার নাম-পরিচয় গোপন রেখেই কিছু সংখ্যা গুনি, যাতে অ্যাপটা আরও সমৃদ্ধ করতে পারি।', 'With your identity kept hidden we count a few numbers, so we can make the app richer.')
     + U([['আপনার ডিভাইসের জন্য একটা এলোমেলো আইডি। এর সাথে আপনার নামের কোনো সম্পর্ক নেই', 'A random ID for your device. It has no link to your name'], ['কোন ফিচার কতবার খোলা হলো', 'Which feature was opened how many times'], ['কতবার আর কত সময় অ্যাপ ব্যবহার হলো', 'How many times and for how long the app was used'], ['ফোন না পিসি, ব্রাউজার, অপারেটিং সিস্টেম, ভাষা, থিম, অ্যাপের সংস্করণ', 'Phone or PC, browser, operating system, language, theme, app version'], ['আনুমানিক দেশ ও শহর', 'Approximate country and city'], ['দিনের কোন ঘণ্টায় অ্যাপ খোলা হলো', 'Which hour of the day the app was opened']])
-    + H('আমলের সংখ্যা', 'Deed counts')
-    + P('এটা আপনি নিজে চালু করলে তবেই যায়। প্রতিদিন শুধু এই সংখ্যাগুলো যায়: ফজর হয়েছে কি না, কত ওয়াক্ত সালাত, তাসবিহ, আমল আর কুরআন পড়া হয়েছে কি না। কোন আমল বা কী লিখেছেন, কিছুই যায় না। উদ্দেশ্য একটাই: অ্যাপ মানুষের আমলে সাহায্য করছে কি না বোঝা।', 'This is sent only if you turn it on yourself. Each day only these numbers go: whether fajr was done, how many salat, tasbih, deeds, and whether Quran was read. Which deed or what you wrote is never sent. The only aim is to learn whether the app helps people in their deeds.')
+    + H('আমলের কিছু সংখ্যা', 'A few deed counts')
+    + P('শেয়ার চালু থাকলে আমলের কিছু সংখ্যাও যায়, নামবিহীনভাবে। বোঝা যায় না এটা কার আমল।', 'While sharing is on, a few deed counts go too, with no name. No one can tell whose deeds they are.')
+    + U([['প্রতিদিন ফজর হয়েছে কি না, কত ওয়াক্ত সালাত, তাসবিহ, আমল আর কুরআন পড়া হয়েছে কি না', 'Each day: whether fajr was done, how many salat, tasbih, deeds, and whether Quran was read'], ['কোন আমল বা কী লিখেছেন, কিছুই যায় না', 'Which deed or what you wrote is never sent']])
+    + P('আমরা শুধু দেখি কতজন মানুষের আমল বাড়ল, আর কোন আমলগুলো বেশি হচ্ছে। উদ্দেশ্য একটাই: অ্যাপ আমলে সাহায্য করছে কি না বোঝা।', 'We only look at how many people improved and which deeds are done more. The only aim is to learn whether the app helps.')
     + H('যা কখনো জমা হয় না', 'What is never stored')
     + U([['নাম, ইমেইল, ফোন নম্বর', 'Name, email, phone number'], ['আইপি ঠিকানা', 'IP address'], ['আপনার নোট, ভাবনা বা কোনো লেখা', 'Your notes, thoughts or any text'], ['সঠিক অবস্থান', 'Exact location']])
     + H('বিজ্ঞাপন ও তৃতীয় পক্ষ', 'Ads and third parties')
@@ -11753,7 +11750,6 @@ function stPaint() {
   const sw = (t, h, on, fn, dis) => `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><label class="switch"><input type="checkbox" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''} onchange="${fn}()" aria-label="${t}"><span class="slider-round"></span></label></div>`;
   const bt = (ic, t, fn) => `<button type="button" class="st-btn" onclick="${fn}()"><span class="ms ms-sm">${ic}</span><span>${t}</span></button>`;
   el.innerHTML = sw(L('অ্যাপের উন্নয়নে ডেটা শেয়ার', 'Share data to improve the app'), L('আপনার নাম-পরিচয় গোপন রেখেই। আমরা শুধু সংখ্যা গুনি, কোনো লেখা নয়।', 'With your identity hidden. We only count numbers, never text.'), stCfg.use, 'stUiUse')
-    + sw(L('আমলের সংখ্যা শেয়ার', 'Share deed counts'), L('অ্যাপ আমল বাড়াতে সাহায্য করছে কি না বোঝার জন্য। শুধু দৈনিক সংখ্যা যায়।', 'To learn whether the app helps. Only daily counts are sent.'), stCfg.act, 'stUiAct', !stCfg.use)
     + `<div class="st-btns">` + bt('info', L('কী ডেটা নেওয়া হয়', 'What data is collected'), 'stOpenInfo') + bt('delete', L('ডেটা মুছে ফেলুন', 'Delete data'), 'stOpenDel') + `</div>`;
 }
 function stWrap() {
