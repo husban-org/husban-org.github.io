@@ -597,8 +597,8 @@
     .dua-index .chip { background: var(--surface-2); font-size: 0.86rem; min-height: 34px; }
     .dua-index .chip:hover { background: var(--primary); color: var(--on-primary); }
     .dua-group { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; margin: 22px 2px 12px; }
-    #duaContainer .card { scroll-margin-top: 12px; }
-    #duaContainer .verse-card { background: var(--surface-2); }
+    #duaContainer .card, #hamdContainer .card { scroll-margin-top: 12px; }
+    #duaContainer .verse-card, #hamdContainer .verse-card { background: var(--surface-2); }
     footer .credit { font-weight: 400; color: var(--muted); }
     footer .credit strong { color: var(--text); }
     @media (max-width: 720px) {
@@ -650,7 +650,7 @@
     }
 
     /* ---------- v15 ---------- */
-    #duaContainer .verse-bn { color: var(--text); }
+    #duaContainer .verse-bn, #hamdContainer .verse-bn { color: var(--text); }
     .hero-act-pill { border-radius: 999px; padding-left: 16px; padding-right: 18px; }
     .dua-group:not(:first-of-type) { margin-top: 56px; }
     .cal-cell.today.selected { box-shadow: none; }
@@ -5566,6 +5566,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
     const hamdRefLabel = v => v.ref.replace(/^\[|\]$/g, '');
 
+    // reference in the same style as the dua tab: "সূরা আল-ইখলাস (১১২:১-৪)"; long lists show the first three
+    const hamdRefList = v => v.ref.replace(/^\[|\]$/g, '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const m = x.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/^(\d{1,3})\/(\d{1,3})(?:-(\d{1,3}))?$/); return m ? [parseInt(m[1], 10), m[2] + (m[3] ? '-' + m[3] : '')] : null; }).filter(Boolean);
+    function hamdRefNice(v) {
+      const r = hamdRefList(v); if (!r.length) return `${L('সূরা', 'Surah')} ${hamdRefLabel(v)}`;
+      const one = x => `${L('সূরা ' + SURAH_BN[x[0] - 1], 'Surah ' + SURAH_EN[x[0] - 1])} (${toBn(x[0] + ':' + x[1])})`;
+      return r.slice(0, 3).map(one).join(L('، ', ', ')) + (r.length > 3 ? L(` ও আরও ${toBn(r.length - 3)}টি`, ` and ${r.length - 3} more`) : '');
+    }
+
     function hamdAct(id, kind) {
       const v = TASBIH_BY_ID[id]; if (!v) return;
       if (kind === 'ar') return copyText(v.ar);
@@ -5601,7 +5609,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
           if (q && !(v.bn + ' ' + t[0] + ' ' + hamdRefLabel(v) + ' ' + v.ar).toLowerCase().includes(q)) return '';
           shown++; hits++; if (!open) return '';
           return `<div class="verse-card"><div class="verse-ar-row"><button type="button" class="copy-btn" onclick="hamdAct('${id}','ar')" title="${L('আরবি কপি করুন', 'Copy Arabic')}"><span class="ms ms-sm">content_copy</span></button><div class="verse-ar">${v.ar}</div></div><div class="verse-bn">${v.bn}</div>
-            <div class="verse-foot"><span><strong>${L('সূরা', 'Surah')} ${hamdRefLabel(v)}</strong></span>${xVGo(hamdFirstRef(v.ref))}<button type="button" class="copy-btn" onclick="hamdAct('${id}','bn')" title="${L('অনুবাদ ও রেফারেন্স কপি করুন', 'Copy translation and reference')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="copy-btn" onclick="hamdAct('${id}','share')" title="${L('শেয়ার করুন', 'Share')}"><span class="ms ms-sm">share</span></button></div></div>`;
+            <div class="verse-foot"><span><strong>${hamdRefNice(v)}</strong></span>${xVGo(hamdFirstRef(v.ref))}<button type="button" class="copy-btn" onclick="hamdAct('${id}','bn')" title="${L('অনুবাদ ও রেফারেন্স কপি করুন', 'Copy translation and reference')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="copy-btn" onclick="hamdAct('${id}','share')" title="${L('শেয়ার করুন', 'Share')}"><span class="ms ms-sm">share</span></button></div></div>`;
         }).join('');
         if (!hits) return;
         idx += `<button type="button" class="chip" onclick="hamdGo(${ti})">${L(t[0], t[1])}</button>`;
