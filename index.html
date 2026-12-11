@@ -4275,11 +4275,12 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.50', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.51', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-11', v: '1.50', items: [
+      { d: '2026-12-11', v: '1.51', items: [
+        ['change', 'ভয়েস সার্চে নির্দিষ্ট আয়াত বললে এখন সরাসরি সেই আয়াত খোলে। "বাকারা ২৫৫", "সূরা আল বাকারা আয়াত ২৫৫", "আয়াতুল কুরসি" বা "৩ ৬" সবই চলে।', 'Voice search now opens a spoken verse directly. "Baqarah 255", "Surah Al-Baqarah verse 255", "Ayat al-Kursi" or "3 6" all work.'],
         ['change', 'হোমের বড় কার্ডে দ্বিতীয় অধ্যয়ন বাটনটি সরানো হয়েছে। কুরআন অধ্যয়ন সারিতেই আজকের আয়াতের সংখ্যা দেখায়, পড়া হলে "পড়া হয়েছে" লেখে। কার্ডের সব অংশের মাঝে সমান ফাঁক।', 'The second study button on the Home card is gone. The Quran study row shows today\'s verse count and "Done" once read. Spacing on the card is even.'],
         ['new', 'কুরআনের সার্চে ভয়েসে খোঁজা। মাইক আইকনে চাপ দিয়ে বলুন। "৩ ৬" বা "৩-৬" বললে ৩ নম্বর সূরার ৬ নম্বর আয়াত খোলে।', 'Voice search in Quran search. Tap the microphone and speak. Saying "3 6" or "3-6" opens verse 6 of surah 3.'],
         ['change', 'সার্চের আয়াত, বিষয়, আর্টিকেল ট্যাবে এখন ফলাফলের সংখ্যা দেখায়। ফল না থাকলে সংখ্যা দেখায় না।', 'The Verses, Topics and Articles tabs show how many results each has. No number shows when there is none.'],
@@ -8018,7 +8019,7 @@ async function oaSync() {
     function qMore(until) {
       if (!qv.n) return; const m = Q_META[qv.n - 1], d = qData(qv.n), to = Math.min(m.v, Math.max(until || 0, qv.done + 12)); if (qv.done >= m.v) return;
       let h = ''; for (let a = qv.done + 1; a <= to; a++) h += qVerse(qv.n, a, m, d);
-      document.getElementById('qVerses').insertAdjacentHTML('beforeend', h); qv.done = to; qWatchRead();
+      const vb = document.getElementById('qVerses'); if (!vb) return; vb.insertAdjacentHTML('beforeend', h); qv.done = to; qWatchRead();
       if (qv.done >= m.v) document.getElementById('qNav').hidden = false;
     }
 
@@ -8284,17 +8285,41 @@ async function oaSync() {
     const Q_VNUM = { 'শূন্য': 0, 'এক': 1, 'দুই': 2, 'দুটি': 2, 'তিন': 3, 'চার': 4, 'পাঁচ': 5, 'ছয়': 6, 'সাত': 7, 'আট': 8, 'নয়': 9, 'দশ': 10, 'এগারো': 11, 'বারো': 12, 'তেরো': 13, 'চৌদ্দ': 14, 'পনেরো': 15, 'ষোল': 16, 'সতেরো': 17, 'আঠারো': 18, 'উনিশ': 19, 'বিশ': 20,
       one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
     const Q_VFILL = new Set(['সূরা', 'সুরা', 'আয়াত', 'নম্বর', 'নাম্বার', 'নং', 'থেকে', 'এর', 'ও', 'to', 'surah', 'ayah', 'verse', 'number', 'and', 'এবং', 'নম্বরে', 'এবং']);
-    // "3-6", "৩ ৬", "সূরা তিন আয়াত ছয়" → "3:6" (first number is the surah, second the verse)
+    // a surah name said in any way ("বাকারা", "আল বাকারা", "সূরা আল-বাকারা", "baqarah") folded to a plain key
+    function qSurFold(s) {
+      s = String(s).toLowerCase().replace(/সূরা|সুরা|surah|sura|surat/g, '').replace(/[\s\-–—'’‘`"ঁ্ঃ.]/g, '');
+      s = s.replace(/^(আল|আন|আশ|আস|আত|আদ|আর|আয|আয়|আছ|আজ|al|an|ash|as|at|ad|ar|az)(?=.{3})/, '');
+      return s.replace(/ী/g, 'ি').replace(/ূ/g, 'ু').replace(/য়/g, 'য').replace(/[শষ]/g, 'স').replace(/ণ/g, 'ন').replace(/(.)\1+/g, '$1');
+    }
+    function qLev(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 9;
+      let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+      return p[b.length];
+    }
+    function qSurahByName(name) {
+      const k = qSurFold(name); if (!k) return null; let best = null, bd = 9;
+      if (/^(ইসরা|ইসরায়|বনিইসরাইল|বনিইসরায়িল)$/.test(k)) return Q_META[16];
+      for (const m of Q_META) for (const nm of [m.bn, m.en]) {
+        const f = qSurFold(nm), d = f === k ? 0 : qLev(k, f), lim = f.length >= 7 ? 2 : f.length >= 4 ? 1 : 0;
+        if (d <= lim && d < bd) { bd = d; best = m; }
+      }
+      return best;
+    }
+    // "3-6", "৩ ৬", "সূরা তিন আয়াত ছয়", "বাকারা ২৫৫", "আল বাকারা আয়াত ২৫৫", "আয়াতুল কুরসি" → "3:6" style (first number is the surah, second the verse)
     function qVoiceParse(txt) {
-      let t = toEnDigits(String(txt || '').trim()).replace(/[।.]+$/, '');
-      const toks = t.toLowerCase().split(/[\s\-–—:,/.;|]+/).filter(Boolean), nums = [];
+      const t = toEnDigits(String(txt || '').trim()).replace(/[।.]+$/, '');
+      const toks = t.toLowerCase().split(/[\s\-–—:,/.;|]+/).filter(Boolean), nums = [], rest = [];
       for (const w of toks) {
         if (/^\d{1,3}$/.test(w)) nums.push(+w);
         else if (w in Q_VNUM) nums.push(Q_VNUM[w]);
-        else if (!Q_VFILL.has(w)) return t;
+        else if (!Q_VFILL.has(w)) rest.push(w);
       }
-      if (nums.length === 1) return String(nums[0]);
-      if (nums.length >= 2) return nums[0] + ':' + nums[1];
+      if (!rest.length) return nums.length === 1 ? String(nums[0]) : nums.length >= 2 ? nums[0] + ':' + nums[1] : t;
+      const name = rest.join('');
+      if (/কুরসি|কুরসী|কুরছি|কুরছী|কুর্সি|কুর্সী|kursi|kursy|kursee/.test(name)) return '2:255';
+      const s = qSurahByName(name);
+      if (s && nums.length) return s.n + ':' + nums[nums.length - 1];
       return t;
     }
     function qVoice() {
@@ -8307,7 +8332,13 @@ async function oaSync() {
       r.onstart = () => { if (btn) btn.classList.add('on'); };
       r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; last = t; set(qVoiceParse(t)); };
       r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') showToast(L('মাইক্রোফোনের অনুমতি দিন', 'Allow the microphone'), 'info'); else if (e.error === 'no-speech') showToast(L('কিছু শোনা যায়নি', 'Nothing was heard'), 'info'); };
-      r.onend = () => { qv.rec = null; const b = document.getElementById('qMic'); if (b) b.classList.remove('on'); if (last && el) qSrchSave(el.value); };
+      r.onend = () => {
+        qv.rec = null; const b = document.getElementById('qMic'); if (b) b.classList.remove('on'); if (!(last && el)) return;
+        qSrchSave(el.value);
+        // a clear verse like "2:255" goes straight to that verse instead of the result list
+        const m = el.value.trim().match(/^(\d{1,3}):(\d{1,3})$/), meta = m && Q_META[+m[1] - 1];
+        if (meta && +m[2] >= 1 && +m[2] <= meta.v) qOpen(+m[1], +m[2]);
+      };
       try { r.start(); } catch (e) { qv.rec = null; }
     }
 
