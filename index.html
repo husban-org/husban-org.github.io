@@ -2263,7 +2263,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 @media (min-width: 700px) { .mn-chip { width: calc((100% - 72px) / 10); } }
 @media (prefers-reduced-motion: reduce) { .mn-slide-l, .mn-slide-r { animation: none; } .mn-pill i { animation: none; } }
 
-#tab-tracker #timelineDateBar:not(.is-backdate){display:flex}
 </style>
 </head>
 <body>
@@ -2527,19 +2526,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <div id="pgHero" class="pg-hero" data-notr></div>
         <div id="pgStats" class="pg-stats" data-notr></div>
         <div id="pgSalat" class="pg-salat" data-notr></div>
-        <div style="display:flex; justify-content:flex-end; margin:12px 0"><button type="button" class="mini-btn" onclick="openWeekly()"><span class="ms ms-sm">mail</span><span>সাপ্তাহিক চিঠি দেখুন</span></button></div>
-        <div class="card" id="xWeek" data-notr style="margin-bottom:14px"></div>
-        <div class="card">
-          <div class="card-title">
-            <span class="title-left"><span class="ms">calendar_month</span><span id="calMonthTitle">মাসিক ক্যালেন্ডার হিটম্যাপ</span></span>
-            <div style="display:flex; gap:6px">
-              <button class="mini-btn" id="calPrevBtn"><span class="ms ms-sm">chevron_left</span><span>পূর্ববর্তী</span></button>
-              <button class="mini-btn" id="calTodayBtn">আজ</button>
-              <button class="mini-btn" id="calNextBtn"><span>পরবর্তী</span><span class="ms ms-sm">chevron_right</span></button>
-            </div>
-          </div>
-          <div class="cal-grid" id="calGrid"></div>
-        </div>
+
       </div>
     </section>
 
@@ -12312,30 +12299,6 @@ function pushInit() {
 
 
     function renderTrackerTab() {
-      xRenderWeek();
-      const todayK = dateKey(getBDNow());
-      const bdNow = getBDNow();
-      const y = calViewDate.getFullYear(), m = calViewDate.getMonth();
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const monthsBn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-      document.getElementById('calMonthTitle').textContent = `${monthsBn[m]} ${toBn(y)}, ক্যালেন্ডার হিটম্যাপ`;
-      const firstDow = new Date(y, m, 1).getDay();
-      let html = ['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'].map(h => `<div class="cal-head">${h}</div>`).join('');
-      for (let i = 0; i < firstDow; i++) html += '<div></div>';
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dt = new Date(y, m, d, 12, 0, 0);
-        const k = dateKey(dt);
-        const isFuture = k > todayK;
-        const sc = dayScore(k);
-        const hm = sc.pct === 0 ? 'hm-0' : sc.pct < 25 ? 'hm-1' : sc.pct < 55 ? 'hm-2' : sc.pct < 80 ? 'hm-3' : 'hm-4';
-        const moon = calcMoonData(dt);
-        html += `<div class="cal-cell ${hm} ${k===todayK?'today':''} ${k===selectedDateKey?'selected':''} ${isFuture?'future':''}" ${isFuture ? '' : `onclick="selectTrackerDay('${k}')"`}>
-          <span>${toBn(d)}</span>
-          ${renderMoonSVG(moon.frac, 18)}
-          <span style="font-size:0.72rem">${sc.pct ? toBn(sc.pct)+'%' : '-'}</span>
-        </div>`;
-      }
-      document.getElementById('calGrid').innerHTML = html;
       renderProgress();
     }
 
@@ -12736,7 +12699,15 @@ function pushInit() {
     // ---------- Hijri date (tabular civil calendar) ----------
     const HJ_MONTHS = [['মুহাররম', 'Muharram'], ['সফর', 'Safar'], ['রবিউল আউয়াল', "Rabi' al-awwal"], ['রবিউস সানি', "Rabi' al-thani"], ['জুমাদাল ঊলা', 'Jumada al-ula'], ['জুমাদাল উখরা', 'Jumada al-akhira'], ['রজব', 'Rajab'], ['শাবান', "Sha'ban"], ['রমজান', 'Ramadan'], ['শাওয়াল', 'Shawwal'], ['জিলকদ', "Dhu al-qa'dah"], ['জিলহজ', 'Dhu al-hijjah']];
 
-    function hijriOf(y, m, d) { // m: 0 to 11, Gregorian date as seen in Bangladesh
+    let HJ_FMT = null;
+    function hijriOf(y, m, d) { // Umm al-Qura (Saudi) via Intl, civil tabular fallback
+      try {
+        HJ_FMT = HJ_FMT || new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+        const parts = HJ_FMT.formatToParts(new Date(Date.UTC(y, m, d, 12)));
+        const g = t => +parts.find(x => x.type === t).value;
+        const r = { d: g('day'), m: g('month') - 1, y: g('year') };
+        if (r.d >= 1 && r.m >= 0 && r.m < 12 && r.y > 1000) return r;
+      } catch (e) {}
       const jd = Math.floor(Date.UTC(y, m, d) / 864e5) + 2440588;
       let l = jd - 1948440 + 10632; const n = Math.floor((l - 1) / 10631); l = l - 10631 * n + 354;
       const j = (Math.floor((10985 - l) / 5316)) * (Math.floor(50 * l / 17719)) + (Math.floor(l / 5670)) * (Math.floor(43 * l / 15238));
@@ -13181,9 +13152,6 @@ function pushInit() {
       document.getElementById('hamdSearch').oninput = e => { hamdSearchTerm = e.target.value; renderHamdTab(); };
       document.getElementById('signsSearch').oninput = e => { signSearchTerm = e.target.value; renderSignsTab(); };
 
-      document.getElementById('calPrevBtn').onclick = () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1); renderTrackerTab(); };
-      document.getElementById('calNextBtn').onclick = () => { calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1); renderTrackerTab(); };
-      document.getElementById('calTodayBtn').onclick = () => { calViewDate = getBDNow(); selectedDateKey = dateKey(getBDNow()); renderTrackerTab(); };
       document.getElementById('moonSlider').oninput = e => renderMoonViews(parseInt(e.target.value, 10));
       document.getElementById('moonTodayBtn').onclick = () => { document.getElementById('moonSlider').value = 0; document.getElementById('moonSlider')._fill(); renderMoonViews(0); };
 
