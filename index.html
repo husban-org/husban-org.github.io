@@ -2045,6 +2045,13 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
   .q-toolbar .q-tools,.q-toolbar .q-tools:not(.q-tools2){margin-bottom:0;flex-wrap:nowrap;flex:none}
   .q-toolbar .q-tools2{flex:1;min-width:0}
 }
+
+.st-row{display:flex;align-items:center;gap:12px;background:var(--surface-3);border-radius:14px;padding:10px 12px}
+.st-row + .st-row{margin-top:8px}
+.st-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.st-t small{color:var(--muted);line-height:1.5}
+.st-row .ctrl-btn{background:var(--surface-2) !important;flex:none}
+.st-row .ctrl-btn:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -2448,6 +2455,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         <button type="button" class="ctrl-btn" onclick="toggleBreakNudge()"><span class="ms ms-sm">timer</span><span id="breakToggleLabel">চালু</span></button>
       </div>
       <div class="set-row sx-row"><span class="set-lbl">ডিভাইস সিঙ্ক</span><div id="sxBox"></div></div>
+      <div class="set-row sx-row"><span class="set-lbl">বেনামী পরিসংখ্যান</span><div id="stBox"></div></div>
       <div class="set-row"><span class="set-lbl">অ্যালার্ম</span>
         <button id="alarmSettingsBtn" class="ctrl-btn" title="অ্যালার্ম সেটিংস"><span class="ms ms-sm" id="topAlarmIcon">alarm</span><span id="topAlarmLabel" data-notr>০টি চালু</span></button>
       </div>
@@ -3774,6 +3782,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         P('ট্র্যাকার আর সাপ্তাহিক চিঠি আপনাকে বিচার করার জন্য নয়। এগুলো শুধু দেখায় দিনের কোন সময়ে আপনি নিয়মিত, আর কোন সময়টা বাদ পড়ছে। যা বাদ পড়েছে তা পুষিয়ে নেওয়ার সুযোগও থাকে।', 'The tracker and the weekly letter are not there to judge you. They only show which parts of the day you keep, and which you miss. And there is always a chance to make up what was missed.') +
         H('আপনার তথ্য আপনারই', 'Your data stays yours') +
         P('আপনার টিক চিহ্ন, ভাবনা আর সেটিংস এই ব্রাউজারেই সেভ থাকে, কেউ দেখে না। একাধিক ডিভাইসে মেলাতে চাইলে সেটিংস থেকে সিঙ্ক চালু করতে পারেন। তখনও ডেটা আপনার ডিভাইসেই এনক্রিপ্ট হয়, তাই আমরাও পড়তে পারি না। মাঝে মাঝে সেটিংস থেকে ব্যাকআপ নামিয়ে রাখুন।', 'Your ticks, thoughts and settings are saved in this browser, and no one sees them. To match several devices you can turn on sync in Settings. Even then the data is encrypted on your device, so we can not read it either. Download a backup from Settings now and then.') +
+        P('অ্যাপ কীভাবে ব্যবহার হচ্ছে তা বুঝতে আমরা বেনামী সংখ্যা গুনি: কোন ফিচার খোলা হলো, কত সময়, কোন দেশ। নাম, আইপি ঠিকানা, নোট বা কোনো লেখা জমা হয় না। আমলের দৈনিক সংখ্যা (ফজর, সালাত, তাসবিহ, কুরআন) শুধু তখনই যায় যখন আপনি সেটিংসে নিজে চালু করেন। দুটোই যেকোনো সময় সেটিংস থেকে বন্ধ করা যায়, আর বন্ধ করলে জমা থাকা সংখ্যাও মুছে যায়।', 'To understand how the app is used we count anonymous numbers: which features open, for how long, and which country. No name, IP address, note or text is stored. Daily deed counts (fajr, salat, tasbih, Quran) are sent only when you turn them on yourself in Settings. Both can be turned off any time in Settings, and turning off also deletes the numbers already stored.') +
         H('সময়ের হিসাব যেভাবে হয়', 'How the times are worked out') +
         P('সৌর-সময় NOAA সূত্রে আর চাঁদ ও সূর্যের অবস্থান জ্যোতির্বিজ্ঞানের সূত্রে এই পেজেই গণনা হয়, তাই সময়ে এক মিনিটের মতো হেরফের থাকতে পারে।', 'Solar times use the NOAA formulas, and the positions of the sun and moon use astronomical formulas, all calculated on this page. So times can be off by about a minute.') +
         '';
@@ -3887,10 +3896,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.25', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.26', HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-11', v: '1.26', items: [
+        ['new', 'সেটিংসে বেনামী পরিসংখ্যান: ব্যবহারের হিসাব চালু থাকে, আমলের পরিসংখ্যান আপনি নিজে চালু করলে তবেই যায়। দুটোই বন্ধ করা যায়, আর বন্ধ করলে জমা সংখ্যা মুছে যায়।', 'Anonymous statistics in Settings: usage counts are on, deed counts are sent only if you turn them on. Both can be turned off, and turning off deletes the stored numbers.'],
+        ['change', 'অ্যাপটি সম্পর্কে নতুন লেখা: কী গোনা হয় আর কী কখনো গোনা হয় না।', 'New text in About: what is counted and what is never counted.']
+      ] },
       { d: '2026-12-11', v: '1.25', items: [
         ['new', 'ডিভাইস সিঙ্ক: ফোন আর পিসির ডেটা নিজে থেকেই মিলে যায়। ডেটা ডিভাইসেই এনক্রিপ্ট হয়, সার্ভার পড়তে পারে না।', 'Device sync: data on your phone and PC stays in step by itself. It is encrypted on the device and the server can not read it.'],
         ['new', 'QR কোড দেখিয়ে বা ক্যামেরায় স্ক্যান করে এক ধাপে আরেক ডিভাইস যুক্ত করা যায়। যুক্ত হলে বার্তা আসে।', 'Link another device in one step by showing a QR or scanning it with the camera. A message appears when it is linked.'],
@@ -11574,6 +11587,95 @@ function enWeightBuild() {
   el.textContent = base + (sels.size ? '\n' + Array.from(sels).join(',') + '{font-weight:500 !important}' : '') + '\n' + inl + '{font-weight:500 !important}';
 }
 try { enWeightBuild(); } catch (e) {}
+// Anonymous usage numbers. Never names, notes or text. Two switches in settings:
+// usage (on by default) and deed statistics (off until the person agrees).
+const ST_URL = 'https://stats.husban-sync.workers.dev', ST_KEY = 'husban_stats_v1';
+let stCfg = null, stPend = {}, stSecs = 0, stNew = 1, stWs = null, stPing = null, stLast = 0, stTimer = null;
+function stLoad() {
+  try { stCfg = JSON.parse(localStorage.getItem(ST_KEY) || 'null'); } catch (e) { stCfg = null; }
+  if (!stCfg || !/^[a-f0-9]{16}$/.test(stCfg.u || '')) {
+    const b = new Uint8Array(8); try { crypto.getRandomValues(b); } catch (e) { for (let i = 0; i < 8; i++) b[i] = Math.random() * 256; }
+    stCfg = { u: Array.from(b).map(x => x.toString(16).padStart(2, '0')).join(''), use: 1, act: 0 };
+    stSave();
+  }
+  return stCfg;
+}
+function stSave() { try { localStorage.setItem(ST_KEY, JSON.stringify(stCfg)); } catch (e) {} }
+const stOn = () => !!(stCfg && stCfg.use && /^https?:$/.test(location.protocol));
+function stFeat(k, n) { if (!stOn() || !/^[a-z0-9_:]{1,32}$/.test(k)) return; stPend[k] = (stPend[k] || 0) + (n || 1); }
+function stDevice() {
+  const ua = navigator.userAgent || '';
+  const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : 'Other';
+  const br = navigator.brave ? 'Brave' : /Edg\//.test(ua) ? 'Edge' : /Firefox/i.test(ua) ? 'Firefox' : /Chrome|CriOS/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : 'Other';
+  let dark = false; try { dark = isDarkNow(); } catch (e) {}
+  return { dev: /Android|iPhone|iPad|iPod/i.test(ua) ? 'p' : 'c', os, br, lang: (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'bn', theme: dark ? 'dark' : 'light', sync: (typeof sxOn === 'function' && sxOn()) ? 1 : 0 };
+}
+// today's deed counts, numbers only
+function stDeeds() {
+  try {
+    const k = dateKey(getBDNow()), c = state.checks[k] || {}, t = state.tasbih[k] || {};
+    const qd = ((state.qp || {}).days || {})[k];
+    return { fajr: c.act_m_salat ? 1 : 0, salat: ['act_m_salat', 'act_n_salat', 'act_la_salat', 'act_e_salat', 'act_nt_salat'].filter(x => c[x]).length, tasbih: Object.keys(t).filter(x => t[x]).length, deeds: Object.keys(c).filter(x => c[x]).length, quran: qd && qd.d ? 1 : 0 };
+  } catch (e) { return null; }
+}
+async function stPost(b, keep) {
+  try { await fetch(ST_URL + '/e', { method: 'POST', body: JSON.stringify(b), headers: { 'content-type': 'text/plain' }, keepalive: !!keep, credentials: 'omit' }); return true; } catch (e) { return false; }
+}
+function stFlush(keep) {
+  if (!stOn()) return;
+  const now = Date.now(); if (!document.hidden && stLast) stSecs += Math.round((now - stLast) / 1000); stLast = document.hidden ? 0 : now;
+  const b = { u: stCfg.u, v: (typeof HUSBAN_VERSION !== 'undefined' ? HUSBAN_VERSION : ''), s: stNew, t: stSecs, d: stDevice(), f: stPend };
+  if (stCfg.act) { const a = stDeeds(); if (a) b.a = a; }
+  const sent = { s: stNew, t: stSecs, f: stPend }; stNew = 0; stSecs = 0; stPend = {};
+  stPost(b, keep).then(ok => { if (!ok) { stNew = Math.max(stNew, sent.s); stSecs += sent.t; Object.keys(sent.f).forEach(k => { stPend[k] = (stPend[k] || 0) + sent.f[k]; }); } });
+}
+function stLive() {
+  if (!stOn() || document.hidden) return;
+  if (stWs && stWs.readyState <= 1) return;
+  try {
+    const d = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'p' : 'c';
+    stWs = new WebSocket(ST_URL.replace(/^http/, 'ws') + '/live?u=' + stCfg.u + '&d=' + d);
+    stWs.onopen = () => { clearInterval(stPing); stPing = setInterval(() => { try { if (stWs && stWs.readyState === 1) stWs.send('ping'); } catch (e) {} }, 25000); };
+    stWs.onclose = () => { clearInterval(stPing); stWs = null; };
+    stWs.onerror = () => { try { stWs.close(); } catch (e) {} };
+  } catch (e) { stWs = null; }
+}
+function stLiveStop() { clearInterval(stPing); if (stWs) { const w = stWs; stWs = null; try { w.close(); } catch (e) {} } }
+function stSet(k, v) {
+  stLoad(); const was = stCfg[k]; stCfg[k] = v ? 1 : 0; stSave();
+  if (k === 'use') { if (!v) { stLiveStop(); stPend = {}; stPost({ u: stCfg.u, del: 'all' }); stCfg.act = 0; stSave(); } else { stNew = 1; stLast = Date.now(); stLive(); stFlush(); } }
+  if (k === 'act') { if (v && stCfg.use) stFlush(); else if (!v && was) stPost({ u: stCfg.u, del: 'act' }); }
+  stPaint();
+}
+function stUiUse() { stSet('use', !stCfg.use); }
+function stUiAct() {
+  if (!stCfg.act) { if (!confirm(L('ফজর, সালাত, তাসবিহ আর কুরআন পড়ার দিনের সংখ্যা বেনামে পাঠানো হবে। নাম, নোট বা কোনো লেখা যাবে না। চালু করবেন?', 'Daily counts of fajr, salat, tasbih and Quran reading will be sent anonymously. No names, notes or text. Turn on?'))) return; }
+  stSet('act', !stCfg.act);
+}
+function stPaint() {
+  const el = document.getElementById('stBox'); if (!el) return; stLoad();
+  const row = (t, h, on, fn) => `<div class="st-row"><span class="st-t"><strong>${t}</strong><small>${h}</small></span><button type="button" class="ctrl-btn" onclick="${fn}()"><span class="ms ms-sm">${on ? 'check' : 'close'}</span><span>${on ? L('চালু', 'On') : L('বন্ধ', 'Off')}</span></button></div>`;
+  el.innerHTML = row(L('বেনামী ব্যবহারের হিসাব', 'Anonymous usage'), L('কোন ফিচার খোলা হলো, কত সময়, কোন দেশ। নাম বা আইপি জমা হয় না।', 'Which features open, how long, which country. No name or IP is stored.'), stCfg.use, 'stUiUse')
+    + row(L('আমলের বেনামী পরিসংখ্যান', 'Anonymous deed counts'), L('অ্যাপ আমল বাড়াতে সাহায্য করছে কিনা বোঝার জন্য। শুধু দৈনিক সংখ্যা যায়, কোনো লেখা নয়।', 'To learn whether the app helps. Only daily counts are sent, no text.'), stCfg.act && stCfg.use, 'stUiAct').replace(stCfg.use ? '' : 'class="ctrl-btn"', stCfg.use ? '' : 'class="ctrl-btn" disabled');
+}
+function stWrap() {
+  const m = { openQuran: 'quran', openSci: 'science', openSf: 'flash', openTadabbur: 'tadabbur', xOpenSabr: 'oneminute', xOpenMis: 'mission', xOpenAmal: 'amalus', xOpenTf: 'tafakkur', xOpenAsma: 'know_allah', xOpenUrge: 'scroll', openInbox: 'inbox', openWeekly: 'weekly', openAbout: 'about', openUpdates: 'updates', qpOpen: 'study', setLang: 'lang', sxScan: 'sync_scan' };
+  Object.keys(m).forEach(n => { try { const f = eval(n); if (typeof f === 'function') { const w = function () { stFeat(m[n]); return f.apply(this, arguments); }; eval(n + ' = w'); } } catch (e) {} });
+  try { const f = qOpen; qOpen = function (n) { stFeat('quran_surah'); if (n >= 1 && n <= 114) stFeat('s_' + n); return f.apply(this, arguments); }; } catch (e) {}
+  try { const f = sxEnable; sxEnable = function (c, j) { stFeat(j ? 'sync_join' : 'sync_on'); return f.apply(this, arguments); }; } catch (e) {}
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.tab-btn[data-tab],#settingsBtn,#darkBtn'); if (!t) return;
+    stFeat(t.id === 'settingsBtn' ? 'settings' : t.id === 'darkBtn' ? 'dark' : 'tab_' + String(t.dataset.tab).replace(/[^a-z0-9_]/g, ''));
+  }, true);
+}
+function stInit() {
+  stLoad(); stPaint(); if (!stOn()) return;
+  try { stWrap(); } catch (e) {}
+  stLast = Date.now(); stLive(); stFlush();
+  stTimer = setInterval(() => { if (!document.hidden) stFlush(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stFlush(true); stLiveStop(); } else { stLast = Date.now(); stLive(); } });
+  window.addEventListener('pagehide', () => stFlush(true));
+}
 
 
     function calcStreak() {
@@ -12506,6 +12608,7 @@ setTimeout(() => document.getElementById('nowCard')?.classList.remove('is-loadin
 
 try { qApplyPrefs(); } catch (e) {}
 try { sxInit(); } catch (e) {}
+try { stInit(); } catch (e) {}
 </script>
 </body>
 </html>
