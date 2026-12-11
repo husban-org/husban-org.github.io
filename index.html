@@ -2086,6 +2086,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 #settingsModal .set-row .st-btn{background:var(--surface-3)}
 #settingsModal .set-row .mini-btn .ms,#settingsModal .set-row .st-btn .ms,#settingsModal .set-row .ctrl-btn .ms{font-size:20px}
 .credit-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 3px; text-decoration-thickness: 2px; } .credit-link:hover { color: var(--primary); } .ab-sign { margin-top: 14px; }
+.up-mile { margin: 0 0 16px; margin-top: 8px; } .up-mile p { margin: 0 0 6px; } .up-mile p:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -3906,6 +3907,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
         P('অ্যাপ উন্নত করতে আমরা নাম-পরিচয় গোপন রেখে কিছু সংখ্যা গুনি। সেটিংসের "ডেটা ও গোপনীয়তা" অংশে এটা বন্ধ করা যায়, আর সব ডেটা মুছেও ফেলা যায়। বিস্তারিত এই পাতার নিচে গোপনীয়তা নীতিতে আছে।', 'To improve the app we count a few numbers with your identity hidden. You can turn this off in the "Data and privacy" part of Settings, and delete all of it. Details are in the privacy policy at the bottom of this page.') +
         H('সময়ের হিসাব যেভাবে হয়', 'How the times are worked out') +
         P('সৌর-সময় NOAA সূত্রে আর চাঁদ ও সূর্যের অবস্থান জ্যোতির্বিজ্ঞানের সূত্রে এই পেজেই গণনা হয়, তাই সময়ে এক মিনিটের মতো হেরফের থাকতে পারে।', 'Solar times use the NOAA formulas, and the positions of the sun and moon use astronomical formulas, all calculated on this page. So times can be off by about a minute.') +
+        H('যাত্রার তারিখ', 'Dates of the journey') +
+        P('এই অ্যাপের কাজ শুরু হয় ৩ ডিসেম্বর ২০২৬, বৃহস্পতিবার। আনুষ্ঠানিকভাবে হুসবান সবার জন্য চালু হয় ১১ ডিসেম্বর ২০২৬, শুক্রবার।', 'Work on this app began on Thursday, 3 December 2026. Husban was officially opened to everyone on Friday, 11 December 2026.') +
         `<h3 class="ab-h"><span class="ms ms-sm">info</span>${L('গোপনীয়তা নীতি', 'Privacy policy')}</h3>` + stPolicyHtml();
       const partCredit =
         `<h3 class="ab-h">${L('আল্লাহর প্রতি কৃতজ্ঞতা', 'Gratitude to Allah')}</h3>` + P('সব প্রশংসা আল্লাহর, যিনি এই কাজটুকু করার তাওফীক দিয়েছেন। তাঁর সাহায্য ছাড়া একটা অক্ষরও লেখা হতো না। কোনো ভালো থাকলে তা তাঁর দান। কোনো ভুল থাকলে তা আমাদের দুর্বলতা। তিনি যেন ক্ষমা করেন আর কবুল করেন।', 'All praise belongs to Allah, who gave the ability to do this work. Without His help not one letter would be written. Whatever is good is His gift. Whatever is wrong is our weakness. May He forgive and accept.') +
@@ -4022,7 +4025,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
       { d: '2026-12-11', v: '1.29', items: [
-        ['new', 'অ্যাপটি সম্পর্কে পাতায় নতুন ট্যাব "নির্মাতা সম্পর্কে"। ফুটারে নির্মাতার নামে চাপ দিলেও একই লেখা পপআপে খোলে।', 'A new "About the builder" tab on the About page. Tapping the builder\'s name in the footer opens the same text in a popup.']
+        ['new', 'অ্যাপটি সম্পর্কে পাতায় নতুন ট্যাব "নির্মাতা সম্পর্কে"। ফুটারে নির্মাতার নামে চাপ দিলেও একই লেখা পপআপে খোলে।', 'A new "About the builder" tab on the About page. Tapping the builder\'s name in the footer opens the same text in a popup.'],
+        ['new', 'যাত্রার তারিখ: কাজ শুরু ও আনুষ্ঠানিক লঞ্চের দিন অ্যাপটি সম্পর্কে পাতায় আর আপডেটের উপরে যোগ হলো।', 'Dates of the journey: the day work began and the official launch day are now on the About page and on top of Updates.']
       ] },
       { d: '2026-12-11', v: '1.28', items: [
         ['new', 'নোটিফিকেশনে এখন বেছে নেওয়া যায় কোন বার্তা ব্রাউজারেও দেখাবে: সাপ্তাহিক চিঠি, জুমার তালিকা, অ্যালার্ম আর রিমাইন্ডার, ফোন রাখার সংকেত।', 'You can now choose which messages also show as browser notifications: weekly letter, Friday list, alarms and reminders, the put-the-phone-down nudge.'],
@@ -4118,6 +4122,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
     function openUpdates() {
       const T = { new: ['নতুন', 'New'], change: ['বদল', 'Changed'], fix: ['ঠিক করা', 'Fixed'] };
       xOpen('update', L('আপডেট', 'Updates'), `<p class="x-lead">${L(`এখন আপনার কাছে আছে সংস্করণ ${toBn(HUSBAN_VERSION)}। কোন দিন কী নতুন এসেছে, কী বদলেছে আর কী ঠিক করা হয়েছে, নিচে দেখুন।`, `You have version ${HUSBAN_VERSION}. See below what came, changed and was fixed on each day.`)}</p>
+        <div class="ab-ayah up-mile"><p>${L('কাজ শুরু: ৩ ডিসেম্বর ২০২৬, বৃহস্পতিবার', 'Work began: Thursday, 3 December 2026')}</p><p>${L('আনুষ্ঠানিক লঞ্চ: ১১ ডিসেম্বর ২০২৬, শুক্রবার, সকাল ১০টা ৪০ মিনিটে husban.org এ লাইভ (বাংলাদেশ সময়)', 'Official launch: Friday, 11 December 2026, live on husban.org at 10:40 AM (Bangladesh time)')}</p></div>
         <div class="up-tl">${HUSBAN_LOG.map((g, i) => `<div class="up-day${i === 0 ? ' now' : ''}"><div class="up-dot"></div><div class="up-body"><div class="up-h"><b>${xLogDay(g.d)}${g.upto ? L(' ও তার আগে', ' and before') : ''}</b>${g.v ? `<span class="up-v">${L(`সংস্করণ ${toBn(g.v)}`, `Version ${g.v}`)}</span>` : ''}</div>
           <ul class="ab-news">${g.items.map(n => `<li><span class="ab-tag ab-${n[0]}">${L(T[n[0]][0], T[n[0]][1])}</span><span>${L(n[1], n[2])}</span></li>`).join('')}</ul></div></div>`).join('')}</div>
         <p class="hint">${L('এর আগের পরিবর্তনগুলো এই তালিকায় নেই।', 'Earlier changes are not in this list.')}</p>`);
