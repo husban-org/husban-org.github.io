@@ -2496,7 +2496,9 @@ body.has-pron .q-w-pr { display: block; }
 #qPage.q-chrome-off .q-dock { transform: translateY(110%); }
 
 /* reader three-dot menu (replaces the bottom bar) */
-#qMenu { position: fixed; z-index: 995; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #e2e7ee; border: 2px solid #d5dce6; box-shadow: 0 3px 10px rgba(0, 15, 47, 0.09); }
+#qMenu { position: fixed; z-index: 995; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #f2f5fa; border: 2px solid #e2e7ee; box-shadow: 0 3px 10px rgba(0, 15, 47, 0.09); transform-origin: top right; animation: qMenuIn 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes qMenuIn { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { #qMenu { animation: none; } }
 :root[data-theme="dark"] #qMenu { background: #262a2f; border: 0; padding: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #qMenu { background: #262a2f; border: 0; padding: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); } }
 #qMenu button { width: 100%; height: 44px; border: 0; background: none; color: var(--text); display: flex; align-items: center; gap: 8px; padding: 0 10px; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
@@ -4420,7 +4422,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.03', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.04', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8058,7 +8060,7 @@ async function oaSync() {
 
     function qBar(title, extra, reader = false, idx = false) {
       return `<div class="sci-bar${idx ? ' q-bar-idx' : ''}"><button type="button" class="mini-btn x-btn" onclick="qBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
-        `<div class="sci-bar-t">${title}</div>${extra || ''}<button type="button" class="mini-btn x-btn" onclick="${reader ? 'qReaderHome()' : 'closeQuran()'}" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button></div>`;
+        `<div class="sci-bar-t">${title}</div>${extra || ''}${reader ? '' : `<button type="button" class="mini-btn x-btn" onclick="closeQuran()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>`}</div>`;
     }
 
 
@@ -8331,14 +8333,12 @@ async function oaSync() {
     function qMenuClose() { const m = document.getElementById('qMenu'); if (m) m.remove(); const b = document.querySelector('#qBody .q-menu-b'); if (b) b.setAttribute('aria-expanded', 'false'); }
     function qMenuToggle(btn) {
       if (document.getElementById('qMenu')) { qMenuClose(); return; }
-      const bar = btn.closest('.sci-bar'), btns = bar ? bar.querySelectorAll('.x-btn') : [];
-      const first = [...btns].find(x => x.getAttribute('aria-label') === L('খুঁজুন', 'Search')) || btn, last = btns[btns.length - 1] || btn;
-      const rs = first.getBoundingClientRect(), rc = last.getBoundingClientRect(), rb = bar.getBoundingClientRect();
+      const bar = btn.closest('.sci-bar'), rk = btn.getBoundingClientRect(), rb = bar.getBoundingClientRect(), w = 136;
       const it = (k, label, icon) => `<button type="button" onclick="qDockGo('${k}')">${icon}<span>${label}</span></button>`;
       const ms = name => `<span class="ms" aria-hidden="true">${name}</span>`;
       const book = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8.5 3v18"/><path d="M12 8h4.5"/><path d="M12 12h4.5"/><path d="M12 16h3"/></svg>';
       const m = document.createElement('div'); m.id = 'qMenu'; m.setAttribute('role', 'menu');
-      m.style.cssText = `top:${Math.round(rb.bottom + 6)}px;left:${Math.round(rs.left)}px;width:${Math.round(rc.right - rs.left)}px`;
+      m.style.cssText = `top:${Math.round(rb.bottom + 6)}px;left:${Math.round(rk.right - w)}px;width:${w}px`;
       m.innerHTML = it('note', L('নোট', 'Notes'), ms('edit_note')) + it('col', L('সংগ্রহ', 'Collections'), ms('collections_bookmark')) +
         it('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + it('plan', L('প্ল্যানার', 'Planner'), ms('event_available')) + it('set', L('সেটিংস', 'Settings'), ms('settings'));
       document.body.appendChild(m); btn.setAttribute('aria-expanded', 'true');
