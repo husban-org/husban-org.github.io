@@ -2505,6 +2505,12 @@ body.has-pron .q-w-pr { display: block; }
 #qMenu button:active { color: var(--cyan); }
 #qMenu .ms { font-size: 18px; flex: none; }
 #qMenu svg { width: 18px; height: 18px; flex: none; }
+
+/* translation choices share one surface; the preview sits right under the size chips */
+#qTrBox { gap: 0; padding: 6px; border-radius: 16px; background: var(--surface); }
+#qTrBox .q-trsel { margin-top: 0; background: none; border-radius: 12px; padding: 12px 10px; }
+#qTrBox .q-trsel + .q-trsel { margin-top: 2px; }
+.fp-prev { margin-top: 14px; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -4422,7 +4428,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.04', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.05', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -13659,8 +13665,8 @@ function pushInit() {
         `<div class="fp-h">${L('অনুবাদ নির্বাচন', 'Choose translations')}</div><p class="fp-note">${L('এক বা একাধিক অনুবাদ বেছে নিন। অন্তত একটা চালু থাকবে।', 'Pick one or more. At least one stays on.')}</p><div id="qTrBox"></div>` +
         `<div class="fp-h">${L('বাংলা অনুবাদের মাপ', 'Bangla translation size')}</div>${chips(FP_BN, s.bnSize, 'bnSize')}` +
         `<div class="fp-h">${L('আরবি লেখার মাপ', 'Arabic text size')}</div>${chips(FP_AR, s.arSize, 'arSize')}` +
-        `<div class="fp-h">${L('আরবি ফন্ট', 'Arabic font')}</div><p class="fp-note">${L('উসমানী: মাদানী মুসহাফের লেখাশৈলী।', 'Uthmani: the Madinah mushaf style.')}<br>${L('ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।', 'Indo-Pak: the style common in the subcontinent.')}</p><div class="fp-fonts" role="radiogroup">${rows}</div>` +
         `<div class="fp-prev"><small>${L('নমুনা', 'Preview')}</small><div class="fp-pa" dir="rtl" lang="ar" style="font-size:${s.arSize}px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><div class="fp-pb" style="font-size:${s.bnSize}px">${L('সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।', 'All praise is for Allah, Lord of all the worlds.')}</div></div>` +
+        `<div class="fp-h">${L('আরবি ফন্ট', 'Arabic font')}</div><p class="fp-note">${L('উসমানী: মাদানী মুসহাফের লেখাশৈলী।', 'Uthmani: the Madinah mushaf style.')}<br>${L('ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।', 'Indo-Pak: the style common in the subcontinent.')}</p><div class="fp-fonts" role="radiogroup">${rows}</div>` +
         `<div class="fp-h">${L('বাংলায় আরবি উচ্চারণ', 'Arabic pronunciation in Bangla')}</div><p class="fp-note">${L('কুরআন পাঠে প্রতিটি শব্দের নিচে বাংলা হরফে উচ্চারণ দেখায়। এটি নিয়ম মেনে তৈরি, তাই কঠিন শব্দে শিক্ষকের কাছে মিলিয়ে নিন।', 'Shows each word with its sound in Bangla letters. It is built by rules, so check hard words with a teacher.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.pron ? ' on' : ''}" onclick="fpSet('pron', true)" aria-pressed="${!!s.pron}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.pron ? '' : ' on'}" onclick="fpSet('pron', false)" aria-pressed="${!s.pron}">${L('বন্ধ', 'Off')}</button></div>`;
       qTrPaint();
     }
