@@ -2516,6 +2516,17 @@ body.has-pron .q-w-pr { display: block; }
 .qs-ib { background: #e2e7ee; }
 :root[data-theme="dark"] .qs-ib { background: #262a2f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qs-ib { background: #262a2f; } }
+
+/* v1.63.12 period rows on wide screens: one grid so the range, count, info and bell line up in every row */
+@media (min-width: 721px) {
+  #periodsContainer .period-head { display: grid; grid-template-columns: 1fr 270px 36px 96px; column-gap: 12px; align-items: center; }
+  #periodsContainer .period-head-right { display: contents; }
+  #periodsContainer .period-head .period-title { grid-column: 1; }
+  #periodsContainer .period-head .period-time { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #periodsContainer .period-head .period-time .p-count { margin-left: 0; flex: none; }
+  #periodsContainer .period-head .info-btn { grid-column: 3; }
+  #periodsContainer .period-head .alarm-pill-btn { grid-column: 4; justify-self: end; }
+}
 </style>
 </head>
 <body>
@@ -4433,7 +4444,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.11', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.12', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -7848,7 +7859,7 @@ async function oaSync() {
 
     function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
 
-    const Q_ASSET_PATH = 'quran/65c2378cdebd4970/';
+    const Q_ASSET_PATH = 'quran/4d83d65a706c1da1/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
