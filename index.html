@@ -2519,9 +2519,9 @@ body.has-pron .q-w-pr { display: block; }
 
 /* v1.63.09 hero card: soft drifting gradient, light theme only */
 @keyframes heroDrift { 0% { background-position: 0% 0%, 100% 100%, 40% 60%; } 25% { background-position: 60% 40%, 40% 70%, 90% 20%; } 50% { background-position: 30% 100%, 10% 20%, 20% 90%; } 75% { background-position: 100% 60%, 70% 0%, 70% 50%; } 100% { background-position: 0% 0%, 100% 100%, 40% 60%; } }
-.hero { background-color: #f0fbff; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.18), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(175,233,16,.19), rgba(175,233,16,0) 42%), radial-gradient(circle at 50% 50%, rgba(120,225,255,.15), rgba(120,225,255,0) 38%); background-size: 200% 200%, 200% 200%, 180% 180%; background-repeat: no-repeat; border-color: transparent; animation: heroDrift 24s ease-in-out infinite; }
-:root[data-theme="dark"] .hero { background: var(--hero-bg); border-color: var(--hero-line); animation: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background: var(--hero-bg); border-color: var(--hero-line); animation: none; } }
+.hero { background-color: #f0fbff; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.18), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(90,215,255,.20), rgba(90,215,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(0,170,230,.11), rgba(0,170,230,0) 38%); background-size: 200% 200%, 200% 200%, 180% 180%; background-repeat: no-repeat; border-color: transparent; animation: heroDrift 24s ease-in-out infinite; }
+:root[data-theme="dark"] .hero { background-color: #1b1e22; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.10), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(90,215,255,.07), rgba(90,215,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(0,170,230,.05), rgba(0,170,230,0) 38%); border-color: var(--hero-line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background-color: #1b1e22; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.10), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(90,215,255,.07), rgba(90,215,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(0,170,230,.05), rgba(0,170,230,0) 38%); border-color: var(--hero-line); } }
 @media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
 </style>
 </head>
@@ -4440,7 +4440,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.09', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.10', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8362,7 +8362,7 @@ async function oaSync() {
       const ms = name => `<span class="ms" aria-hidden="true">${name}</span>`;
       const book = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8.5 3v18"/><path d="M12 8h4.5"/><path d="M12 12h4.5"/><path d="M12 16h3"/></svg>';
       const m = document.createElement('div'); m.id = 'qMenu'; m.setAttribute('role', 'menu');
-      m.style.cssText = `top:${Math.round(rk.bottom + 6)}px;left:${Math.round(rk.right - w)}px;width:${w}px`;
+      m.style.cssText = `top:${Math.round(rk.bottom + 8)}px;left:${Math.round(rk.right - w)}px;width:${w}px`;
       m.innerHTML = it('note', L('নোট', 'Notes'), ms('edit_note')) + it('col', L('সংগ্রহ', 'Collections'), ms('collections_bookmark')) +
         it('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + it('plan', L('প্ল্যানার', 'Planner'), ms('event_available')) + it('set', L('সেটিংস', 'Settings'), ms('settings'));
       document.body.appendChild(m); btn.setAttribute('aria-expanded', 'true');
