@@ -2402,9 +2402,9 @@ body.has-pron .q-w-pr { display: block; }
 @media (prefers-reduced-motion: reduce) { .qh-open, .qh-open::after, .qh-open .ms { animation: none; } }
 
 /* v1.60 logos: slow gradient drift (in the svg) plus a soft breathing glow */
-.topbar .logo, .q-logo { animation: lgGlow 5s ease-in-out infinite; }
+.q-logo, .topbar .logo [id="rosette_cyan_lime_gradient.svg"] { animation: lgGlow 5s ease-in-out infinite; }
 @keyframes lgGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(0, 204, 255, 0)); } 50% { filter: drop-shadow(0 2px 7px rgba(0, 204, 255, 0.35)); } }
-@media (prefers-reduced-motion: reduce) { .topbar .logo, .q-logo { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .topbar .logo [id="rosette_cyan_lime_gradient.svg"], .q-logo { animation: none; } }
 
 /* v1.61 hint spacing under the night review button, reader tab list spacing, pressed chip counter */
 .x-body .om-actions + .hint, .modal-box .om-actions + .hint, .om-actions + .hint { margin-top: 16px; line-height: 1.7; }
@@ -2516,13 +2516,6 @@ body.has-pron .q-w-pr { display: block; }
 .qs-ib { background: #e2e7ee; }
 :root[data-theme="dark"] .qs-ib { background: #262a2f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qs-ib { background: #262a2f; } }
-
-/* v1.63.09 hero card: soft drifting gradient, light theme only */
-@keyframes heroDrift { 0% { background-position: 0% 0%, 100% 100%, 40% 60%; } 25% { background-position: 60% 40%, 40% 70%, 90% 20%; } 50% { background-position: 30% 100%, 10% 20%, 20% 90%; } 75% { background-position: 100% 60%, 70% 0%, 70% 50%; } 100% { background-position: 0% 0%, 100% 100%, 40% 60%; } }
-.hero { background-color: #f0fbff; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.18), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(90,215,255,.20), rgba(90,215,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(0,170,230,.11), rgba(0,170,230,0) 38%); background-size: 200% 200%, 200% 200%, 180% 180%; background-repeat: no-repeat; border-color: transparent; animation: heroDrift 24s ease-in-out infinite; }
-:root[data-theme="dark"] .hero { background-color: #1b1e22; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.10), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(90,215,255,.07), rgba(90,215,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(0,170,230,.05), rgba(0,170,230,0) 38%); border-color: var(--hero-line); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background-color: #1b1e22; background-image: radial-gradient(circle at 50% 50%, rgba(0,204,255,.10), rgba(0,204,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(90,215,255,.07), rgba(90,215,255,0) 42%), radial-gradient(circle at 50% 50%, rgba(0,170,230,.05), rgba(0,170,230,0) 38%); border-color: var(--hero-line); } }
-@media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
 </style>
 </head>
 <body>
@@ -4440,7 +4433,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.10', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.11', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
