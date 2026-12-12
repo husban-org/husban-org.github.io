@@ -2494,6 +2494,15 @@ body.has-pron .q-w-pr { display: block; }
 .q-dock .q-dk-i .ms { font-size: 20px; }
 #qPage:has(.q-dock) .sci-wrap { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 #qPage.q-chrome-off .q-dock { transform: translateY(110%); }
+
+/* reader three-dot menu (replaces the bottom bar) */
+#qMenu { position: fixed; z-index: 995; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #e2e7ee; border: 2px solid #d5dce6; box-shadow: 0 3px 10px rgba(0, 15, 47, 0.09); }
+:root[data-theme="dark"] #qMenu { background: #262a2f; border: 0; padding: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #qMenu { background: #262a2f; border: 0; padding: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); } }
+#qMenu button { width: 100%; height: 44px; border: 0; background: none; color: var(--text); display: flex; align-items: center; gap: 8px; padding: 0 10px; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+#qMenu button:active { color: var(--cyan); }
+#qMenu .ms { font-size: 18px; flex: none; }
+#qMenu svg { width: 18px; height: 18px; flex: none; }
 </style>
 </head>
 <body>
@@ -4411,7 +4420,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.02', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.03', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8189,7 +8198,7 @@ async function oaSync() {
       const rk = m.r.map((v, i) => `<option value="${v}">${L(`রুকু ${toBn(i + 1)} (আয়াত ${toBn(v)})`, `Ruku ${i + 1} (verse ${v})`)}</option>`).join('');
       let av = ''; for (let i = 1; i <= m.v; i++) av += `<option value="${i}">${qNum(i)}</option>`;
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
-      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button>`, true) +
+      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.n = null; qv.q = ''; qIndex(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
         `<div class="q-toolbar"><div class="q-tools q-tools2">` +
         sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) +
@@ -8197,7 +8206,7 @@ async function oaSync() {
         (n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') +
         `<div id="qVerses"></div><div class="sci-nav" id="qNav" hidden>` +
         (n > 1 ? `<button type="button" class="sci-nav-b" onclick="qOpen(${n - 1})"><small><span class="ms ms-sm">arrow_back</span>${L('আগের সূরা', 'Previous surah')}</small><strong>${qName(Q_META[n - 2])}</strong></button>` : '<span></span>') +
-        (n < 114 ? `<button type="button" class="sci-nav-b end" onclick="qOpen(${n + 1})"><small>${L('পরের সূরা', 'Next surah')}<span class="ms ms-sm">arrow_forward</span></small><strong>${qName(Q_META[n])}</strong></button>` : '<span></span>') + `</div>` + qDockHtml();
+        (n < 114 ? `<button type="button" class="sci-nav-b end" onclick="qOpen(${n + 1})"><small>${L('পরের সূরা', 'Next surah')}<span class="ms ms-sm">arrow_forward</span></small><strong>${qName(Q_META[n])}</strong></button>` : '<span></span>') + `</div>`;
       page.scrollTop = 0; page.classList.remove('q-chrome-off'); qMore(Math.max(12, (a || 1) + 4));
       if (a && a > 1) qGo(a, false); else { s.last = [n, 1]; qHistSync(); saveState(); }
     }
@@ -8318,17 +8327,27 @@ async function oaSync() {
       return `<div class="q-hist q-hist-home"><span class="q-hist-ic" role="img" aria-label="${L('যেখানে থেমেছিলেন', 'Where you stopped')}"><span class="ms">history</span></span><div class="q-hist-row" data-notr>${pills}</div></div>`;
     }
     // ---------- reader dock: notes, collections, vocabulary, study plan, settings ----------
-    function qDockHtml() {
-      const b = (k, label, icon) => `<button type="button" onclick="qDockGo('${k}')" aria-label="${label}" title="${label}"><span class="q-dk-i">${icon}</span><span class="q-dk-t">${label}</span></button>`;
+    // the reader's three-dot menu: notes, collections, vocabulary, study plan, settings
+    function qMenuClose() { const m = document.getElementById('qMenu'); if (m) m.remove(); const b = document.querySelector('#qBody .q-menu-b'); if (b) b.setAttribute('aria-expanded', 'false'); }
+    function qMenuToggle(btn) {
+      if (document.getElementById('qMenu')) { qMenuClose(); return; }
+      const bar = btn.closest('.sci-bar'), btns = bar ? bar.querySelectorAll('.x-btn') : [];
+      const first = [...btns].find(x => x.getAttribute('aria-label') === L('খুঁজুন', 'Search')) || btn, last = btns[btns.length - 1] || btn;
+      const rs = first.getBoundingClientRect(), rc = last.getBoundingClientRect(), rb = bar.getBoundingClientRect();
+      const it = (k, label, icon) => `<button type="button" onclick="qDockGo('${k}')">${icon}<span>${label}</span></button>`;
       const ms = name => `<span class="ms" aria-hidden="true">${name}</span>`;
       const book = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8.5 3v18"/><path d="M12 8h4.5"/><path d="M12 12h4.5"/><path d="M12 16h3"/></svg>';
-      return `<div class="q-dock" id="qDock" role="toolbar" aria-label="${L('দ্রুত বাটন', 'Quick buttons')}">` +
-        b('note', L('নোট', 'Notes'), ms('edit_note')) + b('col', L('সংগ্রহ', 'Collections'), ms('collections_bookmark')) +
-        b('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + b('plan', L('প্ল্যানার', 'Planner'), ms('event_available')) +
-        b('set', L('সেটিংস', 'Settings'), ms('settings')) + `</div>`;
+      const m = document.createElement('div'); m.id = 'qMenu'; m.setAttribute('role', 'menu');
+      m.style.cssText = `top:${Math.round(rb.bottom + 6)}px;left:${Math.round(rs.left)}px;width:${Math.round(rc.right - rs.left)}px`;
+      m.innerHTML = it('note', L('নোট', 'Notes'), ms('edit_note')) + it('col', L('সংগ্রহ', 'Collections'), ms('collections_bookmark')) +
+        it('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + it('plan', L('প্ল্যানার', 'Planner'), ms('event_available')) + it('set', L('সেটিংস', 'Settings'), ms('settings'));
+      document.body.appendChild(m); btn.setAttribute('aria-expanded', 'true');
     }
+    document.addEventListener('pointerdown', e => { const m = document.getElementById('qMenu'); if (m && !m.contains(e.target) && !e.target.closest('.q-menu-b')) qMenuClose(); }, true);
+    document.addEventListener('scroll', e => { if (e.target && e.target.id === 'qPage') qMenuClose(); }, true);
 
     function qDockGo(k) {
+      qMenuClose();
       if (k === 'set') return openFontPanel();
       if (k === 'plan') { qpPaintDock(); return; }
       qv.subFrom = qv.n ? qReadingPlace() : null;
