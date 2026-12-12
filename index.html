@@ -2439,7 +2439,7 @@ body.has-pron .q-w-pr { display: block; }
 #qDockPlan .modal-box { padding-top: 12px; }
 .qs-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .qs-head strong { flex: 1; font-size: 1.12rem; font-weight: 700; }
-.qs-ib { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+.qs-ib { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
 #qDockPlan #qPlan .qp-card { margin: 0; }
 .qs-goal { background: var(--surface); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
 .qs-goal strong { font-size: 1.12rem; font-weight: 700; }
@@ -2511,6 +2511,11 @@ body.has-pron .q-w-pr { display: block; }
 #qTrBox .q-trsel { margin-top: 0; background: none; border-radius: 12px; padding: 12px 10px; }
 #qTrBox .q-trsel + .q-trsel { margin-top: 2px; }
 .fp-prev { margin-top: 14px; margin-bottom: 4px; }
+
+/* planner sheet header buttons keep their background in both themes */
+.qs-ib { background: #e2e7ee; }
+:root[data-theme="dark"] .qs-ib { background: #262a2f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qs-ib { background: #262a2f; } }
 </style>
 </head>
 <body>
@@ -4428,7 +4433,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.06', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.07', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8070,9 +8075,9 @@ async function oaSync() {
 
     function qApplyPrefs() { const s = qSt(), p = document.getElementById('qPage'); p.classList.toggle('q-nowbw', !s.wbw); p.classList.toggle('q-notr', !s.tr); document.body.classList.toggle('q-nowbw', !s.wbw); document.body.classList.toggle('q-notr', !s.tr); applyFontPrefs(); }
 
-    function qBar(title, extra, reader = false, idx = false) {
+    function qBar(title, extra, reader = false, idx = false, noClose = false) {
       return `<div class="sci-bar${idx ? ' q-bar-idx' : ''}"><button type="button" class="mini-btn x-btn" onclick="qBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
-        `<div class="sci-bar-t">${title}</div>${extra || ''}${reader ? '' : `<button type="button" class="mini-btn x-btn" onclick="closeQuran()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>`}</div>`;
+        `<div class="sci-bar-t">${title}</div>${extra || ''}${reader || noClose ? '' : `<button type="button" class="mini-btn x-btn" onclick="closeQuran()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>`}</div>`;
     }
 
 
@@ -8372,7 +8377,7 @@ async function oaSync() {
       qv.n = null; qv.q = ''; qv.tab = k; qv.col = null; qv.sub = k; qv.srch = false;
       const page = document.getElementById('qPage'); page.classList.remove('q-chrome-off');
       const t = { note: L('নোট', 'Notes'), col: L('সংগ্রহ', 'Collections'), voc: L('শব্দভাণ্ডার', 'Vocabulary') }[k];
-      document.getElementById('qBody').innerHTML = qBar(`<span class="q-sub-t">${t}</span>`) + `<div id="qList"></div>`;
+      document.getElementById('qBody').innerHTML = qBar(`<span class="q-sub-t">${t}</span>`, '', false, false, true) + `<div id="qList"></div>`;
       page.scrollTop = 0; qList();
     }
     function qRefreshView() { if (qv.sub) qSubPage(qv.sub); else qIndex(); }
