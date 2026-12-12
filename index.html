@@ -2527,6 +2527,10 @@ body.has-pron .q-w-pr { display: block; }
   #periodsContainer .period-head .info-btn { grid-column: 3; }
   #periodsContainer .period-head .alarm-pill-btn { grid-column: 4; justify-self: end; }
 }
+
+/* v1.63.13 juz label readable in dark mode */
+:root[data-theme="dark"] .q-mark.q-juz { color: var(--text); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mark.q-juz { color: var(--text); } }
 </style>
 </head>
 <body>
@@ -4444,7 +4448,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.12', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.13', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
