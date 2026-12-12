@@ -4428,7 +4428,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.05', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
+    const HUSBAN_VERSION = '1.63.06', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১১ ডিসেম্বর ২০২৬', '11 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -7497,10 +7497,16 @@ async function oaSync() {
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
       document.getElementById('qBody').innerHTML = qBar(L('আজকের অধ্যয়ন', "Today's study")) +
         `<div class="q-head"><h2>${d.n ? qpRange(d) : L('পুরো কুরআন শেষ হয়েছে', 'The whole Quran is complete')}</h2><p>${L(`${toBn(d.n)}টি আয়াত`, `${d.n} verses`)} · ${qNum(st.pct)}% ${L('শেষ', 'complete')} · ${L(`টানা ${toBn(st.streak)} দিন`, `${st.streak} day streak`)}</p></div>` +
-        `<div class="q-tools">${tg('wbw', L('শব্দে শব্দে', 'Word by word'))}${tg('tr', L('অনুবাদ', 'Translation'))}<span class="q-fs"><button type="button" class="mini-btn x-btn" onclick="qFont(-1)" aria-label="${L('ছোট', 'Smaller')}"><span class="q-fs-t">A-</span></button><button type="button" class="mini-btn x-btn" onclick="qFont(1)" aria-label="${L('বড়', 'Larger')}"><span class="q-fs-t">A+</span></button></span></div>` +
+        `<div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip" onclick="qpReadMain()"><span class="ms ms-sm">auto_stories</span><span>${L('মূল অ্যাপ থেকে পড়ুন', 'Read in the main reader')}</span></button></div>` +
         `<p class="qp-p qp-tip">${L('সকালে পড়ুন, রাতে আবার এই আয়াতগুলোই ফিরে দেখুন। নোট বাটনে চেপে যা বুঝলেন লিখে রাখুন।', 'Read in the morning, then return to these same verses at night. Tap the note button to write down what you understood.')}</p>` +
         `<div id="qVerses">${h}</div><div class="sci-foot" id="qpFoot">${qpFoot()}</div>`;
       page.scrollTop = 0; setTimeout(() => { try { qpWatch(); } catch (e) {} }, 300);
+    }
+
+    // jump from today's study into the normal surah reader, at the first verse of today's part
+    function qpReadMain() {
+      const d = qpToday(); if (!d || !d.n) return; const [n, a] = qpAt(d.f);
+      qv.study = false; qv.back = []; qOpen(n, a > 1 ? a : undefined, false);
     }
 
     function qpFoot() {
