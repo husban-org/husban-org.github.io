@@ -2548,6 +2548,10 @@ body.has-pron .q-w-pr { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mark.q-juz { color: var(--text); } }
 
 /* v1.63.20 home time card and period strip */
+#nowQuickActions .hero-act-pill { position: relative; }
+#nowQuickActions .hero-act-pill > .hero-right-actions { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; }
+#nowQuickActions .hero-act-pill > .hero-info-btn,
+#nowQuickActions .hero-act-pill > .hero-right-actions .hero-info-btn { margin-inline-start: auto; }
 #qBody .q-head { text-align: center; }
 #qBody .q-head h2, #qBody .q-head p { text-align: center; }
 #qBody .q-head p { margin-inline: auto; }
@@ -4513,7 +4517,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.21', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
+    const HUSBAN_VERSION = '1.63.22', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5681,11 +5685,13 @@ body.has-pron .q-w-pr { display: block; }
       const checks = getEntryChecks(todayK);
       document.getElementById('nowQuickActions').innerHTML = (act.gap ? [] : period.actions).map(a => {
         const done = !!checks[a.id];
+        const refCount = a.refGroups.reduce((n, g) => n + g.items.length, 0);
+        const right = a.cat === 'quran' ? `<span class="hero-right-actions">${qpHeroMeta(a.id)}<button type="button" class="info-btn hero-info-btn" onclick="event.preventDefault(); event.stopPropagation(); openRefModal('${a.id}')" title="কুরআনিক রেফারেন্স দেখুন" aria-label="কুরআনিক রেফারেন্স দেখুন"><span class="ms">info</span><span>${toBn(refCount)}</span></button></span>` : `<button type="button" class="info-btn hero-info-btn" onclick="event.preventDefault(); event.stopPropagation(); openRefModal('${a.id}')" title="কুরআনিক রেফারেন্স দেখুন" aria-label="কুরআনিক রেফারেন্স দেখুন"><span class="ms">info</span><span>${toBn(refCount)}</span></button>`;
         return `<label class="hero-act-pill ${done ? 'done' : ''}">
           <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${todayK}')">
           ${catIcon(a.cat, 'sm')}
           <span>${a.title}</span>
-          ${a.cat === 'quran' ? qpHeroMeta(a.id) : ''}
+          ${right}
         </label>`;
       }).join('');
 
@@ -7995,9 +8001,14 @@ async function oaSync() {
     // ==================== v63: Quran reader (Arabic, word by word Bangla, translation) ====================
     const Q_BSM = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 
-    const qv = { n: null, q: '', tab: 'surah', done: 0, back: [], opening: false, cache: {}, res: null, timer: 0, save: 0, pageScroll: 0 };
+    const qv = { n: null, q: '', tab: 'surah', done: 0, back: [], opening: false, cache: {}, res: null, timer: 0, save: 0, pageScroll: 0, source: null, readerHistory: false };
 
     function qSt() { let s = state.q; if (!s || !s.bm) s = state.q = { last: null, bm: {}, wbw: true, tr: true, fs: 0 }; if (!Array.isArray(s.trs) || !s.trs.length) s.trs = ['if']; return s; }
+
+    window.addEventListener('popstate', () => {
+      const p = document.getElementById('qPage');
+      if (p && p.classList.contains('open')) qBack();
+    });
 
     // the three Bangla translations a reader can show; 'mk' lives in the surah file, the others in their own small files
     const Q_TRS = [['if', 'ইসলামিক ফাউন্ডেশন (চলিত)', 'Islamic Foundation'], ['az', 'কুরআনান আজাবান', 'Quranan Ajaban'], ['mk', 'মুহিউদ্দীন খান', 'Muhiuddin Khan']];
@@ -8166,8 +8177,13 @@ async function oaSync() {
       if (h.dataset.sig !== html) { h.innerHTML = html; h.dataset.sig = html; }  // rewriting every tick would snap the scroll back to the start
     }
     function openQuranSearch() {
-      const p = document.getElementById('qPage'); p.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
-      qv.q = ''; qv.n = null; qv.study = qv.opening = false; qv.back.length = 0; qv.fromHome = true; qSearchView();
+      const p = document.getElementById('qPage');
+      if (!p.classList.contains('open')) {
+        hPushView('quran', 'qPage', window.scrollY);
+        try { history.pushState({ husbanView: 'quran' }, '', location.href); qv.readerHistory = true; } catch (e) {}
+      }
+      p.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
+      qv.q = ''; qv.n = null; qv.study = qv.opening = false; qv.back.length = 0; qv.fromHome = true; qv.source = 'search'; qSearchView();
     }
     // search lives in the top bar: back arrow, a query field, and an empty page until something is typed
     function qSearchView() {
@@ -8230,17 +8246,25 @@ async function oaSync() {
 
     function openQuran(n, a) {
       const p = document.getElementById('qPage');
-      if (!p.classList.contains('open')) hPushView('quran', 'qPage', window.scrollY);
+      const wasOpen = p.classList.contains('open');
+      if (!wasOpen) {
+        hPushView('quran', 'qPage', window.scrollY); qv.source = 'page';
+        try { history.pushState({ husbanView: 'quran' }, '', location.href); qv.readerHistory = true; } catch (e) {}
+      }
       p.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs(); qv.q = '';
       const l = qSt().last; if (n) qOpen(n, a); else if (l && n !== 0) qOpen(l[0], l[1]); else qIndex();
       qMaybeOfferPlan();
     }
 
     function closeQuran() {
-      qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; saveState();
+      qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; qv.source = null; qv.srch = false; qv.fromHome = false; saveState();
       const qs = document.getElementById('q-study-sheet'); if (qs && qs.open) qs.close();
       document.getElementById('qPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderQHome();
       hPopView('quran');
+      if (qv.readerHistory) {
+        try { history.replaceState({ husbanView: null }, '', location.href); } catch (e) {}
+        qv.readerHistory = false;
+      }
       if (qv.returnModalScroll != null) {
         const top = qv.returnModalScroll;
         qv.returnModalScroll = null;
@@ -8258,12 +8282,9 @@ async function oaSync() {
     }
 
     function qRemember(n, a) {
-      const from = qReadingPlace();
-      if (!from || (from[0] === n && from[1] === a)) return;
-      const previous = qv.back.at(-1);
-      if (!previous || previous[0] !== from[0] || previous[1] !== from[1]) {
-        qv.back.push([from[0], from[1], document.getElementById('qPage')?.scrollTop || 0]);
-      }
+      // Surah, juz, search and ayah changes update the same Reader screen.
+      // They must not create another Reader entry in the app view stack.
+      void n; void a;
     }
 
     function qReaderHome() {
@@ -8280,23 +8301,13 @@ async function oaSync() {
     }
 
     function qBack() {
+      const openModal = [...document.querySelectorAll('.modal-backdrop.open')].pop();
+      if (openModal) { closeModal(openModal.id); return; }
       if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
-      if (qv.n || qv.opening) {
-        const previous = qv.back.pop();
-        if (previous) {
-          qOpen(previous[0], previous[1], false);
-          requestAnimationFrame(() => {
-            const p = document.getElementById('qPage');
-            if (p) p.scrollTop = previous[2] || 0;
-          });
-        } else qReaderHome();
-      } else if (qv.study) {
-        qv.study = false;
-        saveState();
-        qIndex();
-      } else {
-        closeQuran();
-      }
+      if (qv.srch) { qSearchClose(); return; }
+      if (qv.study) { qv.study = false; saveState(); qIndex(); return; }
+      if (qv.source === 'search' && qv.n) { qv.searchFromReader = true; qSearchView(); return; }
+      closeQuran();
     }
 
     function qApplyPrefs() { const s = qSt(), p = document.getElementById('qPage'); p.classList.toggle('q-nowbw', !s.wbw); p.classList.toggle('q-notr', !s.tr); document.body.classList.toggle('q-nowbw', !s.wbw); document.body.classList.toggle('q-notr', !s.tr); applyFontPrefs(); }
