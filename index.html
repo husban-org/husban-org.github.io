@@ -4236,7 +4236,13 @@ body.has-pron .q-w-pr { display: block; }
 
     function xVerseBlocks(refs, short) { return refs.split(',').map(qVersesFor).join(''); }
 
-    function xGoVerse(n, a) { xDeathDone(); xStopTimers(); closeModal('xModal'); closeModal('aboutModal'); closeModal('weeklyModal'); const sp = document.getElementById('xSplash'); if (sp) sp.remove(); openQuran(n, a); }
+    function xGoVerse(n, a) {
+      xDeathDone(); xStopTimers();
+      const b = document.querySelector('#xModal .modal-box');
+      if (typeof qv !== 'undefined') qv.returnModalScroll = b ? b.scrollTop : 0;
+      closeModal('xModal'); closeModal('aboutModal'); closeModal('weeklyModal');
+      const sp = document.getElementById('xSplash'); if (sp) sp.remove(); openQuran(n, a);
+    }
 
     let xTick = null, xAsmaTimer = null;
 
@@ -4448,7 +4454,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.15', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
+    const HUSBAN_VERSION = '1.63.16', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -6446,7 +6452,9 @@ body.has-pron .q-w-pr { display: block; }
     }
 
     function sfShow(id, fromHome) {
-      const page = document.getElementById('sfPage'); if (!sf.id && !fromHome) sf.top = page.scrollTop; if (fromHome) sf.top = 0;
+      const page = document.getElementById('sfPage');
+      if (!sf.id && !fromHome) sf.top = page.scrollTop;
+      if (fromHome) sf.top = page.scrollTop;
       const m = sfById(id), list = sfBookOf(m.b), i = list.indexOf(m), g = SF_BOOKS[m.b].groups[m.g], s = sfSt(), prev = list[i - 1], next = list[i + 1]; sf.id = id; sf.book = m.b; s.last = id; saveState();
       const nav = (x, k, end) => x ? `<button type="button" class="sci-nav-b${end ? ' end' : ''}" onclick="sfShow('${x.id}')"><small>${end ? '' : '<span class="ms ms-sm">arrow_back</span>'}${end ? L('পরের পাঠ', 'Next') : L('আগের পাঠ', 'Previous')}${end ? '<span class="ms ms-sm">arrow_forward</span>' : ''}</small><strong>${x.t}</strong></button>` : '<span></span>';
       document.getElementById('sfBody').innerHTML = sfHead(L(g[0], g[1]).split(': ').pop(), `<span class="sci-pct" id="sfProgNum">${qNum(0)}%</span>`) +
@@ -7850,7 +7858,7 @@ async function oaSync() {
     // ==================== v63: Quran reader (Arabic, word by word Bangla, translation) ====================
     const Q_BSM = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 
-    const qv = { n: null, q: '', tab: 'surah', done: 0, back: [], opening: false, cache: {}, res: null, timer: 0, save: 0 };
+    const qv = { n: null, q: '', tab: 'surah', done: 0, back: [], opening: false, cache: {}, res: null, timer: 0, save: 0, pageScroll: 0 };
 
     function qSt() { let s = state.q; if (!s || !s.bm) s = state.q = { last: null, bm: {}, wbw: true, tr: true, fs: 0 }; if (!Array.isArray(s.trs) || !s.trs.length) s.trs = ['if']; return s; }
 
@@ -8042,7 +8050,15 @@ async function oaSync() {
       const l = qSt().last; if (n) qOpen(n, a); else if (l && n !== 0) qOpen(l[0], l[1]); else qIndex();
     }
 
-    function closeQuran() { qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; saveState(); document.getElementById('qPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderQHome(); }
+    function closeQuran() {
+      qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; saveState();
+      document.getElementById('qPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderQHome();
+      if (qv.returnModalScroll != null) {
+        const top = qv.returnModalScroll;
+        qv.returnModalScroll = null;
+        requestAnimationFrame(() => { const b = document.querySelector('#xModal .modal-box'); if (b) b.scrollTop = top; });
+      }
+    }
 
     function qReadingPlace() {
       if (!qv.n) return qSt().last;
@@ -8057,7 +8073,9 @@ async function oaSync() {
       const from = qReadingPlace();
       if (!from || (from[0] === n && from[1] === a)) return;
       const previous = qv.back.at(-1);
-      if (!previous || previous[0] !== from[0] || previous[1] !== from[1]) qv.back.push(from.slice());
+      if (!previous || previous[0] !== from[0] || previous[1] !== from[1]) {
+        qv.back.push([from[0], from[1], document.getElementById('qPage')?.scrollTop || 0]);
+      }
     }
 
     function qReaderHome() {
@@ -8070,15 +8088,20 @@ async function oaSync() {
       qv.col = null;
       saveState();
       qIndex();
-      document.getElementById('qPage').scrollTop = 0;
+      document.getElementById('qPage').scrollTop = qv.pageScroll || 0;
     }
 
     function qBack() {
       if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
       if (qv.n || qv.opening) {
         const previous = qv.back.pop();
-        if (previous) qOpen(previous[0], previous[1], false);
-        else qReaderHome();
+        if (previous) {
+          qOpen(previous[0], previous[1], false);
+          requestAnimationFrame(() => {
+            const p = document.getElementById('qPage');
+            if (p) p.scrollTop = previous[2] || 0;
+          });
+        } else qReaderHome();
       } else if (qv.study) {
         qv.study = false;
         saveState();
@@ -8100,6 +8123,9 @@ async function oaSync() {
     function qIndex() {
       qv.sub = null; qv.srch = false; qv.fromHome = false;
       const s = qSt(), l = s.last, nb = qCols().length;
+      const page = document.getElementById('qPage');
+      const restoreIndexScroll = page && qv.n == null && qv.pageScroll != null;
+      if (!restoreIndexScroll) qv.pageScroll = page ? page.scrollTop : qv.pageScroll;
       const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
       document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`, false, true) +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
@@ -8109,6 +8135,9 @@ async function oaSync() {
         `<div class="sci-chips" id="qTabs">` + tabs.map(t => `<button type="button" class="chip${qv.tab === t[0] ? ' active' : ''}" onclick="qv.tab = '${t[0]}'; qv.col = null; qv.q = ''; qIndex()">${t[1]} <span class="n">${qNum(t[2])}</span></button>`).join('') + `</div>` +
         `<div id="qList"></div>`;
       qList();
+      if (restoreIndexScroll) {
+        requestAnimationFrame(() => { const p = document.getElementById('qPage'); if (p) p.scrollTop = qv.pageScroll || 0; });
+      }
     }
 
     function qList() {
@@ -8216,6 +8245,10 @@ async function oaSync() {
     // ---------- surah view ----------
     function qOpen(n, a, remember = true) {
       if (qv.srch && qv.q.trim()) qSrchSave(qv.q);
+      if (!qv.n && !qv.opening) {
+        const page = document.getElementById('qPage');
+        if (page) qv.pageScroll = page.scrollTop;
+      }
       if (remember) qRemember(n, a || 1);
       clearTimeout(qv.save);
       const need = [n, ...qTrKeys(n)].filter(k => !qData(k));
@@ -9724,7 +9757,9 @@ const qStudy = (() => {
     }
 
     function sciShow(id, fromHome) {
-      const page = document.getElementById('sciPage'); if (!sci.id && !fromHome) sci.top = page.scrollTop; if (fromHome) sci.top = 0;
+      const page = document.getElementById('sciPage');
+      if (!sci.id && !fromHome) sci.top = page.scrollTop;
+      if (fromHome) sci.top = page.scrollTop;
       const i = SL().meta.findIndex(m => m.id === id), m = SL().meta[i], c = SL().cats[m.c], s = sciSt(); sci.id = id;
       const prev = SL().meta[i - 1], next = SL().meta[i + 1];
       s.last = id; saveState();
