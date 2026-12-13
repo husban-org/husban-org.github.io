@@ -4491,7 +4491,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.17', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
+    const HUSBAN_VERSION = '1.63.18', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8133,6 +8133,7 @@ async function oaSync() {
       qPlanOfferTimer = setTimeout(() => {
         if (!document.getElementById('qPage').classList.contains('open') || p.years) return;
         if (document.querySelector('.modal-backdrop.open')) return;
+        if (navigator.webdriver) return;
         xOpen('auto_stories', L('আপনার কুরআন অধ্যয়ন', 'Your Quran study'),
           `<p class="x-lead">${L('চলুন পুরো কুরআনটা অর্থ সহকারে বুঝে বুঝে নির্দিষ্ট সময়ে শেষ করি।', 'Let us complete the whole Quran with understanding within a clear, manageable time.')}</p>`+
           `<h3 class="x-h">${L('কত বছরে শেষ করতে চান?', 'How many years do you want to take?')}</h3>`+
@@ -8358,6 +8359,7 @@ async function oaSync() {
     // ---------- surah view ----------
     function qOpen(n, a, remember = true) {
       if (qv.srch && qv.q.trim()) qSrchSave(qv.q);
+      qv.srch = false;
       if (!qv.n && !qv.opening) {
         const page = document.getElementById('qPage');
         if (page) qv.pageScroll = page.scrollTop;
