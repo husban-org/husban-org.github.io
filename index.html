@@ -2560,7 +2560,7 @@ body.has-pron .q-w-pr { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mark.q-juz { color: var(--text); } }
 
 /* v1.63.20 home time card and period strip */
-#nowQuickActions .hero-act-pill { position: relative; }
+#nowQuickActions .hero-act-pill { position: relative; padding-inline-end: 12px; }
 #nowQuickActions .hero-act-pill > .hero-right-actions { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; }
 #nowQuickActions .hero-act-pill > .hero-info-btn,
 #nowQuickActions .hero-act-pill > .hero-right-actions .hero-info-btn { margin-inline-start: auto; }
@@ -4529,7 +4529,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.23', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.24', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
