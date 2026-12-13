@@ -2543,6 +2543,18 @@ body.has-pron .q-w-pr { display: block; }
   #periodsContainer .period-head .alarm-pill-btn { grid-column: 4; justify-self: end; }
 }
 
+/* device sync conversational steps */
+.sx-desc{margin:0 0 12px;color:var(--muted);font-size:.86rem;line-height:1.55}
+.sx-step{margin-top:12px}
+.sx-question{margin:0 0 8px;font-size:.98rem;font-weight:700;line-height:1.45}
+.sx-start{width:100%;justify-content:center;min-height:48px;height:48px;border-radius:999px}
+.sx-instruction{margin:7px 2px 0;color:var(--muted);font-size:.82rem;line-height:1.5}
+.sx-join{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:center}
+.sx-join .sx-scan,.sx-join .sx-code-go{height:48px;min-height:48px;border-radius:999px}
+.sx-join .sx-code-go{display:none}
+.sx-join .search-input{height:48px;border-radius:999px;padding-inline:14px;min-width:0}
+@media(max-width:720px){.sx-join{grid-template-columns:auto minmax(0,1fr);}.sx-join .search-input{grid-column:2}.sx-join .sx-scan{grid-row:1}.sx-instruction{padding-inline:2px}}
+
 /* v1.63.13 juz label readable in dark mode */
 :root[data-theme="dark"] .q-mark.q-juz { color: var(--text); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mark.q-juz { color: var(--text); } }
@@ -4517,7 +4529,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.22', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.23', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -13025,9 +13037,9 @@ function sxPaint() {
   const el = document.getElementById('sxBox'); if (!el) return;
   const on = sxOn();
   if (!on) {
-    el.innerHTML = `<p class="hint" style="margin:0 0 10px">${L('এক ডিভাইসের পরিবর্তন অন্য ডিভাইসে নিজে থেকেই চলে যায়। ডেটা ডিভাইসেই এনক্রিপ্ট হয়, সার্ভার পড়তে পারে না।', 'Changes on one device appear on the others by themselves. Data is encrypted on the device and the server can not read it.')}</p>
-      <div class="om-actions sx-act"><button type="button" class="mini-btn om-main" onclick="sxUiNew()"><span class="ms ms-sm">sync</span><span>${L('সিঙ্ক চালু করুন', 'Start sync')}</span></button><button type="button" class="mini-btn" onclick="sxScan()"><svg class="sx-cam" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4zM12 17a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg><span>${L('QR স্ক্যান করুন', 'Scan QR')}</span></button></div>
-      <div class="sx-join"><input id="sxCode" class="search-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${L('অন্য ডিভাইসের কোড লিখুন', 'Code from the other device')}"><button type="button" class="mini-btn" onclick="sxUiJoin()"><span class="ms ms-sm">link</span><span>${L('যুক্ত হোন', 'Join')}</span></button></div><p class="hint" id="sxMsg" style="margin:8px 0 0"></p>`;
+    el.innerHTML = `<p class="sx-desc">${L('এক ডিভাইসের ডেটা অন্য ডিভাইসে নিতে সিঙ্ক চালু করুন।', 'Turn on sync to take data from one device to another.')}</p>
+      <div class="sx-step"><p class="sx-question">${L('এই ডিভাইসের ডেটা অন্য ডিভাইসে নিতে চান?', 'Do you want to take this device\'s data to another device?')}</p><button type="button" class="mini-btn om-main sx-start" onclick="sxUiNew()"><span class="ms ms-sm">sync</span><span>${L('সিঙ্ক চালু করুন', 'Start sync')}</span></button><p class="sx-instruction">${L('চালু করলে এই ডিভাইসটাই মূল হবে। তখন একটা কোড পাবেন। কোডটা অন্য ডিভাইসে দিলেই ডেটা পৌঁছে যাবে।', 'Turning it on makes this device the source. You will get a code. Give that code to another device to send the data.')}</p></div>
+      <div class="sx-step"><p class="sx-question">${L('অন্য ডিভাইসের ডেটা এখানে দেখতে চান?', 'Do you want to view another device\'s data here?')}</p><div class="sx-join"><button type="button" class="mini-btn sx-scan" onclick="sxScan()"><svg class="sx-cam" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4zM12 17a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg><span>${L('QR স্ক্যান করুন', 'Scan QR')}</span></button><input id="sxCode" class="search-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${L('সিঙ্ক কোড', 'Sync code')}" onkeydown="if(event.key==='Enter') sxUiJoin()"><button type="button" class="mini-btn sx-code-go" onclick="sxUiJoin()"><span class="ms ms-sm">link</span><span>${L('যুক্ত হোন', 'Join')}</span></button></div><p class="sx-instruction">${L('আগে ওই ডিভাইসে সিঙ্ক চালু করুন। তারপর ওখানকার কোডটা এখানে পেস্ট করুন। অথবা QR স্ক্যান করুন।', 'First turn on sync on that device. Then paste its code here, or scan its QR.')}</p><p class="hint" id="sxMsg"></p></div>`;
     return;
   }
   const devs = sxDevices();
