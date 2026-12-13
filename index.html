@@ -2546,6 +2546,27 @@ body.has-pron .q-w-pr { display: block; }
 /* v1.63.13 juz label readable in dark mode */
 :root[data-theme="dark"] .q-mark.q-juz { color: var(--text); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mark.q-juz { color: var(--text); } }
+
+/* v1.63.20 home time card and period strip */
+#qBody .q-head { text-align: center; }
+#qBody .q-head h2, #qBody .q-head p { text-align: center; }
+#qBody .q-head p { margin-inline: auto; }
+#qBody .q-tools { justify-content: center; }
+#nowCard .hero-act-pill,
+#nowCard .hero-act-pill.done,
+#nowCard .tasbih-acc,
+#nowCard .info-note,
+#nowCard .qp-hero { border-radius: 16px; }
+.home-period-strip { display: flex; gap: 8px; overflow-x: auto; margin: 14px 0 16px; padding: 0; scrollbar-width: none; }
+.home-period-strip::-webkit-scrollbar { display: none; }
+.home-period-card { flex: 0 0 auto; min-width: 118px; max-width: 148px; min-height: 68px; border: 0; border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; padding: 10px 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; text-align: start; cursor: pointer; }
+.home-period-card.is-now { background: var(--primary-soft); }
+.home-period-card strong { font-size: 0.88rem; line-height: 1.25; }
+.home-period-card small { color: var(--muted); font-size: 0.76rem; line-height: 1.35; }
+.home-period-sheet .modal-box { max-width: 560px; }
+.home-period-sheet .period-sheet-actions { display: flex; flex-direction: column; gap: 8px; }
+.home-period-sheet .hero-act-pill { width: 100%; min-height: 52px; border-radius: 16px; }
+
 </style>
 </head>
 <body>
@@ -2678,6 +2699,7 @@ body.has-pron .q-w-pr { display: block; }
           </div>
         </div>
       </div>
+      <div id="homePeriodStrip" class="home-period-strip"></div>
 
       <div class="card qw-card" data-notr>
         <div class="card-title">
@@ -4491,7 +4513,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.19', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
+    const HUSBAN_VERSION = '1.63.21', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৩ ডিসেম্বর ২০২৬', '13 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5631,7 +5653,7 @@ body.has-pron .q-w-pr { display: block; }
       const monthsBn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 
       renderNowCard();
-      render24hBar(); renderDayView(); renderHomeExtras(); checkNudge(); trackUsage(); inboxScan(); renderInboxBadge();
+      render24hBar(); renderDayView(); renderHomeExtras(); renderHomePeriodStrip(); checkNudge(); trackUsage(); inboxScan(); renderInboxBadge();
       checkAlarms(now, latestSolarToday);
       if (document.getElementById('tab-moon').classList.contains('active')) renderAstro();
     }
@@ -5650,10 +5672,10 @@ body.has-pron .q-w-pr { display: block; }
       const rem = Math.max(0, act.end - act.cur);
 
       document.getElementById('nowPeriodName').innerHTML = `<span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span>`;
-      document.getElementById('nowPeriodRange').textContent = `পরিসর: ${fmtRange(act.start, act.end)}`;
+      document.getElementById('nowPeriodRange').textContent = `${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
-      document.getElementById('nowCountdown').textContent = L(`এই পর্বের ${toBn(Math.round(pct))}% পেরিয়েছে`, `${Math.round(pct)}% of this period has passed`);
+      document.getElementById('nowCountdown').textContent = L('এই সময় কুরআন ভিত্তিক যে আমলগুলো আপনার করা উচিত', 'These are the Quran based deeds for this time');
       document.getElementById('topNextInfo').textContent = `চলমান: ${act.label || period.name} • ${fmtDur(rem)} বাকি`;
 
       const checks = getEntryChecks(todayK);
@@ -5670,7 +5692,7 @@ body.has-pron .q-w-pr { display: block; }
       const quickBox = document.getElementById('nowQuickTasbih');
       quickBox.innerHTML = act.gap ? `<div class="info-note" style="margin-bottom:0">${L('এই সময়ের জন্য কুরআনে নির্দিষ্ট কোনো আমল নেই। নিজের কাজে মন দিন, আর সব কাজে আল্লাহকে স্মরণে রাখুন।', 'The Quran sets no specific practice for this time. Give yourself to your work, and keep Allah in mind in all of it.')}</div>` : TASBIH_SETS[period.id]
         ? renderStandaloneTasbihAcc(period.id, 'hero', '', todayK)
-        : `<div class="info-note" style="margin-bottom:0">এই পর্বে নির্ধারিত তাসবিহ আয়াত নেই; রাতের প্রথম অংশে সালাত প্রতিষ্ঠা (১১:১১৪, ১৭:৭৮) এবং অন্যান্য সময়ের তাসবিহ পাঠ করতে পারেন।</div>`;
+        : '';
     }
 
 
@@ -5737,6 +5759,33 @@ body.has-pron .q-w-pr { display: block; }
       pOpenSel = pOpenSel === id ? null : id; renderPeriods();
       const el = document.getElementById('period_' + id);
       if (el && pOpenSel === id) { const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+
+    function openHomePeriod(id) {
+      const p = TIMELINE_PERIODS.find(x => x.id === id);
+      if (!p) return;
+      const s = latestSolarEntry;
+      if (!s || !p.rangeKey) return;
+      const r = s.ranges[p.rangeKey];
+      const checks = getEntryChecks(activeEntryDate);
+      const actions = p.actions.map(a => {
+        const done = !!checks[a.id];
+        return `<label class="hero-act-pill ${done ? 'done' : ''}"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${activeEntryDate}'); openHomePeriod('${id}')"><span>${catIcon(a.cat, 'sm')}</span><span>${a.title}</span></label>`;
+      }).join('');
+      xOpen('period', p.name, `<div class="x-lead">${fmtRange(r[0], r[1])}</div><div class="period-sheet-actions">${actions}</div>`);
+      const modal = document.getElementById('xModal');
+      if (modal) modal.classList.add('home-period-sheet');
+    }
+
+    function renderHomePeriodStrip() {
+      const host = document.getElementById('homePeriodStrip');
+      if (!host || !latestSolarEntry) return;
+      const now = getBDNow();
+      const act = getActivePeriod(latestSolarToday, now.getHours() * 60 + now.getMinutes());
+      host.innerHTML = TL_LIST().map(p => {
+        const r = latestSolarEntry.ranges[p.rangeKey];
+        return `<button type="button" class="home-period-card ${act.id === p.id ? 'is-now' : ''}" onclick="openHomePeriod('${p.id}')"><strong>${p.name.split(' (')[0]}</strong><small>${fmtRange(r[0], r[1])}</small></button>`;
+      }).join('');
     }
 
     function scrollToPeriod(id) {
@@ -7222,16 +7271,34 @@ async function oaSync() {
     }
 
 
-    // ---------- remembrance: a minute of talking to Allah ----------
+    // ---------- remembrance: conversation and Quran reflection rotate ----------
+    const X_DH_TOPICS = [
+      { title:['আল্লাহর সাথে কথোপকথন','Talk to Allah'], lead:['মুখস্থ কিছু নয়, নিজের ভাষায় কৃতজ্ঞতা, কষ্ট, ভুল ও চাওয়া বলুন। তিনি শুনছেন।','Nothing memorised. Speak your thanks, pain, mistakes and needs. He is listening.'], verses:['2:152','40:60'] },
+      { title:['আজকে নিচের বিষয়টি উপলব্ধি করুন','Reflect on this today'], lead:['আল্লাহর আয়াতগুলো শুধু পড়া নয়, উপলব্ধি করেও স্মরণ করুন। তাঁর মহান প্রতিপালকত্ব বুঝুন।','Reflect on these verses and remember the greatness of your Lord.'], verses:['3:190','45:13'] },
+      { title:['আল্লাহকে চিনুন','Know Allah'], lead:['আসমান ও পৃথিবীর সৃষ্টির মধ্য দিয়ে আল্লাহর ক্ষমতা, জ্ঞান ও কর্তৃত্ব স্মরণ করুন।','Remember Allah\'s power, knowledge and authority through His creation.'], verses:['59:22','67:3'] },
+      { title:['আল্লাহর নিদর্শন','Signs of Allah'], lead:['আজকের পবিত্র নিদর্শনটিতে কিছুক্ষণ থেমে চোখ, মন ও হৃদয়ে উপলব্ধি করুন।','Pause with today\'s sign and reflect with your eyes, mind and heart.'], verses:['30:21','41:53'] },
+      { title:['কুরআন ও বিজ্ঞান','Quran and science'], lead:['সৃষ্টি নিয়ে ভাবুন। কুরআনের বর্ণনা প্রতিপালকের মহিমা স্মরণে একটি পথ খুলে দেয়।','Reflect on creation. The Quran opens a path to remembering the glory of the Creator.'], verses:['21:30','24:35'] },
+      { title:['কুরআনের গাণিতিক অলৌকিকতা','Mathematical signs in the Quran'], lead:['কুরআনের নিখুঁত সংখ্যান এবং গঠন নিয়ে তাফাক্কুর করুন।','Reflect on the precise numbers and structure of the Quran.'], verses:['74:30','54:49'] },
+      { title:['কুরআনের শব্দবিন্যাসের অলৌকিকতা','Word patterns in the Quran'], lead:['শব্দ ও অর্থের নিখুঁত বিন্যাসে আল্লাহর বাণীর গঠন উপলব্ধি করুন।','Reflect on the exact arrangement of words and meanings in Allah\'s revelation.'], verses:['74:31','25:32'] }
+    ];
+
     let xDhId = null, xDhMin = 1;
+
+    function xDhTopicIndex() {
+      const k = dateKey(getBDNow());
+      const [y, m, d] = k.split('-').map(Number);
+      const n = Math.round(Date.UTC(y, m - 1, d) / 864e5);
+      return Math.abs(n) % X_DH_TOPICS.length;
+    }
 
     function xOpenDhikr(id) {
       xDhId = id; xDhMin = 1;
-      xOpen('favorite', L('স্মরণ', 'Remembrance'), `<p class="x-lead">${L('এক মিনিট আল্লাহর সাথে কথা বলুন। মুখস্থ কিছু নয়, নিজের ভাষায়। কৃতজ্ঞতা, কষ্ট, ভুল, চাওয়া, যা মনে আছে বলুন। তিনি শুনছেন।', 'Talk to Allah for a minute. Nothing memorised, just your own words. Thanks, pain, mistakes, needs, whatever is on your mind. He is listening.')}</p>
+      const topic = X_DH_TOPICS[xDhTopicIndex()];
+      xOpen('favorite', L('স্মরণ', 'Remembrance'), `<p class="x-lead"><strong>${L(topic.title[0], topic.title[1])}</strong><br>${L(topic.lead[0], topic.lead[1])}</p>
         <div class="x-ring-row center">${xRing(60)}</div>
         <div class="x-seg x-dh-seg" id="xDhSeg"></div>
         <div class="om-actions" id="xDhAct" style="justify-content:center"><button type="button" class="mini-btn om-main" onclick="xDhikrDone()"><span class="ms ms-sm">check</span><span>${L('স্মরণ করেছি', 'I have remembered')}</span></button></div>
-        <p class="x-step-l" style="margin-top:18px">${L('কেন তাঁর সাথে কথা বলব?', 'Why talk to Him?')}</p>${xVerse('2:152', true)}${xVerse('40:60', true)}`);
+        <p class="x-step-l" style="margin-top:18px">${L('কুরআনের আলোতে উপলব্ধি করুন', 'Reflect through the Quran')}</p>${topic.verses.map(v => xVerse(v, true)).join('')}`);
       xDhStart(1);
     }
 
@@ -7604,8 +7671,8 @@ async function oaSync() {
 
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
-      if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qBack()"><span class="ms ms-sm">check_circle</span><span>${L('আজকের অংশ পড়া হয়েছে', "Today's part is done")}</span></button>`;
-      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়া হয়েছে`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('প্রতিটি আয়াত পর্দায় একটু সময় নিয়ে পড়ুন। সব পড়া হলে নিজে থেকেই টিক পড়বে।', 'Give each verse a moment on screen. It ticks itself once all are read.')}</small></div>`;
+      if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qBack()"><span class="ms ms-sm">check_circle</span><span>${L('আজকের অধ্যয়ন শেষ করেছেন', 'Finished today\'s study')}</span></button>`;
+      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত দেখেছেন`, `${seen} of ${d.n} verses viewed`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('এতক্ষণ পড়ার সময় নিয়ে অধ্যয়ন করুন। শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'Take time to read and reflect. When finished, tap the Alhamdulillah button below.')}</small><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()" style="margin-top:12px"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ, এখনকার অধ্যয়ন শেষ করলাম', 'Alhamdulillah, I finished this study')}</span></button></div>`;
     }
 
     function qpDone() {
@@ -7629,7 +7696,7 @@ async function oaSync() {
       const p = qpSt(), go = `onclick="event.preventDefault(); event.stopPropagation(); qpOpen('${actId}')"`;
       if (!p.years) return `<button type="button" class="hero-qp" data-notr ${go}><span>${L('লক্ষ্য ঠিক করুন', 'Set a goal')}</span><span class="ms ms-sm">chevron_right</span></button>`;
       const d = qpToday(); if (!d.n) return '';
-      return `<button type="button" class="hero-qp${d.d ? ' done' : ''}" data-notr ${go}><span>${d.d ? L('পড়া হয়েছে', 'Done') : L(`${toBn(d.n)}টি আয়াত`, `${d.n} verses`)}</span><span class="ms ms-sm">chevron_right</span></button>`;
+      return `<button type="button" class="hero-qp${d.d ? ' done' : ''}" data-notr ${go}><span>${d.d ? L('পড়া হয়েছে', 'Done') : L(`পড়তে হবে · ${toBn(d.n)}টি আয়াত`, `Read · ${d.n} verses`)}</span><span class="ms ms-sm">chevron_right</span></button>`;
     }
 
     function qpHeroBtn(period) {
@@ -7694,7 +7761,6 @@ async function oaSync() {
       const d = qpToday(); if (!d || !d.n) return; const seen = qpSeen(), n = Math.min(seen.length, d.n), f = document.getElementById('qpFoot');
       if (f) f.innerHTML = qpFoot();
       if (!quiet) saveState();
-      if (n >= d.n) qpComplete();
     }
 
     function qpComplete() {
@@ -10226,6 +10292,27 @@ const qStudy = (() => {
     }
 
 
+    function openGlorificationPage(periodId) {
+      const dKey = activeEntryDate;
+      const verses = tasbihFor(periodId, dKey) || [];
+      if (!verses.length) return;
+      const need = [...new Set(verses.map(v => Number(String(v.ref).match(/(\d+)\//)?.[1] || 0)).filter(Boolean))];
+      if (need.length) {
+        qWaitForPage(need, () => openGlorificationPage(periodId));
+      }
+      const page = document.getElementById('qPage');
+      if (!page) return;
+      page.classList.add('open'); document.body.classList.add('sci-lock');
+      let h = '';
+      verses.forEach((v, i) => {
+        const n = Number(String(v.ref).match(/(\d+)\//)?.[1] || 0);
+        const ar = (n && qData(n) && qData(n)[a]) ? '' : '';
+        h += `<div class="q-ayah" data-tasbih-id="${v.id}"><div class="q-ar" dir="rtl" lang="ar">${v.ar}</div><div class="q-tr1">${toBn(i + 1)}। ${vText(v)}</div><div class="q-foot"><button type="button" class="read-pill-btn ${getEntryTasbih(dKey)[v.id] ? 'is-read' : ''}" onclick="toggleTasbihRead('${v.id}', '${dKey}')"><span class="ms ms-sm">${getEntryTasbih(dKey)[v.id] ? 'check_circle' : 'radio_button_unchecked'}</span><span>${getEntryTasbih(dKey)[v.id] ? 'পঠিত' : 'পাঠ করেছি'}</span></button></div></div>`;
+      });
+      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('আজকের মহিমা ঘোষণা', 'Today\'s glorification')}</h2><p>${L(`${toBn(verses.length)}টি কুরআন আয়াত`, `${verses.length} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button></div><div id="qVerses">${h}</div>`;
+      page.scrollTop = 0;
+    }
+
     function renderStandaloneTasbihAcc(periodId, ctxKey, query = '', dKey = null) {
       const targetKey = dKey || activeEntryDate;
       const verses = tasbihFor(periodId, targetKey);
@@ -10236,7 +10323,7 @@ const qStudy = (() => {
       const isOpen = !!openTasbihAcc[accId];
 
       return `<div class="tasbih-acc ${isOpen ? 'open' : ''}">
-        <button type="button" class="tasbih-acc-btn" onclick="toggleTasbihAcc('${accId}')">
+        <button type="button" class="tasbih-acc-btn" onclick="openGlorificationPage('${periodId}')">
           <span class="title-left">
             <span class="ms ms-sm">auto_awesome</span>
             <span data-notr>${L(`মহিমা ঘোষণা করুন এই ${toBn(verses.length)}টি আয়াতের মাধ্যমে`, `Glorify through these ${verses.length} verses`)}</span>
@@ -14053,7 +14140,7 @@ function pushInit() {
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
       const sp = document.querySelector('.card.x-go .stat-pair'); if (sp) { const qs = document.createElement('div'); qs.id = 'xQStat'; qs.className = 'stat-q'; qs.setAttribute('data-notr', ''); qs.setAttribute('role', 'button'); qs.tabIndex = 0; qs.onclick = e => { e.stopPropagation(); openQuran(0); }; sp.after(qs); }
       const sh = document.getElementById('sciHome'), sc = sh && sh.closest('.card'); if (sc) { sc.classList.add('x-sci-card'); xt.after(sc); }
-      const wk = document.getElementById('weeklyHome'), nt = document.createElement('div'); nt.id = 'xNightTop'; nt.setAttribute('data-notr', ''); if (wk) wk.before(nt);
+      const nt = document.createElement('div'); nt.id = 'xNightTop'; nt.setAttribute('data-notr', ''); const qCard = document.getElementById('qHomeCard'); if (qCard) qCard.after(nt);
     })();
 /* startup */
 
