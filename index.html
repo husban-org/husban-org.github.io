@@ -2552,6 +2552,7 @@ body.has-pron .q-w-pr { display: block; }
 
 /* night card: solid lime in both themes */
 .x-muh.x-night-top { background: var(--lime); }
+#xNightTop > .x-muh.x-night-top { margin-top: -4px !important; }
 
 /* home card: right-aligned info and study status */
 #nowQuickActions .hero-act-pill { position: relative; padding-inline-end: 12px; }
@@ -2586,7 +2587,7 @@ body.has-pron .q-w-pr { display: block; }
 #nowPeriodName { flex: 0 1 auto; min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; align-items: center; gap: 8px; }
 #nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 8px; }
 #nowPeriodName .live-pill { margin-left: 0; vertical-align: middle; }
-#nowCard > #nowPeriodRange { margin-top: -13px !important; margin-bottom: 0px !important; }
+#nowCard > #nowPeriodRange { margin-top: -13px !important; margin-bottom: -6px !important; }
 #nowQuickActions .hero-info-btn { background: #f2f5f9; }
 :root[data-theme="dark"] #nowQuickActions .hero-info-btn { background: #262a2f; }
 @media (prefers-color-scheme: dark) {
@@ -2652,8 +2653,8 @@ body.has-pron .q-w-pr { display: block; }
   .topbar .tabs { grid-area: tabs; justify-self: center; margin-bottom: 0; flex-wrap: nowrap; }
 }
 #nowPeriodName { flex: 1 1 auto; }
-#nowPeriodName .live-pill { margin-left: auto; }
-#nowPeriodRange { margin-top: -13px; margin-bottom: 0px; }
+#nowPeriodName .live-pill { margin-left: 0; margin-right: 0; }
+#nowPeriodRange { margin-top: -13px; margin-bottom: -6px; }
 .top-prog-btn { margin-top: 12px; align-self: flex-start; }
 .ilm-pane[hidden] { display: none; }
 .qp-from-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -4622,10 +4623,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.48', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.49', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-14', v: '1.63.49', items: [
+        ['change', 'পর্বের নাম এখন একদম বামে, তার পাশে "এখন" চিহ্ন। "ঘুমের আগের আমল" কার্ডের উপরের ফাঁক ৪px কমানো হয়েছে। আয়াত পড়তে গেলে আর টোস্ট মেসেজ দেখাবে না। সময়ের পরিসরের নিচের ফাঁক 6px কমানো হয়েছে।', 'The period name now sits at the far left with the "Now" badge beside it. The space above the "Before you sleep" card is reduced by 4px. Tapping to read verses no longer shows a toast message. The space below the time range is reduced by 6px.'],
+      ] },
       { d: '2026-12-14', v: '1.63.48', items: [
         ['change', '"ঘুমের আগের আমল" কার্ড এখন পুরোপুরি লাইম রঙের, দুই থিমেই।', 'The "Before you sleep" card is now solid lime in both themes.'],
       ] },
@@ -5804,7 +5808,7 @@ body.has-pron .q-w-pr { display: block; }
       const pct = Math.min(100, Math.max(0, ((act.cur - act.start) / Math.max(1, act.end - act.start)) * 100));
       const rem = Math.max(0, act.end - act.cur);
 
-      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>এখন চলছে</span>`;
+      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>${L('এখন', 'Now')}</span>`;
       document.getElementById('nowPeriodRange').textContent = period.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(act.start, act.end)}` : `${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
@@ -6072,7 +6076,7 @@ body.has-pron .q-w-pr { display: block; }
       if (k !== dateKey(getBDNow()) || (state.checks[k] || {})[actionId]) return false;
       let act = null, per = null; TIMELINE_PERIODS.forEach(p => p.actions.forEach(a => { if (a.id === actionId) { act = a; per = p; } }));
       if (!act) return false;
-      if (act.cat === 'quran') { qpOpen(actionId); showToast(L('আয়াতগুলো পড়ুন। সব পড়া হলে নিজে থেকেই টিক পড়বে।', 'Read the verses. It ticks itself once all are read.'), 'auto_stories'); return true; }
+      if (act.cat === 'quran') { qpOpen(actionId); return true; }
       if (act.tasbihKey && (tasbihFor(act.tasbihKey, k) || []).length) {
         const fromHero = !!(window.event && window.event.target && window.event.target.closest && window.event.target.closest('#nowCard'));
         if (fromHero) { openGlorificationPage(per.id); return true; }
