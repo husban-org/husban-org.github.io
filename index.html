@@ -2320,7 +2320,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 @keyframes hxBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
 @media (prefers-reduced-motion: reduce) { .period-title .badge.now-b i { animation: none; } }
 @media (max-width: 720px) { .period-title { flex-wrap: nowrap; } .period-title > .badge.now-b { flex: none; } }
-.hero-range { padding-inline-start: 32px; }
+.hero-range { padding-inline-start: 0px; }
 .hero-actions-grid { flex-direction: column; align-items: stretch; gap: 8px; }
 .hero-act-pill, .hero-act-pill.done { width: 100%; min-height: 52px; background: var(--surface-2); border-color: var(--hero-line); color: inherit; box-sizing: border-box; }
 .q-aa .q-fs-t { font-family: inherit; font-weight: 500; letter-spacing: 0; }
@@ -4623,10 +4623,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.49', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.50', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-14', v: '1.63.50', items: [
+        ['change', 'হিরো কার্ডে পর্বের নামের পাশের আইকন সরানো হয়েছে। সময়ের পরিসরও এখন একদম বামে।', 'The icon beside the period name on the hero card is removed. The time range is now also at the far left.'],
+      ] },
       { d: '2026-12-14', v: '1.63.49', items: [
         ['change', 'পর্বের নাম এখন একদম বামে, তার পাশে "এখন" চিহ্ন। "ঘুমের আগের আমল" কার্ডের উপরের ফাঁক ৪px কমানো হয়েছে। আয়াত পড়তে গেলে আর টোস্ট মেসেজ দেখাবে না। সময়ের পরিসরের নিচের ফাঁক 6px কমানো হয়েছে।', 'The period name now sits at the far left with the "Now" badge beside it. The space above the "Before you sleep" card is reduced by 4px. Tapping to read verses no longer shows a toast message. The space below the time range is reduced by 6px.'],
       ] },
@@ -5808,7 +5811,7 @@ body.has-pron .q-w-pr { display: block; }
       const pct = Math.min(100, Math.max(0, ((act.cur - act.start) / Math.max(1, act.end - act.start)) * 100));
       const rem = Math.max(0, act.end - act.cur);
 
-      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>${L('এখন', 'Now')}</span>`;
+      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>${L('এখন', 'Now')}</span>`;
       document.getElementById('nowPeriodRange').textContent = period.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(act.start, act.end)}` : `${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
