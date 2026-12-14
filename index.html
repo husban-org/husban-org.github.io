@@ -993,7 +993,8 @@
       .period-time .p-count { margin-left: 6px; font-size: 0.76rem; padding: 1px 7px; } .period-time .now-m { margin-left: 5px; font-size: 0.74rem; padding: 1px 8px; }
     }
     @media (max-width: 350px) { .period-head .alarm-pill-btn { padding: 0; width: 36px; justify-content: center; font-size: 0; gap: 0; } .period-head .alarm-pill-btn .ms { font-size: 17px; } }
-      .footer-btns { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+      .footer-btns { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 1; min-width: 0; max-width: 100%; }
+    @media (max-width: 350px) { .card.x-go .stat-pair { grid-template-columns: minmax(0, 1fr); } }
       #summaryTbody { display: none; } #dayGridWrap .hint { margin-bottom: 0; }
       .action-card.done .action-title-text { text-decoration: none; opacity: 1; }
     .period-card.is-now .action-card.done { background: color-mix(in srgb, var(--cyan) 22%, var(--surface-2)); }
@@ -2074,6 +2075,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .modal-box .set-row .ctrl-select:hover,.modal-box .set-row .ctrl-btn:hover{filter:brightness(1.08)}
 /* every full page uses the same container width as Home */
 .sci-wrap{max-width:1140px;padding-left:16px;padding-right:16px}
+#sciBody, #sfBody { max-width: none; margin-inline: 0; padding-inline: 0; }
+#sciBody .sci-chips, #sfBody .sci-chips { margin-inline: 0; padding-inline-start: 0; }
 @media (max-width:720px){.sci-wrap{padding-left:18px;padding-right:18px}}
 
 @media (min-width:721px){
@@ -4624,7 +4627,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.52', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.53', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -7940,7 +7943,7 @@ async function oaSync() {
       const p = qpSt(), go = `onclick="event.preventDefault(); event.stopPropagation(); qpOpen('${actId}')"`;
       if (!p.years) return `<button type="button" class="hero-qp" data-notr ${go}><span>${L('লক্ষ্য ঠিক করুন', 'Set a goal')}</span><span class="ms ms-sm">chevron_right</span></button>`;
       const d = qpToday(); if (!d.n) return '';
-      return `<button type="button" class="hero-qp${d.d ? ' done' : ''}" data-notr ${go}><span>${d.d ? L('পড়া হয়েছে', 'Done') : L(`পড়তে হবে · ${toBn(d.n)}টি আয়াত`, `Read · ${d.n} verses`)}</span><span class="ms ms-sm">chevron_right</span></button>`;
+      return `<button type="button" class="hero-qp${d.d ? ' done' : ''}" data-notr ${go}><span>${d.d ? L('পড়া হয়েছে', 'Done') : L(`${toBn(d.n)}টি আয়াত`, `${d.n} verses`)}</span><span class="ms ms-sm">chevron_right</span></button>`;
     }
 
     function qpHeroBtn(period) {
@@ -14948,6 +14951,34 @@ try { qApplyPrefs(); } catch (e) {}
 try { sxInit(); } catch (e) {}
 try { stInit(); } catch (e) {}
 try { pushInit(); } catch (e) {}
+</script>
+<script>
+  // Keep mobile navigation inside the visible viewport as browser toolbars resize it.
+  (() => {
+    const nav = document.querySelector('.tabs'), viewport = window.visualViewport;
+    if (!nav || !viewport) return;
+    const mobile = matchMedia('(max-width: 720px)');
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const focused = document.activeElement;
+      const editing = focused && (focused.matches('input, textarea, select') || focused.isContentEditable);
+      if (!mobile.matches || viewport.scale !== 1 || editing) {
+        nav.style.removeProperty('bottom');
+        return;
+      }
+      const offset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      nav.style.bottom = Math.round(offset) + 'px';
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    viewport.addEventListener('resize', schedule, { passive: true });
+    viewport.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('pageshow', schedule);
+    document.addEventListener('focusin', schedule);
+    document.addEventListener('focusout', schedule);
+    schedule();
+  })();
 </script>
 </body>
 </html>
