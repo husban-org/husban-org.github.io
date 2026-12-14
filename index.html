@@ -2615,7 +2615,6 @@ body.has-pron .q-w-pr { display: block; }
 #qBody .qp-study-card { padding: 16px 14px; gap: 12px; }
 .qp-study-head { display: flex; align-items: center; min-width: 0; gap: 8px; }
 .qp-study-go { display: flex; align-items: center; flex: 1; min-width: 0; gap: 10px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
-.qp-study-go > .ms { flex: none; font-size: 20px; }
 .qp-study-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
 .qp-study-text small { color: var(--muted); font-size: .8rem; margin-bottom: 2px; }
 .qp-study-text strong { font-size: .92rem; font-weight: 700; }
@@ -4582,7 +4581,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.36', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.37', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -7745,7 +7744,7 @@ async function oaSync() {
       const col = qpCollapsed(), chip = `<span class="badge qp-goal"><span class="ms ms-sm">flag</span>${L(`${toBn(p.years)} বছরের লক্ষ্য`, `${p.years} year goal`)}</span>`;
       const act = qpReadingPeriod(), k = dateKey(getBDNow());
       const time = d && d.d && (act ? !!(state.checks[k] || {})[act] : true) ? L('আজকের অংশ পড়া হয়েছে', "Today's part is done") : act === 'act_m_quran' ? L(`ভোরে পড়বেন ${toBn(d.n)}টি আয়াত`, `Read ${d.n} verses this morning`) : act === 'act_nt_quran' ? L(`আজ রাতে পড়বেন ${toBn(d.n)}টি আয়াত`, `Read ${d.n} verses tonight`) : L(`আজ পড়বেন ${toBn(d.n)}টি আয়াত`, `Read ${d.n} verses today`);
-      const head = `<div class="qp-study-head"><button type="button" class="qp-study-go" onclick="qpOpen()" aria-label="${L('আজকের অধ্যয়ন খুলুন', "Open today's study")}"><span class="ms">event_available</span><span class="qp-study-text"><small>${fin ? L('পুরো কুরআন পড়া হয়েছে', 'The whole Quran is complete') : time}</small><strong>${fin ? L('অধ্যয়ন সম্পন্ন', 'Study complete') : qpRange(d)}</strong></span></button><button type="button" class="qp-study-toggle" onclick="qpToggle()" aria-expanded="${col ? 'false' : 'true'}" aria-label="${col ? L('অগ্রগতি দেখুন', 'Show progress') : L('অগ্রগতি বন্ধ করুন', 'Hide progress')}"><span class="ms">${col ? 'chevron_right' : 'expand_more'}</span></button></div>`;
+      const head = `<div class="qp-study-head"><button type="button" class="qp-study-go" onclick="qpOpen()" aria-label="${L('আজকের অধ্যয়ন খুলুন', "Open today's study")}"><span class="qp-study-text"><small>${fin ? L('পুরো কুরআন পড়া হয়েছে', 'The whole Quran is complete') : time}</small><strong>${fin ? L('অধ্যয়ন সম্পন্ন', 'Study complete') : qpRange(d)}</strong></span></button><button type="button" class="qp-study-toggle" onclick="qpToggle()" aria-expanded="${col ? 'false' : 'true'}" aria-label="${col ? L('অগ্রগতি দেখুন', 'Show progress') : L('অগ্রগতি বন্ধ করুন', 'Hide progress')}"><span class="ms">${col ? 'chevron_right' : 'expand_more'}</span></button></div>`;
       if (col) return `<div class="qp-card qp-study-card${qpCardActive() ? ' qp-reading-time' : ''}" data-day="${k}">${head}</div>`;
       return `<div class="qp-card qp-study-card${qpCardActive() ? ' qp-reading-time' : ''}" data-day="${k}">${head}` +
         `<div class="qp-bar"><i style="width:${Math.max(0.5, st.pct)}%"></i></div>` +
