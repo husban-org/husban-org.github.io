@@ -2365,7 +2365,7 @@ body.has-pron .q-w-pr { display: block; }
 .qh-open, .qh-open:hover { background: var(--hg); color: #000f2f; }
 
 /* v1.50 home card: study count inside the pill, even spacing */
-.hero-qp { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--surface-3); color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.hero-qp { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: #f2f5f9; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
 .hero-qp.done { color: var(--lime); }
 :root[data-theme="light"] .hero-qp.done { color: var(--text); }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero-qp.done { color: var(--text); } }
@@ -2374,7 +2374,8 @@ body.has-pron .q-w-pr { display: block; }
 #nowCard > * { margin-top: 0 !important; margin-bottom: 0 !important; }
 #nowCard #nowQuickTasbih:empty { display: none; }
 #nowCard .tl-go { align-self: flex-start; }
-#nowCard .hero-top { align-items: center; }
+#nowCard .hero-top { align-items: center; justify-content: flex-start; gap: 8px; }
+#nowCard .hero-clock, #nowCard .live-clock { margin-left: 0; }
 
 /* v1.52 shared nested tab bar (Tracker and Dhikr), search with voice */
 .tr-seg { height: 50px; padding: 3px; gap: 3px; margin-top: 0; margin-bottom: 14px; }
@@ -2590,8 +2591,8 @@ body.has-pron .q-w-pr { display: block; }
 .home-period-sheet .period-sheet-actions { display: flex; flex-direction: column; gap: 8px; }
 .home-period-sheet .hero-act-pill { width: 100%; min-height: 52px; border-radius: 16px; }
 
-#nowPeriodName { flex: 1 1 auto; min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; align-items: center; }
-#nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 10px; }
+#nowPeriodName { flex: 0 1 auto; min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; align-items: center; gap: 8px; }
+#nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 8px; }
 #nowPeriodName .live-pill { margin-left: 0; vertical-align: middle; }
 #nowCard > #nowPeriodRange { margin-top: -8px !important; margin-bottom: 8px !important; }
 #nowQuickActions .hero-info-btn { background: #f2f5f9; }
@@ -2622,7 +2623,7 @@ body.has-pron .q-w-pr { display: block; }
 #qBody .qp-prompt { width: 100%; border: 0; color: var(--text); font: inherit; text-align: start; align-items: center; flex-direction: row; cursor: pointer; gap: 10px; }
 #qBody .qp-prompt span:nth-child(2) { flex: 1; font-weight: 700; }
 #qBody .qp-prompt .ms { flex: none; }
-#qBody .qp-study-card { padding: 16px 14px; gap: 12px; }
+#qBody .qp-study-card { padding: 16px; gap: 12px; margin-bottom: 0; }
 .qp-study-head { display: flex; align-items: center; min-width: 0; gap: 8px; }
 .qp-study-go { display: flex; align-items: center; flex: 1; min-width: 0; gap: 10px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .qp-study-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
@@ -2649,6 +2650,9 @@ body.has-pron .q-w-pr { display: block; }
 #qBody .q-toolbar .q-tools2 .q-sel { flex: 0 0 auto; }
 #qBody .q-toolbar .q-tools2 .q-sel select { width: auto; field-sizing: content; max-width: min(170px, calc(100vw - 36px)); }
 #qBody .q-toolbar .q-tools2 .q-aa { flex: 0 0 auto; width: auto; }
+
+:root[data-theme="dark"] .hero-qp { background: #363b42; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-qp { background: #363b42; } }
 
 </style>
 </head>
@@ -4596,7 +4600,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.41', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.42', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5491,7 +5495,7 @@ body.has-pron .q-w-pr { display: block; }
         ]
       },
       {
-        id: 'night', icon: 'bedtime', name: 'রাত (প্রথম অংশ)', color: '#007A99',
+        id: 'night', icon: 'bedtime', name: 'রাত', color: '#007A99',
         arTerms: 'زلفا من الليل • غسق الليل',
         rangeKey: 'night', alarmId: 'night',
         actions: [
@@ -5755,7 +5759,7 @@ body.has-pron .q-w-pr { display: block; }
       const rem = Math.max(0, act.end - act.cur);
 
       document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>এখন চলছে</span>`;
-      document.getElementById('nowPeriodRange').textContent = `${fmtRange(act.start, act.end)}`;
+      document.getElementById('nowPeriodRange').textContent = period.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(act.start, act.end)}` : `${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
       const noDeed = act.gap || period.id === 'late_night';
@@ -5812,7 +5816,7 @@ body.has-pron .q-w-pr { display: block; }
         ['late_night', 'শেষ রাত', 0, s.fajr], ['morning', 'ভোর-সকাল', s.fajr, s.ranges.morning[1]],
         ['other', 'সকাল', s.ranges.morning[1], Math.max(s.ranges.morning[1], s.noon)], ['noon', xNoonName(), s.noon, s.asil],
         ['late_afternoon', 'বিকাল', s.asil, s.preSunset], ['pre_sunset', 'সূর্যাস্তের আগে', s.preSunset, s.sunset],
-        ['evening', 'সন্ধ্যা', s.sunset, s.isha], ['night', 'রাত (১ম অংশ)', s.isha, Math.max(s.isha, mid)], ['late_night', 'মধ্যরাত+', mid, 1440]
+        ['evening', 'সন্ধ্যা', s.sunset, s.isha], ['night', 'রাতের প্রথম অংশ', s.isha, Math.max(s.isha, mid)], ['late_night', 'মধ্যরাত+', mid, 1440]
       ];
       const segs = raw.map(([id, name, a, b]) => ({ len: Math.max(0, b - a), color: col(id), title: `${name}: ${fmtRange(a, b)}`, click: id === 'other' ? '' : `scrollToPeriod('${id}')` }));
       document.getElementById('timelineBar').innerHTML = axisBarHtml(segs, nowMins);
@@ -5826,7 +5830,7 @@ body.has-pron .q-w-pr { display: block; }
       const act = getActivePeriod(latestSolarToday, now.getHours() * 60 + now.getMinutes());
       document.getElementById('summaryTbody').innerHTML = TL_LIST().map(p => {
         const r = s.ranges[p.rangeKey];
-        const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : `${fmtRange(r[0], r[1])}`;
+        const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : p.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(r[0], r[1])}` : `${fmtRange(r[0], r[1])}`;
         return `<button type="button" class="lg-row ${isToday && act.id === p.id ? 'is-now' : ''}" onclick="scrollToPeriod('${p.id}')">
           <i class="sw" style="background:${p.color}"></i><span class="lg-name">${p.name.split(' (')[0]}</span><span class="lg-time">${rangeTxt}</span>
         </button>`;
@@ -5932,7 +5936,7 @@ body.has-pron .q-w-pr { display: block; }
 
       document.getElementById('periodsContainer').innerHTML = TL_LIST().map(p => {
         const r = s.ranges[p.rangeKey];
-        const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : `${fmtRange(r[0], r[1])}`;
+        const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : p.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(r[0], r[1])}` : `${fmtRange(r[0], r[1])}`;
         const actionsHtml = p.actions.map(a => {
           if (activeCat !== 'all' && a.cat !== activeCat) return '';
           const refCount = a.refGroups.reduce((n, g) => n + g.items.length, 0);
