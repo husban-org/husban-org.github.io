@@ -4624,7 +4624,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.51', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.52', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -9476,7 +9476,7 @@ async function oaSync() {
     // from either home page: no search page first, it goes where the words point
     function qVoiceHome() {
       const ar = qv.vDir === 'ar';
-      qListen(null, null, x => { if (qVoiceDirCmd(x)) return; }, x => {
+      qListen(null, null, x => {
         const dir = qVoiceDirCmd(x);
         if (dir) { qLoad('search').then(() => { openQuranSearch(); qSetVoiceDir(dir); qSearchView(); const el = document.getElementById('qSearch'); if (el) el.placeholder = dir === 'ar' ? L('আরবি বলে খুঁজুন...', 'Speak in Arabic...') : L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255'); }); return; }
         const it = qVoiceIntent(x);
