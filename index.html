@@ -4532,7 +4532,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.24', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.25', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8317,7 +8317,16 @@ async function oaSync() {
 
     function qBack() {
       const openModal = [...document.querySelectorAll('.modal-backdrop.open')].pop();
-      if (openModal) { closeModal(openModal.id); return; }
+      if (openModal) { closeModal(openModal.id); if (openModal.id === 'xModal') qv.wordReturn = null; return; }
+      if (qv.wordReturn) {
+        const w = qv.wordReturn;
+        qOpen(w.n, w.a, false);
+        setTimeout(() => {
+          qWord(w.n, w.a, w.i);
+          requestAnimationFrame(() => { const b = document.querySelector('#xModal .modal-box'); if (b) b.scrollTop = w.scroll || 0; });
+        }, 0);
+        return;
+      }
       if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
       if (qv.srch) { qSearchClose(); return; }
       if (qv.study) { qv.study = false; saveState(); qIndex(); return; }
@@ -9662,7 +9671,14 @@ const qStudy = (() => {
 
     function qFormTog(fi) { qFm.open[fi] = !qFm.open[fi]; qFormsPaint(); }
 
-    function qFormGo(n, a) { xClose(); if (!document.getElementById('qPage').classList.contains('open')) openQuran(0); qOpen(n, a); }
+    function qFormGo(n, a) {
+      const page = document.getElementById('qPage');
+      const box = document.querySelector('#xModal .modal-box');
+      if (qWd) qv.wordReturn = { n: qWd.n, a: qWd.a, i: qWd.i, scroll: box ? box.scrollTop : 0, pageScroll: page ? page.scrollTop : 0 };
+      closeModal('xModal');
+      if (!page.classList.contains('open')) openQuran(0);
+      qOpen(n, a);
+    }
 
     function qWordPaint() {
       const v = qVoc(), k = qvKey(qWd.li), kn = !!v.k[k], ln = !!v.l[k], st = qVocStats(), a = document.getElementById('qWdAct'); if (!a) return;
