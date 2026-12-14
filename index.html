@@ -8454,7 +8454,7 @@ async function oaSync() {
       }
       if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
       if (qv.srch) { qSearchClose(); return; }
-      if (qv.hamdPage) { qv.hamdPage = false; qHamdPage = false; qHamdCurrent = null; qIndex(); return; }
+      if (qv.hamdPage) { qv.hamdPage = false; qHamdPage = false; qHamdCurrent = null; qHamdPeriod = null; qHamdDate = null; qHamdVerses = []; qIndex(); return; }
       if (qv.study) { qv.study = false; saveState(); qIndex(); return; }
       if ((qv.source === 'search' || qv.searchFromReader) && qv.n) { qv.searchFromReader = true; qSearchView(); return; }
       closeQuran();
@@ -10501,6 +10501,9 @@ const qStudy = (() => {
     let qHamdPage = false;
     let qHamdOnly = true;
     let qHamdCurrent = null;
+    let qHamdPeriod = null;
+    let qHamdDate = null;
+    let qHamdVerses = [];
 
     function qHamdRef(v) {
       const s = typeof toEnDigits === 'function' ? toEnDigits(String(v.ref || '')) : String(v.ref || '');
@@ -10540,7 +10543,7 @@ const qStudy = (() => {
 
     function qHamdToggle() {
       qHamdOnly = !qHamdOnly;
-      renderGlorificationPage();
+      renderGlorificationPage(qHamdPeriod, qHamdDate, qHamdVerses);
     }
 
     function qHamdDone(periodId, dKey) {
@@ -10636,7 +10639,7 @@ const qStudy = (() => {
       const dKey = activeEntryDate;
       const verses = tasbihFor(periodId, dKey) || [];
       if (!verses.length) return;
-      const need = [...new Set(verses.map(qHamdRef).filter(Boolean).map(x => x[0]))];
+      const need = [...new Set(verses.map(qHamdRef).filter(Boolean).map(x => x[0]))].filter(n => !qData(n));
       if (need.length) {
         const page = document.getElementById('qPage');
         page.classList.add('open'); document.body.classList.add('sci-lock');
@@ -10644,7 +10647,7 @@ const qStudy = (() => {
         Promise.all(need.map(n => qLoad(n))).then(() => openGlorificationPage(periodId));
         return;
       }
-      qHamdPage = true; qHamdOnly = true; qHamdCurrent = verses[0]; qv.hamdPage = true;
+      qHamdPage = true; qHamdOnly = true; qHamdCurrent = verses[0]; qHamdPeriod = periodId; qHamdDate = dKey; qHamdVerses = verses; qv.hamdPage = true;
       renderGlorificationPage(periodId, dKey, verses);
     }
 
