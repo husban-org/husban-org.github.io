@@ -1,5 +1,5 @@
 /* The release builder replaces the revision using the public file checksums. */
-const SHELL = 'husban-shell-d0b8d4ac00f6f026';
+const SHELL = 'husban-shell-644f16dec05f0969';
 const QURAN = 'husban-quran-v1';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
