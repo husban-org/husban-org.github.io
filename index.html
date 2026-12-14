@@ -4538,7 +4538,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.30', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.31', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8212,6 +8212,21 @@ async function oaSync() {
       for (const ch of s) { const c = Q_BNS[ch]; if (c) out += c; }
       return out.replace(/(.)\1+/g, '$1');
     }
+    function qBnVoiceArabic(s) {
+      const search = qData('search'), sk = qBnSkel(s);
+      if (!search || sk.length < 3) return '';
+      const raw = String(s || '').trim().toLowerCase();
+      if (raw && search.some(row => row.t.some(text => text.toLowerCase().includes(raw)))) return '';
+      const hits = [];
+      for (let i = 0; i < 114; i++) {
+        const p = search[i] && search[i].p, x = search[i] && search[i].x;
+        if (!p || !x) continue;
+        for (let a = 0; a < p.length; a++) if (p[a] && p[a].includes(sk)) hits.push([i, a]);
+      }
+      if (!hits.length || (hits.length > 40 && sk.length < 7)) return '';
+      hits.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+      return search[hits[0][0]].x[hits[0][1]] || '';
+    }
 
     const qMetaLine = m => `${m.m ? L('মাক্কী', 'Meccan') : L('মাদানী', 'Medinan')} · ${L(`${toBn(m.v)} আয়াত`, `${m.v} verses`)} · ${L(`${toBn(m.r.length)} রুকু`, `${m.r.length} ruku`)}`;
 
@@ -9216,10 +9231,11 @@ async function oaSync() {
     function qVoice() {
       const el = document.getElementById('qSearch');
       const ar = !!(qv.qRef || /[؀-ۿ]/.test(qv.q || ''));
-      qListen(document.getElementById('qMic'), x => { const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); } }, x => {
-        const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); }
-        if (it.k === 'text' && it.q.trim()) qv.voiceOpen = true;
-        qSrchSave(it.q);
+      qListen(document.getElementById('qMic'), x => { if (!ar && el) { const it = qVoiceIntent(x); el.value = it.q; qSrchIn(el); } }, x => {
+        const it = qVoiceIntent(x), arabic = ar && it.k === 'text' ? qBnVoiceArabic(it.q) : '', shown = arabic || it.q;
+        if (el) { el.value = shown; qSrchIn(el); }
+        if (it.k === 'text' && shown.trim()) qv.voiceOpen = true;
+        qSrchSave(shown);
         if (it.k === 'verse') qOpen(it.n, it.a); else if (it.k === 'surah') qOpen(it.n);
       }, ar ? 'ar-SA' : null);
     }
@@ -9228,7 +9244,12 @@ async function oaSync() {
       qListen(null, null, x => {
         const it = qVoiceIntent(x);
         if (it.k === 'verse') openQuran(it.n, it.a); else if (it.k === 'surah') openQuran(it.n);
-        else { openQuranSearch(); qv.q = it.q; qv.voiceOpen = true; qSearchView(); qSrchSave(it.q); }
+        else {
+          qLoad('search').then(() => {
+            const arabic = it.k === 'text' ? qBnVoiceArabic(it.q) : '', shown = arabic || it.q;
+            openQuranSearch(); qv.q = shown; qv.voiceOpen = true; qSearchView(); qSrchSave(shown);
+          });
+        }
       });
     }
 
