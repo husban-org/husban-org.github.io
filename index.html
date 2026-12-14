@@ -2590,9 +2590,14 @@ body.has-pron .q-w-pr { display: block; }
 .home-period-sheet .period-sheet-actions { display: flex; flex-direction: column; gap: 8px; }
 .home-period-sheet .hero-act-pill { width: 100%; min-height: 52px; border-radius: 16px; }
 
-#nowPeriodName { margin-bottom: 8px !important; }
+#nowPeriodName { flex: 1 1 auto; min-width: 0; margin-bottom: 0 !important; }
 #nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 10px; }
 #nowPeriodName .live-pill { margin-left: 10px; vertical-align: middle; }
+#nowQuickActions .hero-info-btn { background: #f2f5f9; }
+:root[data-theme="dark"] #nowQuickActions .hero-info-btn { background: #262a2f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #nowQuickActions .hero-info-btn { background: #262a2f; }
+}
 
 /* glorification reader */
 #qBody .q-hamd-toggle { gap: 8px; background: transparent; color: var(--text); }
@@ -2727,10 +2732,10 @@ body.has-pron .q-w-pr { display: block; }
         <div class="hero-col">
         <div class="hero is-loading" id="nowCard">
            <div class="hero-top">
+             <div id="nowPeriodName" class="hero-period">--</div>
              <span class="live-clock hero-clock" id="liveClock" data-notr>--:--:--</span>
            </div>
-          <div id="nowPeriodName" class="hero-period">--</div>
-          <div id="nowPeriodRange" class="hero-range">--</div>
+           <div id="nowPeriodRange" class="hero-range">--</div>
           <div class="now-prog"><span class="now-left" id="nowLeft"></span><div class="progress-bar"><div class="progress-fill" id="nowProgress" style="width:0%"></div></div></div>
           <div id="nowCountdown" class="hero-count">--</div>
           <div id="nowQuickActions" class="hero-actions-grid"></div>
