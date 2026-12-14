@@ -2408,7 +2408,7 @@ body.has-pron .q-w-pr { display: block; }
 }
 
 /* v1.59 open-Quran button: brand gradient that drifts slowly, soft sheen, arrow nudge */
-.qh-open, .qh-open:hover { position: relative; overflow: hidden; background: linear-gradient(100deg, #00ccff 0%, #44d4e0 18%, #80e19b 38%, #afe910 50%, #80e19b 62%, #44d4e0 82%, #00ccff 100%); background-size: 220% 100%; animation: qhDrift 9s ease-in-out infinite alternate; box-shadow: 0 6px 18px rgba(0, 204, 255, 0.22); }
+.qh-open, .qh-open:hover { position: relative; overflow: hidden; background: linear-gradient(100deg, #00ccff 0%, #44d4e0 18%, #80e19b 38%, #afe910 50%, #80e19b 62%, #44d4e0 82%, #00ccff 100%); background-size: 220% 100%; animation: qhDrift 9s ease-in-out infinite alternate; }
 .qh-open::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent); transform: skewX(-18deg); animation: qhSheen 5.5s ease-in-out infinite; pointer-events: none; }
 .qh-open > * { position: relative; z-index: 1; }
 .qh-open .ms { animation: qhNudge 2.4s ease-in-out infinite; }
@@ -4538,7 +4538,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.27', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.28', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8216,9 +8216,21 @@ async function oaSync() {
         try { history.pushState({ husbanView: 'quran' }, '', location.href); qv.readerHistory = true; } catch (e) {}
       }
       p.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
-      qv.q = ''; qv.n = null; qv.study = qv.opening = false; qv.back.length = 0; qv.fromHome = true; qv.source = 'search'; qSearchView();
+      qv.q = ''; qv.qRef = null; qv.n = null; qv.study = qv.opening = false; qv.back.length = 0; qv.fromHome = true; qv.source = 'search'; qSearchView();
     }
     // search lives in the top bar: back arrow, a query field, and an empty page until something is typed
+    // search from the verse being read: the ayah's own Arabic opens its result, highlighted
+    function qSearchReader() {
+      const n = qv.n; if (!n) { qSearchView(); return; }
+      const place = qVisibleAyah(), a = place && place[0] === n ? place[1] : 1;
+      const d = qData(n); if (!d) { qSearchView(); return; }
+      qv.q = qArabic(d, a);
+      qv.qRef = [n, a];
+      qv.searchFromReader = true;
+      qSearchView();
+      const i = document.getElementById('qSearch');
+      if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    }
     function qSearchView() {
       qv.srch = true;
       document.getElementById('qBody').innerHTML = `<div class="sci-bar q-bar-idx q-bar-srch"><button type="button" class="mini-btn x-btn" onclick="qSearchClose()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
@@ -8227,7 +8239,7 @@ async function oaSync() {
         `<button type="button" class="q-srch-x" id="qSrchX" onclick="qSrchClear()" aria-label="${L('মুছুন', 'Clear')}"${qv.q ? '' : ' hidden'}><span class="ms ms-sm">close</span></button></label></div><div id="qSug" class="q-suggestions"></div><div id="qList"></div>`;
       qList(); const i = document.getElementById('qSearch'); if (i) i.focus();
     }
-    function qSrchIn(el) { document.getElementById('qSrchX').hidden = !el.value; qPaintSuggestions(el.value); qOnSearch(el.value); if (!el.value.trim()) { clearTimeout(qv.timer); qList(); } }
+    function qSrchIn(el) { qv.voiceOpen = false; if (qv.qRef) qv.qRef = null; document.getElementById('qSrchX').hidden = !el.value; qPaintSuggestions(el.value); qOnSearch(el.value); if (!el.value.trim()) { clearTimeout(qv.timer); qList(); } }
     function qPaintSuggestions(v) {
       const box = document.getElementById('qSug'); if (!box) return;
       const q = String(v || '').trim(); if (!q) { box.innerHTML = ''; return; }
@@ -8239,10 +8251,11 @@ async function oaSync() {
     }
     function qSrchClear() { const i = document.getElementById('qSearch'); i.value = ''; qSrchIn(i); i.focus(); }
     function qSearchClose() {
-      qv.q = ''; qv.srch = false;
+      const ref = qv.qRef;
+      qv.q = ''; qv.srch = false; qv.qRef = null;
       if (qv.fromHome) { qv.fromHome = false; closeQuran(); }
       else if (qv.searchFromReader && qv.n) {
-        const n = qv.n, a = qReadingPlace ? qReadingPlace()[1] : 1;
+        const n = qv.n, a = ref && ref[0] === n ? ref[1] : qReadingPlace ? qReadingPlace()[1] : 1;
         qv.searchFromReader = false;
         qOpen(n, a, false);
       } else qIndex();
@@ -8314,6 +8327,17 @@ async function oaSync() {
       return qSt().last;
     }
 
+    function qVisibleAyah() {
+      if (!qv.n) return qSt().last;
+      let best = null, area = 0;
+      document.querySelectorAll('#qVerses .q-ayah').forEach(verse => {
+        const r = verse.getBoundingClientRect();
+        const seen = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 90));
+        if (seen > area) { area = seen; best = [qv.n, +verse.dataset.a]; }
+      });
+      return best || qSt().last;
+    }
+
     function qRemember(n, a) {
       // Surah, juz, search and ayah changes update the same Reader screen.
       // They must not create another Reader entry in the app view stack.
@@ -8348,7 +8372,7 @@ async function oaSync() {
       if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
       if (qv.srch) { qSearchClose(); return; }
       if (qv.study) { qv.study = false; saveState(); qIndex(); return; }
-      if (qv.source === 'search' && qv.n) { qv.searchFromReader = true; qSearchView(); return; }
+      if ((qv.source === 'search' || qv.searchFromReader) && qv.n) { qv.searchFromReader = true; qSearchView(); return; }
       closeQuran();
     }
 
@@ -8394,30 +8418,58 @@ async function oaSync() {
     }
 
     // highlight an Arabic search word, ignoring harakat and letter variants
-    function qHlAr(text, key) {
-      const map = []; let norm = '';
-      for (let i = 0; i < text.length; i++) { const c = qNorm(text[i]); for (let j = 0; j < c.length; j++) { norm += c[j]; map.push(i); } }
-      let out = '', last = 0, from = 0;
-      for (;;) {
-        const i = norm.indexOf(key, from); if (i < 0) break;
-        const st = map[i]; let en = map[i + key.length - 1] + 1;
-        while (en < text.length && qNorm(text[en]) === '') en++;
-        if (st < last) { from = i + 1; continue; }
-        out += qEsc(text.slice(last, st)) + '<mark>' + qEsc(text.slice(st, en)) + '</mark>'; last = en; from = i + key.length;
+    function qHlAr(text, keys) {
+      const list = (Array.isArray(keys) ? keys : [keys]).filter(k => k && k.length);
+      const ranges = [];
+      const scan = key => {
+        const build = strip => {
+          const map = []; let norm = '';
+          for (let i = 0; i < text.length; i++) { const c = strip(qNorm(text[i])); for (let j = 0; j < c.length; j++) { norm += c[j]; map.push(i); } }
+          return { norm, map };
+        };
+        let s = build(c => c.replace(/[ءئؤ]/g, '')), k = String(key || '').replace(/[ءئؤ]/g, ''), looseMode = false;
+        if (!k || s.norm.indexOf(k) < 0) {
+          const loose = c => c.replace(/[ءئؤاوي\s]/g, '');
+          const lk = loose(k || '');
+          if (lk) { const l = build(loose); if (l.norm.indexOf(lk) >= 0) { s = l; k = lk; looseMode = true; } }
+        }
+        if (!k || s.norm.indexOf(k) < 0) return;
+        const edge = c => { const n = qNorm(c); return n === '' || /[ءئؤ]/.test(n) || (looseMode && /[اوي]/.test(n)); };
+        for (let from = 0; ;) {
+          const i = s.norm.indexOf(k, from); if (i < 0) break;
+          let st = s.map[i]; while (st > 0 && edge(text[st - 1])) st--;
+          let en = s.map[i + k.length - 1] + 1;
+          while (en < text.length && edge(text[en])) en++;
+          ranges.push([st, en]); from = i + k.length;
+        }
+      };
+      list.forEach(scan);
+      if (!ranges.length) return qEsc(text);
+      ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+      const merged = [];
+      for (const r of ranges) {
+        const p = merged[merged.length - 1];
+        if (p && r[0] <= p[1]) p[1] = Math.max(p[1], r[1]); else merged.push([r[0], r[1]]);
+      }
+      let out = '', last = 0;
+      for (const [st, en] of merged) {
+        if (st < last) continue;
+        out += qEsc(text.slice(last, st)) + '<mark>' + qEsc(text.slice(st, en)) + '</mark>'; last = en;
       }
       return out + qEsc(text.slice(last));
     }
 
-    function qResult(n, a, hl, ar) {
-      if (!qData(n)) return qDeferredMarkup([n], () => qResult(n, a, hl, ar));
+    function qResult(n, a, hl, ar, whole) {
+      if (!qData(n)) return qDeferredMarkup([n], () => qResult(n, a, hl, ar, whole));
       const d = qData(n); let t = qEsc(d.t[a - 1]), arT = qArabic(d, a);
       if (hl) { const low = d.t[a - 1].toLowerCase(); let out = '', last = 0, i; while ((i = low.indexOf(hl, last)) >= 0 && hl) { out += qEsc(d.t[a - 1].slice(last, i)) + '<mark>' + qEsc(d.t[a - 1].slice(i, i + hl.length)) + '</mark>'; last = i + hl.length; } t = out + qEsc(d.t[a - 1].slice(last)); }
-      if (ar) arT = qHlAr(arT, ar);
+      if (whole) arT = `<mark>${arT}</mark>`;
+      else if (ar) arT = qHlAr(arT, ar);
       return `<button type="button" class="q-res" onclick="qOpen(${n}, ${a})"><span class="q-res-h"><span class="badge">${qRef(n, a)}</span><small>${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])}</small></span><span class="q-res-ar" dir="rtl" lang="ar">${arT}</span><span class="q-res-t">${t}</span></button>`;
     }
 
     const qSh = () => { const q = qSt(); if (!Array.isArray(q.sh)) q.sh = []; return q.sh; };
-    function qSrchSave(t) { t = String(t || '').trim(); if (!t) return; const a = qSh().filter(x => x !== t); a.unshift(t); qSt().sh = a.slice(0, 10); saveState(); }
+    function qSrchSave(t) { if (qv.qRef) return; t = String(t || '').trim(); if (!t) return; const a = qSh().filter(x => x !== t); a.unshift(t); qSt().sh = a.slice(0, 10); saveState(); }
     function qSrchHist() {
       const h = qSh(); if (!h.length) return '';
       return `<div class="q-sh-h"><span>${L('সাম্প্রতিক সার্চ', 'Recent searches')}</span><button type="button" onclick="qSrchAll()">${L('সব মুছুন', 'Clear all')}</button></div>` +
@@ -8453,6 +8505,42 @@ async function oaSync() {
 
     function qOnSearch(v) { qv.q = v; const qx = document.querySelector('.q-idx-extra'); if (qx) qx.hidden = !!v.trim(); clearTimeout(qv.timer); qv.timer = setTimeout(qList, 260); }
 
+    const qArToks = s => qNorm(String(s || '')).replace(/[ءئؤ]/g, '').replace(/\s+/g, ' ').trim().split(' ').filter(w => w.length > 1);
+    const qArLoose = s => String(s || '').replace(/[ءئؤاوي]/g, '');
+    const qArBare = s => String(s || '').replace(/^[وفبلك](?=.{3})/, '');
+    const qArWordHit = (w, t) => {
+      if (w === t) return true;
+      if (t.length >= 3 && w.includes(t)) return true;
+      if (w.length >= 3 && t.includes(w)) return true;
+      const a = qArBare(w), b = qArBare(t);
+      if (a.length >= 3 && a === b) return true;
+      const la = qArLoose(a), lb = qArLoose(b);
+      return la.length >= 3 && la === lb;
+    };
+    function qVoiceRank(search, toks) {
+      const out = [];
+      for (let i = 0; i < 114; i++) {
+        const arr = search[i] && search[i].x; if (!arr) continue;
+        for (let a = 0; a < arr.length; a++) {
+          const text = arr[a] || ''; if (!text) continue;
+          const words = text.split(/\s+/).map(w => qNorm(w).replace(/[ءئؤ]/g, ''));
+          let m = 0, run = 0, best = 0, wi = 0;
+          for (const t of toks) {
+            let hit = -1;
+            for (let j = wi; j < words.length; j++) if (qArWordHit(words[j], t)) { hit = j; break; }
+            if (hit >= 0) { m++; run++; wi = hit + 1; if (run > best) best = run; }
+            else {
+              run = 0;
+              for (let j = 0; j < words.length; j++) if (qArWordHit(words[j], t)) { m++; break; }
+            }
+          }
+          if (m) out.push({ n: i + 1, a: a + 1, m, run: best, len: words.length });
+        }
+      }
+      const need = toks.length >= 3 ? Math.max(2, Math.ceil(toks.length * 0.6)) : toks.length;
+      return out.filter(x => x.m >= need).sort((x, y) => (y.m - x.m) || (y.run - x.run) || (x.len - y.len) || (x.n - y.n) || (x.a - y.a));
+    }
+
     function qRunVerseSearch(box) {
       const raw = qFixQ(qv.q.trim().normalize('NFC')), q = toEnDigits(raw).toLowerCase();
       const ref = q.match(/^(\d{1,3})\s*(?:[:,/.।\-،，٫;]|\s)\s*(\d{1,3})$/), only = q.match(/^\d{1,3}$/);
@@ -8465,8 +8553,29 @@ async function oaSync() {
         box.innerHTML = head + qDeferredMarkup(['search'], () => { qRunSearch(); return ''; });
         return;
       }
-      const isAr = /[؀-ۿ]/.test(raw), key = isAr ? qNorm(raw).replace(/\s+/g, ' ') : q, hits = [], tok = qv.sTok = (qv.sTok || 0) + 1;
-      for (let i = 0; i < 114; i++) { const arr = isAr ? search[i].x : search[i].t; for (let a = 0; a < arr.length; a++) { if ((isAr ? arr[a] : arr[a].toLowerCase()).includes(key)) hits.push([i + 1, a + 1]); } }
+      const isAr = /[؀-ۿ]/.test(raw), refMode = !!(qv.qRef && isAr), voice = qv.voiceOpen && isAr, tok = qv.sTok = (qv.sTok || 0) + 1;
+      qv.voiceOpen = false;
+      const findHits = k => {
+        const out = [];
+        for (let i = 0; i < 114; i++) { const arr = isAr ? search[i].x : search[i].t; for (let a = 0; a < arr.length; a++) { if ((isAr ? arr[a] : arr[a].toLowerCase()).includes(k)) out.push([i + 1, a + 1]); } }
+        return out;
+      };
+      let key = refMode ? search[qv.qRef[0] - 1][qv.qRef[1] - 1] : isAr ? qNorm(raw).replace(/\s+/g, ' ') : q;
+      let hits = findHits(key), arKeys = isAr && !refMode ? key : null, fromRank = false;
+      if (voice && !refMode) {
+        const toks = qArToks(raw);
+        let ranked = [];
+        if (!hits.length && toks.length) {
+          ranked = qVoiceRank(search, toks);
+          if (ranked.length) { hits = ranked.map(x => [x.n, x.a]); arKeys = toks; fromRank = true; }
+        }
+        if (hits.length === 1) { qOpen(hits[0][0], hits[0][1]); return; }
+        if (fromRank && toks.length >= 2) {
+          const top = ranked[0];
+          if (top.m === toks.length && ranked.filter(x => x.m === top.m).length === 1) { qOpen(top.n, top.a); return; }
+        }
+      }
+      if (refMode && !hits.length) hits.push([qv.qRef[0], qv.qRef[1]]);
       const total = hits.length;
       if (!total) { box.innerHTML = head + (head ? '' : `<div class="sci-empty">${L('এই খোঁজে কোনো আয়াত মেলেনি', 'No verse matches this search')}</div>`); return; }
       box.innerHTML = head + `<div class="sci-count">${L(`${toBn(total)}টি আয়াতে পাওয়া গেছে`, `Found in ${total} verses`)}</div><div class="q-results" id="qResBox"></div><div class="sci-empty" id="qResMore">${L('আয়াতগুলো আনা হচ্ছে...', 'Loading the verses...')}</div>`;
@@ -8476,7 +8585,7 @@ async function oaSync() {
         const rb = document.getElementById('qResBox'), mb = document.getElementById('qResMore'); if (!rb || tok !== qv.sTok) return;
         let i = 0; const step = () => {
           if (tok !== qv.sTok || !document.getElementById('qResBox')) return;
-          rb.insertAdjacentHTML('beforeend', hits.slice(i, i + 40).map(h => qResult(h[0], h[1], isAr ? null : key, isAr ? key : null)).join('')); i += 40;
+          rb.insertAdjacentHTML('beforeend', hits.slice(i, i + 40).map(h => qResult(h[0], h[1], isAr ? null : key, arKeys, refMode)).join('')); i += 40;
           if (i < hits.length) requestAnimationFrame(step); else if (mb) mb.remove();
         }; step();
       })();
@@ -8485,7 +8594,7 @@ async function oaSync() {
 
     // ---------- surah view ----------
     function qOpen(n, a, remember = true) {
-      if (qv.srch && qv.q.trim()) qSrchSave(qv.q);
+      if (qv.srch && qv.q.trim() && !qv.qRef) qSrchSave(qv.q);
       qv.srch = false;
       if (!qv.n && !qv.opening) {
         const page = document.getElementById('qPage');
@@ -8507,7 +8616,7 @@ async function oaSync() {
       const rk = m.r.map((v, i) => `<option value="${v}">${L(`রুকু ${toBn(i + 1)} (আয়াত ${toBn(v)})`, `Ruku ${i + 1} (verse ${v})`)}</option>`).join('');
       let av = ''; for (let i = 1; i <= m.v; i++) av += `<option value="${i}">${qNum(i)}</option>`;
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
-      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qv.searchFromReader = true; qSearchView(); setTimeout(() => { const i = document.getElementById('qSearch'); if (i) i.focus(); }, 60)" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>`, true) +
+      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qSearchReader()" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
         `<div class="q-toolbar"><div class="q-tools q-tools2">` +
         sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) +
@@ -8843,6 +8952,7 @@ async function oaSync() {
     function qRunSearch() {
       const list = document.getElementById('qList'); if (!list) return;
       const raw = qFixQ(qv.q.trim().normalize('NFC')), q = toEnDigits(raw).toLowerCase();
+      if (qv.qRef) return qRunVerseSearch(list);
       if (raw.length < 2 || /^\d{1,3}$/.test(q) || /^(\d{1,3})\s*(?:[:,/.।\-،，٫;]|\s)\s*(\d{1,3})$/.test(q)) return qRunVerseSearch(list);
       const tab = qv.stab || 'ayah', tabs = [['ayah', 'আয়াত', 'Verses'], ['topic', 'বিষয়', 'Topics'], ['art', 'আর্টিকেল', 'Articles']];
       qv.sTok = (qv.sTok || 0) + 1;
@@ -9052,12 +9162,12 @@ async function oaSync() {
       return { k: 'text', q: text };
     }
     // one recognizer for both places: onText(interim text), onDone(final text)
-    function qListen(btn, onText, onDone) {
+    function qListen(btn, onText, onDone, lang) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { showToast(L('এই ব্রাউজারে ভয়েস সার্চ চলে না। কিবোর্ডের মাইক ব্যবহার করুন।', 'Voice search is not supported in this browser. Use the keyboard microphone.'), 'info'); return; }
       if (qv.rec) { try { qv.rec.stop(); } catch (e) { } return; }
       const r = qv.rec = new SR(); let last = '';
-      r.lang = LANG === 'en' ? 'en-US' : 'bn-BD'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+      r.lang = lang || (LANG === 'en' ? 'en-US' : 'bn-BD'); r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
       r.onstart = () => { document.querySelectorAll('.q-mic').forEach(b => b.classList.add('on')); };
       r.onresult = e => { let x = ''; for (let i = 0; i < e.results.length; i++) x += e.results[i][0].transcript; last = x; if (onText) onText(x); };
       r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') showToast(L('মাইক্রোফোনের অনুমতি দিন', 'Allow the microphone'), 'info'); else if (e.error === 'no-speech') showToast(L('কিছু শোনা যায়নি', 'Nothing was heard'), 'info'); };
@@ -9067,10 +9177,13 @@ async function oaSync() {
     // inside the search page: words fill the box, a clear verse or surah opens straight away
     function qVoice() {
       const el = document.getElementById('qSearch');
+      const ar = !!(qv.n || qv.searchFromReader || /[؀-ۿ]/.test(qv.q || ''));
       qListen(document.getElementById('qMic'), x => { const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); } }, x => {
-        const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); } qSrchSave(it.q);
+        const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); }
+        if (it.k === 'text' && ar && /[؀-ۿ]/.test(it.q)) qv.voiceOpen = true;
+        qSrchSave(it.q);
         if (it.k === 'verse') qOpen(it.n, it.a); else if (it.k === 'surah') qOpen(it.n);
-      });
+      }, ar ? 'ar-SA' : null);
     }
     // from either home page: no search page first, it goes where the words point
     function qVoiceHome() {
