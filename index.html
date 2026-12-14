@@ -2592,7 +2592,8 @@ body.has-pron .q-w-pr { display: block; }
 
 #nowPeriodName { flex: 1 1 auto; min-width: 0; margin-bottom: 0 !important; }
 #nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 10px; }
-#nowPeriodName .live-pill { margin-left: 10px; vertical-align: middle; }
+#nowPeriodName .live-pill { margin-left: 0; vertical-align: middle; }
+#nowCard > #nowPeriodRange { margin-top: -8px !important; margin-bottom: 8px !important; }
 #nowQuickActions .hero-info-btn { background: #f2f5f9; }
 :root[data-theme="dark"] #nowQuickActions .hero-info-btn { background: #262a2f; }
 @media (prefers-color-scheme: dark) {
@@ -2642,6 +2643,12 @@ body.has-pron .q-w-pr { display: block; }
 .qp-wizard-nav .om-main:disabled { opacity: .5; cursor: default; }
 :root[data-theme="dark"] .qp-study-card:not(.qp-reading-time) .qp-study-toggle { background: #363b42; color: #eceef0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qp-study-card:not(.qp-reading-time) .qp-study-toggle { background: #363b42; color: #eceef0; } }
+
+/* Reader jump and settings controls size to their labels and sit in the middle. */
+#qBody .q-toolbar .q-tools2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+#qBody .q-toolbar .q-tools2 .q-sel { flex: 0 0 auto; }
+#qBody .q-toolbar .q-tools2 .q-sel select { width: auto; field-sizing: content; max-width: min(170px, calc(100vw - 36px)); }
+#qBody .q-toolbar .q-tools2 .q-aa { flex: 0 0 auto; width: auto; }
 
 </style>
 </head>
@@ -4589,7 +4596,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.39', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.40', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
