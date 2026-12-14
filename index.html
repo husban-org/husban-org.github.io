@@ -4532,7 +4532,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.23', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.24', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5711,7 +5711,7 @@ body.has-pron .q-w-pr { display: block; }
       }).join('');
 
       const quickBox = document.getElementById('nowQuickTasbih');
-      quickBox.innerHTML = act.gap ? `<div class="info-note" style="margin-bottom:0">${L('এই সময়ের জন্য কুরআনে নির্দিষ্ট কোনো আমল নেই। নিজের কাজে মন দিন, আর সব কাজে আল্লাহকে স্মরণে রাখুন।', 'The Quran sets no specific practice for this time. Give yourself to your work, and keep Allah in mind in all of it.')}</div>` : TASBIH_SETS[period.id]
+      quickBox.innerHTML = (act.gap || period.id === 'late_night') ? `<div class="info-note" style="margin-bottom:0">${L('এই সময়ের জন্য কুরআনে নির্দিষ্ট কোনো আমল নেই। নিজের কাজে মন দিন, আর সব কাজে আল্লাহকে স্মরণে রাখুন।', 'The Quran sets no specific practice for this time. Give yourself to your work, and keep Allah in mind in all of it.')}</div>` : TASBIH_SETS[period.id]
         ? renderStandaloneTasbihAcc(period.id, 'hero', '', todayK)
         : '';
     }
