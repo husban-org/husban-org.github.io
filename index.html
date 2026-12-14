@@ -8052,7 +8052,7 @@ async function oaSync() {
 
     function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
 
-    const Q_ASSET_PATH = 'quran/60f78e57bfe84892/';
+    const Q_ASSET_PATH = 'quran/60d0194731042b07/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
@@ -8603,7 +8603,10 @@ async function oaSync() {
             const arr = search[i] && search[i].p; if (!arr) continue;
             for (let a = 0; a < arr.length; a++) if (arr[a] && arr[a].includes(sk)) prn.push([i + 1, a + 1]);
           }
-          if (prn.length) {
+          // a three letter skeleton sits inside hundreds of verses, so an ordinary
+          // word would turn into a page of unrelated ayahs; keep a short list, or
+          // a long match that cannot be a coincidence
+          if (prn.length && (prn.length <= 40 || sk.length >= 7)) {
             prn.sort((x, y) => (x[0] - y[0]) || (x[1] - y[1]));
             hits = prn; fromPrn = true;
           }
@@ -9212,10 +9215,10 @@ async function oaSync() {
     // inside the search page: words fill the box, a clear verse or surah opens straight away
     function qVoice() {
       const el = document.getElementById('qSearch');
-      const ar = !!(qv.n || qv.searchFromReader || /[؀-ۿ]/.test(qv.q || ''));
+      const ar = !!(qv.qRef || /[؀-ۿ]/.test(qv.q || ''));
       qListen(document.getElementById('qMic'), x => { const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); } }, x => {
         const it = qVoiceIntent(x); if (el) { el.value = it.q; qSrchIn(el); }
-        if (it.k === 'text' && ar && /[؀-ۿ]/.test(it.q)) qv.voiceOpen = true;
+        if (it.k === 'text' && it.q.trim()) qv.voiceOpen = true;
         qSrchSave(it.q);
         if (it.k === 'verse') qOpen(it.n, it.a); else if (it.k === 'surah') qOpen(it.n);
       }, ar ? 'ar-SA' : null);
@@ -9225,7 +9228,7 @@ async function oaSync() {
       qListen(null, null, x => {
         const it = qVoiceIntent(x);
         if (it.k === 'verse') openQuran(it.n, it.a); else if (it.k === 'surah') openQuran(it.n);
-        else { openQuranSearch(); qv.q = it.q; qSearchView(); qSrchSave(it.q); }
+        else { openQuranSearch(); qv.q = it.q; qv.voiceOpen = true; qSearchView(); qSrchSave(it.q); }
       });
     }
 
