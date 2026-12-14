@@ -2591,8 +2591,12 @@ body.has-pron .q-w-pr { display: block; }
 .home-period-sheet .hero-act-pill { width: 100%; min-height: 52px; border-radius: 16px; }
 
 /* glorification reader */
-#qBody .q-hamd-toggle { gap: 6px; }
-#qBody .q-hamd-toggle.active { background: var(--cyan); color: var(--navy); }
+#qBody .q-hamd-toggle { gap: 8px; background: transparent; color: var(--text); }
+#qBody .q-hamd-toggle:hover { background: var(--surface-3); }
+#qBody .q-hamd-switch { width: 38px; height: 22px; flex: 0 0 38px; display: inline-flex; align-items: center; padding: 2px; box-sizing: border-box; border-radius: 999px; background: var(--surface-3); transition: background .15s ease; }
+#qBody .q-hamd-switch i { width: 18px; height: 18px; display: block; border-radius: 50%; background: var(--muted); transition: transform .15s ease, background .15s ease; }
+#qBody .q-hamd-toggle.active .q-hamd-switch { background: var(--cyan); }
+#qBody .q-hamd-toggle.active .q-hamd-switch i { background: var(--navy); transform: translateX(16px); }
 #qBody .q-hamd-done { margin: 18px 0 8px; }
 #qBody .q-hamd-dim { opacity: .28; }
 #qBody .q-hamd-dim .q-w-ar,
@@ -4578,7 +4582,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.35', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.36', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -8764,6 +8768,7 @@ async function oaSync() {
     }
 
     function qTrHtml(n, a, d) {
+      if (qv.hamdPage && qHamdOnly && typeof qHamdTranslationHtml === 'function') return qHamdTranslationHtml();
       const tag = k => { const t = Q_TRS.find(x => x[0] === k); return `<small class="q-trn">${L(t[1], t[2])}</small>`; };
       let on = qTrOn().filter(k => k === 'mk' || qv.cache[k + n]);
       if (!on.length) on = ['mk'];
@@ -8829,7 +8834,13 @@ async function oaSync() {
 
     function qFont(d) { const s = qSt(); s.fs = Math.max(-2, Math.min(4, (s.fs || 0) + d)); saveState(); qApplyPrefs(); }
 
-    function qText(n, a) { const d = qData(n), tr = qTrOn().map(k => qTrText(n, a, k, d)).filter(Boolean); return `${qArabic(d, a)}\n\n${(tr.length ? tr : [d.t[a - 1]]).join('\n\n')}\n\n${qFull(n, a)}`; }
+    function qText(n, a) {
+      const d = qData(n), tr = qTrOn().map(k => {
+        const text = qTrText(n, a, k, d), meta = Q_TRS.find(x => x[0] === k);
+        return text ? `${text}\n— ${L(meta[1], meta[2])}` : '';
+      }).filter(Boolean);
+      return `${qArabic(d, a)}\n\n${(tr.length ? tr : [d.t[a - 1]]).join('\n\n')}\n\n${qFull(n, a)}`;
+    }
 
     function qCopy(n, a) { copyText(qText(n, a), L('আয়াতটি কপি হয়েছে', 'Verse copied')); }
 
@@ -10542,6 +10553,11 @@ const qStudy = (() => {
       return mask && !mask[i] ? ' q-hamd-dim' : '';
     }
 
+    function qHamdTranslationHtml() {
+      const text = qHamdCurrent && qHamdCurrent.bn;
+      return `<div class="q-trs"><div class="q-tr1"><p class="q-tr">${text ? qEsc(text) : `<span class="q-trmiss">${L('এই অংশের অনুবাদ নেই', 'This part has no translation')}</span>`}</p><small class="q-trn">${L('মূল হামদ অংশের অনুবাদ', 'Translation of the core Hamd part')}</small></div></div>`;
+    }
+
     function qHamdToggle() {
       qHamdOnly = !qHamdOnly;
       renderGlorificationPage(qHamdPeriod, qHamdDate, qHamdVerses);
@@ -10663,7 +10679,7 @@ const qStudy = (() => {
         qHamdCurrent = v;
         h += `<div class="q-ayah" data-tasbih-id="${v.id}">${qVerse(ref[0], ref[1], Q_META[ref[0] - 1], qData(ref[0]))}</div>`;
       });
-      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('আজকের মহিমা ঘোষণা', "Today's glorification")}</h2><p>${L(`${toBn(verses.length)}টি কুরআন আয়াত`, `${verses.length} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip q-hamd-toggle${qHamdOnly ? ' active' : ''}" onclick="qHamdToggle()"><span class="ms ms-sm">${qHamdOnly ? 'toggle_on' : 'toggle_off'}</span><span>${L('মূল হামদ অংশ দেখান', 'Show core Hamd')}</span></button></div><div id="qVerses">${h}</div><button type="button" class="qp-prog done qp-donebtn q-hamd-done" onclick="qHamdDone('${periodId}', '${dKey}')"><span class="ms ms-sm">check_circle</span><span>${L('আল্লাহ্‌র মহত্ত্ব স্মরণ করেছি', "I remembered Allah's greatness")}</span></button>`;
+      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('আজকের মহিমা ঘোষণা', "Today's glorification")}</h2><p>${L(`${toBn(verses.length)}টি কুরআন আয়াত`, `${verses.length} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip q-hamd-toggle${qHamdOnly ? ' active' : ''}" onclick="qHamdToggle()" aria-pressed="${qHamdOnly}"><span class="q-hamd-switch" aria-hidden="true"><i></i></span><span>${L('মূল হামদ অংশ দেখান', 'Show core Hamd')}</span></button></div><div id="qVerses">${h}</div><button type="button" class="qp-prog done qp-donebtn q-hamd-done" onclick="qHamdDone('${periodId}', '${dKey}')"><span class="ms ms-sm">check_circle</span><span>${L('আল্লাহ্‌র মহত্ত্ব স্মরণ করেছি', "I remembered Allah's greatness")}</span></button>`;
       page.scrollTop = 0;
       qHamdCurrent = null;
     }
