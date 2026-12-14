@@ -2556,8 +2556,9 @@ body.has-pron .q-w-pr { display: block; }
   background-size: 180% 180%;
   animation: nightCardGlow 7s ease-in-out infinite;
 }
-:root[data-theme="dark"] .x-muh.x-night-top { background: linear-gradient(135deg, #263318 0%, #35461f 52%, #4b6028 100%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x-muh.x-night-top { background: linear-gradient(135deg, #263318 0%, #35461f 52%, #4b6028 100%); } }
+:root[data-theme="dark"] .x-muh.x-night-top { background: linear-gradient(135deg, #263318 0%, #35461f 52%, #4b6028 100%); color: #eef7d8; }
+:root[data-theme="dark"] .x-muh.x-night-top > .ms:first-child, :root[data-theme="dark"] .x-muh.x-night-top .om-go { color: #cdf58a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x-muh.x-night-top { background: linear-gradient(135deg, #263318 0%, #35461f 52%, #4b6028 100%); color: #eef7d8; } :root:not([data-theme="light"]) .x-muh.x-night-top > .ms:first-child, :root:not([data-theme="light"]) .x-muh.x-night-top .om-go { color: #cdf58a; } }
 @keyframes nightCardGlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .x-muh.x-night-top { animation: none; } }
 
@@ -4630,10 +4631,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.46', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.47', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-14', v: '1.63.47', items: [
+        ['fix', 'ডার্ক মোডে "ঘুমের আগের আমল" কার্ডের লেখা পড়া যেত না। এখন হালকা রঙের লেখা ও আইকন দেখায়।', 'The "Before you sleep" card text was unreadable in dark mode. Its text and icons are now light.'],
+      ] },
       { d: '2026-12-14', v: '1.63.46', items: [
         ['change', 'ফুটার আবার আগের মতো পেজের একেবারে নিচে থাকে, স্টিকি নয়।', 'The footer is back at the very bottom of the page as before, no longer sticky.'],
       ] },
