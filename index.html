@@ -2590,6 +2590,10 @@ body.has-pron .q-w-pr { display: block; }
 .home-period-sheet .period-sheet-actions { display: flex; flex-direction: column; gap: 8px; }
 .home-period-sheet .hero-act-pill { width: 100%; min-height: 52px; border-radius: 16px; }
 
+#nowPeriodName { margin-bottom: 8px !important; }
+#nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 10px; }
+#nowPeriodName .live-pill { margin-left: 10px; vertical-align: middle; }
+
 /* glorification reader */
 #qBody .q-hamd-toggle { gap: 8px; background: transparent; color: var(--text); }
 #qBody .q-hamd-toggle:hover { background: var(--surface-3); }
@@ -2722,10 +2726,9 @@ body.has-pron .q-w-pr { display: block; }
       <div class="hero-grid">
         <div class="hero-col">
         <div class="hero is-loading" id="nowCard">
-          <div class="hero-top">
-            <span class="live-pill" id="nowBadge"><i></i>এখন চলছে</span>
-            <span class="live-clock hero-clock" id="liveClock" data-notr>--:--:--</span>
-          </div>
+           <div class="hero-top">
+             <span class="live-clock hero-clock" id="liveClock" data-notr>--:--:--</span>
+           </div>
           <div id="nowPeriodName" class="hero-period">--</div>
           <div id="nowPeriodRange" class="hero-range">--</div>
           <div class="now-prog"><span class="now-left" id="nowLeft"></span><div class="progress-bar"><div class="progress-fill" id="nowProgress" style="width:0%"></div></div></div>
@@ -4581,7 +4584,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.37', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.38', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5739,7 +5742,7 @@ body.has-pron .q-w-pr { display: block; }
       const pct = Math.min(100, Math.max(0, ((act.cur - act.start) / Math.max(1, act.end - act.start)) * 100));
       const rem = Math.max(0, act.end - act.cur);
 
-      document.getElementById('nowPeriodName').innerHTML = `<span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span>`;
+      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span class="ms ms-lg">${act.gap ? 'light_mode' : period.icon}</span><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>এখন চলছে</span>`;
       document.getElementById('nowPeriodRange').textContent = `${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
@@ -8467,7 +8470,8 @@ async function oaSync() {
     function qApplyPrefs() { const s = qSt(), p = document.getElementById('qPage'); p.classList.toggle('q-nowbw', !s.wbw); p.classList.toggle('q-notr', !s.tr); document.body.classList.toggle('q-nowbw', !s.wbw); document.body.classList.toggle('q-notr', !s.tr); applyFontPrefs(); }
 
     function qBar(title, extra, reader = false, idx = false, noClose = false) {
-      return `<div class="sci-bar${idx ? ' q-bar-idx' : ''}"><button type="button" class="mini-btn x-btn" onclick="qBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
+      const back = qv.hamdPage ? 'closeQuran(); window.scrollTo(0, 0)' : 'qBack()';
+      return `<div class="sci-bar${idx ? ' q-bar-idx' : ''}"><button type="button" class="mini-btn x-btn" onclick="${back}" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
         `<div class="sci-bar-t">${title}</div>${extra || ''}${reader || noClose ? '' : `<button type="button" class="mini-btn x-btn" onclick="closeQuran()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>`}</div>`;
     }
 
@@ -8759,7 +8763,7 @@ async function oaSync() {
        let words = ''; for (let i = 0; i < w.length; i += 2) { const wa = qWordAttr(d, a, i / 2), hc = typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, i / 2) : ''; words += `<span class="q-w${wa[1]}${hc}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${i / 2})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(w[i + 1])}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
       return (jz ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
-        (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small><button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button></div>` : '') +
+         (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
         `<div class="q-ayah" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}` +
         qActs(n, a, on) + `</div>` +
          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d)}${qv.hamdPage ? '' : qStudy.button(n, a)}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
@@ -10678,7 +10682,7 @@ const qStudy = (() => {
         qHamdCurrent = v;
         h += `<div class="q-ayah" data-tasbih-id="${v.id}">${qVerse(ref[0], ref[1], Q_META[ref[0] - 1], qData(ref[0]))}</div>`;
       });
-      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('আজকের মহিমা ঘোষণা', "Today's glorification")}</h2><p>${L(`${toBn(verses.length)}টি কুরআন আয়াত`, `${verses.length} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip q-hamd-toggle${qHamdOnly ? ' active' : ''}" onclick="qHamdToggle()" aria-pressed="${qHamdOnly}"><span class="q-hamd-switch" aria-hidden="true"><i></i></span><span>${L('মূল হামদ অংশ দেখান', 'Show core Hamd')}</span></button></div><div id="qVerses">${h}</div><button type="button" class="qp-prog done qp-donebtn q-hamd-done" onclick="qHamdDone('${periodId}', '${dKey}')"><span class="ms ms-sm">check_circle</span><span>${L('আল্লাহ্‌র মহত্ত্ব স্মরণ করেছি', "I remembered Allah's greatness")}</span></button>`;
+      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('এই সময়ের মহিমা', 'Glorification for this time')}</h2><p>${L(`${toBn(verses.length)}টি কুরআন আয়াত`, `${verses.length} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip q-hamd-toggle${qHamdOnly ? ' active' : ''}" onclick="qHamdToggle()" aria-pressed="${qHamdOnly}"><span class="q-hamd-switch" aria-hidden="true"><i></i></span><span>${L('মূল হামদ অংশ দেখান', 'Show core Hamd')}</span></button></div><div id="qVerses">${h}</div><button type="button" class="qp-prog done qp-donebtn q-hamd-done" onclick="qHamdDone('${periodId}', '${dKey}')"><span class="ms ms-sm">check_circle</span><span>${L('আল্লাহ্‌র মহত্ত্ব স্মরণ করেছি', "I remembered Allah's greatness")}</span></button>`;
       page.scrollTop = 0;
       qHamdCurrent = null;
     }
