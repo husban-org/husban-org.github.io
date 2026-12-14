@@ -2367,6 +2367,8 @@ body.has-pron .q-w-pr { display: block; }
 /* v1.50 home card: study count inside the pill, even spacing */
 .hero-qp { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 2px; height: 30px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--surface-3); color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
 .hero-qp.done { color: var(--lime); }
+:root[data-theme="light"] .hero-qp.done { color: var(--text); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hero-qp.done { color: var(--text); } }
 .hero-qp .ms { font-size: 18px; }
 #nowCard { display: flex; flex-direction: column; gap: 16px; }
 #nowCard > * { margin-top: 0 !important; margin-bottom: 0 !important; }
@@ -2546,6 +2548,23 @@ body.has-pron .q-w-pr { display: block; }
 /* v1.63.13 juz label readable in dark mode */
 :root[data-theme="dark"] .q-mark.q-juz { color: var(--text); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mark.q-juz { color: var(--text); } }
+
+/* soft animated night-card gradient */
+.x-muh.x-night-top {
+  background: linear-gradient(135deg, #dff8a8 0%, #cdf58a 52%, #afe910 100%);
+  background-size: 180% 180%;
+  animation: nightCardGlow 7s ease-in-out infinite;
+}
+:root[data-theme="dark"] .x-muh.x-night-top { background: linear-gradient(135deg, #263318 0%, #35461f 52%, #4b6028 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .x-muh.x-night-top { background: linear-gradient(135deg, #263318 0%, #35461f 52%, #4b6028 100%); } }
+@keyframes nightCardGlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .x-muh.x-night-top { animation: none; } }
+
+/* home card: right-aligned info and study status */
+#nowQuickActions .hero-act-pill { position: relative; padding-inline-end: 12px; }
+#nowQuickActions .hero-act-pill > .hero-right-actions { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px; }
+#nowQuickActions .hero-act-pill > .hero-info-btn,
+#nowQuickActions .hero-act-pill > .hero-right-actions .hero-info-btn { margin-inline-start: auto; }
 
 /* v1.63.20 home time card and period strip */
 #qBody .q-head { text-align: center; }
@@ -4513,7 +4532,7 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.22', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.23', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5681,11 +5700,13 @@ body.has-pron .q-w-pr { display: block; }
       const checks = getEntryChecks(todayK);
       document.getElementById('nowQuickActions').innerHTML = (act.gap ? [] : period.actions).map(a => {
         const done = !!checks[a.id];
+        const refCount = a.refGroups.reduce((n, g) => n + g.items.length, 0);
+        const right = a.cat === 'quran' ? `<span class="hero-right-actions">${qpHeroMeta(a.id)}<button type="button" class="info-btn hero-info-btn" onclick="event.preventDefault(); event.stopPropagation(); openRefModal('${a.id}')" title="কুরআনিক রেফারেন্স দেখুন" aria-label="কুরআনিক রেফারেন্স দেখুন"><span class="ms">info</span><span>${toBn(refCount)}</span></button></span>` : `<button type="button" class="info-btn hero-info-btn" onclick="event.preventDefault(); event.stopPropagation(); openRefModal('${a.id}')" title="কুরআনিক রেফারেন্স দেখুন" aria-label="কুরআনিক রেফারেন্স দেখুন"><span class="ms">info</span><span>${toBn(refCount)}</span></button>`;
         return `<label class="hero-act-pill ${done ? 'done' : ''}">
           <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${todayK}')">
           ${catIcon(a.cat, 'sm')}
           <span>${a.title}</span>
-          ${a.cat === 'quran' ? qpHeroMeta(a.id) : ''}
+          ${right}
         </label>`;
       }).join('');
 
@@ -7671,8 +7692,8 @@ async function oaSync() {
 
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
-      if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qBack()"><span class="ms ms-sm">check_circle</span><span>${L('আজকের অধ্যয়ন শেষ করেছেন', 'Finished today\'s study')}</span></button>`;
-      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত দেখেছেন`, `${seen} of ${d.n} verses viewed`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('এতক্ষণ পড়ার সময় নিয়ে অধ্যয়ন করুন। শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'Take time to read and reflect. When finished, tap the Alhamdulillah button below.')}</small><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()" style="margin-top:12px"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ, এখনকার অধ্যয়ন শেষ করলাম', 'Alhamdulillah, I finished this study')}</span></button></div>`;
+      if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qBack()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button>`;
+      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত দেখেছেন`, `${seen} of ${d.n} verses viewed`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('এতক্ষণ পড়ার সময় নিয়ে অধ্যয়ন করুন। শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'Take time to read and reflect. When finished, tap the Alhamdulillah button below.')}</small><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()" style="margin-top:12px"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button></div>`;
     }
 
     function qpDone() {
