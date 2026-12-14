@@ -458,7 +458,7 @@
       .controls { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 24px); margin: 0 -12px; padding: 2px 12px; scrollbar-width: none; }
       .controls::-webkit-scrollbar, .filter-bar::-webkit-scrollbar { display: none; }
       .controls > * { flex-shrink: 0; }
-      .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; margin: 0; max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-radius: 22px 22px 0 0; background: var(--surface); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 22px rgba(0, 15, 47, 0.12); }
+      .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; margin: 0; max-width: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; border-radius: 22px 22px 0 0; background: var(--surface); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 22px rgba(0, 15, 47, 0.12); }
       .tab-btn { flex-direction: column; gap: 3px; padding: 2px; min-height: 56px; font-size: 0.74rem; justify-content: center; border-radius: 16px; color: var(--muted); }
       .tab-btn .ms { font-size: 24px; padding: 4px 20px; border-radius: 10px; transition: background 0.18s; }
       .tab-btn.active { background: transparent; color: var(--text); font-weight: 600; }
@@ -604,7 +604,7 @@
     footer .credit { font-weight: 400; color: var(--muted); }
     footer .credit strong { color: var(--text); }
     @media (max-width: 720px) {
-      .tabs { grid-template-columns: repeat(4, 1fr); }
+      .tabs { grid-template-columns: repeat(5, 1fr); }
       .tab-btn { font-size: 0.7rem; }
       .tab-btn .ms { padding: 4px 14px; }
       .filter-bar .search-box { order: -1; min-width: 230px; flex: 0 0 auto; }
@@ -2594,7 +2594,7 @@ body.has-pron .q-w-pr { display: block; }
 #nowPeriodName { flex: 0 1 auto; min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; align-items: center; gap: 8px; }
 #nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 8px; }
 #nowPeriodName .live-pill { margin-left: 0; vertical-align: middle; }
-#nowCard > #nowPeriodRange { margin-top: -8px !important; margin-bottom: 8px !important; }
+#nowCard > #nowPeriodRange { margin-top: -13px !important; margin-bottom: 0px !important; }
 #nowQuickActions .hero-info-btn { background: #f2f5f9; }
 :root[data-theme="dark"] #nowQuickActions .hero-info-btn { background: #262a2f; }
 @media (prefers-color-scheme: dark) {
@@ -2654,6 +2654,37 @@ body.has-pron .q-w-pr { display: block; }
 :root[data-theme="dark"] .hero-qp { background: #363b42; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-qp { background: #363b42; } }
 
+/* v1.63.43: ilm tab, desktop top tabs, hero clean-up, study-plan cards */
+@media (min-width: 901px) {
+  .topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo tabs actions"; }
+  .topbar .tabs { grid-area: tabs; justify-self: center; margin-bottom: 0; flex-wrap: nowrap; }
+}
+#nowPeriodName { flex: 1 1 auto; }
+#nowPeriodName .live-pill { margin-left: auto; }
+#nowPeriodRange { margin-top: -13px; margin-bottom: 0px; }
+.top-prog-btn { margin-top: 12px; align-self: flex-start; }
+.ilm-pane[hidden] { display: none; }
+.qp-from-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qp-mode-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 16px; padding-right: 44px; border-radius: 18px; border: 1.5px solid #d3dae4; background: #fff; color: #000f2f; cursor: pointer; font: inherit; min-height: 44px; }
+.qp-mode-card strong { font-size: 0.95rem; line-height: 1.4; }
+.qp-mode-card small { color: #555d6b; font-size: 0.88rem; line-height: 1.55; }
+.qp-mode-card.active { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 15%, var(--surface-2)); color: var(--text); }
+.qp-mode-card.active small { color: var(--muted); }
+.qp-radio { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #b8c2cf; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.qp-mode-card.active .qp-radio { border-color: var(--cyan); }
+.qp-mode-card.active .qp-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); }
+:root[data-theme="dark"] .qp-mode-card.active { border-color: var(--cyan); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qp-mode-card.active { border-color: var(--cyan); } }
+.qp-from-selcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 12px; }
+.qp-from-selcard .q-sel select { border-radius: 12px; background: var(--surface); }
+.qp-wizard-nav { align-items: center; }
+.qp-wizard-nav .mini-btn:first-child { background: transparent; padding: 0; box-shadow: none; align-self: center; }
+.qp-wizard-nav .mini-btn:first-child:hover { background: transparent; }
+#tab-ilm .sf-books { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+#tab-ilm .sf-books button { min-height: 52px; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); border: 1.5px solid var(--surface-3); color: var(--text); font-weight: 600; text-align: left; }
+#tab-ilm .sf-books button.on { background: color-mix(in srgb, var(--cyan) 18%, var(--surface-2)); border-color: var(--cyan); color: var(--text); }
+/* footer stays in normal flow at the very bottom of the page (not sticky) */
+
 </style>
 </head>
 <body>
@@ -2697,14 +2728,7 @@ body.has-pron .q-w-pr { display: block; }
   </g>
 </svg>
       <h1 class="sr-only">হুসবান</h1>
-      <div class="top-actions">
-        <button id="darkBtn" class="ctrl-btn icon-only" title="থিম বদলান" aria-label="থিম বদলান"><span class="ms" id="darkIcon">dark_mode</span></button>
-        <button id="settingsBtn" class="ctrl-btn icon-only" title="সেটিংস" aria-label="সেটিংস"><span class="ms">settings</span></button>
-        <button id="inboxBtn" class="ctrl-btn icon-only" title="ইনবক্স" aria-label="ইনবক্স" onclick="openInbox()"><span class="ms">inbox</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
-      </div>
-    </header>
-
-    <nav class="tabs">
+      <nav class="tabs">
       <button class="tab-btn active" data-tab="timeline">
         <span class="ms ms-sm tab-ic"><svg class="tab-svg" viewBox="0 0 74 74" aria-hidden="true"><path d="M71 63.793H3a1 1 0 0 1 0-2h68a1 1 0 0 1 0 2"/><path d="M66.309 63.793a1 1 0 0 1-.985-.838l-3.008-18.369-11.858-9.139a1 1 0 0 1-.318-.42L41.127 12.5l-13.889 5.337-6.365 18.019a1 1 0 1 1-1.886-.666l6.518-18.454a1 1 0 0 1 .584-.6l15.242-5.863a1 1 0 0 1 1.287.562L51.9 34.03l11.953 9.213a1 1 0 0 1 .377.63l3.07 18.758a1 1 0 0 1-.988 1.162z"/><path d="M7.691 63.793a1 1 0 0 1-.126-.008 1 1 0 0 1-.865-1.116l3.075-24.621a1 1 0 0 1 .714-.836l19.2-5.551a1 1 0 1 1 .555 1.921L11.678 38.95l-3 23.967a1 1 0 0 1-.987.876M46.379 63.793H27.621a1 1 0 0 1-.989-1.148l1.759-11.725a1 1 0 0 1 .379-.644l7.62-5.861a1 1 0 0 1 1.22 0l7.62 5.861a1 1 0 0 1 .379.644l1.759 11.725a1 1 0 0 1-.989 1.148m-17.6-2h16.439l-1.527-10.177L37 46.469l-6.691 5.147z"/></svg></span>
         <span>কাহাফ</span>
@@ -2712,6 +2736,10 @@ body.has-pron .q-w-pr { display: block; }
       <button class="tab-btn" data-tab="dhikr">
         <span class="ms ms-sm tab-ic"><svg class="tab-lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></svg></span>
         <span>জিকর</span>
+      </button>
+      <button class="tab-btn" data-tab="ilm">
+        <span class="ms ms-sm">school</span>
+        <span>ইলম</span>
       </button>
       <button class="tab-btn" data-tab="tracker">
         <span class="ms ms-sm">footprint</span>
@@ -2722,6 +2750,14 @@ body.has-pron .q-w-pr { display: block; }
         <span>চন্দ্র ও সূর্য</span>
       </button>
     </nav>
+      <div class="top-actions">
+        <button id="darkBtn" class="ctrl-btn icon-only" title="থিম বদলান" aria-label="থিম বদলান"><span class="ms" id="darkIcon">dark_mode</span></button>
+        <button id="settingsBtn" class="ctrl-btn icon-only" title="সেটিংস" aria-label="সেটিংস"><span class="ms">settings</span></button>
+        <button id="inboxBtn" class="ctrl-btn icon-only" title="ইনবক্স" aria-label="ইনবক্স" onclick="openInbox()"><span class="ms">inbox</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
+      </div>
+    </header>
+
+    
 
     <!-- TAB 1: TIMELINE -->
     <section id="tab-timeline" class="tab-panel active">
@@ -2744,19 +2780,17 @@ body.has-pron .q-w-pr { display: block; }
         <div class="hero is-loading" id="nowCard">
            <div class="hero-top">
              <div id="nowPeriodName" class="hero-period">--</div>
-             <span class="live-clock hero-clock" id="liveClock" data-notr>--:--:--</span>
            </div>
            <div id="nowPeriodRange" class="hero-range">--</div>
           <div class="now-prog"><span class="now-left" id="nowLeft"></span><div class="progress-bar"><div class="progress-fill" id="nowProgress" style="width:0%"></div></div></div>
           <div id="nowCountdown" class="hero-count">--</div>
           <div id="nowQuickActions" class="hero-actions-grid"></div>
-          <button type="button" class="mini-btn tl-go" id="tlGo" onclick="switchTab('tracker'); window.scrollTo(0, 0)"><span id="tlGoT">আজকের টাইমলাইন দেখুন</span><span class="ms ms-sm">arrow_forward</span></button>
         </div>
         <div id="homePeriodStrip" class="home-period-strip"></div>
         </div>
 
         <div class="side-col">
-          <div class="card x-go" role="button" tabindex="0" onclick="switchTab('tracker'); window.scrollTo(0, 0)" onkeydown="if (event.key === 'Enter') { switchTab('tracker'); window.scrollTo(0, 0); }">
+          <div class="card x-go" role="button" tabindex="0" onclick="switchTab('tracker'); trSwitch('progress'); window.scrollTo(0, 0)" onkeydown="if (event.key === 'Enter') { switchTab('tracker'); trSwitch('progress'); window.scrollTo(0, 0); }">
             <div class="eyebrow"><span id="topProgressPrefix">আজকের</span> অগ্রগতি</div>
             <div class="stat-pair">
               <div>
@@ -2772,29 +2806,12 @@ body.has-pron .q-w-pr { display: block; }
                 <div class="stat-lbl">আজকের সংকল্প</div>
               </div>
             </div>
-            <div class="stat-foot" id="topNextInfo">পরবর্তী পর্ব গণনা হচ্ছে...</div>
+            <button type="button" class="mini-btn top-prog-btn" onclick="event.stopPropagation(); switchTab('tracker'); trSwitch('progress'); window.scrollTo(0, 0)"><span>আপনার অগ্রগতি দেখুন</span><span class="ms ms-sm">arrow_forward</span></button>
           </div>
 
-          <div class="card" data-notr>
-            <div class="card-title">
-              <span class="title-left">
-                <span class="ms">science</span>
-                <span><span id="sciHomeTitle">কুরআন ও বিজ্ঞান</span></span>
-              </span>
-              <span class="badge" id="sciHomeCount" style="background:var(--surface-3)">--</span>
-            </div>
-            <div class="sci-home" id="sciHome"></div>
-          </div>
         </div>
       </div>
 
-      <div class="card qw-card" data-notr>
-        <div class="card-title">
-          <span class="title-left"><span class="ms">auto_stories</span><span id="qwHomeTitle">কুরআনভিত্তিক লেখা</span></span>
-          <span class="badge" id="qwHomeCount" style="background:var(--surface-3)">--</span>
-        </div>
-        <div class="sci-home" id="qwHome"></div>
-      </div>
     </section>
 
     <!-- TAB 2: TASBIH & HAMD (69) -->
@@ -2842,6 +2859,18 @@ body.has-pron .q-w-pr { display: block; }
         </div>
         <div id="signsContainer" data-notr></div>
       </div>
+    </section>
+
+    <!-- TAB: ILM -->
+    <section id="tab-ilm" class="tab-panel">
+      <div class="tr-seg" id="ilmSeg" role="tablist">
+        <button type="button" role="tab" class="active" data-k="qw" onclick="ilmSwitch('qw')"><span class="ms">auto_stories</span><span>কুরআন কথন</span></button>
+        <button type="button" role="tab" data-k="sci" onclick="ilmSwitch('sci')"><span class="ms">science</span><span>কুরআন ও বিজ্ঞান</span></button>
+        <button type="button" role="tab" data-k="sf" onclick="ilmSwitch('sf')"><span class="ms">menu_book</span><span>আরবি ব্যাকরণ</span></button>
+      </div>
+      <div class="ilm-pane" id="ilm-qw"></div>
+      <div class="ilm-pane" id="ilm-sci" hidden></div>
+      <div class="ilm-pane" id="ilm-sf" hidden><div id="sfHomeWrap" data-notr></div></div>
     </section>
 
     <!-- TAB 3: TRACKER & CALENDAR -->
@@ -3867,7 +3896,7 @@ body.has-pron .q-w-pr { display: block; }
       'ক্যালেন্ডার হিটম্যাপ': 'calendar heatmap', 'মাসিক ক্যালেন্ডার হিটম্যাপ': 'Monthly calendar heatmap', 'পূর্ববর্তী': 'Previous', 'পরবর্তী': 'Next',
       'সাপ্তাহিক অগ্রগতি (গত ৭ দিন)': 'Weekly progress (last 7 days)', 'ব্যাকআপ ও পুনরুদ্ধার (অফলাইন JSON)': 'Backup and restore (offline JSON)',
       'সব তারিখভিত্তিক মূল আমল, তাসবিহ রেকর্ড ও অ্যালার্ম সেটিংস আপনার ব্রাউজারে সেভ থাকে। অন্য ডিভাইসে নিতে ব্যাকআপ ডাউনলোড করুন।': 'Your daily practices, tasbih records and alarm settings are saved in this browser. Download a backup to move them to another device.',
-      'ব্যাকআপ রাখুন': 'Download backup (JSON)', 'ফিচার পরিচিতি': 'Feature tour', 'কাহাফ': 'Kahf', 'দিনের শুরুতে মৃত্যুর স্মরণ': 'Remembering death each morning', 'সবগুলো পঠিত': 'All read', 'খোলার সময় আল্লাহর পরিচয়': 'Name of Allah on opening', 'আবার দেখুন': 'Replay', 'ব্যাকআপ ফেরান': 'Import backup', 'নির্বাচিত দিনের বিস্তারিত': 'Selected day details', 'তারিখ': 'Date',
+      'ব্যাকআপ রাখুন': 'Download backup (JSON)', 'ফিচার পরিচিতি': 'Feature tour', 'কাহাফ': 'Kahf', 'ইলম': 'Ilm', 'কুরআন কথন': 'Quranic writings', 'দিনের শুরুতে মৃত্যুর স্মরণ': 'Remembering death each morning', 'সবগুলো পঠিত': 'All read', 'খোলার সময় আল্লাহর পরিচয়': 'Name of Allah on opening', 'আবার দেখুন': 'Replay', 'ব্যাকআপ ফেরান': 'Import backup', 'নির্বাচিত দিনের বিস্তারিত': 'Selected day details', 'তারিখ': 'Date',
       'টাইমলাইনে খুলুন': 'Open in timeline', 'চলতি মাসে মূল আমল-ভিত্তিক নিয়মিততা': 'Consistency by practice this month', 'বার': 'times', 'তাসবিহ আয়াতসমূহ এডিট করুন': 'Edit tasbih verses',
       'চাঁদের দশা ও চান্দ্র মঞ্জিল': 'Moon phase and lunar mansions', 'আজকের তারিখে ফিরুন': 'Back to today', 'তারিখ পরিবর্তন করে চাঁদের দশা দেখুন': 'Move the date to see the moon phase',
       'চাঁদ ও সময় গণনা সম্পর্কে কুরআনের আয়াত': 'Verses of the Quran on the moon and the reckoning of time',
@@ -4326,6 +4355,7 @@ body.has-pron .q-w-pr { display: block; }
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
       if (name === 'tracker') { trSwitch('today'); renderTrackerTab(); }
       if (name === 'dhikr') dhSwitch(dhSub);
+      if (name === 'ilm') ilmSwitch(ilmSub);
     }
 
 
@@ -4600,10 +4630,31 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.42', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.46', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-14', v: '1.63.46', items: [
+        ['change', 'ফুটার আবার আগের মতো পেজের একেবারে নিচে থাকে, স্টিকি নয়।', 'The footer is back at the very bottom of the page as before, no longer sticky.'],
+      ] },
+      { d: '2026-12-14', v: '1.63.45', items: [
+        ['change', 'হোমের হিরো কার্ডে সময়ের পরিসর আরও ৫ পিক্সেল উপরে, নিচের বাড়তি ফাঁক বাদ।', 'The time range on the home hero card moved up 5px, with the extra space below it removed.'],
+        ['change', 'কুরআন অধ্যয়নের পরিকল্পনা পেজে প্রথমে গুটানো থাকে, ক্লিক করলেই নিচ থেকে শিট ওঠে। শুরুর দুটি অপশনে কোনোটাই সিলেক্ট করা থাকে না, সিলেক্ট করলে কার্ডের ডানে রেডিও বাটন ভরে যায়।', 'The study plan stays collapsed on the Quran page and rises from the bottom only when tapped. Neither start option is preselected; selecting one fills its radio button at the top right.'],
+      ] },
+      { d: '2026-12-14', v: '1.63.44', items: [
+        ['change', 'ইলম ট্যাবের কুরআন কথন ও কুরআন ও বিজ্ঞানে সরাসরি সেই লাইব্রেরির তালিকা পেজই হোম হিসেবে দেখায়। আরবি ব্যাকরণের হোমে দুই বই একসাথে দেখা যায়, একটি বইয়ে চাপ দিলে তার পাঠের তালিকা আসে।', 'The Quranic writings and Quran-and-science sub-tabs now show their full library list pages directly as home. Both grammar books show together on the Arabic grammar home, and tapping a book opens its lessons.'],
+        ['change', 'ফুটার এখন সবসময় পেজের নিচে আটকে থাকে।', 'The footer now stays stuck at the bottom of the page at all times.'],
+      ] },
+      { d: '2026-12-14', v: '1.63.43', items: [
+        ['new', 'নতুন ট্যাব "ইলম": কুরআন কথন, কুরআন ও বিজ্ঞান আর আরবি ব্যাকরণ এখন তিনটি সাব-ট্যাবে এখানে। হোম থেকে এই কার্ডগুলো সরানো হয়েছে।', 'New "Ilm" tab: Quranic writings, Quran and science and Arabic grammar now live here in three sub tabs. Their cards are gone from Home.'],
+        ['change', 'ডেস্কটপে মূল ট্যাবগুলো উপরে, থিম বাটনের বামে বসে। মোবাইলে আগের মতো নিচেই থাকে।', 'On desktop the main tabs now sit at the top, left of the theme button. On mobile they stay at the bottom as before.'],
+        ['change', 'হিরো কার্ড পরিষ্কার: লাইভ ঘড়ি, সময়ের পরিসরের বাড়তি ফাঁক আর "আজকের টাইমলাইন দেখুন" বাটন সরানো। "এখন চলছে" চিহ্ন এখন একদম ডানে।', 'A cleaner hero card: the live clock, the extra gap under the time range and the timeline button are gone. The "Now" badge now sits at the far right.'],
+        ['new', '"আজকের অগ্রগতি" কার্ডে "আপনার অগ্রগতি দেখুন" বাটন, চাপলেই সরাসরি ট্র্যাকারের অগ্রগতি পেজে যায়।', 'A "See your progress" button on the Today progress card, opening the Tracker progress page directly.'],
+        ['fix', 'শব্দের পরিচয় পপআপ থেকে অন্য সূরায় গিয়ে ফিরে এলে ব্যাক আবার ভুল করে পপআপ খুলত। এখন পপআপ একবার ফিরে আসে, বন্ধ করলে ব্যাক আগের জায়গায় যায়।', 'The word popup used to reopen wrongly after visiting another surah and coming back. It now returns once, and closing it sends Back to where you came from.'],
+        ['fix', 'শব্দের পরিচয়ে ধাতুর শব্দের তালিকা লোডে একটি সূরা ব্যর্থ হলেও বাকি সূরাগুলোর ফল দেখাবে।', 'Word root lists now show the loaded surahs even if one surah fails to load.'],
+        ['change', 'কুরআন অধ্যয়নের শুরুর দুটি অপশন এখন বড় কার্ডে, সহজ সাবটেক্সটসহ। সূরা ও আয়াত বেছে নেওয়া একই কার্ডে।', 'The study start choices are now big cards with simple subtexts. Surah and verse picking sits in one card.'],
+        ['new', 'কুরআন রিডারের মেনুর ডানে ক্লোজ বাটন। চাপলেই যেখান থেকেই আসুক, কুরআন হোমে ফিরে যায়।', 'A close button beside the reader menu. Tapping it returns to the Quran home from anywhere.'],
+      ] },
       { d: '2026-12-11', v: '1.63', items: [
         ['change', 'কুরআন পড়ার বাটন বাম দিকে, প্রতিটার আলাদা ব্যাকগ্রাউন্ড ও বর্ডার সহ', 'Reader buttons moved to the left, each with its own background and a border'],
         ['change', 'নোট, সংগ্রহ ও শব্দভাণ্ডার এখন আলাদা পেজে, উপরে ব্যাক ও ক্লোজ বাটন', 'Notes, collections and vocabulary open as their own pages with back and close'],
@@ -5733,9 +5784,6 @@ body.has-pron .q-w-pr { display: block; }
       const city = BD_CITIES.find(c => c.id === state.settings.city) || BD_CITIES[0];
       computeSolars();
 
-      const hh = now.getHours(), mm = now.getMinutes(), ss = now.getSeconds();
-      document.getElementById('liveClock').textContent = fmtClock(hh, `${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`);
-
       const daysBn = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
       const monthsBn = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 
@@ -5766,7 +5814,6 @@ body.has-pron .q-w-pr { display: block; }
       const countdownEl = document.getElementById('nowCountdown');
       countdownEl.hidden = noDeed;
       countdownEl.textContent = noDeed ? '' : L('এই সময় কুরআন ভিত্তিক যে আমলগুলো আপনার করা উচিত', 'These are the Quran based deeds for this time');
-      document.getElementById('topNextInfo').textContent = `চলমান: ${act.label || period.name} • ${fmtDur(rem)} বাকি`;
 
       const checks = getEntryChecks(todayK);
       document.getElementById('nowQuickActions').innerHTML = (act.gap ? [] : period.actions).map(a => {
@@ -6418,6 +6465,52 @@ body.has-pron .q-w-pr { display: block; }
       if (dhSub === 'hamd') renderHamdTab(); else if (dhSub === 'dua') renderDuaTab(); else renderSignsTab();
     }
 
+    let ilmSub = 'qw';
+
+    // The library list page itself is the home of each Ilm sub-tab: the shared
+    // sci/sf body nodes move into the pane while inline, and back to their
+    // overlay pages whenever something opens them as overlays.
+    function sciRestoreHome() {
+      const b = document.getElementById('sciBody'), p = document.getElementById('sciPage');
+      sci.inline = false;
+      if (b && p) p.appendChild(b);
+    }
+
+    function sfRestoreHome() {
+      const b = document.getElementById('sfBody'), p = document.getElementById('sfPage');
+      sf.inline = false;
+      if (b && p) p.appendChild(b);
+    }
+
+    function sciInlineShow(lib) {
+      const body = document.getElementById('sciBody'), pane = document.getElementById('ilm-' + lib);
+      if (!body || !pane) return;
+      sci.inline = true;
+      sciUse(lib);
+      sci.id = null;
+      pane.appendChild(body);
+      const page = document.getElementById('sciPage'); if (page) page.classList.remove('open');
+      sciList();
+    }
+
+    function sfInlineShow() {
+      const body = document.getElementById('sfBody'), pane = document.getElementById('ilm-sf'), wrap = document.getElementById('sfHomeWrap');
+      if (!body || !pane) return;
+      sf.inline = true;
+      sf.id = null;
+      if (wrap) wrap.innerHTML = '';
+      pane.appendChild(body);
+      const page = document.getElementById('sfPage'); if (page) page.classList.remove('open');
+      sfList();
+    }
+
+    function ilmSwitch(k) {
+      ilmSub = ['qw', 'sci', 'sf'].includes(k) ? k : 'qw';
+      document.querySelectorAll('#ilmSeg button').forEach(b => b.classList.toggle('active', b.dataset.k === ilmSub));
+      document.querySelectorAll('.ilm-pane').forEach(p => { p.hidden = p.id !== 'ilm-' + ilmSub; });
+      if (ilmSub === 'sf') sfInlineShow(); else sciInlineShow(ilmSub);
+    }
+
     const X_DEEDS = [["আজ কারও সাথে সুন্দর ভাষায় কথা বলুন", "Speak kindly to someone today", "2:83", "আজ আমি মানুষের সাথে সুন্দর ভাষায় কথা বলব", "Today I will speak kindly to people"], ["কারও একটা ভুল ক্ষমা করে দিন", "Forgive someone a mistake", "42:40", "আজ কেউ ভুল করলে আমি ক্ষমা করে দেব", "Today I will forgive whoever wrongs me"], ["মাপে ও লেনদেনে পুরো সততা রাখুন", "Be fully honest in measure and dealings", "17:35", "আজ মাপে ও লেনদেনে আমি পুরো সততা রাখব", "Today I will be fully honest in measure and dealings"], ["অভাবী কাউকে কিছু খাওয়ান বা দিন", "Feed or give to someone in need", "76:8", "আজ আমি অভাবী কাউকে কিছু খাওয়াব বা দেব", "Today I will feed or give to someone in need"], ["বাবা-মায়ের সাথে নরম সুরে কথা বলুন", "Speak gently to your parents", "17:23", "আজ বাবা-মায়ের সাথে আমি নরম সুরে কথা বলব", "Today I will speak gently to my parents"], ["একজন আত্মীয়ের খোঁজ নিন", "Check on a relative", "4:36", "আজ আমি একজন আত্মীয়ের খোঁজ নেব", "Today I will check on a relative"], ["প্রতিবেশীর খোঁজ নিন", "Check on a neighbour", "4:36", "আজ আমি প্রতিবেশীর খোঁজ নেব", "Today I will check on a neighbour"], ["রাগ উঠলে গিলে ফেলুন", "Swallow your anger when it rises", "3:134", "আজ রাগ উঠলে আমি তা গিলে ফেলব", "Today I will swallow my anger when it rises"], ["দেওয়া কথা রাখুন", "Keep a promise you made", "17:34", "আজ আমি দেওয়া কথা রাখব", "Today I will keep my word"], ["কারও আমানত ঠিকমতো ফিরিয়ে দিন", "Return a trust to its owner", "4:58", "আজ কারও আমানত আমি ঠিকমতো ফিরিয়ে দেব", "Today I will return what was entrusted to me"], ["যা জানেন না, তা নিয়ে কথা বলবেন না", "Do not speak about what you do not know", "17:36", "যা জানি না, তা নিয়ে আজ আমি কথা বলব না", "Today I will not speak about what I do not know"], ["কারও পিছনে মন্দ কথা বলবেন না", "Do not speak ill of anyone behind their back", "49:12", "আজ আমি কারও পিছনে মন্দ কথা বলব না", "Today I will not speak ill of anyone behind their back"], ["কাউকে নিয়ে ঠাট্টা করবেন না", "Do not mock anyone", "49:11", "আজ আমি কাউকে নিয়ে ঠাট্টা করব না", "Today I will not mock anyone"], ["মন্দ ব্যবহারের জবাব ভালো দিয়ে দিন", "Answer bad treatment with good", "41:34", "আজ কেউ মন্দ ব্যবহার করলে আমি ভালো দিয়ে জবাব দেব", "Today I will answer bad treatment with good"], ["নম্রভাবে চলাফেরা করুন", "Walk humbly", "25:63", "আজ আমি নম্রভাবে চলব, অহংকার করব না", "Today I will walk humbly, without pride"], ["গলার স্বর নিচু রাখুন", "Keep your voice low", "31:19", "আজ আমি গলার স্বর নিচু রাখব", "Today I will keep my voice low"], ["আজ কোনো কিছু অপচয় করবেন না", "Waste nothing today", "17:26-27", "আজ আমি কোনো কিছু অপচয় করব না", "Today I will waste nothing"], ["সত্য কথা বলুন, নিজের বিপক্ষে গেলেও", "Speak the truth, even against yourself", "4:135", "আজ নিজের বিপক্ষে গেলেও আমি সত্য কথা বলব", "Today I will speak the truth, even against myself"], ["দুজনের মনোমালিন্য মিটিয়ে দিন", "Make peace between two people", "49:10", "আজ আমি দুজনের মনোমালিন্য মিটিয়ে দেওয়ার চেষ্টা করব", "Today I will try to make peace between two people"], ["গোপনে কিছু দান করুন", "Give something in secret", "2:271", "আজ আমি গোপনে কিছু দান করব", "Today I will give something in secret"], ["সালামের জবাব আরও সুন্দর করে দিন", "Return a greeting with a better one", "4:86", "আজ আমি সালামের জবাব আরও সুন্দর করে দেব", "Today I will return greetings with better ones"], ["কোনো খবর শুনলে আগে যাচাই করুন", "Verify news before you pass it on", "49:6", "আজ কোনো খবর শুনলে আমি আগে যাচাই করব", "Today I will verify news before passing it on"], ["অনর্থক কথা ও কাজ এড়িয়ে চলুন", "Turn away from idle talk", "23:3", "আজ আমি অনর্থক কথা ও কাজ এড়িয়ে চলব", "Today I will turn away from idle talk"], ["দৃষ্টি সংযত রাখুন", "Lower your gaze", "24:30", "আজ আমি দৃষ্টি সংযত রাখব", "Today I will lower my gaze"], ["এতিম বা দুর্বল কারও প্রতি কোমল হোন", "Be gentle with an orphan or someone weak", "93:9", "আজ এতিম বা দুর্বল কারও প্রতি আমি কোমল হব", "Today I will be gentle with an orphan or someone weak"], ["সাহায্য চাইতে আসা কাউকে ফিরিয়ে দেবেন না", "Do not turn away someone who asks", "93:10", "আজ সাহায্য চাইতে আসা কাউকে আমি ফিরিয়ে দেব না", "Today I will not turn away anyone who asks"], ["আল্লাহর দেওয়া নিয়ামতের কথা কাউকে বলুন", "Tell someone about a blessing Allah gave you", "93:11", "আজ আমি আল্লাহর দেওয়া নিয়ামতের কথা বলব", "Today I will speak of the blessings Allah gave me"], ["ভালো কাজে কাউকে সাহায্য করুন", "Help someone in a good deed", "5:2", "আজ আমি ভালো কাজে কাউকে সাহায্য করব", "Today I will help someone in a good deed"], ["আজ বেশি বেশি শুকরিয়া আদায় করুন", "Give thanks often today", "14:7", "আজ আমি বেশি বেশি শুকরিয়া আদায় করব", "Today I will give thanks often"], ["অপছন্দের মানুষের সাথেও ন্যায় করুন", "Be just even with someone you dislike", "5:8", "আজ অপছন্দের মানুষের সাথেও আমি ন্যায় করব", "Today I will be just even with someone I dislike"], ["বসার জায়গায় অন্যকে জায়গা করে দিন", "Make room for others where you sit", "58:11", "আজ আমি অন্যকে বসার জায়গা করে দেব", "Today I will make room for others"], ["কাউকে প্রজ্ঞা আর সুন্দর কথায় ভালোর দিকে ডাকুন", "Invite someone to good with wisdom", "16:125", "আজ আমি কাউকে প্রজ্ঞা আর সুন্দর কথায় ভালোর দিকে ডাকব", "Today I will invite someone to good with wisdom"], ["যে আপনার কাছে ঋণী, তাকে সময় দিন", "Give time to someone who owes you", "2:280", "যে আমার কাছে ঋণী, আজ আমি তাকে সময় দেব", "Today I will give time to someone who owes me"], ["কাউকে কিছু দিয়ে খোঁটা দেবেন না", "Give without reminding or hurting", "2:264", "আজ কাউকে কিছু দিয়ে আমি খোঁটা দেব না", "Today I will give without reminding or hurting"]];
 
 
@@ -6589,12 +6682,13 @@ body.has-pron .q-w-pr { display: block; }
     }
 
     function renderSfHome() {
+      if (sf.inline) return;
       let el = document.getElementById('sfHome');
       if (!el) {
-        const sh = document.getElementById('sciHome'), sc = sh && sh.closest('.card'); if (!sc) return;
+        const wrap = document.getElementById('sfHomeWrap'); if (!wrap) return;
         const card = document.createElement('div'); card.className = 'card x-sci-card x-sf-card'; card.setAttribute('data-notr', '');
         card.innerHTML = `<div class="card-title"><span class="title-left"><span class="ms">menu_book</span><span id="sfHomeTitle"></span></span><span class="badge" id="sfHomeCount" style="background:var(--surface-3)"></span></div><div class="sci-home" id="sfHome"></div>`;
-        sc.after(card); el = document.getElementById('sfHome');
+        wrap.appendChild(card); el = document.getElementById('sfHome');
       }
       const s = sfSt(), pick = sfPick(), m = pick.m, done = Object.keys(s.read).length, N = SF_META.length, pr = s.prog[m.id] || 0;
       document.getElementById('sfHomeTitle').textContent = L('আরবি ব্যাকরণ', 'Arabic grammar');
@@ -6606,6 +6700,7 @@ body.has-pron .q-w-pr { display: block; }
     }
 
     function openSf(id, book) {
+      sfRestoreHome();
       const p = document.getElementById('sfPage');
       if (!p.classList.contains('open') && typeof hPushView === 'function') hPushView('grammar', 'sfPage', window.scrollY);
       p.classList.add('open'); document.body.classList.add('sci-lock');
@@ -6613,13 +6708,15 @@ body.has-pron .q-w-pr { display: block; }
       if (id) { sf.book = sfById(id).b; sfShow(id, true); } else { sf.id = null; sfList(); p.scrollTop = 0; }
     }
 
-    function closeSf() { sf.id = null; saveState(); document.getElementById('sfPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderSfHome(); if (typeof hPopView === 'function') hPopView('grammar'); }
+    function closeSf() { sfRestoreHome(); sf.id = null; saveState(); document.getElementById('sfPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderSfHome(); if (typeof hPopView === 'function') hPopView('grammar'); }
 
-    function sfBack() { if (sf.id) { sf.id = null; saveState(); sfList(); document.getElementById('sfPage').scrollTop = sf.top; } else closeSf(); }
+    function sfBack() { if (sf.id) { sf.id = null; saveState(); sfList(); if (sf.inline) { const pn = document.getElementById('ilm-sf'); if (pn) pn.scrollIntoView(); } else document.getElementById('sfPage').scrollTop = sf.top; } else closeSf(); }
 
     function sfHead(title, extra) {
-      return `<div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="sfBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
-        `<div class="sci-bar-t">${title}</div>${extra || ''}<button type="button" class="mini-btn x-btn" onclick="closeSf()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>` +
+      const backBtn = (sf.inline && !sf.id) ? '' : `<button type="button" class="mini-btn x-btn" onclick="sfBack()" aria-label="${L('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>`;
+      const closeBtn = sf.inline ? '' : `<button type="button" class="mini-btn x-btn" onclick="closeSf()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>`;
+      return `<div class="sci-bar">${backBtn}` +
+        `<div class="sci-bar-t">${title}</div>${extra || ''}${closeBtn}` +
         (extra ? `<div class="sci-prog"><i id="sfProgBar"></i></div>` : '') + `</div>`;
     }
 
@@ -6650,7 +6747,7 @@ body.has-pron .q-w-pr { display: block; }
     }
 
     function sfOnScroll() {
-      if (!sf.id) return; const p = document.getElementById('sfPage'), end = document.getElementById('sfFoot'); if (!end) return;
+      if (!sf.id || sf.inline) return; const p = document.getElementById('sfPage'), end = document.getElementById('sfFoot'); if (!end) return;
       const total = end.offsetTop + end.offsetHeight - p.clientHeight + 24, pct = total <= 0 ? 100 : Math.max(0, Math.min(100, Math.round(p.scrollTop / total * 100)));
       const bar = document.getElementById('sfProgBar'), num = document.getElementById('sfProgNum'); if (bar) bar.style.width = pct + '%'; if (num) num.textContent = qNum(pct) + '%';
       const s = sfSt(); if (pct > (s.prog[sf.id] || 0)) { s.prog[sf.id] = pct; clearTimeout(sf.t); sf.t = setTimeout(saveState, 800); }
@@ -6667,6 +6764,7 @@ body.has-pron .q-w-pr { display: block; }
         `<h2>${m.t}</h2><div class="sci-text sf-text${m.b ? ' sf-q80' : ''}">${sfBodies()[id]}</div><div class="sci-foot" id="sfFoot">${sfFoot(id)}</div>` +
         `<div class="sci-nav">${nav(prev, 0, false)}${nav(next, 1, true)}</div></article>`;
       page.scrollTop = 0; sfOnScroll();
+      if (sf.inline) { const pn = document.getElementById('ilm-sf'); if (pn) pn.scrollIntoView(); }
     }
 
     function xSetPaint() { document.body.classList.toggle('q-nodot', xS().dot === false); const o = document.getElementById('xDotLabel'); if (o) o.textContent = xS().dot === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); const l = document.getElementById('xSplashLabel'); if (l) l.textContent = xS().splash === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); const d = document.getElementById('xDeathLabel'); if (d) d.textContent = xS().death === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); }
@@ -7704,7 +7802,7 @@ async function oaSync() {
       const p = qpSt(), first = !p.years, k = dateKey(getBDNow()); if (first && qv.qpFrom != null) { p.pos = Math.max(0, Math.min(QP_TOTAL - 1, qv.qpFrom)); p.pre = p.pos; } qv.qpFrom = null; p.years = y; p.start = k; p.base = p.pos; if (p.days[k] && !p.days[k].d) delete p.days[k]; saveState(); qv.planEdit = false;
       qv.qpExpanded = false; if (first && qv.sheet) qpSheetClose();
       if (document.querySelector('#qBody #qPlan')) qIndex();
-      else { const box = document.querySelector('#qDockPlan.open #qPlan'); if (box) box.innerHTML = qpCard(); }
+      else { const box = document.querySelector('#qDockPlan.open #qPlan'); if (box) box.innerHTML = qpCard(true); }
       if (qv.study) qpOpen(qv.qpAct); if (typeof updateAllViews === 'function') updateAllViews();
     }
 
@@ -7754,10 +7852,10 @@ async function oaSync() {
         (step === 1 ? `<button type="button" class="mini-btn om-main" id="qPlanStartBtn" onclick="qpNext()"${!qv.qpMode || (qv.qpMode === 'at' && qv.qpFrom == null) ? ' disabled' : ''}><span>${L('পরের ধাপ', 'Next')}</span><span class="ms ms-sm">arrow_forward</span></button>` : `<button type="button" class="mini-btn om-main" id="qPlanFinishBtn" onclick="qpSet(qv.qpYears)"${!qv.qpYears ? ' disabled' : ''}><span>${L('পরিকল্পনা শুরু করুন', 'Start plan')}</span><span class="ms ms-sm">arrow_forward</span></button>`) + `</div></div>`;
     }
 
-    function qpCard() {
+    function qpCard(inDock) {
       const p = qpSt();
-      if (qv.sheet && p.years && document.getElementById('qDockPlan')) return qpSheetHtml();
-      if (!p.years) return qv.sheet ? qpSetup() : `<button type="button" class="qp-card qp-prompt" onclick="qpPaintDock()"><span class="ms">auto_stories</span><span>${L('পরিকল্পনা করুন, কীভাবে পুরো কুরআন অর্থ বুঝে পড়বেন', 'Plan how to read the whole Quran with understanding')}</span><span class="ms ms-sm">chevron_right</span></button>`;
+      if (inDock && qv.sheet && p.years && document.getElementById('qDockPlan')) return qpSheetHtml();
+      if (!p.years) return (inDock && qv.sheet) ? qpSetup() : `<button type="button" class="qp-card qp-prompt" onclick="qpPaintDock()"><span class="ms">auto_stories</span><span>${L('পরিকল্পনা করুন, কীভাবে পুরো কুরআন অর্থ বুঝে পড়বেন', 'Plan how to read the whole Quran with understanding')}</span><span class="ms ms-sm">chevron_right</span></button>`;
       const st = qpStats(), d = qpToday(), fin = p.pos >= QP_TOTAL;
       const doneSurahs = Q_META.filter(m => Q_CUM[m.n] <= p.pos);
       const col = qpCollapsed(), chip = `<span class="badge qp-goal"><span class="ms ms-sm">flag</span>${L(`${toBn(p.years)} বছরের লক্ষ্য`, `${p.years} year goal`)}</span>`;
@@ -7770,10 +7868,10 @@ async function oaSync() {
         `<div class="qp-stats"><span><strong>${qNum(st.pct)}%</strong>${L('শেষ হয়েছে', 'complete')}</span><span><strong>${qNum(st.pos)}</strong>${L(`/${toBn(QP_TOTAL)} আয়াত`, `of ${QP_TOTAL} verses`)}</span><span><strong>${qNum(st.surahs)}</strong>${L(`/${toBn(114)} সূরা`, 'of 114 surahs')}</span><span><strong>${qNum(st.streak)}</strong>${L('দিন টানা', 'day streak')}</span></div>` +
         (fin ? `<p class="qp-p">${L('আলহামদুলিল্লাহ, পুরো কুরআন একবার শেষ হয়েছে।', 'Alhamdulillah, you have completed the whole Quran once.')}</p>`
           : '') +
-        `<div class="qp-btns">${chip}<button type="button" class="mini-btn" onclick="qv.planEdit = !qv.planEdit; qv.planDel = false; document.getElementById('qPlan').innerHTML = qpCard()"><span class="ms ms-sm">tune</span><span>${L('সময় বাড়ান বা কমান', 'Extend or shorten')}</span></button>` +
-        (doneSurahs.length ? `<button type="button" class="mini-btn" onclick="qv.planSur = !qv.planSur; document.getElementById('qPlan').innerHTML = qpCard()"><span class="ms ms-sm">done_all</span><span>${L(`শেষ হওয়া সূরা ${toBn(doneSurahs.length)}`, `Finished surahs ${doneSurahs.length}`)}</span></button>` : '') + `</div>` +
+        `<div class="qp-btns">${chip}<button type="button" class="mini-btn" onclick="qv.planEdit = !qv.planEdit; qv.planDel = false; qpPaint()"><span class="ms ms-sm">tune</span><span>${L('সময় বাড়ান বা কমান', 'Extend or shorten')}</span></button>` +
+        (doneSurahs.length ? `<button type="button" class="mini-btn" onclick="qv.planSur = !qv.planSur; qpPaint()"><span class="ms ms-sm">done_all</span><span>${L(`শেষ হওয়া সূরা ${toBn(doneSurahs.length)}`, `Finished surahs ${doneSurahs.length}`)}</span></button>` : '') + `</div>` +
         (qv.planSur && doneSurahs.length ? `<div class="qp-surs">${doneSurahs.map(m => `<span class="badge">${qNum(m.n)}. ${qName(m)}</span>`).join('')}</div>` : '') +
-        (qv.planEdit ? `<p class="qp-p">${L(`লক্ষ্য কঠিন লাগলে সময় বাড়িয়ে নিন। যা পড়েছেন (${toBn(p.pos)}টি আয়াত) সব ঠিক থাকবে। বাকি ${toBn(QP_TOTAL - p.pos)}টি আয়াত আজ থেকে নতুন সময়ে ভাগ হবে।`, `If the goal feels hard, take more time. Everything you have read (${p.pos} verses) stays. The remaining ${QP_TOTAL - p.pos} verses are spread over the new time, counting from today.`)}</p>${qpChoices()}${qpFromUI(true)}<div class="qp-btns">${chip}` + (qv.planDel ? `<button type="button" class="mini-btn q-del" onclick="qpReset()">${L('হ্যাঁ, শুরু থেকে', 'Yes, start over')}</button><button type="button" class="mini-btn" onclick="qv.planDel = false; document.getElementById('qPlan').innerHTML = qpCard()">${L('থাক', 'Keep')}</button>` : `<button type="button" class="mini-btn" onclick="qv.planDel = true; document.getElementById('qPlan').innerHTML = qpCard()"><span class="ms ms-sm">restart_alt</span><span>${L('শুরু থেকে আবার', 'Start over')}</span></button>`) + `</div>` : '') + `</div>`;
+        (qv.planEdit ? `<p class="qp-p">${L(`লক্ষ্য কঠিন লাগলে সময় বাড়িয়ে নিন। যা পড়েছেন (${toBn(p.pos)}টি আয়াত) সব ঠিক থাকবে। বাকি ${toBn(QP_TOTAL - p.pos)}টি আয়াত আজ থেকে নতুন সময়ে ভাগ হবে।`, `If the goal feels hard, take more time. Everything you have read (${p.pos} verses) stays. The remaining ${QP_TOTAL - p.pos} verses are spread over the new time, counting from today.`)}</p>${qpChoices()}${qpFromUI(true)}<div class="qp-btns">${chip}` + (qv.planDel ? `<button type="button" class="mini-btn q-del" onclick="qpReset()">${L('হ্যাঁ, শুরু থেকে', 'Yes, start over')}</button><button type="button" class="mini-btn" onclick="qv.planDel = false; qpPaint()">${L('থাক', 'Keep')}</button>` : `<button type="button" class="mini-btn" onclick="qv.planDel = true; qpPaint()"><span class="ms ms-sm">restart_alt</span><span>${L('শুরু থেকে আবার', 'Start over')}</span></button>`) + `</div>` : '') + `</div>`;
     }
 
     // opened from the home rows (with the action id) or from the Quran page
@@ -7843,23 +7941,23 @@ async function oaSync() {
 
     // the study goal can start where the person already is, not only from Al-Fatihah
     function qpFromUI(edit) {
-      const p = qpSt(), at = qv.qpFrom != null ? qv.qpFrom : (edit ? Math.min(p.pos, QP_TOTAL - 1) : 0), mode = edit ? 'at' : (qv.qpMode || 'start');
+      const p = qpSt(), at = qv.qpFrom != null ? qv.qpFrom : (edit ? Math.min(p.pos, QP_TOTAL - 1) : 0), mode = edit ? 'at' : (qv.qpMode || '');
       const [n, a] = qpAt(at), m = Q_META[n - 1];
       const sur = Q_META.map(x => `<option value="${x.n}"${x.n === n ? ' selected' : ''}>${qNum(x.n)}. ${qName(x)}</option>`).join('');
       let ay = ''; for (let i = 1; i <= m.v; i++) ay += `<option value="${i}"${i === a ? ' selected' : ''}>${qNum(i)}</option>`;
       const pct = at / QP_TOTAL * 100, pctS = qNum(pct < 1 && at > 0 ? (Math.floor(pct * 100) / 100) : Math.floor(pct * 10) / 10);
-      const pick = `<div class="qp-from-sel"><label class="q-sel"><small>${L('সূরা', 'Surah')}</small><select onchange="qpFromSet(+this.value, 1, ${edit})">${sur}</select><span class="ms ms-sm">expand_more</span></label>` +
-        `<label class="q-sel qp-from-ay"><small>${L('আয়াত', 'Verse')}</small><select onchange="qpFromSet(${n}, +this.value, ${edit})">${ay}</select><span class="ms ms-sm">expand_more</span></label></div>` +
+      const pick = `<div class="qp-from-selcard"><div class="qp-from-sel"><label class="q-sel"><small>${L('সূরা', 'Surah')}</small><select onchange="qpFromSet(+this.value, 1, ${edit})">${sur}</select><span class="ms ms-sm">expand_more</span></label>` +
+        `<label class="q-sel qp-from-ay"><small>${L('আয়াত', 'Verse')}</small><select onchange="qpFromSet(${n}, +this.value, ${edit})">${ay}</select><span class="ms ms-sm">expand_more</span></label></div></div>` +
         `<p class="qp-p qp-from-note">${at ? L(`এর আগের ${toBn(at)}টি আয়াত পড়া হয়ে গেছে ধরা হবে, অর্থাৎ ${pctS}% শেষ। বাকি ${toBn(QP_TOTAL - at)}টি আয়াত লক্ষ্যের সময়ে ভাগ হবে।`, `The ${at} verses before this count as done, that is ${pctS}%. The remaining ${QP_TOTAL - at} verses are spread over your goal.`) : L('একেবারে প্রথম আয়াত থেকে শুরু হবে।', 'It starts from the very first verse.')}</p>`;
       if (edit) return `<div class="qp-from"><div class="qp-from-h">${L('এখন কোন আয়াতে আছেন?', 'Which verse are you on now?')}</div><p class="qp-p">${L('অন্য কোথাও পড়ে এগিয়ে গেলে, বা আবার পেছন থেকে পড়তে চাইলে এখানে ঠিক করে দিন।', 'If you have read ahead elsewhere, or want to go back, set it here.')}</p>${pick}` +
         `<div class="qp-btns"><button type="button" class="mini-btn om-main" onclick="qpFromApply()"${at === p.pos ? ' disabled' : ''}><span class="ms ms-sm">check</span><span>${L('এখান থেকে চালিয়ে যাব', 'Continue from here')}</span></button></div></div>`;
       return `<div class="qp-from"><div class="qp-from-h">${L('কোথা থেকে শুরু করবেন?', 'Where do you start from?')}</div>` +
-        `<div class="qp-from-mode"><button type="button" class="chip${qv.qpMode === 'start' ? ' active' : ''}" onclick="qv.qpMode = 'start'; qv.qpFrom = 0; qpPaint()">${L('একেবারে শুরু থেকে', 'From the very start')}</button>` +
-        `<button type="button" class="chip${mode === 'at' ? ' active' : ''}" onclick="qv.qpMode = 'at'; qv.qpFrom = null; qpPaint()">${L('নির্দিষ্ট আয়াত থেকে', 'From a chosen verse')}</button></div>` +
-        (mode === 'at' ? `<p class="qp-p">${L('আগে থেকেই কিছু অংশ পড়ে থাকলে, যে আয়াত থেকে এখন পড়বেন সেটা বেছে নিন।', 'If you have already read part of it, choose the verse you will read next.')}</p>${pick}` : '') + `</div>`;
+        `<div class="qp-from-mode"><button type="button" class="qp-mode-card${mode === 'start' ? ' active' : ''}" onclick="qv.qpMode = 'start'; qv.qpFrom = 0; qpPaint()"><span class="qp-radio" aria-hidden="true"></span><strong>${L('একেবারে শুরু থেকে', 'From the very start')}</strong><small>${L('সূরা ফাতিহার ১ নম্বর আয়াত থেকে পড়া শুরু হবে।', 'Reading will start at Surah Al-Fatihah, verse 1.')}</small></button>` +
+        `<button type="button" class="qp-mode-card${mode === 'at' ? ' active' : ''}" onclick="qv.qpMode = 'at'; qv.qpFrom = null; qpPaint()"><span class="qp-radio" aria-hidden="true"></span><strong>${L('নির্দিষ্ট আয়াত থেকে', 'From a chosen verse')}</strong><small>${L('আগে যতটুকু পড়েছেন তার পর থেকে শুরু। নিচে সূরা ও আয়াত বেছে নিন।', 'Start after what you have already read. Pick the surah and verse below.')}</small></button></div>` +
+        (mode === 'at' ? pick : '') + `</div>`;
     }
 
-    function qpPaint() { const b = document.querySelector('#qDockPlan.open #qPlan') || document.querySelector('#qBody #qPlan'); if (b) b.innerHTML = qpCard(); }
+    function qpPaint() { const dock = document.querySelector('#qDockPlan.open #qPlan'); const b = dock || document.querySelector('#qBody #qPlan'); if (b) b.innerHTML = qpCard(!!dock); }
 
     function qpFromSet(n, a, edit) {
       qv.qpFrom = Q_CUM[n - 1] + Math.max(1, a) - 1;
@@ -8337,7 +8435,6 @@ async function oaSync() {
       const h = document.getElementById('qHomeHist'); if (!h) return;
       document.getElementById('qHomeTitle').textContent = L('আল কুরআনুল কারীম', 'The Noble Quran');
       document.getElementById('qHomeSub').textContent = L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation');
-      const tg = document.getElementById('tlGoT'); if (tg) tg.textContent = L('আজকের টাইমলাইন দেখুন', 'View today\u2019s timeline');
       document.getElementById('qHomeOpenT').textContent = L('কুরআন অ্যাপ খুলুন', 'Open the Quran app');
       const html = qSt().last ? qHistBox(true) : '';
       if (h.dataset.sig !== html) { h.innerHTML = html; h.dataset.sig = html; }  // rewriting every tick would snap the scroll back to the start
@@ -8409,7 +8506,7 @@ async function oaSync() {
     }
 
     function closeQuran() {
-      qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; qv.source = null; qv.srch = false; qv.fromHome = false; saveState();
+      qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; qv.source = null; qv.srch = false; qv.fromHome = false; qv.wordReturn = null; qv.wordStack = []; saveState();
       const qs = document.getElementById('q-study-sheet'); if (qs && qs.open) qs.close();
       document.getElementById('qPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderQHome();
       hPopView('quran');
@@ -8458,20 +8555,32 @@ async function oaSync() {
       qv.q = '';
       qv.tab = 'surah';
       qv.col = null;
+      qv.wordReturn = null; qv.wordStack = [];
       saveState();
       qIndex();
       document.getElementById('qPage').scrollTop = qv.pageScroll || 0;
     }
 
+    // the close button beside the reader menu: always land on the Quran home, from anywhere
+    function qGoReaderHome() {
+      qMenuClose();
+      qv.wordStack = []; qv.wordReturn = null;
+      qv.hamdPage = false; qHamdPage = false; qHamdCurrent = null; qHamdPeriod = null; qHamdDate = null; qHamdVerses = [];
+      qv.sub = null; qv.srch = false; qv.searchFromReader = false; qv.source = null; qv.study = false;
+      qReaderHome();
+    }
+
     function qBack() {
       const openModal = [...document.querySelectorAll('.modal-backdrop.open')].pop();
-      if (openModal) { closeModal(openModal.id); if (openModal.id === 'xModal') qv.wordReturn = null; return; }
-      if (qv.wordReturn) {
-        const w = qv.wordReturn;
+      if (openModal) { closeModal(openModal.id); if (openModal.id === 'qDockPlan') qv.sheet = false; return; }
+      const wstack = (qv.wordStack = qv.wordStack || []);
+      if (wstack.length || qv.wordReturn) {
+        const w = wstack.length ? wstack.pop() : qv.wordReturn;
+        qv.wordReturn = wstack.length ? wstack[wstack.length - 1] : null;
         qOpen(w.n, w.a, false);
         setTimeout(() => {
           qWord(w.n, w.a, w.i);
-          requestAnimationFrame(() => { const b = document.querySelector('#xModal .modal-box'); if (b) b.scrollTop = w.scroll || 0; });
+          requestAnimationFrame(() => { const b = document.querySelector('#xModal .modal-box'); if (b) b.scrollTop = 0; });
         }, 0);
         return;
       }
@@ -8745,7 +8854,7 @@ async function oaSync() {
       const rk = m.r.map((v, i) => `<option value="${v}">${L(`রুকু ${toBn(i + 1)} (আয়াত ${toBn(v)})`, `Ruku ${i + 1} (verse ${v})`)}</option>`).join('');
       let av = ''; for (let i = 1; i <= m.v; i++) av += `<option value="${i}">${qNum(i)}</option>`;
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
-      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qSearchReader()" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>`, true) +
+      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qSearchReader()" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><button type="button" class="mini-btn x-btn" onclick="qGoReaderHome()" aria-label="${L('কুরআন হোম', 'Quran home')}" title="${L('কুরআন হোম', 'Quran home')}"><span class="ms ms-sm">close</span></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" lang="ar">${m.ar}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
         `<div class="q-toolbar"><div class="q-tools q-tools2">` +
         sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) +
@@ -8929,14 +9038,14 @@ async function oaSync() {
       }
       if (!m.classList.contains('open')) hPushView('study-sheet', 'qDockPlan', document.getElementById('qPage')?.scrollTop || 0);
       m.classList.add('open'); qv.sheet = true;
-      m.querySelector('#qPlan').innerHTML = qpCard();
+      m.querySelector('#qPlan').innerHTML = qpCard(true);
     }
     function qpSheetClose() { qv.sheet = false; closeModal('qDockPlan'); hPopView('study-sheet'); }
 
     // the sheet's own layout: goal card, statistics, today, and the time options
     function qpSheetHtml() {
       const p = qpSt(), st = qpStats(), d = qpToday(), fin = p.pos >= QP_TOTAL;
-      const done = Q_META.filter(m => Q_CUM[m.n] <= p.pos), re = "document.getElementById('qPlan').innerHTML = qpCard()";
+      const done = Q_META.filter(m => Q_CUM[m.n] <= p.pos), re = "qpPaint()";
       const stat = (v, l) => `<span><strong>${v}</strong><small>${l}</small></span>`;
       return `<div class="qs-goal"><strong>${L(`${toBn(p.years)} বছরের লক্ষ্য`, `${p.years} year goal`)}</strong><small>${L('আপনার কুরআন অধ্যয়নের অগ্রগতি দেখুন', 'See your Quran study progress')}</small><div class="qs-bar"><div class="qp-bar"><i style="width:${Math.max(0.5, st.pct)}%"></i></div><b>${qNum(st.pct)}%</b></div></div>` +
         `<div class="qs-stats">${stat(qNum(d.n), L('প্রতিদিন এই আয়াত', 'verses a day'))}${stat(qNum(st.pos), L(`/${toBn(QP_TOTAL)} আয়াত`, `of ${QP_TOTAL} verses`))}${stat(qNum(st.surahs), L(`/${toBn(114)} সূরা`, 'of 114 surahs'))}${stat(qNum(st.streak), L('দিন টানা', 'day streak'))}</div>` +
@@ -9160,7 +9269,7 @@ async function oaSync() {
     function qArtFind(raw, q) {
       const txt = qArtText(), res = [];
       for (const k of ['sci', 'qw']) {
-        const lib = SCI_LIBS[k], lb = k === 'sci' ? L('কুরআন ও বিজ্ঞান', 'Quran and science') : L('কুরআনভিত্তিক লেখা', 'Writings');
+        const lib = SCI_LIBS[k], lb = k === 'sci' ? L('কুরআন ও বিজ্ঞান', 'Quran and science') : L('কুরআন কথন', 'Quranic writings');
         for (const m of lib.meta) {
           const cat = lib.cats[m.c], cn = cat ? (LANG === 'en' ? cat.en : cat.bn) : '', title = (m.t + ' ' + (m.e || '')).toLowerCase(), tz = (m.g || '').toLowerCase();
           let score = 0, snip = '';
@@ -9904,23 +10013,28 @@ const qStudy = (() => {
       const lis = qFmLis(li), job = qFm = { key, li, map: {}, forms: null, open: {}, more: {}, exp: {} }, want = {}; lis.forEach(x => { want[x.toString(36)] = x; job.map[x] = { li: x, c: 0, rows: [] }; }); let n = 1;
       (async function step() {
         const box = document.getElementById('qWdForms');
+        let loadFails = 0;
         try {
           while (n <= 114) {
             if (qFm !== job) return;
             const end = Math.min(114, n + 5), batch = []; for (let k = n; k <= end; k++) batch.push(k);
-            await Promise.all(batch.map(qLoad));
+            const settled = await Promise.allSettled(batch.map(qLoad));
+            loadFails += settled.filter(s => s.status === 'rejected').length;
             if (qFm !== job) return;
             batch.forEach(k => {
-              const d = qv.cache[k];
-              d.g.forEach((line, ai) => line.split(' ').forEach((tok, i) => { const x = want[tok.slice(tok.indexOf('.') + 1)]; if (x == null) return; const f = job.map[x]; f.c++; f.rows.push([k, ai + 1, d.w[ai][i * 2], d.w[ai][i * 2 + 1], i]); }));
+              const d = qv.cache[k]; if (!d || !d.g || !d.w) return;
+              try { d.g.forEach((line, ai) => line.split(' ').forEach((tok, i) => { const x = want[tok.slice(tok.indexOf('.') + 1)]; if (x == null) return; const f = job.map[x]; f.c++; f.rows.push([k, ai + 1, d.w[ai][i * 2], d.w[ai][i * 2 + 1], i]); })); } catch (e) { loadFails++; }
             });
             n = end + 1;
+            if (box && box.isConnected && qFm === job) box.innerHTML = `<p class="hint">${L('খোঁজা হচ্ছে…', 'Searching…')} ${toBn(Math.min(114, n + 4))} / ${toBn(114)}</p>`;
           }
         } catch (e) {
           if (qFm === job && box) { qFm = null; box.innerHTML = `<button type="button" class="mini-btn" onclick="qFormsLoad(${li})">${L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry')}</button>`; }
           return;
         }
-        job.forms = lis.map(x => job.map[x]).filter(f => f.c).sort((x, y) => y.c - x.c); qFormsPaint();
+        job.forms = lis.map(x => job.map[x]).filter(f => f.c).sort((x, y) => y.c - x.c);
+        if (!job.forms.length && loadFails > 0 && box && box.isConnected) { qFm = null; box.innerHTML = `<button type="button" class="mini-btn" onclick="qFormsLoad(${li})">${L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry')}</button>`; return; }
+        qFormsPaint();
       })();
     }
 
@@ -9948,7 +10062,7 @@ const qStudy = (() => {
     function qFormGo(n, a) {
       const page = document.getElementById('qPage');
       const box = document.querySelector('#xModal .modal-box');
-      if (qWd) qv.wordReturn = { n: qWd.n, a: qWd.a, i: qWd.i, scroll: box ? box.scrollTop : 0, pageScroll: page ? page.scrollTop : 0 };
+      if (qWd) { (qv.wordStack = qv.wordStack || []).push({ n: qWd.n, a: qWd.a, i: qWd.i, scroll: box ? box.scrollTop : 0, pageScroll: page ? page.scrollTop : 0 }); qv.wordReturn = qv.wordStack[qv.wordStack.length - 1]; }
       closeModal('xModal');
       if (!page.classList.contains('open')) openQuran(0);
       qOpen(n, a);
@@ -10172,19 +10286,22 @@ const qStudy = (() => {
     }
 
     function openSci(id, lib) {
+      sciRestoreHome();
       sciUse(lib || 'sci'); const p = document.getElementById('sciPage');
       if (!p.classList.contains('open') && typeof hPushView === 'function') hPushView('science', 'sciPage', window.scrollY);
       p.classList.add('open'); document.body.classList.add('sci-lock');
       if (id) sciShow(id, true); else { sci.id = null; sciList(); p.scrollTop = 0; }
     }
 
-    function closeSci() { sci.ret = null; sci.id = null; saveState(); document.getElementById('sciPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderSciHome(); if (typeof hPopView === 'function') hPopView('science'); }
+    function closeSci() { sciRestoreHome(); sci.ret = null; sci.id = null; saveState(); document.getElementById('sciPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderSciHome(); if (typeof hPopView === 'function') hPopView('science'); }
 
-    function sciBack() { if (sci.ret) { const r = sci.ret; closeSci(); if (typeof qStudy !== 'undefined') qStudy.reopen(r); return; } if (sci.id) { sci.id = null; saveState(); sciList(); document.getElementById('sciPage').scrollTop = sci.top; } else closeSci(); }
+    function sciBack() { if (sci.ret) { const r = sci.ret; closeSci(); if (typeof qStudy !== 'undefined') qStudy.reopen(r); return; } if (sci.id) { sci.id = null; saveState(); sciList(); if (sci.inline) { const pn = document.getElementById('ilm-' + sci.lib); if (pn) pn.scrollIntoView(); } else document.getElementById('sciPage').scrollTop = sci.top; } else closeSci(); }
 
     function sciHead(title, extra) {
-      return `<div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="sciBack()" aria-label="${sciL('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>` +
-        `<div class="sci-bar-t">${title}</div>${extra || ''}<button type="button" class="mini-btn x-btn" onclick="closeSci()" aria-label="${sciL('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>` +
+      const backBtn = (sci.inline && !sci.id) ? '' : `<button type="button" class="mini-btn x-btn" onclick="sciBack()" aria-label="${sciL('পেছনে', 'Back')}"><span class="ms ms-sm">arrow_back</span></button>`;
+      const closeBtn = sci.inline ? '' : `<button type="button" class="mini-btn x-btn" onclick="closeSci()" aria-label="${sciL('বন্ধ', 'Close')}"><span class="ms ms-sm">close</span></button>`;
+      return `<div class="sci-bar">${backBtn}` +
+        `<div class="sci-bar-t">${title}</div>${extra || ''}${closeBtn}` +
         (extra ? `<div class="sci-prog"><i id="sciProgBar"></i></div>` : '') + `</div>`;
     }
 
@@ -10260,7 +10377,7 @@ const qStudy = (() => {
     }
 
     function sciOnScroll() {
-      if (!sci.id) return; const p = document.getElementById('sciPage'), end = document.getElementById('sciFoot'); if (!end) return;
+      if (!sci.id || sci.inline) return; const p = document.getElementById('sciPage'), end = document.getElementById('sciFoot'); if (!end) return;
       const total = end.offsetTop + end.offsetHeight - p.clientHeight + 24, pct = total <= 0 ? 100 : Math.max(0, Math.min(100, Math.round(p.scrollTop / total * 100)));
       const bar = document.getElementById('sciProgBar'), num = document.getElementById('sciProgNum'); if (bar) bar.style.width = pct + '%'; if (num) num.textContent = sciNum(pct) + '%';
       const s = sciSt(); if (pct > (s.prog[sci.id] || 0)) { s.prog[sci.id] = pct; clearTimeout(sci.t); sci.t = setTimeout(saveState, 800); }
@@ -10283,6 +10400,7 @@ const qStudy = (() => {
         `<div class="sci-nav">` + (prev ? `<button type="button" class="sci-nav-b" onclick="sciShow('${prev.id}')"><small><span class="ms ms-sm">arrow_back</span>${sciL('আগেরটা', 'Previous')}</small><strong>${sciEsc(sciTitle(prev))}</strong></button>` : '<span></span>') +
         (next ? `<button type="button" class="sci-nav-b end" onclick="sciShow('${next.id}')"><small>${sciL('পরেরটা', 'Next')}<span class="ms ms-sm">arrow_forward</span></small><strong>${sciEsc(sciTitle(next))}</strong></button>` : '<span></span>') + `</div></article>`;
       page.scrollTop = 0; sciOnScroll();
+      if (sci.inline) { const pn = document.getElementById('ilm-' + sci.lib); if (pn) pn.scrollIntoView(); }
     }
 
     function checkNudge() {
@@ -14492,7 +14610,7 @@ function pushInit() {
       sci: { key: 'sci', data: 'sciData', cats: SCI_CATS, meta: SCI_META, icons: SCI_ICONS, img: SCI_IMG, site: SCI_SITE, grouped: true, noun: ['নিবন্ধ', 'articles', 'article'],
         t: ['কুরআন ও বিজ্ঞান', 'Quran and science'], lead: ['কুরআনের আয়াত আর আধুনিক বিজ্ঞানের জানা তথ্য পাশাপাশি রেখে লেখা নিবন্ধ। পড়ুন, তারপর নিজেই ভেবে দেখুন।', 'Articles that place verses of the Quran beside what modern science has found. Read, then judge for yourself.'] },
       qw: { key: 'qw', data: 'qwData', cats: QW_CATS, meta: QW_META, icons: QW_CATS.map(c => c.ic), grouped: false, noun: ['লেখা', 'writings', 'writing'],
-        t: ['কুরআনভিত্তিক লেখা', 'Writings from the Quran'], lead: ['কুরআনের আয়াত ধরে ধরে সাজানো সংকলন আর কিছু ভাবনা। রেফারেন্সগুলো নিজে খুলে মিলিয়ে পড়ুন।', 'Collections arranged verse by verse from the Quran, and a few reflections. Open the references and read them for yourself.'] }
+        t: ['কুরআন কথন', 'Quranic writings'], lead: ['কুরআনের আয়াত ধরে ধরে সাজানো সংকলন আর কিছু ভাবনা। রেফারেন্সগুলো নিজে খুলে মিলিয়ে পড়ুন।', 'Collections arranged verse by verse from the Quran, and a few reflections. Open the references and read them for yourself.'] }
     };
 /* startup */
 
@@ -14529,7 +14647,7 @@ function pushInit() {
       om.classList.add('x-om');
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
       const sp = document.querySelector('.card.x-go .stat-pair'); if (sp) { const qs = document.createElement('div'); qs.id = 'xQStat'; qs.className = 'stat-q'; qs.setAttribute('data-notr', ''); qs.setAttribute('role', 'button'); qs.tabIndex = 0; qs.onclick = e => { e.stopPropagation(); openQuran(0); }; sp.after(qs); }
-      const sh = document.getElementById('sciHome'), sc = sh && sh.closest('.card'); if (sc) { sc.classList.add('x-sci-card'); xt.after(sc); }
+      /* v1.63.43: the Quran-and-science card now lives on the Ilm tab, so it is no longer moved onto Home */
       const nt = document.createElement('div'); nt.id = 'xNightTop'; nt.setAttribute('data-notr', ''); const qCard = document.getElementById('qHomeCard'); if (qCard) qCard.after(nt);
     })();
 /* startup */
