@@ -101,7 +101,7 @@
     .brand h1 { font-size: 1.22rem; line-height: 1.3; }
     .brand p { font-size: 0.88rem; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .ctrl-select, .ctrl-btn { background: var(--surface); color: var(--text); border: 1px solid transparent; padding: 7px 13px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; transition: background 0.16s; }
+    .ctrl-select, .ctrl-btn { background: var(--surface); color: var(--text); border: 1px solid transparent; padding: 7px 13px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; transition: background 0.16s; } .modal-box .set-row .ctrl-btn.tmode-btn.on { background: var(--lime); color: var(--navy); font-weight: 600; }
     .ctrl-select:hover, .ctrl-btn:hover { background: var(--surface-3); }
     .ctrl-btn.icon-only { width: 40px; padding: 0; justify-content: center; }
     .ctrl-btn.alarm-has-active { background: var(--accent-soft); border-color: var(--brand); }
@@ -310,7 +310,7 @@
     .btn-danger { background: var(--danger); color: var(--bg); }
     .btn-primary:hover, .btn-accent:hover, .btn-danger:hover { opacity: 0.88; }
     .toast { position: fixed; bottom: 20px; left: 50%; background: var(--lime); color: var(--navy); font-weight: 500; padding: 10px 18px; border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.92rem; z-index: 1100; opacity: 0; transform: translate(-50%, 14px); pointer-events: none; transition: opacity 0.22s, transform 0.22s; max-width: 90vw; }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } .toast-act { font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--navy); background: transparent; border: 1.5px solid var(--navy); border-radius: 999px; padding: 2px 12px; cursor: pointer; white-space: nowrap; } .toast-act:hover { background: color-mix(in srgb, var(--navy) 12%, transparent); }
     footer { padding: 24px 4px 36px; color: var(--muted); font-size: 0.86rem; max-width: 70ch; }
 
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -897,7 +897,7 @@
     .sci-lead { margin: 2px 0 14px; color: var(--muted); line-height: 1.6; font-size: 0.95rem; } .sci-lead b { color: var(--text); font-weight: 500; white-space: nowrap; }
     .sci-search { display: flex; min-width: 0; }
     .sci-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; outline: none; min-height: 42px; }
-    .sci-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
+    .sci-chips { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; box-sizing: border-box; min-width: 0; max-width: 100vw; padding: 12px 0 4px; scrollbar-width: none; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
     .sci-chips::-webkit-scrollbar { display: none; }
     .sci-chips .chip { flex-shrink: 0; border-radius: 999px; white-space: nowrap; cursor: pointer; font-family: inherit; }
     .sci-chips .chip { padding-right: 7px; gap: 7px; } .sci-chips .chip span.n { font-size: 0.8rem; background: var(--surface-3); border-radius: 999px; min-width: 24px; padding: 2px 8px; text-align: center; line-height: 1.4; } .sci-chips .chip.active span.n { background: rgba(255, 255, 255, 0.55); color: var(--navy); }
@@ -1010,9 +1010,24 @@
     .q-sur:hover .q-n { background: var(--surface-2); }
     .q-sur-t { flex: 1; min-width: 0; } .q-sur-t strong { display: block; font-weight: 700; line-height: 1.3; } .q-sur-t small { display: block; margin-top: 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
     .q-sur-ar { font-family: var(--font-ar); font-size: 1.35rem; line-height: 1.6; flex-shrink: 0; }
+    .q-sur-arw { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0; min-width: 0; text-align: end; } .q-sur-mean { font-size: 0.72rem; color: var(--muted); line-height: 1.4; max-width: 168px; }
     .q-results { display: flex; flex-direction: column; gap: 8px; }
     .q-res { border: 0; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
     .q-res:hover { background: var(--surface-3); } .q-res-h { display: flex; align-items: center; gap: 8px; } .q-res-h small { color: var(--muted); font-size: 0.82rem; } .q-res .badge { background: var(--surface-3); border-radius: 999px; }
+    .q-mem-home { background: var(--surface); border-radius: 20px; padding: 14px 16px; margin: 10px 0 12px; }
+    .q-mem-home-head { display: flex; align-items: center; gap: 10px; }
+    .q-mem-home-icon { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--lime); color: #000f2f; }
+    .q-mem-home-title { flex: 1; min-width: 0; } .q-mem-home-title strong { display: block; font-size: 1rem; line-height: 1.3; } .q-mem-home-title small { display: block; color: var(--muted); margin-top: 3px; font-size: 0.78rem; }
+    .q-mem-home-pct { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+    .q-mem-home-track { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin: 13px 0 10px; }
+    .q-mem-home-fill { height: 100%; border-radius: inherit; background: var(--lime); min-width: 0; }
+    .q-mem-home-stats { display: flex; gap: 14px; color: var(--muted); font-size: 0.78rem; }
+    .q-mem-home-stats b { color: var(--text); font-weight: 600; }
+    .q-mem-home-list { display: grid; gap: 5px; margin-top: 12px; }
+    .q-mem-home-row { width: 100%; border: 0; border-radius: 11px; padding: 8px 10px; background: var(--surface-2); color: var(--text); font: inherit; display: flex; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+    .q-mem-home-row:hover { background: var(--surface-3); } .q-mem-home-row .badge { background: var(--surface-3); border-radius: 999px; flex: none; } .q-mem-home-row small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .q-mem-home-row .ms { margin-left: auto; color: var(--muted); font-size: 17px; flex: none; }
+    .q-mem-home-foot { display: flex; justify-content: flex-end; margin-top: 10px; } .q-mem-home-more { border: 0; background: none; color: var(--navy); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 4px 0; } :root[data-theme="dark"] .q-mem-home-more { color: var(--cyan); } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-mem-home-more { color: var(--cyan); } }
     .q-res-ar { font-family: var(--font-ar); font-size: 1.3rem; line-height: 2; text-align: right; } .q-res-t { line-height: 1.6; font-size: 0.95rem; } .q-res-t mark { background: var(--lime); color: #000f2f; border-radius: 4px; padding: 0 2px; }
     .q-head { text-align: center; padding: 8px 0 14px; } .q-head-ar { font-family: var(--font-ar); font-size: 2.2rem; line-height: 1.7; } .q-head h2 { margin: 0; font-size: 1.35rem; font-weight: 700; line-height: 1.3; } .q-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
     .q-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
@@ -1033,10 +1048,10 @@
     .q-w-bn { font-size: calc(0.8rem * var(--bnfs)); color: var(--muted); line-height: 1.35; text-align: center; direction: ltr; max-width: 150px; }
     .q-end { font-family: var(--font-ar); font-size: calc(1.6rem * var(--qfs)); line-height: 1.9; align-self: center; padding: 0 4px; color: var(--muted); }
     .q-plain { display: none; font-family: var(--font-ar); font-size: calc(1.75rem * var(--qfs)); line-height: 2.2; text-align: right; margin: 6px 0 4px; } .q-plain .q-end { font-size: inherit; padding: 0; }
-    .q-tr { margin: 10px 0 0; line-height: 1.75; font-size: calc(1.02rem * var(--bnfs)); text-align: justify; }
+    .q-tr { margin: 10px 0 0; line-height: 1.75; font-size: calc(1.02rem * var(--bnfs)); text-align: left; }
     #qPage.q-nowbw .q-words, body.q-nowbw .q-words { display: none; } #qPage.q-nowbw .q-plain, body.q-nowbw .q-plain { display: block; } #qPage.q-notr .q-tr { display: none; }
     @media (max-width: 720px) {
-      .q-surs { grid-template-columns: 1fr; } .q-sur, .q-res { border-radius: 14px; } .q-ayah { border-radius: 16px; padding: 10px 12px 12px; } .q-w { padding: 3px 8px 6px; border-radius: 10px; }
+      .q-surs { grid-template-columns: 1fr; } .q-sur-mean { max-width: 210px; } .q-sur, .q-res { border-radius: 14px; } .q-ayah { border-radius: 16px; padding: 10px 12px 12px; } .q-w { padding: 3px 8px 6px; border-radius: 10px; }
       .q-w-ar { font-size: calc(1.5rem * var(--qfs)); } .q-words { gap: 8px 6px; } .q-tr { font-size: calc(0.98rem * var(--bnfs)); } .q-head-ar { font-size: 1.9rem; } .q-sel select { max-width: 150px; }
     }
     .q-new { display: flex; gap: 8px; align-items: center; margin: 10px 0; } .q-new .search-box { min-width: 0; } .q-new .search-box input { font-family: inherit; } .q-new .mini-btn { border-radius: 999px; flex-shrink: 0; min-height: 42px; padding: 0 16px; background: var(--cyan); color: #000f2f; border: 0; }
@@ -1045,7 +1060,7 @@
     .q-col-t { flex: 1; min-width: 0; } .q-col-t strong { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; } .q-col-t small { color: var(--muted); font-size: 0.82rem; }
     .q-del { background: #ff3b6b !important; color: #fff !important; border: 0; }
     .q-col-msg { font-size: 0.85rem; color: var(--muted); min-height: 1.3em; margin: -4px 4px 8px; }
-    .q-col-item { position: relative; } .q-col-item .q-res { width: 100%; padding-right: 54px; } .q-col-x { position: absolute; top: 8px; right: 8px; background: var(--surface-2); border: 0; width: 34px; height: 34px; min-width: 34px; }
+    .q-col-item { position: relative; } .q-col-item .q-res { width: 100%; padding-right: 54px; } .q-col-x { position: absolute; top: 8px; right: 8px; background: var(--surface-2); border: 0; border-radius: 50%; width: 34px; height: 34px; min-width: 34px; }
     .q-pick { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; max-height: 42vh; overflow-y: auto; }
     .q-pick-row { border: 0; background: var(--surface-2); color: var(--text); font: inherit; text-align: start; cursor: pointer; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
     .q-pick-row .ms { color: var(--muted); } .q-pick-row.on { background: color-mix(in srgb, var(--lime) 30%, var(--surface-2)); } .q-pick-row.on .ms { color: #6f9900; }
@@ -1057,6 +1072,28 @@
     .q-note:empty { display: none; } .q-note { margin-top: 10px; background: var(--surface-2); border-radius: 14px; padding: 8px 12px 10px; }
     .q-note-l { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
     .q-note textarea { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.98rem; line-height: 1.6; resize: none; outline: none; min-height: 52px; display: block; }
+    /* memorised tracking: a whole verse or just a chosen part of it */
+    .q-mem-chip { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--cyan) 30%, var(--surface-3)); color: var(--text); font-size: 0.72rem; font-weight: normal; padding: 3px 9px; }
+    .q-mem-chip .ms { font-size: 13px; }
+    .q-acts .q-mm { background: var(--surface-2); }
+    .q-acts .q-mm.on { background: var(--lime); color: #000f2f; }
+    #qMemSel { position: fixed; z-index: 996; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #f2f5fa; border: 2px solid #e2e7ee; box-shadow: 0 6px 18px rgba(0, 15, 47, 0.18); animation: qMenuIn 0.2s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+    #qMemSel button { border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; height: 38px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+    #qMemSel button:active { background: var(--surface-3); }
+    #qMemSel .qmem-save { background: var(--cyan); color: #000f2f; }
+    #qMemSel .ms { font-size: 16px; }
+    #qMemSel .qmem-x { padding: 0 9px; color: var(--muted); }
+    :root[data-theme="dark"] #qMemSel { background: #262a2f; border: 0; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #qMemSel { background: #262a2f; border: 0; } }
+    #qMemMenu { position: fixed; z-index: 996; box-sizing: border-box; padding: 5px; border-radius: 12px; background: #f2f5fa; border: 2px solid #e2e7ee; box-shadow: 0 3px 10px rgba(0, 15, 47, 0.09); transform-origin: top right; animation: qMenuIn 0.28s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+    #qMemMenu button { width: 100%; height: 44px; border: 0; background: none; color: var(--text); display: flex; align-items: center; gap: 8px; padding: 0 10px; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    #qMemMenu button:active { color: var(--cyan); }
+    #qMemMenu button.qmem-danger { color: #ff3b6b; }
+    #qMemMenu .ms { font-size: 18px; flex: none; }
+    #qMemMenu .qmem-hint { margin: 4px 10px 8px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+    :root[data-theme="dark"] #qMemMenu { background: #262a2f; border: 0; padding: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #qMemMenu { background: #262a2f; border: 0; padding: 6px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); } }
+    @media (prefers-reduced-motion: reduce) { #qMemSel, #qMemMenu { animation: none; } }
     .q-res-note { background: color-mix(in srgb, var(--lime) 26%, var(--surface-2)); border-radius: 12px; padding: 8px 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; } .q-res-dim { color: var(--muted); font-size: 0.88rem; }
     .qp-card { background: var(--surface); border-radius: 22px; padding: 16px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 12px; }
     .qp-h { display: flex; align-items: center; gap: 8px; } .qp-h strong { font-size: 1.1rem; font-weight: 700; flex: 1; } .qp-h .badge { background: var(--surface-3); border-radius: 999px; }
@@ -1069,6 +1106,41 @@
     .qp-today { border: 0; background: var(--cyan); color: #000f2f; font: inherit; text-align: start; cursor: pointer; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; } .qp-today.done { background: var(--lime); }
     .qp-today-t { flex: 1; min-width: 0; } .qp-today-t small { display: block; font-size: 0.82rem; opacity: 0.8; } .qp-today-t strong { display: block; font-weight: 700; line-height: 1.35; } .qp-today .sci-go { color: #000f2f; }
     .qp-btns { display: flex; gap: 8px; flex-wrap: wrap; } .qp-btns .mini-btn { border-radius: 999px; background: var(--surface-2); border: 0; padding: 0 14px; height: 36px; } .qp-surs { display: flex; flex-wrap: wrap; gap: 6px; } .qp-surs .badge { background: var(--surface-2); border-radius: 999px; }
+    .qp-hist { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .qp-hist > strong { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .qp-hist-p { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 10px; border: 0; background: var(--surface-2); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; border-radius: 14px; padding: 10px 12px; margin-bottom: 6px; text-align: start; }
+    .qp-hist-p small { color: var(--muted); font-size: 0.76rem; white-space: nowrap; }
+    .qp-hist-p:hover { background: var(--surface-3); }
+    /* the completion page of a finished khatm */
+    .qp-khatm { padding: 2px 2px 36px; }
+    .qp-khatm-hero { text-align: center; padding: 28px 20px 24px; border-radius: 24px; border: 1px solid var(--border); background: radial-gradient(130% 110% at 50% 0%, rgba(0, 204, 255, 0.16), rgba(0, 204, 255, 0) 72%), var(--surface); }
+    .qp-khatm-ic { width: 78px; height: 78px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(155deg, var(--cyan), var(--lime)); color: #000f2f; box-shadow: 0 12px 34px rgba(0, 204, 255, 0.32); animation: qpKhatmPop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+    .qp-khatm-ic .ms { font-size: 2.3rem; }
+    @keyframes qpKhatmPop { from { transform: scale(0.55); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .qp-khatm-hero h2 { margin: 0 0 10px; font-size: 1.75rem; font-weight: 800; line-height: 1.3; }
+    .qp-khatm-hero p { margin: 0; font-size: 0.98rem; line-height: 1.75; color: var(--muted); }
+    .qp-khatm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .qp-khatm-stats div { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 10px; text-align: center; }
+    .qp-khatm-stats strong { display: block; font-size: 2rem; font-weight: 800; line-height: 1.15; }
+    .qp-khatm-stats span { display: block; margin-top: 7px; font-size: 0.84rem; color: var(--muted); }
+    .qp-khatm-dates { margin: 12px 0 0; text-align: center; font-size: 0.84rem; color: var(--muted); }
+    .qp-khatm-note { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px 17px; font-size: 0.94rem; line-height: 1.75; color: var(--muted); }
+    .qp-khatm-ayah { margin: 16px 0 0; border: 1px solid rgba(0, 204, 255, 0.32); border-radius: 18px; padding: 20px 18px 16px; text-align: center; background: linear-gradient(180deg, rgba(0, 204, 255, 0.10), rgba(0, 204, 255, 0.02) 65%), var(--surface); }
+    .qp-khatm-ayah .ar { display: block; font-family: var(--font-ar); direction: rtl; font-size: clamp(1.45rem, 4.9vw, 1.7rem); line-height: 2.05; color: var(--text); margin: 0 0 12px; }
+    .qp-khatm-ayah .qt { margin: 0; font-size: 0.93rem; line-height: 1.8; color: var(--muted); }
+    .qp-khatm-ayah .qp-khatm-src { display: inline-block; margin-top: 11px; padding: 4px 12px; border-radius: 999px; background: var(--surface-3); color: var(--cyan); font-size: 0.78rem; font-weight: 600; }
+    .qp-khatm-next { margin-top: 22px; }
+    .qp-khatm-next > strong { display: block; margin: 0 0 10px; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    .qp-khatm-list { display: grid; gap: 9px; }
+    .qp-khatm-item { display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: start; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; border-radius: 18px; padding: 14px 15px; transition: background 0.16s; }
+    .qp-khatm-item:hover { background: var(--surface-2); }
+    .qp-khatm-item > .ms { color: var(--cyan); font-size: 1.25rem; margin-top: 1px; }
+    .qp-khatm-t { flex: 1; min-width: 0; }
+    .qp-khatm-t b { display: block; font-size: 0.97rem; font-weight: 700; line-height: 1.4; }
+    .qp-khatm-t small { display: block; margin-top: 4px; font-size: 0.83rem; line-height: 1.6; color: var(--muted); }
+    .qp-khatm-chev { color: var(--muted); align-self: center; }
+    @media (max-width: 720px) { .qp-khatm-hero { padding: 24px 16px 20px; } .qp-khatm-hero h2 { font-size: 1.5rem; } .qp-khatm-stats strong { font-size: 1.7rem; } }
+    @media (min-width: 721px) { .qp-khatm { max-width: 660px; margin: 0 auto; padding-top: 10px; } }
     .qp-sur { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 16px 2px 6px; } .qp-sur strong { font-size: 1.1rem; font-weight: 700; } .qp-sur span { font-family: var(--font-ar); font-size: 1.4rem; }
     .qp-pill.done { background: var(--lime) !important; color: #000f2f !important; } .qp-hero { margin-top: 8px; width: 100%; }
     @media (max-width: 720px) { .qp-years { grid-template-columns: repeat(3, 1fr); } .qp-stats { grid-template-columns: repeat(2, 1fr); } .qp-card { border-radius: 16px; padding: 14px; } }
@@ -1293,7 +1365,9 @@
     .card.x-go .stat-pair > div.has-ring { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; } .has-ring .stat-ring { grid-column: 2; grid-row: 1 / span 2; } .has-ring .stat-num { font-size: 1.6rem; }
     .stat-q-top { align-items: center; } .stat-q-m { flex: 1; min-width: 0; }
     .q-mark-qz { order: 2; display: inline-flex; align-items: center; gap: 4px; border: 0; background: var(--surface-3); color: var(--text); font: inherit; font-size: 0.8rem; font-weight: 500; border-radius: 999px; padding: 4px 12px 4px 8px; cursor: pointer; min-height: 30px; }
-    .q-quiz { display: flex; align-items: center; gap: 12px; background: var(--primary-soft); border-radius: 18px; padding: 12px 16px; margin: 4px 0 14px; } .q-quiz > .ms { font-size: 26px; flex-shrink: 0; } .q-quiz-t { flex: 1; min-width: 0; } .q-quiz-t strong { display: block; font-weight: 700; line-height: 1.4; } .q-quiz-t small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+    .q-quiz { display: flex; align-items: center; gap: 12px; background: #edf9c6; border-radius: 18px; padding: 12px 16px; margin: 4px 0 14px; } .q-quiz > .ms { font-size: 26px; flex-shrink: 0; } .q-quiz-t { flex: 1; min-width: 0; } .q-quiz-t strong { display: block; font-weight: 700; line-height: 1.4; } .q-quiz-t small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-quiz { background: #0c2b35; } }
+    :root[data-theme="dark"] .q-quiz { background: #0c2b35; }
     .q-quiz .mini-btn { background: var(--lime); color: #000f2f; border-radius: 999px; flex-shrink: 0; } .q-quiz.done .mini-btn { background: var(--surface); color: var(--text); }
     .qz-top { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); } .qz-q { font-size: 1.12rem; font-weight: 700; line-height: 1.55; margin: 20px 0 12px; }
     .qz-show { background: var(--surface); border-radius: 18px; padding: 14px 16px; text-align: center; margin-bottom: 14px; } .qz-ar { display: block; font-size: 1.7rem; line-height: 2; } .qz-tr { display: block; line-height: 1.7; } .qz-show .qz-ar + .qz-tr { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
@@ -1679,11 +1753,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-phrase-label{flex:1;min-width:0;display:grid;gap:1px}
 .study-phrase-label small{color:var(--muted);font-size:.9rem}
 .study-phrase-ar{display:block;text-align:left;font-family: var(--font-ar);font-size:clamp(1.65rem,5.8vw,2rem);line-height:1.75;overflow-wrap:anywhere}
-.study-verse-timeline{--verse-gap:30px;list-style:none;margin:10px 0 0;padding:0}
+.study-verse-timeline{--verse-gap:16px;list-style:none;margin:10px 0 0;padding:0}
 .study-ayah-content{--verse-indent:17px}
 .study-verse-timeline .study-context-step{--context-ref-height:24px;padding-inline-start:var(--verse-indent);padding-bottom:0}
 .study-verse-timeline .study-context-step + .study-context-step{margin-top:var(--verse-gap)}
 .study-verse-timeline .study-context-step:not(:last-child)::after{bottom:calc(-1 * var(--verse-gap) - var(--context-ref-height) / 2)}
+.study-verse-timeline .study-reader-step{padding-inline-start:0}
+.study-verse-timeline .study-reader-step::before,.study-verse-timeline .study-reader-step::after{display:none}
+.study-reader-step .q-ayah{margin-bottom:0}
 .study-ayah-content .study-verse-timeline .arabic{margin:5px 0;font-size:clamp(1.6rem,5.5vw,1.95rem)}
 .study-phrase-hits mark{background:var(--lime);color:#071727;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .study-ayah-content details.study-verse-more{margin-top:14px}
@@ -1859,6 +1936,14 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .qp-prog.qp-donebtn { border: 0; font: inherit; font-weight: 700; cursor: pointer; width: 100%; box-sizing: border-box; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 14px 20px; border-radius: 16px; background: linear-gradient(135deg, #00ccff 0%, #44d4e0 20%, #65dbc0 40%, #80e19b 60%, #98e56e 80%, #afe910 100%); color: #000f2f; transition: transform .12s ease; }
 .qp-prog.qp-donebtn .ms { color: #000f2f; order: -1; font-size: 22px; line-height: 1; display: inline-flex; align-items: center; }
 .qp-prog.qp-donebtn:active { transform: scale(.97); }
+/* v1.63.56: the secondary "read again tomorrow" button sits beside the main one, under it on small screens */
+.qp-foot-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.qp-foot-btns > * { flex: 1 1 240px; margin-top: 0; }
+.qp-prog.qp-repbtn { flex-direction: row; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; min-height: 52px; padding: 14px 20px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--muted); font: inherit; font-weight: 600; text-align: center; cursor: pointer; transition: background .16s, color .16s, transform .12s ease; }
+.qp-prog.qp-repbtn .ms { font-size: 20px; line-height: 1; display: inline-flex; align-items: center; }
+.qp-prog.qp-repbtn:hover { background: var(--surface-3); color: var(--text); }
+.qp-prog.qp-repbtn:active { transform: scale(.97); }
+@media (max-width: 720px) { .qp-foot-btns > * { flex: 1 1 100%; } }
 #tdCount.badge { background: var(--surface-3); color: var(--text); padding: 2px 8px; line-height: 1.4; border-radius: 999px; font-size: 0.78rem; font-weight: 600; align-self: center; white-space: nowrap; flex: none; min-width: 0; }
 .q-res-ar mark { background: var(--lime); color: #000f2f; border-radius: 6px; padding: 0 2px; }
 
@@ -1892,6 +1977,10 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 
 /* translation tags */
 .q-trn { display: block; margin-top: 4px; color: var(--muted); font-size: 0.74rem; }
+.study-ayah-content .q-tr { text-align: left !important; }
+.study-tr-source { display: block; margin-top: 3px; color: var(--muted); font-size: 0.72rem; line-height: 1.4; }
+.study-translation { text-align: left !important; }
+.study-translation + .study-tr-source + .study-translation { margin-top: 12px !important; }
 .q-trmiss { color: var(--muted); font-size: 0.9rem; }
 .q-trsel { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--surface-2, var(--surface-3)); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 .q-trck { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: transparent; }
@@ -2652,9 +2741,12 @@ body.has-pron .q-w-pr { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-qp { background: #363b42; } }
 
 /* v1.63.43: ilm tab, desktop top tabs, hero clean-up, study-plan cards */
+/* v1.63.55: desktop tabs sit on the right as plain text, no icons (mobile keeps its icon bar) */
 @media (min-width: 901px) {
   .topbar { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo tabs actions"; }
-  .topbar .tabs { grid-area: tabs; justify-self: center; margin-bottom: 0; flex-wrap: nowrap; }
+  .topbar .tabs { grid-area: tabs; justify-self: end; margin-bottom: 0; flex-wrap: nowrap; }
+  .topbar .tab-btn .ms { display: none; }
+  .topbar .tab-btn { gap: 0; padding: 8px 14px; }
 }
 #nowPeriodName { flex: 1 1 auto; }
 #nowPeriodName .live-pill { margin-left: 0; margin-right: 0; }
@@ -2681,6 +2773,37 @@ body.has-pron .q-w-pr { display: block; }
 #tab-ilm .sf-books button { min-height: 52px; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); border: 1.5px solid var(--surface-3); color: var(--text); font-weight: 600; text-align: left; }
 #tab-ilm .sf-books button.on { background: color-mix(in srgb, var(--cyan) 18%, var(--surface-2)); border-color: var(--cyan); color: var(--text); }
 /* footer stays in normal flow at the very bottom of the page (not sticky) */
+
+
+/* TYPE SCALE — phase 1: tokens + reading & Arabic roles only.
+   Guide: docs/Husban-Type-Guide.md (private repo). Titles, buttons,
+   tabs and captions migrate in later phases. */
+:root {
+  --t-ar-title: 1.875rem;
+  --t-page: 1.5rem;
+  --t-ar: 1.5rem;
+  --t-num: 1.25rem;
+  --t-section: 1.125rem;
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-caption: 0.8125rem;
+  --lh-title: 1.4;
+  --lh-ui: 1.5;
+  --lh-sec: 1.6;
+  --lh-read: 1.8;
+  --lh-ar: 1.9;
+}
+/* Reading text: Quran translation, article and lesson bodies */
+.q-tr { font-size: calc(var(--t-body) * var(--bnfs)); font-weight: 400; line-height: var(--lh-read); color: var(--text); }
+.sci-text { font-size: calc(var(--t-body) * var(--bnfs)); font-weight: 400; line-height: var(--lh-read); color: var(--text); }
+.sf-text { font-size: calc(var(--t-body) * var(--bnfs)); font-weight: 400; line-height: var(--lh-read); color: var(--text); }
+/* Arabic verse and word */
+.q-w-ar { font-size: calc(var(--t-ar) * var(--qfs)); font-weight: 400; line-height: var(--lh-ar); color: var(--text); }
+.q-plain { font-size: calc(var(--t-ar) * var(--qfs)); font-weight: 400; line-height: var(--lh-ar); color: var(--text); }
+.ar-block { font-size: var(--t-ar); font-weight: 400; line-height: var(--lh-ar); color: var(--text); }
+.q-head-ar { font-size: var(--t-ar-title); font-weight: 400; line-height: var(--lh-ar); color: var(--text); }
+/* Word Bangla meaning */
+.q-w-bn { font-size: calc(var(--t-caption) * var(--bnfs)); font-weight: 400; line-height: var(--lh-sec); color: var(--muted); }
 
 </style>
 </head>
@@ -3060,6 +3183,15 @@ body.has-pron .q-w-pr { display: block; }
           <button id="modeHelpBtn" class="ctrl-btn icon-only" title="সময় ১ ও ২ ব্যাখ্যা" aria-label="সময় ১ ও ২ ব্যাখ্যা"><span class="ms ms-sm">help</span></button>
         </div>
       </div>
+      <div class="set-row"><span class="set-lbl">সময় মোড</span>
+        <div class="set-ctl" style="flex-direction:column;align-items:flex-start;gap:6px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="ctrl-btn tmode-btn" id="tmodeWaqtBtn" onclick="setTMode('waqt')" aria-pressed="true">ওয়াক্ত অনুযায়ী</button>
+            <button type="button" class="ctrl-btn tmode-btn" id="tmodeDayBtn" onclick="setTMode('day')" aria-pressed="false">দিনের ভাগ অনুযায়ী</button>
+          </div>
+          <small id="tmodeSub" style="color:var(--muted);font-size:0.78rem;line-height:1.4">ফজর, যোহর, আসর, মাগরিব, ইশা ও তাহাজ্জুদ (ইসলামিক ফাউন্ডেশন অনুসারে)</small>
+        </div>
+      </div>
       <div class="set-row"><span class="set-lbl">আরবি লেখা</span>
         <button id="langToggleBtn" class="ctrl-btn" title="আরবি দেখান বা লুকান"><span class="ar" style="font-size:1.15rem; line-height:1">ع</span><span id="langToggleLabel">আরবিসহ</span></button>
       </div>
@@ -3365,8 +3497,8 @@ body.has-pron .q-w-pr { display: block; }
       </div>
       <p style="margin-bottom:10px">সূর্য দিগন্তের কত ডিগ্রি নিচে থাকলে ভোরের আলো (ফজর) শুরু ও রাতের অন্ধকার (ইশা) পূর্ণ হয় এবং সূর্য ঢলে পড়ার পর ছায়ার দৈর্ঘ্য কতগুণ হলে শেষ বিকেলের (আসিল) পরিসর নির্ধারিত হয়—তার ওপর ভিত্তি করে দুটি জ্যোতির্বিজ্ঞানভিত্তিক অপশন রাখা হয়েছে:</p>
       <ul style="padding-left:20px; margin-bottom:12px">
-        <li><strong>সময় ১ (−১৮° / ১× ছায়া):</strong> জ্যোতির্বৈজ্ঞানিক গোধূলি (−১৮°) অনুযায়ী ফজর ও ইশা এবং বস্তুর ছায়া ১ গুণ হলে শেষ বিকেল (আসিল) শুরু।</li>
-        <li><strong>সময় ২ (−১৫° / ২× ছায়া):</strong> তুলনামূলক উজ্জ্বল গোধূলি (−১৫°) অনুযায়ী ফজর ও ইশা এবং বস্তুর ছায়া ২ গুণ হলে শেষ বিকেল (আসিল) শুরু।</li>
+        <li><strong>সময় ১ (−১৮° / ২× ছায়া):</strong> জ্যোতির্বৈজ্ঞানিক গোধূলি (−১৮°) অনুযায়ী ফজর ও ইশা এবং বস্তুর ছায়া ২ গুণ (হানাফি আসর) হলে শেষ বিকেল (আসিল) শুরু। এটি ইসলামিক ফাউন্ডেশন (বাংলাদেশ) এর প্রচলিত মানদণ্ডের সঙ্গে মিলে যায় এবং ডিফল্ট হিসেবে এটাই নির্বাচিত থাকে।</li>
+        <li><strong>সময় ২ (−১৫° / ১× ছায়া):</strong> তুলনামূলক উজ্জ্বল গোধূলি (−১৫°) অনুযায়ী ফজর ও ইশা এবং বস্তুর ছায়া ১ গুণ হলে শেষ বিকেল (আসিল) শুরু।</li>
       </ul>
       <p style="font-size:0.9rem; color:var(--muted)">আপনি আপনার পর্যবেক্ষণ ও সুবিধামতো যেকোনো একটি নির্বাচন করতে পারেন; কোনো মাযহাবি বা হাদিস-ভিত্তিক পরিভাষা এখানে ব্যবহার করা হয়নি।</p>
     </div>
@@ -3396,6 +3528,7 @@ body.has-pron .q-w-pr { display: block; }
   <div class="toast" id="toastEl">
     <span class="ms ms-sm" id="toastIcon">check_circle</span>
     <span id="toastText"></span>
+    <button type="button" class="toast-act" id="toastAct" hidden></button>
   </div>
 
 
@@ -3406,6 +3539,7 @@ body.has-pron .q-w-pr { display: block; }
       <button type="button" class="mini-btn x-btn study-back" data-sheet-back aria-label="তাদাব্বুর মেনুতে ফিরুন" title="ফিরে যান" hidden><span class="ms ms-sm" aria-hidden="true">arrow_back</span></button>
       <button type="button" class="mini-btn x-btn study-detail-title-icon" aria-label="তাদাব্বুর মেনুতে ফিরুন" title="তাদাব্বুর মেনুতে ফিরুন" hidden><span class="ms" aria-hidden="true"></span></button>
       <div class="study-sheet-label"><h2 id="q-study-title">তাদাব্বুর</h2><span class="study-profile-subtitle" hidden></span></div>
+      <button type="button" class="mini-btn x-btn study-reading-settings" onclick="openFontPanel()" aria-label="পাঠের সেটিংস" title="পাঠের সেটিংস"><span class="ms ms-sm" aria-hidden="true">settings</span></button>
       <button type="button" class="mini-btn x-btn" data-sheet-close aria-label="বন্ধ করুন"><span class="ms ms-sm" aria-hidden="true">close</span></button>
     </div>
   </div>
@@ -3677,7 +3811,7 @@ body.has-pron .q-w-pr { display: block; }
       const sunset = noon + hourAngle(-0.833);
       const isha = noon + hourAngle(twilightAngle);
 
-      const shadowFactor = mode === '2' ? 2 : 1;
+      const shadowFactor = mode === '2' ? 1 : 2;
       const asilAlt = Math.atan(1 / (shadowFactor + Math.tan(Math.abs(lat * deg - decl)))) * rad;
       const asil = noon + hourAngle(asilAlt);
       const preSunset = sunset - 25;
@@ -3829,8 +3963,8 @@ body.has-pron .q-w-pr { display: block; }
     const EN_UI = {
       'হুসবান': 'Husban', 'নির্মাতা সম্পর্কে': 'About the builder', 'চলছে': 'Now', 'একটি খোলা চিঠি': 'An open letter', 'মনের অবস্থা': 'Your mood', 'এখন কেমন লাগছে?': 'How do you feel right now?', 'স্ক্রল স্টপার': 'Scroll stopper', 'আয়াত নিয়ে একটু ভাবুন': 'Reflect on a verse', 'রাতের ভাগ': 'Parts of the night', 'সূরা ৭৩:২০ ও ৫১:১৮': 'Surah 73:20 and 51:18', 'সময় ১': 'Time 1', 'সময় ২': 'Time 2', 'চাঁদের আলো': 'Moonlight', 'অ্যাপটি সম্পর্কে': 'About this app', 'অভ্যাসের টাইমলাইন': 'Habit timeline', '"এক মিনিট" এর টাইমলাইন': '"One minute" timeline', 'ইনবক্স': 'Inbox', 'তাদাব্বুর কার্ড': 'Tadabbur cards', 'উপরে সোয়াইপ করে একটা একটা আয়াত': 'Swipe up, one verse at a time', 'এখন কেমন অনুভব করছেন?': 'How do you feel right now?', 'মনের অবস্থা অনুযায়ী আয়াত': 'Verses for your state of mind', 'সোশ্যাল মিডিয়ার বদলে এখানে': 'Here instead of social media', 'স্ক্রল না করে এলে চাপ দিন': 'Tap when you came here instead of scrolling', 'উপরে সোয়াইপ করলে পরের কার্ড': 'Swipe up for the next card', 'এক মিনিট': 'One minute', 'একটা আয়াত, একটা ভাবনা। তারপর ফোন রেখে দিন।': 'One verse, one thought. Then put the phone down.', 'সাপ্তাহিক চিঠি এসেছে': 'Your weekly letter is here', 'সাপ্তাহিক চিঠি': 'Weekly letter', 'সাপ্তাহিক চিঠি দেখুন': 'Open weekly letter', 'ঠিক আছে, রাখছি': 'All right, putting it down', 'আরও ১০ মিনিট': '10 more minutes', '১৯ মিনিট পর ফোন রাখার সংকেত': 'Put-the-phone-down nudge after 19 minutes', 'বার': 'Bar', '২৪ ঘণ্টার টাইমলাইন': '24-hour timeline', 'কিবলা কম্পাস': 'Qibla compass', 'পর্ব-ভিত্তিক নিয়মিততা (এই মাস)': 'Regularity by period (this month)', 'কম্পাস চালু থাকলে লাল ত্রিভুজটা ফোনের উপরের দিক, আর সায়ান তীর কিবলা। তীরটা লাল ত্রিভুজের সাথে মিললে আপনি কিবলামুখী। কোণের হিসাব নির্বাচিত বিভাগীয় শহর ধরে করা।': 'With the compass on, the red triangle is the top of your phone and the cyan arrow is the qibla. When the arrow meets the triangle you are facing the qibla. The bearing is worked out for the selected divisional city.', 'সালাতের অগ্রগতি (গত ৭ দিন)': 'Salat progress (last 7 days)', 'প্রতিটি দিনে পাঁচটি ঘর, নিচ থেকে উপরে: ভোর, দুপুর, শেষ বিকেল, সন্ধ্যা ও রাত। যে সালাতে টিক দেবেন সেই ঘর ভরে যাবে।': 'Five cells per day, bottom to top: dawn, noon, late afternoon, evening and night. A cell fills when you tick that salat.', 'স্লাইডার টেনে আগের বা পরের দিনের চাঁদ দেখুন': 'Drag the slider to see the moon on earlier or later days', "দু'আ": 'Dua', "কুরআনের দু'আ সংকলন": 'Duas from the Quran', "সমস্ত দু'আ কুরআন কারীম থেকে সংগৃহীত। আয়াত নম্বর বন্ধনীতে উল্লেখ করা আছে।": 'Every dua here is taken from the Noble Quran. Verse numbers are given in brackets.', "দু'আ বা বিষয় খুঁজুন": 'Search duas, topics or surah number...', 'শেয়ার করুন': 'Share', 'শেয়ার খোলা যায়নি, তাই লেখাটি কপি হয়েছে': 'Sharing is not available here, so the text was copied', 'ধাপ': 'Stage', 'বর্তমান ধাপ': 'Current stage', 'আলো': 'Light', 'চাঁদের ২৮টি ধাপ ও আলোর পরিমাণ': 'The 28 stages of the moon and their light', 'মহান আল্লাহর করুণায় এআই প্রযুক্তি ব্যবহার করে এই অ্যাপটি নির্মাণ করেছেন': 'By the mercy of Allah the Most High, built using AI technology by', 'রকিবুর রহমান': 'Rokibur Rahman', 'একজন আত্মসমর্পণকারী ও কুরআনের ছাত্র': 'one who submits, and a student of the Quran', 'আরবি কপি করুন': 'Copy Arabic', 'অনুবাদ ও রেফারেন্স কপি করুন': 'Copy translation and reference', 'কপি হয়েছে': 'Copied', 'কপি করা যায়নি': 'Could not copy', 'একজন আত্মসমর্পণকারী কুরআনের ছাত্র': 'a submitting student of the Quran', 'সেটিংস': 'Settings', 'ভাষা': 'Language', 'বিভাগ': 'Division', 'সৌর-কোণ': 'Solar angle', 'আরবি লেখা': 'Arabic text', 'ব্যাকআপ': 'Backup', 'থিম বদলান': 'Switch theme', 'বাংলাদেশ সময়': 'Bangladesh time', 'বাংলাদেশ': 'Bangladesh',
       'বিভাগ নির্বাচন': 'Choose division', 'সৌর-কোণ নির্বাচন': 'Choose solar angle',
-      'সময় ১ (−১৮° / ১× ছায়া)': 'Time 1 (−18° / 1× shadow)', 'সময় ২ (−১৫° / ২× ছায়া)': 'Time 2 (−15° / 2× shadow)',
-      'সময় ১ ও ২ ব্যাখ্যা': 'About Time 1 and 2', 'অ্যালার্ম সেটিংস': 'Alarm settings', 'অ্যালার্ম': 'Alarm',
+      'সময় ১ (−১৮° / ২× ছায়া)': 'Time 1 (−18° / 2× shadow)', 'সময় ২ (−১৫° / ১× ছায়া)': 'Time 2 (−15° / 1× shadow)',
+      'সময় ১ ও ২ ব্যাখ্যা': 'About Time 1 and 2', 'অ্যালার্ম সেটিংস': 'Alarm settings', 'অ্যালার্ম': 'Alarm', 'সময় মোড': 'Time mode', 'ওয়াক্ত অনুযায়ী': 'By prayer time', 'দিনের ভাগ অনুযায়ী': 'By part of day', 'ফজর': 'Fajr', 'যোহর': 'Zuhr', 'আসর': 'Asr', 'মাগরিব': 'Maghrib', 'ইশা': 'Isha', 'তাহাজ্জুদ': 'Tahajjud', 'দুহা': 'Duha', 'ফজর, যোহর, আসর, মাগরিব, ইশা ও তাহাজ্জুদ (ইসলামিক ফাউন্ডেশন অনুসারে)': 'Fajr, Zuhr, Asr, Maghrib, Isha and Tahajjud (Islamic Foundation)', 'ভোর-সকাল, সকাল, দুপুর, বিকাল, সন্ধ্যা ও রাত': 'Dawn-morning, morning, noon, afternoon, evening and night',
       'আরবি দেখান বা লুকান': 'Show or hide Arabic', 'আরবিসহ': 'Arabic + translation', 'শুধু অনুবাদ': 'Translation only', 'ডার্ক/লাইট মোড': 'Dark / light mode',
       'আজকের সময়': 'Today', 'তাসবিহ ও হামদ': 'Tasbih & Hamd', 'ট্র্যাকার': 'Tracker', 'চন্দ্র ও সূর্য': 'Moon & Sun',
       'এখন চলছে': 'Now', 'আজকের': "Today's", 'অগ্রগতি': 'progress', 'মূল আমল': 'Core practices', 'তাসবিহ আয়াত': 'Tasbih verses',
@@ -4108,7 +4242,7 @@ body.has-pron .q-w-pr { display: block; }
         }
         return {
           checks: raw.checks || {},
-          tasbih: raw.tasbih || {}, notes: raw.notes || {}, sci: raw.sci || {}, qw: raw.qw || {}, ct: raw.ct || {}, q: raw.q || null, qp: raw.qp || null, x: raw.x || null, tq: raw.tq || null, qvoc: raw.qvoc || null, sf: raw.sf || null, qz: raw.qz || null, om: raw.om || {}, act: raw.act || {}, inbox: raw.inbox || [], inboxGone: raw.inboxGone || [], inboxMuted: raw.inboxMuted || {}, urge: raw.urge || {}, usage: raw.usage || {}, sxdev: raw.sxdev || {}, lastSeen: raw.lastSeen || 0,
+          tasbih: raw.tasbih || {}, notes: raw.notes || {}, sci: raw.sci || {}, qw: raw.qw || {}, ct: raw.ct || {}, q: raw.q || null, qp: raw.qp || null, x: raw.x || null, tq: raw.tq || null, qvoc: raw.qvoc || null, qm: raw.qm || null, sf: raw.sf || null, qz: raw.qz || null, om: raw.om || {}, act: raw.act || {}, inbox: raw.inbox || [], inboxGone: raw.inboxGone || [], inboxMuted: raw.inboxMuted || {}, urge: raw.urge || {}, usage: raw.usage || {}, sxdev: raw.sxdev || {}, lastSeen: raw.lastSeen || 0,
           settings: Object.assign({ city:'dhaka', mode:'1', dark:null, showAr:true, lang:'bn', pron:false }, raw.settings || {}),
           alarms: {
             master: savedAlarms.master !== undefined ? !!savedAlarms.master : true,
@@ -4122,7 +4256,7 @@ body.has-pron .q-w-pr { display: block; }
         return {
           checks: {},
           tasbih: {},
-          settings: { city:'dhaka', mode:'1', dark:null, showAr:true, lang:'bn' },
+          settings: { city:'dhaka', mode:'1', tmode:'waqt', dark:null, showAr:true, lang:'bn' },
           alarms: defAlarms
         };
       }
@@ -4291,11 +4425,63 @@ body.has-pron .q-w-pr { display: block; }
 
     function showToast(msg, icon = 'check_circle') {
       const el = document.getElementById('toastEl');
+      const act = document.getElementById('toastAct');
+      if (act) act.hidden = true;
       document.getElementById('toastIcon').textContent = icon;
       document.getElementById('toastText').textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function showToastAction(msg, icon, label, onAction, ms = 9000) {
+      const el = document.getElementById('toastEl');
+      const act = document.getElementById('toastAct');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastText').textContent = msg;
+      if (act) {
+        act.hidden = false;
+        act.textContent = label;
+        act.onclick = () => {
+          act.hidden = true;
+          el.classList.remove('show');
+          clearTimeout(toastTimer);
+          if (onAction) onAction();
+        };
+      }
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.remove('show'); if (act) act.hidden = true; }, ms);
+    }
+
+    const notifBlockedText = () => L('ব্রাউজারে নোটিফিকেশন ব্লক করা আছে। ঠিকানা বারের পাশের লক আইকন থেকে সাইট সেটিংসে গিয়ে নোটিফিকেশন Allow করুন।', 'Notifications are blocked in the browser. Tap the lock icon beside the address bar, open Site settings, and Allow notifications.');
+
+    function notifBlockedToast() {
+      showToast(notifBlockedText(), 'notifications_off');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => document.getElementById('toastEl').classList.remove('show'), 9000);
+    }
+
+    async function notifPermAsk() {
+      if (!('Notification' in window)) { showToast(L('এই ব্রাউজার নোটিফিকেশন সমর্থন করে না', 'This browser does not support notifications'), 'error'); return 'unsupported'; }
+      const cur = Notification.permission;
+      if (cur === 'denied') { if (typeof updateNotifStatusBadge === 'function') updateNotifStatusBadge(); notifBlockedToast(); return 'denied'; }
+      if (cur === 'granted') { showToast(L('ব্রাউজার নোটিফিকেশন চালু আছে', 'Browser notifications are on'), 'notifications_active'); return 'granted'; }
+      const res = await Notification.requestPermission();
+      if (typeof updateNotifStatusBadge === 'function') updateNotifStatusBadge();
+      if (typeof pushPaint === 'function') pushPaint();
+      if (res === 'granted') showToast(L('ব্রাউজার নোটিফিকেশন চালু হয়েছে', 'Browser notifications turned on'), 'notifications_active');
+      else if (res === 'denied') notifBlockedToast();
+      else showToast(L('নোটিফিকেশন অনুমতি দেওয়া হয়নি', 'Notification permission was not given'), 'notifications_off');
+      return res;
+    }
+
+    function notifPermSuggest(msg) {
+      if (!('Notification' in window)) return false;
+      if (Notification.permission === 'denied') { notifBlockedToast(); return true; }
+      if (Notification.permission !== 'default') return false;
+      showToastAction(msg || L('চাইলে ব্রাউজার নোটিফিকেশনও চালু করুন', 'You can also turn on browser notifications'), 'notifications', L('অনুমতি দিন', 'Allow'), () => { notifPermAsk(); });
+      return true;
     }
 
 
@@ -4309,6 +4495,30 @@ body.has-pron .q-w-pr { display: block; }
 
     function closeModal(id) {
       const m = document.getElementById(id); if (m) m.classList.remove('open');
+      if (id === 'fontModal' && window.__fontStudyReturn) {
+        const ret = window.__fontStudyReturn;
+        delete window.__fontStudyReturn;
+        const study = document.getElementById('q-study-sheet');
+        if (study && !study.open) {
+          study.showModal();
+          requestAnimationFrame(() => {
+            const inner = study.querySelector('.study-sheet-inner');
+            if (inner) inner.scrollTop = ret.scrollTop || 0;
+          });
+        }
+      }
+      if (id === 'xModal' && window.__xStudyReturn) {
+        const ret = window.__xStudyReturn;
+        delete window.__xStudyReturn;
+        const study = document.getElementById('q-study-sheet');
+        if (study && !study.open) {
+          study.showModal();
+          requestAnimationFrame(() => {
+            const inner = study.querySelector('.study-sheet-inner');
+            if (inner) inner.scrollTop = ret.scrollTop || 0;
+          });
+        }
+      }
       if (id === 'xModal' && typeof hPopView === 'function') hPopView('modal');
     }
 
@@ -4423,6 +4633,13 @@ body.has-pron .q-w-pr { display: block; }
 
     function xOpen(icon, title, html) {
       xStopTimers(); xDeathOn = false;
+      const study = document.getElementById('q-study-sheet');
+      if (study?.open) {
+        window.__xStudyReturn = {
+          scrollTop: study.querySelector('.study-sheet-inner')?.scrollTop || 0
+        };
+        study.close();
+      }
       const xi = document.getElementById('xIcon'); xi.textContent = icon === 'allahu' ? '' : icon; xi.classList.toggle('ic-allahu', icon === 'allahu'); document.getElementById('xTitle').textContent = title;
       const b = document.getElementById('xBody'); b.innerHTML = html;
       const m = document.getElementById('xModal');
@@ -5724,6 +5941,40 @@ body.has-pron .q-w-pr { display: block; }
       return { id:'late_night', start:solar.ranges.late_night[0], end:solar.ranges.late_night[1], cur:nowMins + 1440 };
     }
 
+    const tMode = () => (state.settings && state.settings.tmode === 'day') ? 'day' : 'waqt';
+    function waqtSegments(solar) {
+      return [
+        { id:'fajr', name:'ফজর', start:solar.fajr, end:solar.sunrise, period:'morning' },
+        { id:'zuhr', name:'যোহর', start:solar.noon, end:solar.asil, period:'noon' },
+        { id:'asr', name:'আসর', start:solar.asil, end:solar.sunset, period:'late_afternoon' },
+        { id:'maghrib', name:'মাগরিব', start:solar.sunset, end:solar.isha, period:'evening' },
+        { id:'isha', name:'ইশা', start:solar.isha, end:solar.midnight, period:'night' },
+        { id:'tahajjud', name:'তাহাজ্জুদ', start:solar.midnight, end:solar.fajr + 1440, period:'late_night' }
+      ];
+    }
+    function currentWaqt(solar, nowMins) {
+      const segs = waqtSegments(solar);
+      let cur = nowMins;
+      if (cur < solar.fajr) cur += 1440;
+      const hit = segs.find(w => cur >= w.start && cur < w.end);
+      if (hit) return { ...hit, cur, gap:false };
+      const z = segs[1];
+      return { ...z, cur:z.start, gap:true };
+    }
+    function tmodePaint() {
+      const w = document.getElementById('tmodeWaqtBtn'), d = document.getElementById('tmodeDayBtn'), s = document.getElementById('tmodeSub');
+      if (!w || !d) return;
+      const m = tMode();
+      w.classList.toggle('on', m === 'waqt'); d.classList.toggle('on', m === 'day');
+      w.setAttribute('aria-pressed', m === 'waqt'); d.setAttribute('aria-pressed', m === 'day');
+      if (s) s.textContent = m === 'waqt' ? L('ফজর, যোহর, আসর, মাগরিব, ইশা ও তাহাজ্জুদ (ইসলামিক ফাউন্ডেশন অনুসারে)', 'Fajr, Zuhr, Asr, Maghrib, Isha and Tahajjud (Islamic Foundation)') : L('ভোর-সকাল, সকাল, দুপুর, বিকাল, সন্ধ্যা ও রাত', 'Dawn-morning, morning, noon, afternoon, evening and night');
+    }
+    function setTMode(m) {
+      state.settings.tmode = m === 'day' ? 'day' : 'waqt';
+      saveState(); updateAllViews(); tmodePaint();
+      showToast(L(state.settings.tmode === 'day' ? 'সময় মোড: দিনের ভাগ অনুযায়ী' : 'সময় মোড: ওয়াক্ত অনুযায়ী (ইসলামিক ফাউন্ডেশন)', state.settings.tmode === 'day' ? 'Time mode: by part of day' : 'Time mode: by prayer time (Islamic Foundation)'), 'schedule');
+    }
+
 
     // ==================== DATA & BACKDATED ENTRY HELPERS ====================
     function getEntryChecks(dKey) { return state.checks[dKey || activeEntryDate] || {}; }
@@ -5816,11 +6067,13 @@ body.has-pron .q-w-pr { display: block; }
       const act = getActivePeriod(latestSolarToday, nowMins);
       const period = TIMELINE_PERIODS.find(p => p.id === act.id) || TIMELINE_PERIODS[7];
 
-      const pct = Math.min(100, Math.max(0, ((act.cur - act.start) / Math.max(1, act.end - act.start)) * 100));
-      const rem = Math.max(0, act.end - act.cur);
+      const wm = tMode() === 'waqt' ? currentWaqt(latestSolarToday, nowMins) : null;
+      const dStart = wm ? wm.start : act.start, dEnd = wm ? wm.end : act.end, dCur = wm ? wm.cur : act.cur;
+      const pct = Math.min(100, Math.max(0, ((dCur - dStart) / Math.max(1, dEnd - dStart)) * 100));
+      const rem = Math.max(0, dEnd - dCur);
 
-      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span>${act.label || period.name}</span></span><span class="live-pill" id="nowBadge"><i></i>${L('এখন', 'Now')}</span>`;
-      document.getElementById('nowPeriodRange').textContent = period.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(act.start, act.end)}` : `${fmtRange(act.start, act.end)}`;
+      document.getElementById('nowPeriodName').innerHTML = `<span class="hero-period-name"><span>${wm ? wm.name : (act.label || period.name)}</span></span><span class="live-pill" id="nowBadge"><i></i>${L('এখন', 'Now')}</span>`;
+      document.getElementById('nowPeriodRange').textContent = wm ? fmtRange(dStart, dEnd) : period.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(act.start, act.end)}` : `${fmtRange(act.start, act.end)}`;
       document.getElementById('nowProgress').style.width = `${pct.toFixed(1)}%`;
       { const nl = document.getElementById('nowLeft'); nl.textContent = `${fmtDur(rem)} বাকি`; nl.style.setProperty('--p', pct.toFixed(1)); }
       const noDeed = act.gap || period.id === 'late_night';
@@ -5872,7 +6125,12 @@ body.has-pron .q-w-pr { display: block; }
       const nowMins = now.getHours() * 60 + now.getMinutes();
       const mid = Math.min(1440, s.midnight);
       const col = id => TIMELINE_PERIODS.find(p => p.id === id).color;
-      const raw = [
+      const raw = tMode() === 'waqt' ? [
+        ['late_night', 'তাহাজ্জুদ', 0, s.fajr], ['morning', 'ফজর', s.fajr, s.sunrise],
+        ['other', 'দুহা', s.sunrise, s.noon], ['noon', 'যোহর', s.noon, s.asil],
+        ['late_afternoon', 'আসর', s.asil, s.sunset], ['evening', 'মাগরিব', s.sunset, s.isha],
+        ['night', 'ইশা', s.isha, Math.max(s.isha, mid)], ['late_night', 'তাহাজ্জুদ', mid, 1440]
+      ] : [
         ['late_night', 'শেষ রাত', 0, s.fajr], ['morning', 'ভোর-সকাল', s.fajr, s.ranges.morning[1]],
         ['other', 'সকাল', s.ranges.morning[1], Math.max(s.ranges.morning[1], s.noon)], ['noon', xNoonName(), s.noon, s.asil],
         ['late_afternoon', 'বিকাল', s.asil, s.preSunset], ['pre_sunset', 'সূর্যাস্তের আগে', s.preSunset, s.sunset],
@@ -5888,6 +6146,11 @@ body.has-pron .q-w-pr { display: block; }
       const now = getBDNow();
       const isToday = activeEntryDate === dateKey(now);
       const act = getActivePeriod(latestSolarToday, now.getHours() * 60 + now.getMinutes());
+      if (tMode() === 'waqt') {
+        const w = currentWaqt(latestSolarToday, now.getHours() * 60 + now.getMinutes());
+        document.getElementById('summaryTbody').innerHTML = waqtSegments(s).map(x => `<button type="button" class="lg-row ${isToday && !w.gap && x.id === w.id ? 'is-now' : ''}" onclick="scrollToPeriod('${x.period}')"><i class="sw" style="background:${(TIMELINE_PERIODS.find(q => q.id === x.period) || {}).color || 'var(--muted)'}"></i><span class="lg-name">${x.name}</span><span class="lg-time">${fmtRange(x.start, x.end)}</span></button>`).join('');
+        return;
+      }
       document.getElementById('summaryTbody').innerHTML = TL_LIST().map(p => {
         const r = s.ranges[p.rangeKey];
         const rangeTxt = p.id === 'other' ? 'সারা দিন ও সর্বাবস্থায়' : p.id === 'night' ? `রাতের প্রথম অংশ: ${fmtRange(r[0], r[1])}` : `${fmtRange(r[0], r[1])}`;
@@ -5933,6 +6196,21 @@ body.has-pron .q-w-pr { display: block; }
       const list = TL_LIST();
       const curIdx = list.findIndex(p => p.id === act.id);
       const keepScroll = host.scrollLeft;
+      if (tMode() === 'waqt') {
+        const segs = waqtSegments(latestSolarEntry), w = currentWaqt(latestSolarToday, now.getHours() * 60 + now.getMinutes());
+        const wIdx = segs.findIndex(x => x.id === w.id);
+        host.innerHTML = segs.map((x, idx) => {
+          const p = TIMELINE_PERIODS.find(q => q.id === x.period);
+          const st = !w.gap && idx === wIdx ? 'চলছে' : idx < wIdx ? 'শেষ' : 'আসছে';
+          return `<button type="button" class="home-period-card ${!w.gap && x.id === w.id ? 'is-now' : ''}" onclick="openHomePeriod('${x.period}')">
+            <strong>${x.name}</strong>
+            <small>${fmtRange(x.start, x.end)}</small>
+            <span class="hpc-foot"><span class="hpc-count">${L(`${toBn(p ? p.actions.length : 0)}টি আমল`, `${p ? p.actions.length : 0} deeds`)}</span><span class="hpc-state">${L(st, st === 'চলছে' ? 'Now' : st === 'শেষ' ? 'Done' : 'Next')}</span></span>
+          </button>`;
+        }).join('');
+        host.scrollLeft = keepScroll;
+        return;
+      }
       host.innerHTML = list.map((p, idx) => {
         const r = latestSolarEntry.ranges[p.rangeKey];
         const state = curIdx === -1 ? (p.id === 'morning' ? 'শেষ' : 'আসছে') : idx === curIdx ? 'চলছে' : idx < curIdx ? 'শেষ' : 'আসছে';
@@ -7783,13 +8061,173 @@ async function oaSync() {
         : `<div class="sci-empty">${L('এখনো কোনো নোট নেই। যেকোনো আয়াতের পাশের নোট বাটনে চাপ দিয়ে লিখুন।', 'No notes yet. Tap the note button beside any verse to write one.')}</div>`;
     }
 
+    // ---------- memorised: a whole verse, or just a chosen part of it ----------
+    // state.qm.v = [{ n, a, t: 'full' | 'part', r: [[fromWord, toWord]], txt, at }]
+    function qMem() { if (!state.qm || !Array.isArray(state.qm.v)) state.qm = { v: [] }; return state.qm; }
+    function qMemGet(n, a) { return qMem().v.find(x => x.n === n && x.a === a) || null; }
+    function qMemIn(rec, i) { return !!rec && rec.t === 'part' && (rec.r || []).some(r => i >= r[0] && i <= r[1]); }
+    function qMemChip(rec) { const full = rec.t === 'full'; return `<span class="badge q-mem-chip"><span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}</span>`; }
+
+    function qMemSet(n, a, t, r, txt) {
+      const v = qMem().v, i = v.findIndex(x => x.n === n && x.a === a);
+      const rec = { n, a, t, r: t === 'part' ? (r || []) : [], txt: txt || '', at: Date.now() };
+      if (i >= 0) v[i] = rec; else v.push(rec);
+      v.sort((x, y) => x.n - y.n || x.a - y.a);
+      saveState(); qMemRefresh(n, a);
+    }
+
+    function qMemDel(n, a) {
+      const v = qMem().v, i = v.findIndex(x => x.n === n && x.a === a);
+      if (i >= 0) v.splice(i, 1);
+      saveState(); qMemRefresh(n, a);
+    }
+
+    // repaint every copy of this verse already on screen (reader + verse cards) without losing the scroll place
+    function qMemRefresh(n, a) {
+      const rec = qMemGet(n, a), full = !!rec && rec.t === 'full';
+      document.querySelectorAll('.q-ayah[data-n="' + n + '"][data-a="' + a + '"]').forEach(el => {
+        el.classList.toggle('q-mem', full);
+        el.classList.toggle('q-memp', !!rec && !full);
+        const top = el.querySelector('.q-ayah-top');
+        if (top) {
+          let chip = top.querySelector('.q-mem-chip');
+          if (rec && !chip) { chip = document.createElement('span'); chip.className = 'badge q-mem-chip'; top.insertBefore(chip, top.querySelector('.q-acts')); }
+          if (rec && chip) chip.innerHTML = `<span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}`;
+          else if (chip) chip.remove();
+        }
+        const b = el.querySelector('.q-acts .q-mm');
+        if (b) { b.classList.toggle('on', !!rec); b.innerHTML = `<span class="ms ms-sm">${rec ? 'psychology' : 'menu_book'}</span>`; }
+        el.querySelectorAll('.q-words .q-w').forEach((wd, i) => wd.classList.toggle('q-memw', qMemIn(rec, i)));
+      });
+      if (qv.tab === 'mem' && !qv.n && document.getElementById('qList')) qMemList();
+    }
+
+    // the small bar that appears over a text selection inside a verse
+    function qMemStudyPause() {
+      const study = document.getElementById('q-study-sheet');
+      if (!study?.open) return;
+      window.__qMemStudyReturn = { scrollTop: study.querySelector('.study-sheet-inner')?.scrollTop || 0 };
+      study.close();
+    }
+    function qMemStudyResume() {
+      const ret = window.__qMemStudyReturn;
+      if (!ret) return;
+      delete window.__qMemStudyReturn;
+      const study = document.getElementById('q-study-sheet');
+      if (study && !study.open) {
+        study.showModal();
+        requestAnimationFrame(() => {
+          const inner = study.querySelector('.study-sheet-inner');
+          if (inner) inner.scrollTop = ret.scrollTop || 0;
+        });
+      }
+    }
+    function qMemSelHide() {
+      const m = document.getElementById('qMemSel'); if (m) m.remove();
+      qMemStudyResume();
+    }
+
+    function qMemSelCheck() {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return qMemSelHide();
+      const txt = sel.toString().trim(); if (!txt) return qMemSelHide();
+      const r0 = sel.getRangeAt(0);
+      let el = r0.commonAncestorContainer; if (el && el.nodeType !== 1) el = el.parentElement;
+      const ay = el && el.closest ? el.closest('.q-ayah') : null; if (!ay) return qMemSelHide();
+      const n = +ay.dataset.n, a = +ay.dataset.a; if (!n || !a) return qMemSelHide();
+      const hits = [];
+      ay.querySelectorAll('.q-words .q-w').forEach((wd, i) => { try { if (r0.intersectsNode(wd)) hits.push(i); } catch (e) { /* older browsers */ } });
+      const ranges = hits.reduce((acc, i) => { const last = acc[acc.length - 1]; if (last && i === last[1] + 1) last[1] = i; else acc.push([i, i]); return acc; }, []);
+      qv.memSel = { n, a, r: ranges, txt: txt.slice(0, 400) };
+      qMemSelShow(r0.getBoundingClientRect(), ranges.length > 0);
+    }
+
+    function qMemSelShow(rect, hasWords) {
+      const keep = qv.memSel, old = document.getElementById('qMemSel'); if (old) old.remove(); qv.memSel = keep;
+      qMemStudyPause();
+      const m = document.createElement('div'); m.id = 'qMemSel'; m.setAttribute('role', 'menu');
+      const saveLabel = hasWords ? L('নির্বাচিত অংশ মুখস্থ করুন', 'Save selected part') : L('নির্বাচিত লেখা মুখস্থ করুন', 'Save selected text');
+      m.innerHTML = `<button type="button" class="qmem-save" onclick="qMemSelSave()"><span class="ms">check_circle</span><span>${saveLabel}</span></button>` +
+        `<button type="button" onclick="qMemSelFull()"><span class="ms">done_all</span><span>${L('পুরো আয়াত', 'Whole verse')}</span></button>` +
+        `<button type="button" class="qmem-x" onclick="qMemSelHide()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms">close</span></button>`;
+      document.body.appendChild(m);
+      const w = m.offsetWidth, h = m.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      let top = rect.top - h - 10; if (top < 64) top = Math.min(rect.bottom + 10, vh - h - 8);
+      let left = rect.left + rect.width / 2 - w / 2;
+      left = Math.max(8, Math.min(left, vw - w - 8));
+      m.style.top = Math.round(top) + 'px'; m.style.left = Math.round(left) + 'px';
+    }
+
+    function qMemSelSave() {
+      const s = qv.memSel; if (!s) return;
+      if (s.r && s.r.length) qMemSet(s.n, s.a, 'part', s.r, '');
+      else qMemSet(s.n, s.a, 'part', [], s.txt);
+      const where = qRef(s.n, s.a);
+      qMemSelHide(); qv.memSel = null; try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ }
+      showToast(L(`${where} আংশিক মুখস্থ হিসেবে সংরক্ষণ হয়েছে`, `${where} saved as partly memorized`), 'check_circle');
+    }
+
+    function qMemSelFull() {
+      const s = qv.memSel; if (!s) return;
+      qMemSet(s.n, s.a, 'full', [], '');
+      const where = qRef(s.n, s.a);
+      qMemSelHide(); qv.memSel = null; try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ }
+      showToast(L(`${where} পুরো আয়াত মুখস্থ হিসেবে সংরক্ষণ হয়েছে`, `${where} saved as fully memorized`), 'check_circle');
+    }
+
+    // the per-verse button: save the whole verse, a selected part, or take it back
+    function qMemMenuClose() {
+      const m = document.getElementById('qMemMenu'); if (m) m.remove();
+      qMemStudyResume();
+    }
+    function qMemBtn(btn, n, a) {
+      if (document.getElementById('qMemMenu')) { qMemMenuClose(); return; }
+      qMemStudyPause();
+      const rec = qMemGet(n, a), sel = qv.memSel && qv.memSel.n === n && qv.memSel.a === a ? qv.memSel : null;
+      const ms = i => `<span class="ms" aria-hidden="true">${i}</span>`;
+      const item = (fn, icon, label, cls) => `<button type="button"${cls ? ` class="${cls}"` : ''} onclick="qMemMenuClose(); ${fn}">${icon}<span>${label}</span></button>`;
+      let h = '';
+      if (!rec || rec.t !== 'full') h += item(`qMemFull(${n}, ${a})`, ms('check_circle'), L('পুরো আয়াত মুখস্থ হিসেবে সংরক্ষণ করুন', 'Save whole verse as memorized'));
+      if (sel && sel.r && sel.r.length) h += item(`qMemSelSave()`, ms('format_shapes'), L('সিলেক্ট করা অংশ মুখস্থ করুন', 'Save the selected part'));
+      else if (!rec) h += `<p class="qmem-hint">${L('আয়াতের কোনো অংশ সিলেক্ট করলে সেই অংশ আলাদাভাবেও মুখস্থ করা যাবে।', 'Select a part of the verse to memorize just that part.')}</p>`;
+      if (rec) h += item(`qMemDel(${n}, ${a})`, ms('delete'), L('মুখস্থতা সরিয়ে দিন', 'Remove memorization'), 'qmem-danger');
+      const rk = btn.getBoundingClientRect(), w = 264;
+      const m = document.createElement('div'); m.id = 'qMemMenu'; m.setAttribute('role', 'menu');
+      m.style.cssText = `top:${Math.round(rk.bottom + 8)}px;left:${Math.max(8, Math.min(rk.right - w, window.innerWidth - w - 8))}px;width:${w}px`;
+      m.innerHTML = h;
+      document.body.appendChild(m);
+    }
+
+    function qMemFull(n, a) { qMemSet(n, a, 'full', [], ''); showToast(L(`${qRef(n, a)} পুরো আয়াত মুখস্থ হিসেবে সংরক্ষণ হয়েছে`, `${qRef(n, a)} saved as fully memorized`), 'check_circle'); }
+    function qMemListDel(n, a) { qMemDel(n, a); showToast(L('মুখস্থতা সরিয়ে ফেলা হয়েছে', 'Memorization removed'), 'delete'); }
+    function qMemOpen(n, a) { qv.memReturn = true; qOpen(n, a); }
+
+    // every memorized verse, one row, tap to open it
+    function qMemList() {
+      const box = document.getElementById('qList'), v = qMem().v;
+      box.innerHTML = qMemHome(true) + (v.length ? `<div class="q-results">` + v.map(x => {
+        const label = x.t === 'full' ? L('পুরো আয়াত মুখস্থ', 'Whole verse memorized') : L('আংশিক মুখস্থ', 'Partly memorized');
+        let snip = '';
+        if (x.t === 'part' && !(x.r || []).length && x.txt) snip = qEsc(x.txt);
+        else if (qData(x.n)) snip = qEsc(qData(x.n).t[x.a - 1] || '');
+        return `<div class="q-col-item"><button type="button" class="q-res" onclick="qMemOpen(${x.n}, ${x.a})"><span class="q-res-h"><span class="badge">${qRef(x.n, x.a)}</span><small>${L('সূরা', 'Surah')} ${qName(Q_META[x.n - 1])}</small></span><span class="q-res-dim">${label}</span>${snip ? `<div class="q-res-t q-res-dim">${snip}</div>` : ''}</button><button type="button" class="q-col-x" onclick="event.stopPropagation(); qMemListDel(${x.n}, ${x.a})" aria-label="${L('মুছুন', 'Remove')}"><span class="ms ms-sm">delete</span></button></div>`;
+      }).join('') + `</div>`
+        : `<div class="sci-empty">${L('এখনো কোনো আয়াত মুখস্থ হিসেবে সংরক্ষণ করা হয়নি। আয়াতের পাশের বুক আইকনে চাপ দিন, অথবা আয়াতের কোনো অংশ সিলেক্ট করুন।', 'Nothing memorized yet. Tap the book icon beside a verse, or select a part of a verse.')}</div>`);
+    }
+
+    // selecting text inside a verse offers the save action, right where the finger or cursor is
+    document.addEventListener('mouseup', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; setTimeout(qMemSelCheck, 10); });
+    document.addEventListener('touchend', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; setTimeout(qMemSelCheck, 140); });
+    document.addEventListener('scroll', e => { if (e.target && (e.target.id === 'qPage' || e.target === document)) qMemSelHide(); }, true);
+    document.addEventListener('pointerdown', e => { const m = document.getElementById('qMemMenu'); if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('.q-mm'))) qMemMenuClose(); }, true);
+
 
     // ---------- study plan: the whole Quran with understanding, in one to five years ----------
     const QP_TOTAL = 6236;
 
     const qpAt = i => { let n = 1; while (Q_CUM[n] <= i) n++; return [n, i - Q_CUM[n - 1] + 1]; };
 
-    function qpSt() { let p = state.qp; if (!p || typeof p !== 'object' || !p.days) p = state.qp = { years: 0, start: null, pos: 0, days: {} }; return p; }
+    function qpSt() { let p = state.qp; if (!p || typeof p !== 'object' || !p.days) p = state.qp = { years: 0, start: null, pos: 0, days: {}, log: [], kstart: null, hist: [] }; return p; }
 
     const qpDayNum = k => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
 
@@ -7797,8 +8235,11 @@ async function oaSync() {
       const p = qpSt(); if (!p.years) return null; const k = dateKey(getBDNow());
       if (!p.days[k]) {
         Object.keys(p.days).forEach(x => { if (!p.days[x].d) delete p.days[x]; });
+        // v1.63.56: a "read again tomorrow" flag hands yesterday's range over to today, and is used once
+        const rep = (p.rep && p.rep.day === k && p.rep.f === p.pos) ? p.rep : null; p.rep = null;
         const left = QP_TOTAL - p.pos, daysLeft = Math.max(1, qpDayNum(p.start) + p.years * 365 - qpDayNum(k));
-        p.days[k] = { f: p.pos, n: left <= 0 ? 0 : Math.min(left, Math.max(1, Math.ceil(left / daysLeft))) }; saveState();
+        const n = left <= 0 ? 0 : Math.min(left, Math.max(1, Math.ceil(left / daysLeft)));
+        p.days[k] = rep ? { f: rep.f, n: Math.max(1, Math.min(rep.n, QP_TOTAL - rep.f)) } : { f: p.pos, n }; saveState();
       }
       return p.days[k];
     }
@@ -7811,15 +8252,93 @@ async function oaSync() {
 
     function qpRange(d) { if (!d || !d.n) return ''; const [n1, a1] = qpAt(d.f), [n2, a2] = qpAt(d.f + d.n - 1); return n1 === n2 ? `${L('সূরা', 'Surah')} ${qName(Q_META[n1 - 1])} ${qNum(n1)}:${qNum(a1)}${a2 > a1 ? L(' থেকে ', ' to ') + qNum(a2) : ''}` : `${qName(Q_META[n1 - 1])} ${qRef(n1, a1)} ${L('থেকে', 'to')} ${qName(Q_META[n2 - 1])} ${qRef(n2, a2)}`; }
 
+    // day log of the plan: one entry a day, the day's range and whether it was read or repeated
+    function qpLogAdd(k, d, t) {
+      const p = qpSt(); p.log = Array.isArray(p.log) ? p.log : [];
+      if (!p.kstart) p.kstart = p.start || k;
+      const e = { d: k, f: d.f, n: d.n, t };
+      const i = p.log.findIndex(x => x.d === k);
+      if (i >= 0) p.log[i] = e; else p.log.push(e);   // the same button twice a day never duplicates
+    }
+
+    function qpHist() { const p = qpSt(); return Array.isArray(p.hist) ? p.hist : []; }
+
+    // calendar days run from the day the plan began to the last day anything was pressed
+    function qpKhatmStats() {
+      const p = qpSt(), log = Array.isArray(p.log) ? p.log : [];
+      const dates = log.map(e => e.d).sort();
+      const first = p.kstart || p.start || (dates.length ? dates[0] : null);
+      const last = dates.length ? dates[dates.length - 1] : first;
+      return { first, last, cal: first && last ? Math.max(1, qpDayNum(last) - qpDayNum(first) + 1) : 0, days: log.length, repeats: log.filter(e => e.t === 'repeat').length };
+    }
+
+    // a finished run moves into history so the next one begins with a clean day log
+    function qpArchive() {
+      const s = qpKhatmStats(), p = qpSt();
+      if (!s.days) return null;
+      const e = { start: s.first, end: s.last, cal: s.cal, days: s.days, repeats: s.repeats, at: Date.now() };
+      p.hist = Array.isArray(p.hist) ? p.hist : [];
+      p.hist.unshift(e);
+      p.log = []; p.kstart = null;
+      return e;
+    }
+
+    // the completion page: how long the whole Quran took, repeats included, and what to do next
+    function qpKhatmHtml(h) {
+      const num = n => qNum(n);
+      const items = [
+        { ic: 'flag', t: L('নতুন করে লক্ষ্য ঠিক করুন', 'Set a new goal'), s: L('আরেকবার পুরো কুরআন বুঝে পড়ার নতুন সময় ঠিক করুন', 'Choose a fresh schedule to read the whole Quran with understanding again'), go: 'qpNewGoal()' },
+        { ic: 'home', t: L('আজকের আমলে ফিরে যান', 'Back to today’s deeds'), s: L('কুরআন বন্ধ করে প্রধান পাতায় চলে যান', 'Close the Quran and go to the home page'), go: 'closeQuran()' }
+      ];
+      return `<div class="qp-khatm">
+        <div class="qp-khatm-hero">
+          <div class="qp-khatm-ic"><span class="ms">emoji_events</span></div>
+          <h2>${L('আলহামদুলিল্লাহ!', 'Alhamdulillah!')}</h2>
+          <p>${L(`পুরো কুরআন অর্থসহ অধ্যয়ন শেষ হয়েছে। মোট লেগেছে ${toBn(h.cal)} দিন। এর মধ্যে ${toBn(h.repeats)} দিন আবার পড়া হয়েছে।`, `You have finished studying the whole Quran with understanding. It took ${h.cal} days in all, and ${h.repeats} of those days were read again.`)}</p>
+        </div>
+        <div class="qp-khatm-stats">
+          <div><strong>${num(h.cal)}</strong><span>${L('মোট দিন', 'Days total')}</span></div>
+          <div><strong>${num(h.repeats)}</strong><span>${L('আবার পড়ার দিন', 'Days repeated')}</span></div>
+        </div>
+        <p class="qp-khatm-dates">${L(`শুরু ${qpDate(h.start)} · শেষ ${qpDate(h.end)}`, `From ${qpDate(h.start)} to ${qpDate(h.end)}`)}</p>
+        <div class="qp-khatm-ayah">
+          <span class="ar" dir="rtl">قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ ۫ فَبِذَٰلِكَ فَلْيَفْرَحُوا خَيْرٌ مِّمَّا يَجْمَعُونَ</span>
+          <p class="qt">${L('“বলুন, আল্লাহর অনুগ্রহ ও তাঁর রহমতকে নিয়ে তাদের আনন্দিত হওয়া উচিত — এটাই তারা যা জমায় তার চেয়ে অনেক ভালো।”', '“Say: In Allah’s bounty and in His mercy — in that let them rejoice; it is far better than all they accumulate.”')}</p>
+          <span class="qp-khatm-src">${L('সূরা ইউনুস · ১০:৫৮', 'Surah Yunus · 10:58')}</span>
+        </div>
+        <p class="qp-khatm-note">${L('একেকটা আয়াত ধীরে ধীরে পড়ে আপনি এখানে এসেছেন। কুরআন কখনো শেষ হয় না — প্রতিবার নতুন করে পড়লে একই আয়াত নতুন মনে পড়ে।', 'You reached this point by reading one verse at a time. The Quran never really ends — every fresh reading shows you something new in the same verses.')}</p>
+        <div class="qp-khatm-next"><strong>${L('পরবর্তীতে করনীয়', 'What to do next')}</strong><div class="qp-khatm-list">` +
+          items.map(x => `<button type="button" class="qp-khatm-item" onclick="${x.go}"><span class="ms">${x.ic}</span><span class="qp-khatm-t"><b>${x.t}</b><small>${x.s}</small></span><span class="ms ms-sm qp-khatm-chev">chevron_right</span></button>`).join('') +
+        `</div></div>
+      </div>`;
+    }
+
+    // opens as its own page in the reader, not as a popup
+    function qpKhatmPage(e) {
+      const h = e || qpHist()[0]; if (!h) return;
+      const page = document.getElementById('qPage'); if (!page) return;
+      page.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
+      qv.n = null; qv.sub = null; qv.srch = false; qv.study = true; qv.qpAct = null; qv.wordStack = []; qv.wordReturn = null;
+      document.getElementById('qBody').innerHTML = qBar(L('পুরো কুরআন অধ্যয়ন শেষ', 'Quran study complete')) + qpKhatmHtml(h);
+      page.scrollTop = 0;
+    }
+
+    // after a finished run: history stays, the day log and the start date begin again
+    function qpNewGoal() {
+      qpReset();
+      qIndex();
+      qpPaintDock();
+    }
+
     function qpSet(y) {
-      const p = qpSt(), first = !p.years, k = dateKey(getBDNow()); if (first && qv.qpFrom != null) { p.pos = Math.max(0, Math.min(QP_TOTAL - 1, qv.qpFrom)); p.pre = p.pos; } qv.qpFrom = null; p.years = y; p.start = k; p.base = p.pos; if (p.days[k] && !p.days[k].d) delete p.days[k]; saveState(); qv.planEdit = false;
+      const p = qpSt(), first = !p.years, k = dateKey(getBDNow()); if (first && qv.qpFrom != null) { p.pos = Math.max(0, Math.min(QP_TOTAL - 1, qv.qpFrom)); p.pre = p.pos; } qv.qpFrom = null; p.years = y; p.start = k; p.base = p.pos; if (!p.log || !p.log.length) p.kstart = k; if (p.days[k] && !p.days[k].d) delete p.days[k]; saveState(); qv.planEdit = false;
       qv.qpExpanded = false; if (first && qv.sheet) qpSheetClose();
       if (document.querySelector('#qBody #qPlan')) qIndex();
       else { const box = document.querySelector('#qDockPlan.open #qPlan'); if (box) box.innerHTML = qpCard(true); }
       if (qv.study) qpOpen(qv.qpAct); if (typeof updateAllViews === 'function') updateAllViews();
     }
 
-    function qpReset() { qv.qpFrom = null; qv.qpMode = null; qv.qpStep = 1; qv.qpExpanded = false; state.qp = { years: 0, start: null, pos: 0, days: {} }; saveState(); qv.planEdit = false; qv.planDel = false; qpPaint(); if (typeof updateAllViews === 'function') updateAllViews(); }
+    function qpReset() { qv.qpFrom = null; qv.qpMode = null; qv.qpStep = 1; qv.qpExpanded = false; const hist = qpHist(); state.qp = { years: 0, start: null, pos: 0, days: {}, log: [], kstart: null, hist }; saveState(); qv.planEdit = false; qv.planDel = false; qpPaint(); if (typeof updateAllViews === 'function') updateAllViews(); }
 
     function qpChoices(wizard = false) { const left = QP_TOTAL - (qpSt().years ? qpSt().pos : (qv.qpFrom || 0)); const more = qpSt().pos > 0 && qpSt().years; return `<div class="qp-years">` + [1, 2, 3, 4, 5, 7, 10].map(y => `<button type="button" class="qp-year${(wizard ? qv.qpYears : qpSt().years) === y ? ' on' : ''}" onclick="${wizard ? `qv.qpYears = ${y}; qpPaint()` : `qpSet(${y})`}"><strong>${more ? L(`আরও ${toBn(y)} বছর`, `${y} more year${y > 1 ? 's' : ''}`) : L(`${toBn(y)} বছর`, `${y} year${y > 1 ? 's' : ''}`)}</strong><small>${L(`দিনে প্রায় ${toBn(Math.max(1, Math.ceil(left / (y * 365))))}টি আয়াত`, `about ${Math.max(1, Math.ceil(left / (y * 365)))} verses a day`)}</small></button>`).join('') + `</div>`; }
 
@@ -7865,6 +8384,23 @@ async function oaSync() {
         (step === 1 ? `<button type="button" class="mini-btn om-main" id="qPlanStartBtn" onclick="qpNext()"${!qv.qpMode || (qv.qpMode === 'at' && qv.qpFrom == null) ? ' disabled' : ''}><span>${L('পরের ধাপ', 'Next')}</span><span class="ms ms-sm">arrow_forward</span></button>` : `<button type="button" class="mini-btn om-main" id="qPlanFinishBtn" onclick="qpSet(qv.qpYears)"${!qv.qpYears ? ' disabled' : ''}><span>${L('পরিকল্পনা শুরু করুন', 'Start plan')}</span><span class="ms ms-sm">arrow_forward</span></button>`) + `</div></div>`;
     }
 
+    // past khatms in the study card: tap one to see its completion screen again
+    const qpDate = k => !k ? '—' : LANG === 'en' ? new Date(k + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : shortBnDate(k);
+
+    function qpHistList() {
+      const hist = qpHist();
+      if (!hist.length) return '';
+      const rows = hist.map((h, i) => `<button type="button" class="qp-hist-p" onclick="qpKhatmPage(qpHist()[${i}])"><span>${L(`মোট ${toBn(h.cal)} দিন, এর মধ্যে ${toBn(h.repeats)} দিন আবার পড়া`, `${h.cal} days in all, ${h.repeats} read again`)}</span><small>${h.start && h.end ? `${qpDate(h.start)} → ${qpDate(h.end)}` : ''}</small></button>`).join('');
+      return `<div class="qp-hist"><strong>${L('অধ্যয়নের ইতিহাস', 'Reading history')}</strong>${rows}</div>`;
+    }
+
+    // where the current run stands: days so far, and how many of them were read again
+    function qpRunStatsLine() {
+      const s = qpKhatmStats();
+      if (!s.days) return '';
+      return `<p class="qp-p">${L(`এ পর্যন্ত মোট ${toBn(s.cal)} দিন, এর মধ্যে ${toBn(s.repeats)} দিন আবার পড়া হয়েছে।`, `So far ${s.cal} days, ${s.repeats} of them read again.`)}</p>`;
+    }
+
     function qpCard(inDock) {
       const p = qpSt();
       if (inDock && qv.sheet && p.years && document.getElementById('qDockPlan')) return qpSheetHtml();
@@ -7881,6 +8417,7 @@ async function oaSync() {
         `<div class="qp-stats"><span><strong>${qNum(st.pct)}%</strong>${L('শেষ হয়েছে', 'complete')}</span><span><strong>${qNum(st.pos)}</strong>${L(`/${toBn(QP_TOTAL)} আয়াত`, `of ${QP_TOTAL} verses`)}</span><span><strong>${qNum(st.surahs)}</strong>${L(`/${toBn(114)} সূরা`, 'of 114 surahs')}</span><span><strong>${qNum(st.streak)}</strong>${L('দিন টানা', 'day streak')}</span></div>` +
         (fin ? `<p class="qp-p">${L('আলহামদুলিল্লাহ, পুরো কুরআন একবার শেষ হয়েছে।', 'Alhamdulillah, you have completed the whole Quran once.')}</p>`
           : '') +
+        qpRunStatsLine() + qpHistList() +
         `<div class="qp-btns">${chip}<button type="button" class="mini-btn" onclick="qv.planEdit = !qv.planEdit; qv.planDel = false; qpPaint()"><span class="ms ms-sm">tune</span><span>${L('সময় বাড়ান বা কমান', 'Extend or shorten')}</span></button>` +
         (doneSurahs.length ? `<button type="button" class="mini-btn" onclick="qv.planSur = !qv.planSur; qpPaint()"><span class="ms ms-sm">done_all</span><span>${L(`শেষ হওয়া সূরা ${toBn(doneSurahs.length)}`, `Finished surahs ${doneSurahs.length}`)}</span></button>` : '') + `</div>` +
         (qv.planSur && doneSurahs.length ? `<div class="qp-surs">${doneSurahs.map(m => `<span class="badge">${qNum(m.n)}. ${qName(m)}</span>`).join('')}</div>` : '') +
@@ -7918,17 +8455,36 @@ async function oaSync() {
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
       if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qBack()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button>`;
-      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত দেখেছেন`, `${seen} of ${d.n} verses viewed`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('এতক্ষণ পড়ার সময় নিয়ে অধ্যয়ন করুন। শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'Take time to read and reflect. When finished, tap the Alhamdulillah button below.')}</small><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()" style="margin-top:12px"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button></div>`;
+      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত দেখেছেন`, `${seen} of ${d.n} verses viewed`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('এতক্ষণ পড়ার সময় নিয়ে অধ্যয়ন করুন। শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'Take time to read and reflect. When finished, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div></div>`;
     }
 
     function qpDone() {
       const p = qpSt(), k = dateKey(getBDNow()), d = qpToday(); if (!d || !d.n) return;
+      let fresh = false;
       if (!d.d) {
         d.d = Date.now(); p.pos = Math.max(p.pos, d.f + d.n);
+        fresh = true;
+        qpLogAdd(k, d, 'done');                        // today's entry: read
       }
       if (qv.qpAct) { state.checks[k] = state.checks[k] || {}; if (!state.checks[k][qv.qpAct]) { state.checks[k][qv.qpAct] = true; state.ct = state.ct || {}; (state.ct[k] = state.ct[k] || {})[qv.qpAct] = Date.now(); } }
       saveState(); document.getElementById('qpFoot').innerHTML = qpFoot(); if (typeof updateAllViews === 'function') updateAllViews();
       qpRefreshCard();
+      // the last verses are done: the run is counted and the completion screen comes up
+      if (fresh && p.pos >= QP_TOTAL) { const e = qpArchive(); if (e) { saveState(); qpKhatmPage(e); } }
+    }
+
+    // v1.63.56: finish today without moving on — tomorrow shows the very same verses again
+    function qpRepeat() {
+      const p = qpSt(), k = dateKey(getBDNow()), d = qpToday();
+      if (!d || !d.n || d.d) return;                 // double-press guard, today is already marked
+      d.d = Date.now();                              // streak and progress count today as before
+      qpLogAdd(k, d, 'repeat');                      // today's entry: repeated tomorrow
+      const t = getBDNow(); t.setDate(t.getDate() + 1);
+      p.rep = { f: d.f, n: d.n, day: dateKey(t) };   // the plan itself does not advance
+      if (qv.qpAct) { state.checks[k] = state.checks[k] || {}; if (!state.checks[k][qv.qpAct]) { state.checks[k][qv.qpAct] = true; state.ct = state.ct || {}; (state.ct[k] = state.ct[k] || {})[qv.qpAct] = Date.now(); } }
+      saveState(); const f = document.getElementById('qpFoot'); if (f) f.innerHTML = qpFoot(); if (typeof updateAllViews === 'function') updateAllViews();
+      qpRefreshCard();
+      showToast(L('ঠিক আছে, আগামীকালও এই আয়াতগুলো থাকবে।', 'Okay, these verses will be here again tomorrow.'), 'replay');
     }
 
     // the pill on the home rows and the button on the big card
@@ -8240,6 +8796,10 @@ async function oaSync() {
 
     const Q_META = [{"n":1,"bn":"আল-ফাতিহা","ar":"الفاتحة","en":"Al-Fatihah","v":7,"m":1,"r":[1],"j":[[1,1]],"j0":1},{"n":2,"bn":"আল-বাকারা","ar":"البقرة","en":"Al-Baqarah","v":286,"m":0,"r":[1,8,21,30,40,47,60,62,72,83,87,97,104,113,122,130,142,148,153,164,168,177,183,189,197,211,217,222,229,232,236,243,249,254,258,261,267,274,282,284],"j":[[142,2],[253,3]],"j0":1},{"n":3,"bn":"আলে ইমরান","ar":"آل عمران","en":"Ali 'Imran","v":200,"m":0,"r":[1,10,21,31,42,55,64,72,81,92,102,110,121,130,144,149,156,172,181,190],"j":[[93,4]],"j0":3},{"n":4,"bn":"আন-নিসা","ar":"النساء","en":"An-Nisa","v":176,"m":0,"r":[1,11,15,23,26,34,43,51,60,71,77,88,92,97,101,105,113,116,127,135,142,153,163,172],"j":[[24,5],[148,6]],"j0":4},{"n":5,"bn":"আল-মায়িদা","ar":"المائدة","en":"Al-Ma'idah","v":120,"m":0,"r":[1,6,12,20,27,35,44,51,57,67,78,87,94,101,109,116],"j":[[82,7]],"j0":6},{"n":6,"bn":"আল-আনআম","ar":"الأنعام","en":"Al-An'am","v":165,"m":1,"r":[1,11,21,31,42,51,56,61,71,83,91,95,101,111,122,130,141,145,151,155],"j":[[111,8]],"j0":7},{"n":7,"bn":"আল-আরাফ","ar":"الأعراف","en":"Al-A'raf","v":206,"m":1,"r":[1,11,26,32,40,48,54,59,65,73,85,94,100,109,127,130,142,148,152,158,163,172,182,189],"j":[[88,9]],"s":[206],"j0":8},{"n":8,"bn":"আল-আনফাল","ar":"الأنفال","en":"Al-Anfal","v":75,"m":0,"r":[1,11,20,29,38,45,49,59,65,70],"j":[[41,10]],"j0":9},{"n":9,"bn":"আত-তাওবা","ar":"التوبة","en":"At-Tawbah","v":129,"m":0,"r":[1,7,17,25,30,38,43,60,67,73,81,90,100,111,119,123],"j":[[93,11]],"j0":10},{"n":10,"bn":"ইউনুস","ar":"يونس","en":"Yunus","v":109,"m":1,"r":[1,11,21,31,41,54,61,71,83,93,104],"j0":11},{"n":11,"bn":"হুদ","ar":"هود","en":"Hud","v":123,"m":1,"r":[1,9,25,36,50,61,69,84,96,110],"j":[[6,12]],"j0":11},{"n":12,"bn":"ইউসুফ","ar":"يوسف","en":"Yusuf","v":111,"m":1,"r":[1,7,21,30,36,43,50,58,69,80,94,105],"j":[[53,13]],"j0":12},{"n":13,"bn":"আর-রাদ","ar":"الرعد","en":"Ar-Ra'd","v":43,"m":0,"r":[1,8,19,27,32,38],"s":[15],"j0":13},{"n":14,"bn":"ইবরাহীম","ar":"ابراهيم","en":"Ibrahim","v":52,"m":1,"r":[1,7,13,22,28,35,42],"j0":13},{"n":15,"bn":"আল-হিজর","ar":"الحجر","en":"Al-Hijr","v":99,"m":1,"r":[1,16,26,45,61,80],"j":[[1,14]],"j0":14},{"n":16,"bn":"আন-নাহল","ar":"النحل","en":"An-Nahl","v":128,"m":1,"r":[1,10,22,26,35,41,51,61,66,71,77,84,90,101,111,120],"s":[50],"j0":14},{"n":17,"bn":"বনী ইসরাঈল","ar":"الإسراء","en":"Al-Isra","v":111,"m":1,"r":[1,11,23,31,41,53,61,71,78,85,94,101],"j":[[1,15]],"s":[109],"j0":15},{"n":18,"bn":"আল-কাহফ","ar":"الكهف","en":"Al-Kahf","v":110,"m":1,"r":[1,13,18,23,32,45,50,54,60,71,83,102],"j":[[75,16]],"j0":15},{"n":19,"bn":"মারইয়াম","ar":"مريم","en":"Maryam","v":98,"m":1,"r":[1,16,41,51,66,83],"s":[58],"j0":16},{"n":20,"bn":"ত্বা-হা","ar":"طه","en":"Taha","v":135,"m":1,"r":[1,25,55,77,90,105,116,129],"j0":16},{"n":21,"bn":"আল-আম্বিয়া","ar":"الأنبياء","en":"Al-Anbya","v":112,"m":1,"r":[1,11,30,42,51,76,94],"j":[[1,17]],"j0":17},{"n":22,"bn":"আল-হাজ্জ","ar":"الحج","en":"Al-Hajj","v":78,"m":0,"r":[1,11,23,26,34,39,49,58,65,73],"s":[18,77],"j0":17},{"n":23,"bn":"আল-মুমিনুন","ar":"المؤمنون","en":"Al-Mu'minun","v":118,"m":1,"r":[1,23,33,51,78,93],"j":[[1,18]],"j0":18},{"n":24,"bn":"আন-নূর","ar":"النور","en":"An-Nur","v":64,"m":0,"r":[1,11,21,27,35,41,51,58,62],"j0":18},{"n":25,"bn":"আল-ফুরকান","ar":"الفرقان","en":"Al-Furqan","v":77,"m":1,"r":[1,10,21,35,45,61],"j":[[21,19]],"s":[60],"j0":18},{"n":26,"bn":"আশ-শুআরা","ar":"الشعراء","en":"Ash-Shu'ara","v":227,"m":1,"r":[1,10,34,52,69,105,123,141,160,176,192],"j0":19},{"n":27,"bn":"আন-নামল","ar":"النمل","en":"An-Naml","v":93,"m":1,"r":[1,15,32,45,59,67,83],"j":[[56,20]],"s":[26],"j0":19},{"n":28,"bn":"আল-কাসাস","ar":"القصص","en":"Al-Qasas","v":88,"m":1,"r":[1,14,22,29,43,51,61,76,83],"j0":20},{"n":29,"bn":"আল-আনকাবুত","ar":"العنكبوت","en":"Al-'Ankabut","v":69,"m":1,"r":[1,14,23,31,45,52,64],"j":[[46,21]],"j0":20},{"n":30,"bn":"আর-রূম","ar":"الروم","en":"Ar-Rum","v":60,"m":1,"r":[1,11,20,28,41,54],"j0":21},{"n":31,"bn":"লুকমান","ar":"لقمان","en":"Luqman","v":34,"m":1,"r":[1,12,20,31],"j0":21},{"n":32,"bn":"আস-সাজদা","ar":"السجدة","en":"As-Sajdah","v":30,"m":1,"r":[1,12,23],"s":[15],"j0":21},{"n":33,"bn":"আল-আহযাব","ar":"الأحزاب","en":"Al-Ahzab","v":73,"m":0,"r":[1,9,21,28,35,41,53,59,69],"j":[[31,22]],"j0":21},{"n":34,"bn":"সাবা","ar":"سبإ","en":"Saba","v":54,"m":1,"r":[1,10,22,31,37,46],"j0":22},{"n":35,"bn":"ফাতির","ar":"فاطر","en":"Fatir","v":45,"m":1,"r":[1,8,15,27,38],"j0":22},{"n":36,"bn":"ইয়াসীন","ar":"يس","en":"Ya-Sin","v":83,"m":1,"r":[1,13,33,51,68],"j":[[28,23]],"j0":22},{"n":37,"bn":"আস-সাফফাত","ar":"الصافات","en":"As-Saffat","v":182,"m":1,"r":[1,22,75,114,139],"j0":23},{"n":38,"bn":"সোয়াদ","ar":"ص","en":"Sad","v":88,"m":1,"r":[1,15,27,41,65],"s":[24],"j0":23},{"n":39,"bn":"আয-যুমার","ar":"الزمر","en":"Az-Zumar","v":75,"m":1,"r":[1,10,22,32,42,53,64,71],"j":[[32,24]],"j0":23},{"n":40,"bn":"গাফির","ar":"غافر","en":"Ghafir","v":85,"m":1,"r":[1,10,21,28,38,51,61,69,79],"j0":24},{"n":41,"bn":"ফুসসিলাত","ar":"فصلت","en":"Fussilat","v":54,"m":1,"r":[1,9,19,26,33,45],"j":[[47,25]],"s":[38],"j0":24},{"n":42,"bn":"আশ-শূরা","ar":"الشورى","en":"Ash-Shuraa","v":53,"m":1,"r":[1,10,20,30,44],"j0":25},{"n":43,"bn":"আয-যুখরুফ","ar":"الزخرف","en":"Az-Zukhruf","v":89,"m":1,"r":[1,16,26,36,46,57,68],"j0":25},{"n":44,"bn":"আদ-দুখান","ar":"الدخان","en":"Ad-Dukhan","v":59,"m":1,"r":[1,30,43],"j0":25},{"n":45,"bn":"আল-জাসিয়া","ar":"الجاثية","en":"Al-Jathiyah","v":37,"m":1,"r":[1,12,22,27],"j0":25},{"n":46,"bn":"আল-আহকাফ","ar":"الأحقاف","en":"Al-Ahqaf","v":35,"m":1,"r":[1,11,21,27],"j":[[1,26]],"j0":26},{"n":47,"bn":"মুহাম্মাদ","ar":"محمد","en":"Muhammad","v":38,"m":0,"r":[1,12,20,29],"j0":26},{"n":48,"bn":"আল-ফাতহ","ar":"الفتح","en":"Al-Fath","v":29,"m":0,"r":[1,11,18,27],"j0":26},{"n":49,"bn":"আল-হুজুরাত","ar":"الحجرات","en":"Al-Hujurat","v":18,"m":0,"r":[1,11],"j0":26},{"n":50,"bn":"ক্বাফ","ar":"ق","en":"Qaf","v":45,"m":1,"r":[1,16,30],"j0":26},{"n":51,"bn":"আয-যারিয়াত","ar":"الذاريات","en":"Adh-Dhariyat","v":60,"m":1,"r":[1,24,47],"j":[[31,27]],"j0":26},{"n":52,"bn":"আত-তূর","ar":"الطور","en":"At-Tur","v":49,"m":1,"r":[1,29],"j0":27},{"n":53,"bn":"আন-নাজম","ar":"النجم","en":"An-Najm","v":62,"m":1,"r":[1,26,33],"s":[62],"j0":27},{"n":54,"bn":"আল-কামার","ar":"القمر","en":"Al-Qamar","v":55,"m":1,"r":[1,23,41],"j0":27},{"n":55,"bn":"আর-রাহমান","ar":"الرحمن","en":"Ar-Rahman","v":78,"m":0,"r":[1,26,46],"j0":27},{"n":56,"bn":"আল-ওয়াকিয়া","ar":"الواقعة","en":"Al-Waqi'ah","v":96,"m":1,"r":[1,39,75],"j0":27},{"n":57,"bn":"আল-হাদীদ","ar":"الحديد","en":"Al-Hadid","v":29,"m":0,"r":[1,11,20,26],"j0":27},{"n":58,"bn":"আল-মুজাদালা","ar":"المجادلة","en":"Al-Mujadila","v":22,"m":0,"r":[1,7,14],"j":[[1,28]],"j0":28},{"n":59,"bn":"আল-হাশর","ar":"الحشر","en":"Al-Hashr","v":24,"m":0,"r":[1,11,18],"j0":28},{"n":60,"bn":"আল-মুমতাহিনা","ar":"الممتحنة","en":"Al-Mumtahanah","v":13,"m":0,"r":[1,7],"j0":28},{"n":61,"bn":"আস-সাফ","ar":"الصف","en":"As-Saf","v":14,"m":0,"r":[1,10],"j0":28},{"n":62,"bn":"আল-জুমুআ","ar":"الجمعة","en":"Al-Jumu'ah","v":11,"m":0,"r":[1,9],"j0":28},{"n":63,"bn":"আল-মুনাফিকুন","ar":"المنافقون","en":"Al-Munafiqun","v":11,"m":0,"r":[1,9],"j0":28},{"n":64,"bn":"আত-তাগাবুন","ar":"التغابن","en":"At-Taghabun","v":18,"m":0,"r":[1,11],"j0":28},{"n":65,"bn":"আত-তালাক","ar":"الطلاق","en":"At-Talaq","v":12,"m":0,"r":[1,8],"j0":28},{"n":66,"bn":"আত-তাহরীম","ar":"التحريم","en":"At-Tahrim","v":12,"m":0,"r":[1,8],"j0":28},{"n":67,"bn":"আল-মুলক","ar":"الملك","en":"Al-Mulk","v":30,"m":1,"r":[1,15],"j":[[1,29]],"j0":29},{"n":68,"bn":"আল-কলম","ar":"القلم","en":"Al-Qalam","v":52,"m":1,"r":[1,34],"j0":29},{"n":69,"bn":"আল-হাক্কাহ","ar":"الحاقة","en":"Al-Haqqah","v":52,"m":1,"r":[1,38],"j0":29},{"n":70,"bn":"আল-মাআরিজ","ar":"المعارج","en":"Al-Ma'arij","v":44,"m":1,"r":[1,36],"j0":29},{"n":71,"bn":"নূহ","ar":"نوح","en":"Nuh","v":28,"m":1,"r":[1,21],"j0":29},{"n":72,"bn":"আল-জিন","ar":"الجن","en":"Al-Jinn","v":28,"m":1,"r":[1,20],"j0":29},{"n":73,"bn":"আল-মুযযাম্মিল","ar":"المزمل","en":"Al-Muzzammil","v":20,"m":1,"r":[1,20],"j0":29},{"n":74,"bn":"আল-মুদ্দাসসির","ar":"المدثر","en":"Al-Muddaththir","v":56,"m":1,"r":[1,32],"j0":29},{"n":75,"bn":"আল-কিয়ামাহ","ar":"القيامة","en":"Al-Qiyamah","v":40,"m":1,"r":[1,31],"j0":29},{"n":76,"bn":"আল-ইনসান","ar":"الانسان","en":"Al-Insan","v":31,"m":0,"r":[1,23],"j0":29},{"n":77,"bn":"আল-মুরসালাত","ar":"المرسلات","en":"Al-Mursalat","v":50,"m":1,"r":[1,41],"j0":29},{"n":78,"bn":"আন-নাবা","ar":"النبإ","en":"An-Naba","v":40,"m":1,"r":[1,31],"j":[[1,30]],"j0":30},{"n":79,"bn":"আন-নাযিআত","ar":"النازعات","en":"An-Nazi'at","v":46,"m":1,"r":[1,27],"j0":30},{"n":80,"bn":"আবাসা","ar":"عبس","en":"'Abasa","v":42,"m":1,"r":[1],"j0":30},{"n":81,"bn":"আত-তাকভীর","ar":"التكوير","en":"At-Takwir","v":29,"m":1,"r":[1],"j0":30},{"n":82,"bn":"আল-ইনফিতার","ar":"الإنفطار","en":"Al-Infitar","v":19,"m":1,"r":[1],"j0":30},{"n":83,"bn":"আল-মুতাফফিফীন","ar":"المطففين","en":"Al-Mutaffifin","v":36,"m":1,"r":[1],"j0":30},{"n":84,"bn":"আল-ইনশিকাক","ar":"الإنشقاق","en":"Al-Inshiqaq","v":25,"m":1,"r":[1],"s":[21],"j0":30},{"n":85,"bn":"আল-বুরূজ","ar":"البروج","en":"Al-Buruj","v":22,"m":1,"r":[1],"j0":30},{"n":86,"bn":"আত-তারিক","ar":"الطارق","en":"At-Tariq","v":17,"m":1,"r":[1],"j0":30},{"n":87,"bn":"আল-আলা","ar":"الأعلى","en":"Al-A'la","v":19,"m":1,"r":[1],"j0":30},{"n":88,"bn":"আল-গাশিয়াহ","ar":"الغاشية","en":"Al-Ghashiyah","v":26,"m":1,"r":[1],"j0":30},{"n":89,"bn":"আল-ফাজর","ar":"الفجر","en":"Al-Fajr","v":30,"m":1,"r":[1],"j0":30},{"n":90,"bn":"আল-বালাদ","ar":"البلد","en":"Al-Balad","v":20,"m":1,"r":[1],"j0":30},{"n":91,"bn":"আশ-শামস","ar":"الشمس","en":"Ash-Shams","v":15,"m":1,"r":[1],"j0":30},{"n":92,"bn":"আল-লাইল","ar":"الليل","en":"Al-Layl","v":21,"m":1,"r":[1],"j0":30},{"n":93,"bn":"আদ-দুহা","ar":"الضحى","en":"Ad-Duhaa","v":11,"m":1,"r":[1],"j0":30},{"n":94,"bn":"আশ-শারহ","ar":"الشرح","en":"Ash-Sharh","v":8,"m":1,"r":[1],"j0":30},{"n":95,"bn":"আত-তীন","ar":"التين","en":"At-Tin","v":8,"m":1,"r":[1],"j0":30},{"n":96,"bn":"আল-আলাক","ar":"العلق","en":"Al-'Alaq","v":19,"m":1,"r":[1],"s":[19],"j0":30},{"n":97,"bn":"আল-কদর","ar":"القدر","en":"Al-Qadr","v":5,"m":1,"r":[1],"j0":30},{"n":98,"bn":"আল-বাইয়্যিনাহ","ar":"البينة","en":"Al-Bayyinah","v":8,"m":0,"r":[1],"j0":30},{"n":99,"bn":"আয-যিলযাল","ar":"الزلزلة","en":"Az-Zalzalah","v":8,"m":0,"r":[1],"j0":30},{"n":100,"bn":"আল-আদিয়াত","ar":"العاديات","en":"Al-'Adiyat","v":11,"m":1,"r":[1],"j0":30},{"n":101,"bn":"আল-কারিআহ","ar":"القارعة","en":"Al-Qari'ah","v":11,"m":1,"r":[1],"j0":30},{"n":102,"bn":"আত-তাকাসুর","ar":"التكاثر","en":"At-Takathur","v":8,"m":1,"r":[1],"j0":30},{"n":103,"bn":"আল-আসর","ar":"العصر","en":"Al-'Asr","v":3,"m":1,"r":[1],"j0":30},{"n":104,"bn":"আল-হুমাযাহ","ar":"الهمزة","en":"Al-Humazah","v":9,"m":1,"r":[1],"j0":30},{"n":105,"bn":"আল-ফীল","ar":"الفيل","en":"Al-Fil","v":5,"m":1,"r":[1],"j0":30},{"n":106,"bn":"কুরাইশ","ar":"قريش","en":"Quraysh","v":4,"m":1,"r":[1],"j0":30},{"n":107,"bn":"আল-মাউন","ar":"الماعون","en":"Al-Ma'un","v":7,"m":1,"r":[1],"j0":30},{"n":108,"bn":"আল-কাওসার","ar":"الكوثر","en":"Al-Kawthar","v":3,"m":1,"r":[1],"j0":30},{"n":109,"bn":"আল-কাফিরুন","ar":"الكافرون","en":"Al-Kafirun","v":6,"m":1,"r":[1],"j0":30},{"n":110,"bn":"আন-নাসর","ar":"النصر","en":"An-Nasr","v":3,"m":0,"r":[1],"j0":30},{"n":111,"bn":"আল-মাসাদ","ar":"المسد","en":"Al-Masad","v":5,"m":1,"r":[1],"j0":30},{"n":112,"bn":"আল-ইখলাস","ar":"الإخلاص","en":"Al-Ikhlas","v":4,"m":1,"r":[1],"j0":30},{"n":113,"bn":"আল-ফালাক","ar":"الفلق","en":"Al-Falaq","v":5,"m":1,"r":[1],"j0":30},{"n":114,"bn":"আন-নাস","ar":"الناس","en":"An-Nas","v":6,"m":1,"r":[1],"j0":30}];
 
+    const Q_SURAH_MEAN_BN = ["সূচনা", "গাভী", "ইমরানের পরিবার", "নারীগণ", "খাবারভর্তি টেবিল", "গবাদি পশু", "উচ্চস্থান", "যুদ্ধলব্ধ সম্পদ", "তওবা", "নবী ইউনুস (আ.)", "নবী হুদ (আ.)", "নবী ইউসুফ (আ.)", "বজ্রধ্বনি", "নবী ইব্রাহিম (আ.)", "পাথুরে অঞ্চল", "মৌমাছি", "রাত্রিকালীন ভ্রমণ", "গুহা", "মারইয়াম (আ.)", "হরফে মুকাত্তাত", "নবীগণ", "হজ", "বিশ্বাসীগণ", "আলো", "মানদণ্ড", "কবিগণ", "পিঁপড়া", "কাহিনী", "মাকড়সা", "রোমান জাতি", "লুকমান হাকিম", "সিজদা", "সম্মিলিত বাহিনী", "সাবা", "সূচনাকারী", "হরফে মুকাত্তাত", "সারিবদ্ধ দল", "সোয়াদ অক্ষর", "সৈন্যদল", "ক্ষমাশীল", "বিস্তারিত ব্যাখ্যা", "পরামর্শ", "স্বর্ণালংকার", "ধোঁয়া", "নতজানু", "বালির টিলা", "নবী মুহাম্মদ (সা.)", "বিজয়", "কক্ষসমূহ", "ক্বাফ অক্ষর", "ছড়িয়ে দেওয়া বাতাস", "তূর পর্বত", "তারা", "চন্দ্র", "পরম করুণাময়", "অনিবার্য", "লোহা", "অভিযোগকারিণী", "নির্বাসন", "পরীক্ষিতা নারী", "সারিবদ্ধ বাহিনী", "জুমার দিন", "মুনাফিকগণ", "পারস্পরিক ক্ষতি", "তালাক", "নিষেধাজ্ঞা", "সার্বভৌমত্ব", "কলম", "সুনিশ্চিত সত্য", "ঊর্ধ্বগামী সিঁড়ি", "নবী নূহ (আ.)", "জিন জাতি", "বস্ত্রাবৃত", "চাদরাবৃত", "পুনরুত্থান", "মানুষ", "দূতগণ", "মহা সংবাদ", "টেনে নেওয়াকারীগণ", "ভ্রুকুটি করলেন", "গুটিয়ে নেওয়া", "বিদীর্ণ হওয়া", "মাপে কমদাতা", "ফেটে যাওয়া", "নক্ষত্রমণ্ডলী", "রাতের আগন্তুক", "সর্বোচ্চ", "আচ্ছন্নকারী", "ভোর", "নগরী", "সূর্য", "রাত", "সকাল", "স্বস্তি", "ডুমুর", "জমাট রক্ত", "মহিমান্বিত রাত", "সুস্পষ্ট প্রমাণ", "ভূমিকম্প", "ছুটন্ত ঘোড়া", "মহাপ্রলয়", "প্রাচুর্যের প্রতিযোগিতা", "সময়", "পরনিন্দাকারী", "হাতি", "কুরাইশ গোত্র", "সামান্য সাহায্য", "প্রাচুর্য", "অবিশ্বাসীগণ", "সাহায্য", "খেজুরের আঁশ", "একনিষ্ঠতা", "ঊষা", "মানুষ"];
+    const Q_SURAH_MEAN_EN = ["The Opener", "The Cow", "Family of Imran", "The Women", "The Table Spread", "The Cattle", "The Heights", "The Spoils of War", "The Repentance", "Jonah", "Hud", "Joseph", "The Thunder", "Abraham", "The Rocky Tract", "The Bee", "The Night Journey", "The Cave", "Mary", "Ta-Ha", "The Prophets", "The Pilgrimage", "The Believers", "The Light", "The Criterion", "The Poets", "The Ant", "The Stories", "The Spider", "The Romans", "Luqman", "The Prostration", "The Combined Forces", "Sheba", "Originator", "Ya Sin", "Those who set the Ranks", "The Letter \"Saad\"", "The Troops", "The Forgiver", "Explained in Detail", "The Consultation", "The Ornaments of Gold", "The Smoke", "The Crouching", "The Wind-Curved Sandhills", "Muhammad", "The Victory", "The Rooms", "The Letter \"Qaf\"", "The Winnowing Winds", "The Mount", "The Star", "The Moon", "The Beneficent", "The Inevitable", "The Iron", "The Pleading Woman", "The Exile", "She that is to be examined", "The Ranks", "The Congregation, Friday", "The Hypocrites", "The Mutual Disillusion", "The Divorce", "The Prohibition", "The Sovereignty", "The Pen", "The Reality", "The Ascending Stairways", "Noah", "The Jinn", "The Enshrouded One", "The Cloaked One", "The Resurrection", "The Man", "The Emissaries", "The Tidings", "Those who drag forth", "He Frowned", "The Overthrowing", "The Cleaving", "The Defrauding", "The Sundering", "The Mansions of the Stars", "The Nightcommer", "The Most High", "The Overwhelming", "The Dawn", "The City", "The Sun", "The Night", "The Morning Hours", "The Relief", "The Fig", "The Clot", "The Power", "The Clear Proof", "The Earthquake", "The Courser", "The Calamity", "The Rivalry in world increase", "The Declining Day", "The Traducer", "The Elephant", "Quraysh", "The Small kindnesses", "The Abundance", "The Disbelievers", "The Divine Support", "The Palm Fiber", "The Sincerity", "The Daybreak", "Mankind"];
+    const qSurMean = m => L(Q_SURAH_MEAN_BN[m.n - 1] || '', Q_SURAH_MEAN_EN[m.n - 1] || '');
+
     // ==================== v63: Quran reader (Arabic, word by word Bangla, translation) ====================
     const Q_BSM = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 
@@ -8261,7 +8821,7 @@ async function oaSync() {
 
     function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
 
-    const Q_ASSET_PATH = 'quran/60d0194731042b07/';
+    const Q_ASSET_PATH = 'quran/60d0194731042b09/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
@@ -8404,6 +8964,10 @@ async function oaSync() {
     const qFull = (n, a) => `${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])} (${qRef(n, a)})`;
 
     const qArabic = (d, a) => d.w[a - 1].filter((x, i) => i % 2 === 0).join(' ');
+    const qWordBn = (d, a, i) => {
+      const value = d?.w?.[a - 1]?.[i * 2 + 1];
+      return String(value ?? '').trim() || L('অর্থ পাওয়া যায়নি', 'Meaning unavailable');
+    };
 
     // people search with the everyday words too, so both spellings are folded into the app's wording
     const qFixQ = s => s.replace(/\u09A8\u09BE\u09AE\u09BE[\u099C\u09AF](?!\u09BC)/g, '\u09B8\u09BE\u09B2\u09BE\u09A4').replace(/\u09B0\u09CB[\u099C\u09AF]\u09BE/g, '\u09B8\u09BF\u09AF\u09BC\u09BE\u09AE');
@@ -8568,6 +9132,7 @@ async function oaSync() {
       qv.study = qv.opening = false;
       qv.q = '';
       qv.tab = 'surah';
+      qv.memReturn = false;
       qv.col = null;
       qv.wordReturn = null; qv.wordStack = [];
       saveState();
@@ -8581,6 +9146,7 @@ async function oaSync() {
       qv.wordStack = []; qv.wordReturn = null;
       qv.hamdPage = false; qHamdPage = false; qHamdCurrent = null; qHamdPeriod = null; qHamdDate = null; qHamdVerses = [];
       qv.sub = null; qv.srch = false; qv.searchFromReader = false; qv.source = null; qv.study = false;
+      qv.memReturn = false;
       qReaderHome();
     }
 
@@ -8591,6 +9157,7 @@ async function oaSync() {
       if (wstack.length || qv.wordReturn) {
         const w = wstack.length ? wstack.pop() : qv.wordReturn;
         qv.wordReturn = wstack.length ? wstack[wstack.length - 1] : null;
+        if (w.studyReturn) window.__xStudyReturn = w.studyReturn;
         qOpen(w.n, w.a, false);
         setTimeout(() => {
           qWord(w.n, w.a, w.i);
@@ -8599,6 +9166,21 @@ async function oaSync() {
         return;
       }
       if (qv.sub) { const f = qv.subFrom; qv.sub = null; if (f) qOpen(f[0], f[1], false); else qIndex(); return; }
+      if (qv.memReturn) {
+        qv.memReturn = false; qv.n = null; qv.opening = false; qv.tab = 'mem'; qIndex(); return;
+      }
+      if (window.__studyJumpReturn) {
+        const ret = window.__studyJumpReturn;
+        delete window.__studyJumpReturn;
+        const reopen = (tries = 0) => {
+          if (qStudy?.reopen && document.getElementById('qtdb' + ret.n + '_' + ret.a)) {
+            qStudy.reopen(ret);
+          } else if (tries < 40) setTimeout(() => reopen(tries + 1), 50);
+        };
+        if (qv.n === ret.n) reopen();
+        else { qOpen(ret.n, ret.a, false); reopen(); }
+        return;
+      }
       if (qv.srch) { qSearchClose(); return; }
       if (qv.hamdPage) { qv.hamdPage = false; qHamdPage = false; qHamdCurrent = null; qHamdPeriod = null; qHamdDate = null; qHamdVerses = []; qIndex(); return; }
       if (qv.study) { qv.study = false; saveState(); qIndex(); return; }
@@ -8623,7 +9205,7 @@ async function oaSync() {
       const page = document.getElementById('qPage');
       const restoreIndexScroll = page && qv.n == null && qv.pageScroll != null;
       if (!restoreIndexScroll) qv.pageScroll = page ? page.scrollTop : qv.pageScroll;
-      const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
+      const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['mem', L('মুখস্থ', 'Memorized'), String(qMem().v.length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
       document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`, false, true) +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<div class="q-micwrap"><button type="button" class="search-box sci-search q-hero-s q-hero-sb" onclick="qSearchView()"><span class="ms ms-sm">search</span><span>${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}</span></button><button type="button" class="q-dir-btn${qv.vDir==='ar'?' ar':''}" data-qvdir onclick="event.preventDefault();event.stopPropagation();qVoiceDirToggle()" aria-label="${qv.vDir==='ar'?L('আরবি মোড চালু','Arabic mode on'):L('বাংলা মোড চালু','Bangla mode on')}" title="${qv.vDir==='ar'?L('আরবি মোড','Arabic mode'):L('বাংলা মোড','Bangla mode')}">${qVoiceDirLabel()}</button><button type="button" class="q-mic q-mic-in" onclick="qVoiceHome()" aria-label="${L('ভয়েসে খুঁজুন', 'Search by voice')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>` +
@@ -8631,6 +9213,10 @@ async function oaSync() {
         `<div class="sci-chips" id="qTabs">` + tabs.map(t => `<button type="button" class="chip${qv.tab === t[0] ? ' active' : ''}" onclick="qv.tab = '${t[0]}'; qv.col = null; qv.q = ''; qIndex()">${t[1]} <span class="n">${qNum(t[2])}</span></button>`).join('') + `</div>` +
         `<div id="qList"></div>`;
       qList();
+      requestAnimationFrame(() => {
+        const activeTab = document.querySelector('#qTabs .chip.active');
+        if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
       if (restoreIndexScroll) {
         requestAnimationFrame(() => { const p = document.getElementById('qPage'); if (p) p.scrollTop = qv.pageScroll || 0; });
       }
@@ -8641,11 +9227,28 @@ async function oaSync() {
       const tb = document.getElementById('qTabs'); if (tb) tb.style.display = qv.q.trim() ? 'none' : '';
       if (qv.q.trim()) return qRunSearch();
       if (qv.srch) { box.innerHTML = qSrchHist(); return; }
-      if (qv.tab === 'surah') box.innerHTML = `<div class="q-surs">` + Q_META.map(m => `<button type="button" class="q-sur" onclick="qOpen(${m.n})"><span class="q-n">${qNum(m.n)}</span><span class="q-sur-t"><strong>${qName(m)}</strong><small>${qMetaLine(m)}</small></span><span class="q-sur-ar">${m.ar}</span></button>`).join('') + `</div>`;
+      if (qv.tab === 'surah') box.innerHTML = `<div class="q-surs">` + Q_META.map(m => `<button type="button" class="q-sur" onclick="qOpen(${m.n})"><span class="q-n">${qNum(m.n)}</span><span class="q-sur-t"><strong>${qName(m)}</strong><small>${qSurMean(m)} · ${m.m ? L('মাক্কী', 'Meccan') : L('মাদানী', 'Medinan')}</small></span><span class="q-sur-arw"><span class="q-sur-ar">${m.ar}</span><small class="q-sur-mean">${L(`${toBn(m.v)} আয়াত`, `${m.v} verses`)} · ${L(`${toBn(m.r.length)} রুকু`, `${m.r.length} ruku`)}</small></span></button>`).join('') + `</div>`;
       else if (qv.tab === 'juz') box.innerHTML = `<div class="q-surs">` + Q_JUZ.map(j => `<button type="button" class="q-sur" onclick="qOpen(${j.n}, ${j.a})"><span class="q-n">${qNum(j.j)}</span><span class="q-sur-t"><strong>${L(`পারা ${toBn(j.j)}`, `Juz ${j.j}`)}</strong><small>${L('শুরু', 'Starts at')}: ${qFull(j.n, j.a)}</small></span><span class="ms sci-go">chevron_right</span></button>`).join('') + `</div>`;
       else if (qv.tab === 'note') qNoteList();
+      else if (qv.tab === 'mem') qMemList();
       else if (qv.tab === 'voc') qVocList();
       else qColList();
+    }
+
+    // A small Quran-home overview: any saved full or partial verse counts once
+    // toward the percentage, while the two counts remain visible separately.
+    function qMemHome(inMemTab = false) {
+      const v = qMem().v, full = v.filter(x => x.t === 'full').length, part = v.length - full;
+      const pct = Math.min(100, (v.length / QP_TOTAL) * 100);
+      const pctText = pct < 0.01 && v.length ? '<০.০১%' : `${toBn(pct < 1 ? pct.toFixed(2) : Math.round(pct))}%`;
+      const preview = v.slice(-3).reverse();
+      return `<section class="q-mem-home" aria-label="${L('মুখস্থ অগ্রগতি', 'Memorization progress')}">
+        <div class="q-mem-home-head"><span class="q-mem-home-icon"><span class="ms">psychology</span></span><div class="q-mem-home-title"><strong>${L('মুখস্থ অগ্রগতি', 'Memorization progress')}</strong><small>${L('কুরআনের সংরক্ষিত আয়াত বা অংশ', 'Saved full or partial verses from the Quran')}</small></div><strong class="q-mem-home-pct">${pctText}</strong></div>
+        <div class="q-mem-home-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct.toFixed(2)}" aria-label="${L(`${pctText} কুরআন মুখস্থ`, `${pctText} of Quran memorized`)}"><div class="q-mem-home-fill" style="width:${pct}%"></div></div>
+        <div class="q-mem-home-stats"><span><b>${qNum(v.length)}</b> ${L('আয়াত/অংশ', 'verses/parts')}</span><span><b>${qNum(full)}</b> ${L('পুরো', 'full')}</span><span><b>${qNum(part)}</b> ${L('আংশিক', 'partial')}</span></div>
+        ${!inMemTab ? (preview.length ? `<div class="q-mem-home-list">${preview.map(x => `<button type="button" class="q-mem-home-row" onclick="qOpen(${x.n}, ${x.a})"><span class="badge">${qRef(x.n, x.a)}</span><small>${qName(Q_META[x.n - 1])} · ${x.t === 'full' ? L('পুরো মুখস্থ', 'Whole verse') : L('আংশিক মুখস্থ', 'Partly memorized')}</small><span class="ms">chevron_right</span></button>`).join('')}</div>` : `<div class="sci-empty">${L('মুখস্থ করা আয়াত এখানে দেখা যাবে।', 'Your memorized verses will appear here.')}</div>`) : ''}
+        ${!inMemTab && v.length > preview.length ? `<div class="q-mem-home-foot"><button type="button" class="q-mem-home-more" onclick="qv.tab = 'mem'; qIndex()">${L('সব মুখস্থ আয়াত দেখুন', 'See all memorized verses')} <span class="ms ms-sm">arrow_forward</span></button></div>` : ''}
+      </section>`;
     }
 
     // highlight an Arabic search word, ignoring harakat and letter variants
@@ -8777,7 +9380,7 @@ async function oaSync() {
       const ref = q.match(/^(\d{1,3})\s*(?:[:,/.।\-،，٫;]|\s)\s*(\d{1,3})$/), only = q.match(/^\d{1,3}$/);
       if (ref) { const n = +ref[1], a = +ref[2], m = Q_META[n - 1]; box.innerHTML = m && a >= 1 && a <= m.v ? `<div class="sci-count">${qFull(n, a)}</div><div class="q-results">${qResult(n, a)}</div>` : `<div class="sci-empty">${L('এই নম্বরে কোনো আয়াত নেই', 'There is no verse with this number')}</div>`; return; }
       const names = Q_META.filter(m => (only && m.n === +q) || (!only && (m.bn.toLowerCase().includes(q) || m.en.toLowerCase().replace(/[-']/g, ' ').includes(q.replace(/[-']/g, ' ')) || qNorm(m.ar).includes(qNorm(raw)))));
-      let head = names.length ? `<div class="q-surs">` + names.map(m => `<button type="button" class="q-sur" onclick="qOpen(${m.n})"><span class="q-n">${qNum(m.n)}</span><span class="q-sur-t"><strong>${qName(m)}</strong><small>${qMetaLine(m)}</small></span><span class="q-sur-ar">${m.ar}</span></button>`).join('') + `</div>` : '';
+      let head = names.length ? `<div class="q-surs">` + names.map(m => `<button type="button" class="q-sur" onclick="qOpen(${m.n})"><span class="q-n">${qNum(m.n)}</span><span class="q-sur-t"><strong>${qName(m)}</strong><small>${qSurMean(m)} · ${m.m ? L('মাক্কী', 'Meccan') : L('মাদানী', 'Medinan')}</small></span><span class="q-sur-arw"><span class="q-sur-ar">${m.ar}</span><small class="q-sur-mean">${L(`${toBn(m.v)} আয়াত`, `${m.v} verses`)} · ${L(`${toBn(m.r.length)} রুকু`, `${m.r.length} ruku`)}</small></span></button>`).join('') + `</div>` : '';
       if (only || raw.length < 2) { box.innerHTML = head || `<div class="sci-empty">${L('অন্তত দুটি অক্ষর লিখুন', 'Type at least two letters')}</div>`; return; }
       const search = qData('search');
       if (!search) {
@@ -8882,9 +9485,9 @@ async function oaSync() {
     }
 
     // the same verse card the reader uses, without ruku marks or quiz, for other pages (ids get a prefix so the reader's own stay unique)
-    function qVerseCard(n, a, d) {
+    function qVerseCard(n, a, d, hideStudy) {
       const m = Object.assign({}, Q_META[n - 1], { r: [], j: [], v: 0 });
-      return qVerse(n, a, m, d).replace(/ id="(qa|qbm|qnb|qnt|qtdb)(\d+_\d+)"/g, ' id="dh$1$2"');
+      return qVerse(n, a, m, d, { hideStudy: !!hideStudy }).replace(/ id="(qa|qbm|qnb|qnt|qtdb)(\d+_\d+)"/g, ' id="dh$1$2"');
     }
     // every verse in the app comes from here: same card, same translations, same font size as the reader
     const qVerseKeys = ns => ns.flatMap(n => [n, ...qTrOn().filter(k => k !== 'mk').map(k => k + n)]);
@@ -8895,17 +9498,17 @@ async function oaSync() {
       return qVersesReady(ns) ? html() : qDeferredMarkup(qVerseKeys(ns), html);
     }
 
-    function qActs(n, a, on) { return `<span class="q-acts"><button type="button" class="mini-btn x-btn" onclick="qCopy(${n}, ${a})" aria-label="${L('কপি', 'Copy')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="mini-btn x-btn" onclick="qShare(${n}, ${a})" aria-label="${L('শেয়ার', 'Share')}"><span class="ms ms-sm">share</span></button><button type="button" class="mini-btn x-btn q-bm${on ? ' on' : ''}" id="qbm${n}_${a}" onclick="qPick(${n}, ${a})" aria-label="${L('সংগ্রহে রাখুন', 'Save to a collection')}"><span class="ms ms-sm">${on ? 'bookmark_added' : 'bookmark'}</span></button><button type="button" class="mini-btn x-btn q-nb${qNotes()[n + ':' + a] ? ' on' : ''}" id="qnb${n}_${a}" onclick="qNoteToggle(${n}, ${a}, this)" aria-label="${L('নোট লিখুন', 'Write a note')}"><span class="ms ms-sm">edit_note</span></button></span>`; }
+    function qActs(n, a, on) { const mm = qMemGet(n, a); return `<span class="q-acts"><button type="button" class="mini-btn x-btn" onclick="qCopy(${n}, ${a})" aria-label="${L('কপি', 'Copy')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="mini-btn x-btn" onclick="qShare(${n}, ${a})" aria-label="${L('শেয়ার', 'Share')}"><span class="ms ms-sm">share</span></button><button type="button" class="mini-btn x-btn q-bm${on ? ' on' : ''}" id="qbm${n}_${a}" onclick="qPick(${n}, ${a})" aria-label="${L('সংগ্রহে রাখুন', 'Save to a collection')}"><span class="ms ms-sm">${on ? 'bookmark_added' : 'bookmark'}</span></button><button type="button" class="mini-btn x-btn q-nb${qNotes()[n + ':' + a] ? ' on' : ''}" id="qnb${n}_${a}" onclick="qNoteToggle(${n}, ${a}, this)" aria-label="${L('নোট লিখুন', 'Write a note')}"><span class="ms ms-sm">edit_note</span></button><button type="button" class="mini-btn x-btn q-mm${mm ? ' on' : ''}" onclick="qMemBtn(this, ${n}, ${a})" aria-label="${L('মুখস্থ হিসেবে সংরক্ষণ করুন', 'Save as memorized')}"><span class="ms ms-sm">${mm ? 'psychology' : 'menu_book'}</span></button></span>`; }
 
-    function qVerse(n, a, m, d) {
-      const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a);
-       let words = ''; for (let i = 0; i < w.length; i += 2) { const wa = qWordAttr(d, a, i / 2), hc = typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, i / 2) : ''; words += `<span class="q-w${wa[1]}${hc}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${i / 2})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(w[i + 1])}</span></span>`; }
+    function qVerse(n, a, m, d, opts = {}) {
+      const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a), mem = qMemGet(n, a);
+       let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''; words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
       return (jz ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
          (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
-        `<div class="q-ayah" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}` +
+        `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}${mem ? qMemChip(mem) : ''}` +
         qActs(n, a, on) + `</div>` +
-         `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d)}${qv.hamdPage ? '' : qStudy.button(n, a)}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
+          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d)}${qv.hamdPage || opts.hideStudy ? '' : qStudy.button(n, a)}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
     }
 
@@ -9015,6 +9618,7 @@ async function oaSync() {
       const m = document.createElement('div'); m.id = 'qMenu'; m.setAttribute('role', 'menu');
       m.style.cssText = `top:${Math.round(rk.bottom + 8)}px;left:${Math.round(rk.right - w)}px;width:${w}px`;
       m.innerHTML = it('note', L('নোট', 'Notes'), ms('edit_note')) + it('col', L('সংগ্রহ', 'Collections'), ms('collections_bookmark')) +
+        it('mem', L('মুখস্থ', 'Memorized'), ms('check_circle')) +
         it('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + it('plan', L('প্ল্যানার', 'Planner'), ms('event_available')) + it('set', L('সেটিংস', 'Settings'), ms('settings'));
       document.body.appendChild(m); btn.setAttribute('aria-expanded', 'true');
     }
@@ -9034,7 +9638,7 @@ async function oaSync() {
     function qSubPage(k) {
       qv.n = null; qv.q = ''; qv.tab = k; qv.col = null; qv.sub = k; qv.srch = false;
       const page = document.getElementById('qPage'); page.classList.remove('q-chrome-off');
-      const t = { note: L('নোট', 'Notes'), col: L('সংগ্রহ', 'Collections'), voc: L('শব্দভাণ্ডার', 'Vocabulary') }[k];
+      const t = { note: L('নোট', 'Notes'), col: L('সংগ্রহ', 'Collections'), mem: L('মুখস্থ', 'Memorized'), voc: L('শব্দভাণ্ডার', 'Vocabulary') }[k];
       document.getElementById('qBody').innerHTML = qBar(`<span class="q-sub-t">${t}</span>`, '', false, false, true) + `<div id="qList"></div>`;
       page.scrollTop = 0; qList();
     }
@@ -9753,13 +10357,21 @@ const qStudy = (() => {
     const refText = ref => '<bdi dir="ltr">'+bn(ref)+'</bdi>';
     const referencePill = (ref, label=ref) => '<button type="button" class="badge" data-context-jump="'+esc(ref)+'" aria-label="'+bn(ref)+' আয়াতে চলে যান">'+refText(label)+'</button>';
     // the verse translation(s) the reader has switched on (Islamic Foundation by default), never the word-by-word file's own line
-    const studyTr = ref => { const [n,a]=split(ref), d=qData(n); const t=qTrOn().map(k=>qTrText(n,a,k,d)).filter(Boolean); return (t.length?t:[d.t[a-1]]).map(x=>'<p>'+esc(x)+'</p>').join(''); };
-    const verseStep = (ref, arabicMarkup) => '<li class="study-context-step">'+referencePill(ref)+
-      '<p class="arabic" dir="rtl" lang="ar">'+arabicMarkup+'</p>'+studyTr(ref)+'</li>';
+    const studyTranslationSource = () => {
+      const names = qTrOn().map(k => { const t = Q_TRS.find(x => x[0] === k); return t ? L(t[1], t[2]) : ''; }).filter(Boolean);
+      const bn = names.length ? names.join(' · ') : 'ইসলামিক ফাউন্ডেশন (চলিত)';
+      const en = names.length ? names.join(' · ') : 'Islamic Foundation';
+      return '<small class="study-tr-source">'+L('অনুবাদ: ' + bn, 'Translation: ' + en)+'</small>';
+    };
+    const studyTr = ref => { const [n,a]=split(ref), d=qData(n); const t=qTrOn().map(k=>qTrText(n,a,k,d)).filter(Boolean); return (t.length?t:[d.t[a-1]]).map(x=>'<p class="study-translation">'+esc(x)+'</p>'+studyTranslationSource()).join(''); };
+    const verseStep = ref => {
+      const [n,a] = split(ref), d = qData(n);
+      return '<li class="study-context-step study-reader-step">'+qVerseCard(n,a,d,true)+'</li>';
+    };
     const verseTimeline = items => '<ol class="study-verse-timeline">'+items.join('')+'</ol>';
     const compact = ref => {
       const [n,a] = split(ref);
-      return verseStep(ref,esc(qArabic(qData(n),a)));
+      return verseStep(ref);
     };
     const disclosure = (label, content, extraClass='') => '<details class="study-verse-more'+extraClass+'"><summary>'+label+
       ' <span class="ms ms-sm" aria-hidden="true">expand_more</span></summary>'+content+'</details>';
@@ -9860,7 +10472,7 @@ const qStudy = (() => {
       while(i<words.length && matched.has(i)) group.push(esc(words[i++]));
       output.push('<mark>'+group.join(' ')+'</mark>');
     }
-    return verseStep(ref,output.join(' '));
+    return verseStep(ref);
   }
 
   function rulingAll(key, skipHint, profileId) {
@@ -9877,8 +10489,10 @@ const qStudy = (() => {
     const sections = topic.sections.map(section => {
       const items = section.passages.map(passage => '<li class="study-context-step">'+
         '<h4>'+esc(passage.title_bn || section.heading_bn)+'</h4>'+passage.verses.map(verse =>
-          '<div class="study-ruling-verse">'+referencePill(verse.ref)+
-          '<p class="arabic" lang="ar" dir="rtl">'+esc(verse.arabic)+'</p><p>'+esc(verse.translation_bn)+'</p></div>').join('')+'</li>');
+          '<div class="study-ruling-verse">'+((() => {
+            const [n,a] = split(verse.ref), d = qData(n);
+            return d ? qVerseCard(n,a,d,true) : referencePill(verse.ref);
+          })())+'</div>').join('')+'</li>');
       return '<section class="study-feature-section"><h3 tabindex="-1" data-profile-section="'+esc(section.id)+'"><span class="ms ms-sm" aria-hidden="true">menu_book</span>'+esc(section.heading_bn)+'</h3><div class="study-reading-card">'+verseTimeline(items)+'</div></section>';
     }).join('');
     return '<div class="study-prophet-profile">'+(stacked?'<h2 class="study-topic-title">'+esc(topic.title_bn)+'</h2>':'')+picker+navigation+(skipHint?'':hint('খসড়া। বিশেষজ্ঞদের যাচাই চলছে।'))+sections+'</div>';
@@ -9900,7 +10514,7 @@ const qStudy = (() => {
         const headingTag = group.title && section.groups ? 'h5' : 'h4';
         const items = group.rows.map(([title,description,refs,mistake,blocks])=>{
           const titleMarkup = section.kind==='duas'
-            ? (blocks?.length ? blocks.map(([ar,tr])=>'<p class="arabic" dir="rtl" lang="ar">'+esc(ar)+'</p><p class="study-dua-tr">'+esc(tr)+'</p>').join('') : '<p class="arabic" dir="rtl" lang="ar">'+esc(title)+'</p>')
+            ? (blocks?.length ? blocks.map(([ar,tr])=>'<p class="arabic" dir="rtl" lang="ar">'+esc(ar)+'</p><p class="study-dua-tr study-translation">'+esc(tr)+'</p>'+studyTranslationSource()).join('') : '<p class="arabic" dir="rtl" lang="ar">'+esc(title)+'</p>')
             : '<'+headingTag+'>'+esc(title)+'</'+headingTag+'>';
           return '<li class="study-context-step">'+titleMarkup+
             (mistake?'<span class="study-context-kind">ভুল ও উপলব্ধি</span>':'')+
@@ -9994,6 +10608,12 @@ const qStudy = (() => {
     const jump=event.target.closest('[data-context-jump]');
     if(jump){
       const [n,a]=split(jump.dataset.contextJump);
+      window.__studyJumpReturn = {
+        n: +selectedRef.split(':')[0],
+        a: +selectedRef.split(':')[1],
+        key: active,
+        id: activeId
+      };
       sheet.close();
       if(!document.getElementById('qPage').classList.contains('open')) xGoVerse(n,a);
       else if(qv.n===n) qGo(a);
@@ -10032,8 +10652,9 @@ const qStudy = (() => {
     let qWd = null;
 
     function qWord(n, a, i) {
+      const sl = window.getSelection(); if (sl && !sl.isCollapsed && sl.toString().trim()) return; // a text selection just happened, don't pop the word over it
       const d = qData(n), tok = d.g && d.g[a - 1] ? d.g[a - 1].split(' ')[i] : null; if (!tok) return;
-      const g = qgParse(tok), ar = d.w[a - 1][i * 2], bn = d.w[a - 1][i * 2 + 1], root = g.lem[2] >= 0 ? Q_ROOTS[g.lem[2]] : null;
+      const g = qgParse(tok), ar = d.w[a - 1][i * 2], bn = qWordBn(d, a, i), root = g.lem[2] >= 0 ? Q_ROOTS[g.lem[2]] : null;
       qWd = { n, a, i, li: g.li, ar, bn }; qFcOn = false;
       const nl = root ? qFmLis(g.li).length : 1, sec = (ic, t) => `<p class="gw-sec"><span class="ms ms-sm">${ic}</span><span>${t}</span></p>`;
       const main = g.tag === 'N' ? QG.N : g.tag === 'V' ? QG.V : QG.Pt, feats = qgFeats(g.stem, g.tag);
@@ -10109,7 +10730,17 @@ const qStudy = (() => {
     function qFormGo(n, a) {
       const page = document.getElementById('qPage');
       const box = document.querySelector('#xModal .modal-box');
-      if (qWd) { (qv.wordStack = qv.wordStack || []).push({ n: qWd.n, a: qWd.a, i: qWd.i, scroll: box ? box.scrollTop : 0, pageScroll: page ? page.scrollTop : 0 }); qv.wordReturn = qv.wordStack[qv.wordStack.length - 1]; }
+      const studyReturn = window.__xStudyReturn || null;
+      if (qWd) {
+        (qv.wordStack = qv.wordStack || []).push({
+          n: qWd.n, a: qWd.a, i: qWd.i,
+          scroll: box ? box.scrollTop : 0,
+          pageScroll: page ? page.scrollTop : 0,
+          studyReturn
+        });
+        qv.wordReturn = qv.wordStack[qv.wordStack.length - 1];
+      }
+      delete window.__xStudyReturn;
       closeModal('xModal');
       if (!page.classList.contains('open')) openQuran(0);
       qOpen(n, a);
@@ -14504,7 +15135,17 @@ function pushInit() {
 
     function fpTgl(k) { qToggle(k); renderFontPanel(); }
 
-    function openFontPanel() { renderFontPanel(); document.getElementById('fontModal').classList.add('open'); }
+    function openFontPanel() {
+      const study = document.getElementById('q-study-sheet');
+      if (study?.open) {
+        window.__fontStudyReturn = {
+          scrollTop: study.querySelector('.study-sheet-inner')?.scrollTop || 0
+        };
+        study.close();
+      }
+      renderFontPanel();
+      document.getElementById('fontModal').classList.add('open');
+    }
     // logos: the gradient drift is SMIL inside the svg, so reduced motion is honoured here
     (function logoMotion() {
       try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('animateTransform.lg-mo').forEach(a => a.remove()); } catch (e) { }
@@ -14747,6 +15388,7 @@ function pushInit() {
       citySel.innerHTML = BD_CITIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
       citySel.value = state.settings.city;
       document.getElementById('modeSelect').value = state.settings.mode;
+      tmodePaint();
       applyDarkMode();
       applyLangMode();
 
@@ -14768,7 +15410,7 @@ function pushInit() {
         saveState();
         updateAllViews();
         renderAlarmModal();
-        showToast(state.alarms.master ? 'মাস্টার অ্যালার্ম চালু করা হয়েছে' : 'মাস্টার অ্যালার্ম বন্ধ করা হয়েছে', state.alarms.master ? 'notifications_active' : 'notifications_off');
+        if (!(state.alarms.master && notifPermSuggest(L('মাস্টার অ্যালার্ম চালু করা হয়েছে। ব্রাউজার নোটিফিকেশনও চালু করবেন?', 'Master alarm on. Also turn on browser notifications?')))) showToast(state.alarms.master ? 'মাস্টার অ্যালার্ম চালু করা হয়েছে' : 'মাস্টার অ্যালার্ম বন্ধ করা হয়েছে', state.alarms.master ? 'notifications_active' : 'notifications_off');
       };
       document.getElementById('unlockAudioTestBtn').onclick = () => {
         ensureAudioContext();
@@ -14797,17 +15439,7 @@ function pushInit() {
           showToast('অ্যালার্মের সুর বাজানো হচ্ছে', 'music_note');
         }
       };
-      document.getElementById('reqNotifPermBtn').onclick = () => {
-        if (!('Notification' in window)) {
-          showToast('এই ব্রাউজার নোটিফিকেশন সমর্থন করে না', 'error');
-          return;
-        }
-        Notification.requestPermission().then(res => {
-          updateNotifStatusBadge();
-          if (res === 'granted') showToast('ব্রাউজার নোটিফিকেশন অনুমোদিত হয়েছে', 'notifications_active');
-          else showToast('নোটিফিকেশন অনুমতি দেওয়া হয়নি', 'notifications_off');
-        });
-      };
+      document.getElementById('reqNotifPermBtn').onclick = () => { notifPermAsk(); };
 
       document.getElementById('enableAllAlarmsBtn').onclick = () => {
         ensureAudioContext();
@@ -14816,7 +15448,7 @@ function pushInit() {
         saveState();
         updateAllViews();
         renderAlarmModal();
-        showToast('সকল সময়ের অ্যালার্ম চালু করা হয়েছে', 'notifications_active');
+        if (!notifPermSuggest(L('সব অ্যালার্ম চালু করা হয়েছে। ব্রাউজার নোটিফিকেশনও চালু করবেন?', 'All alarms are on. Also turn on browser notifications?'))) showToast('সকল সময়ের অ্যালার্ম চালু করা হয়েছে', 'notifications_active');
       };
       document.getElementById('disableAllAlarmsBtn').onclick = () => {
         ALARM_DEFS.forEach(d => { state.alarms.items[d.id].enabled = false; });
@@ -14908,6 +15540,7 @@ function pushInit() {
               if (parsed.x) state.x = parsed.x;
               if (parsed.tq) state.tq = parsed.tq;
               if (parsed.qvoc) state.qvoc = parsed.qvoc;
+              if (parsed.qm) state.qm = parsed.qm;
               if (parsed.sf) state.sf = parsed.sf;
               if (parsed.qz) state.qz = parsed.qz;
               if (parsed.urge) state.urge = parsed.urge;
@@ -14935,7 +15568,7 @@ function pushInit() {
       document.addEventListener('pointerdown', () => ensureAudioContext(), { once: true });
 
       document.querySelectorAll('.lang-seg button[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open:not(#ringingModal)').forEach(m => m.classList.remove('open')); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open:not(#ringingModal)').forEach(m => closeModal(m.id)); });
       document.documentElement.lang = 'bn';
       updateAllViews();
       if (state.settings.lang === 'en') setLang('en');
