@@ -890,7 +890,7 @@
     body.sci-lock { overflow: hidden; }
     .sci-page { position: fixed; inset: 0; z-index: 990; background: var(--bg); color: var(--text); overflow-y: auto; display: none; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .sci-page.open { display: block; }
-    .sci-wrap { max-width: 860px; margin: 0 auto; padding: 0 22px calc(40px + env(safe-area-inset-bottom)); }
+    .sci-wrap { max-width: 860px; margin: 0 auto; padding: 0 18px calc(32px + env(safe-area-inset-bottom)); }
     .sci-bar { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 14px 0 12px; }
     .sci-bar-t { flex: 1; min-width: 0; font-size: 1.15rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sci-bar .x-btn { background: var(--surface); border: 0; flex-shrink: 0; }
@@ -2163,8 +2163,8 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .modal-box .set-row .lang-seg button.active{background:var(--cyan);color:var(--navy)}
 .modal-box .set-row .ctrl-select:hover,.modal-box .set-row .ctrl-btn:hover{filter:brightness(1.08)}
 /* every full page uses the same container width as Home */
-.sci-wrap{max-width:1140px;padding-left:16px;padding-right:16px}
-#sciBody, #sfBody { max-width: none; margin-inline: 0; padding-inline: 0; }
+.sci-wrap{max-width:1140px;padding-left:18px;padding-right:18px}
+#sciBody, #sfBody { max-width: none; margin-inline: 0; }
 #sciBody .sci-chips, #sfBody .sci-chips { margin-inline: 0; padding-inline-start: 0; }
 @media (max-width:720px){.sci-wrap{padding-left:18px;padding-right:18px}}
 
@@ -2813,10 +2813,11 @@ body.has-pron .q-w-pr { display: block; }
 .btn-accent, .btn-danger { font-weight: 400; }
 .mini-btn { min-height: 40px; font-size: var(--t-small); border-radius: 999px; border: 0; }
 .chip { min-height: 40px; padding: 6px 16px; font-size: var(--t-small); font-weight: 400; border-radius: 999px; border: 0; }
-.hero-act-pill { min-height: 40px; font-size: var(--t-small); font-weight: 400; border-radius: 999px; border: 0; }
-.quick-tile, .info-note, .hero-act-pill { border-radius: 999px; }
-.home-period-sheet .hero-act-pill { border-radius: 999px; }
-#nowCard .hero-act-pill, #nowCard .hero-act-pill.done { border-radius: 999px; }
+.hero-act-pill { min-height: 40px; font-size: var(--t-small); font-weight: 400; border-radius: 16px; border: 0; }
+.quick-tile, .hero-act-pill { border-radius: 16px; }
+.info-note { border-radius: 999px; }
+.home-period-sheet .hero-act-pill { border-radius: 16px; }
+#nowCard .hero-act-pill, #nowCard .hero-act-pill.done { border-radius: 16px; }
 .dua-index .chip { min-height: 40px; font-size: var(--t-small); }
 .sci-chips .chip { min-height: 40px; font-size: var(--t-small); }
 .sci-chips .chip span.n { font-size: var(--t-caption); }
@@ -4875,13 +4876,20 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.54', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৪ ডিসেম্বর ২০২৬', '14 December 2026'];
+    const HUSBAN_VERSION = '1.63.55', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.55', items: [
+        ['new', 'দৈনন্দিন জীবনের প্রশ্ন-উত্তরের নতুন পেজ যোগ করা হয়েছে — প্রশ্নের কুরআনি দিকনির্দেশনা, আয়াতের আরবি, শব্দে শব্দে অর্থ ও বাংলা অনুবাদসহ।', 'A new daily-life questions page is added — Quranic guidance for each question, with the Arabic verse, word-by-word meaning and Bangla translation.'],
+        ['fix', 'টাইলস ও মূল আমলের পিলের অতিরিক্ত গোল কোণ (full radius) ঠিক করে 16px করা হয়েছে।', 'The excessive full radius on tiles and core practice pills is fixed to 16px.'],
+        ['fix', 'বিজ্ঞান/লেখার পেজের (sci-page) পাশের ফাঁক সব স্ক্রিনে একরকম 18px করা হয়েছে।', 'The science/article page side padding is now a consistent 18px on every screen.'],
+        ['fix', '“আপডেট” বাটন কাজ না করা ঠিক করা হয়েছে।', 'The Updates button not working is fixed.'],
+        ['fix', 'কোনো অনুবাদ সংস্করণে আয়াত না থাকলে খালি ব্লকের বদলে এখন আর “অনুবাদ নেই” বার্তা দেখায় না।', 'When a verse is missing from one translation edition, the empty block and “no translation” note no longer show.']
+      ] },
       { d: '2026-12-14', v: '1.63.51', items: [
-        L('ভয়েস সার্চে আরবি/বাংলা মোড টগল যোগ করা হয়েছে; “আরবি/বাংলা” বললেও মোড বদলাবে এবং বাংলায় জানিয়ে দেবে।', 'Added an Arabic/Bangla mode toggle to voice search; saying “Arabic/Bangla” also switches mode with a Bangla voice prompt.'),
-        L('আরবি মোডে ভয়েস ইনপুট আরবি স্ক্রিপ্টে সার্চ বক্সে বসে সার্চ হবে।', 'In Arabic mode, voice input is placed in the search box in Arabic script and searched.')
+        ['new', 'ভয়েস সার্চে আরবি/বাংলা মোড টগল যোগ করা হয়েছে; “আরবি/বাংলা” বললেও মোড বদলাবে এবং বাংলায় জানিয়ে দেবে।', 'Added an Arabic/Bangla mode toggle to voice search; saying “Arabic/Bangla” also switches mode with a Bangla voice prompt.'],
+        ['new', 'আরবি মোডে ভয়েস ইনপুট আরবি স্ক্রিপ্টে সার্চ বক্সে বসে সার্চ হবে।', 'In Arabic mode, voice input is placed in the search box in Arabic script and searched.']
       ] },
       { d: '2026-12-14', v: '1.63.50', items: [
         ['change', 'হিরো কার্ডে পর্বের নামের পাশের আইকন সরানো হয়েছে। সময়ের পরিসরও এখন একদম বামে।', 'The icon beside the period name on the hero card is removed. The time range is now also at the far left.'],
@@ -5137,7 +5145,7 @@ body.has-pron .q-w-pr { display: block; }
       const T = { new: ['নতুন', 'New'], change: ['বদল', 'Changed'], fix: ['ঠিক করা', 'Fixed'] };
       xOpen('update', L('আপডেট', 'Updates'), `<p class="x-lead">${L(`এখন আপনার কাছে আছে সংস্করণ ${toBn(HUSBAN_VERSION)}${HUSBAN_BETA()}। কোন দিন কী নতুন এসেছে, কী বদলেছে আর কী ঠিক করা হয়েছে, নিচে দেখুন।`, `You have version ${HUSBAN_VERSION}${HUSBAN_BETA()}. See below what came, changed and was fixed on each day.`)}</p>
         <div class="up-tl">${HUSBAN_LOG.map((g, i) => `<div class="up-day${i === 0 ? ' now' : ''}"><div class="up-dot"></div><div class="up-body"><div class="up-h"><b>${xLogDay(g.d)}${g.upto ? L(' ও তার আগে', ' and before') : ''}</b>${g.v ? `<span class="up-v">${L(`সংস্করণ ${toBn(g.v)}${HUSBAN_BETA()}`, `Version ${g.v}${HUSBAN_BETA()}`)}</span>` : ''}</div>
-          <ul class="ab-news">${g.items.map(n => `<li><span class="ab-tag ab-${n[0]}">${L(T[n[0]][0], T[n[0]][1])}</span><span>${L(n[1], n[2])}</span></li>`).join('')}</ul></div></div>`).join('')}</div>
+          <ul class="ab-news">${g.items.map(n => `<li><span class="ab-tag ab-${n[0]}">${L((T[n[0]] || T.change)[0], (T[n[0]] || T.change)[1])}</span><span>${L(n[1], n[2])}</span></li>`).join('')}</ul></div></div>`).join('')}</div>
         <p class="hint">${L('এর আগের পরিবর্তনগুলো এই তালিকায় নেই।', 'Earlier changes are not in this list.')}</p>`);
     }
 
@@ -9547,6 +9555,7 @@ async function oaSync() {
       if (qv.hamdPage && qHamdOnly && typeof qHamdTranslationHtml === 'function') return qHamdTranslationHtml();
       const tag = k => { const t = Q_TRS.find(x => x[0] === k); return `<small class="q-trn">${L(t[1], t[2])}</small>`; };
       let on = qTrOn().filter(k => k === 'mk' || qv.cache[k + n]);
+      on = on.filter(k => String(qTrText(n, a, k, d) || '').trim());
       if (!on.length) on = ['mk'];
       return `<div class="q-trs">${on.map(k => { const t = qTrText(n, a, k, d); return `<div class="q-tr1"><p class="q-tr">${t ? qEsc(t) : `<span class="q-trmiss">${L('এই আয়াতের অনুবাদ এই সংস্করণে নেই', 'This verse is not in this translation')}</span>`}</p>${tag(k)}</div>`; }).join('')}</div>`;
     }
