@@ -2805,6 +2805,37 @@ body.has-pron .q-w-pr { display: block; }
 /* Word Bangla meaning */
 .q-w-bn { font-size: calc(var(--t-caption) * var(--bnfs)); font-weight: 400; line-height: var(--lh-sec); color: var(--muted); }
 
+/* DESIGN SYSTEM FIXES — docs/Husban-Design-System.md section 12.
+   Appended overrides only; original declarations stay for rollback.
+   Radius/border, control sizes, bottom-nav label, icon sizes, card padding. */
+.btn-primary, .btn-accent, .btn-danger { border-radius: 999px; border: 0; }
+.btn-primary { font-weight: 700; }
+.btn-accent, .btn-danger { font-weight: 400; }
+.mini-btn { min-height: 40px; font-size: var(--t-small); border-radius: 999px; border: 0; }
+.chip { min-height: 40px; padding: 6px 16px; font-size: var(--t-small); font-weight: 400; border-radius: 999px; border: 0; }
+.hero-act-pill { min-height: 40px; font-size: var(--t-small); font-weight: 400; border-radius: 999px; border: 0; }
+.quick-tile, .info-note, .hero-act-pill { border-radius: 999px; }
+.home-period-sheet .hero-act-pill { border-radius: 999px; }
+#nowCard .hero-act-pill, #nowCard .hero-act-pill.done { border-radius: 999px; }
+.dua-index .chip { min-height: 40px; font-size: var(--t-small); }
+.sci-chips .chip { min-height: 40px; font-size: var(--t-small); }
+.sci-chips .chip span.n { font-size: var(--t-caption); }
+.q-ayah { padding: 14px; }
+.sci-item { padding: 12px 14px; border-radius: 16px; }
+.q-sur { border-radius: 20px; }
+.ms-sm { font-size: 16px; }
+.p-ico .ms { font-size: 20px; }
+.p-ico.lg .ms, #periodsContainer .period-title .p-ico.lg .ms, .ms.ms-sm.ic-allahu, .qp-prog.qp-donebtn .ms { font-size: 20px; }
+.quick-tile .ms, .act-tile .ms, .x-choose .ms, .q-quiz > .ms { font-size: 20px; }
+.om-btn .om-go, button.x-amal-empty .om-go, button.x-amal-empty > .ms:last-child { font-size: 20px !important; }
+.info-btn .ms, .period-head .alarm-pill-btn .ms, .q-mem-home-row .ms { font-size: 20px; }
+.vtl-toggle .ms, .q-dl-x .ms, .tr-seg button .ms, .pg-range button .ms, .mn-pager button .ms, .hero-qp .ms, .q-dock button .ms, #qMenu .ms { font-size: 20px; }
+.q-acts .x-btn > .ms { font-size: 16px; }
+@media (max-width: 720px) {
+  .tab-btn { font-size: var(--t-caption); font-weight: 400; }
+  .tab-btn.active { font-weight: 700; }
+}
+
 </style>
 </head>
 <body>
