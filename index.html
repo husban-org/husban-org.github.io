@@ -1011,7 +1011,7 @@
     .q-sur:hover .q-n { background: var(--surface-2); }
     .q-sur-t { flex: 1; min-width: 0; } .q-sur-t strong { display: block; font-weight: 700; line-height: 1.3; } .q-sur-t small { display: block; margin-top: 6px; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
     .q-sur-ar { font-family: var(--font-ar); font-size: 1.35rem; line-height: 1.6; flex-shrink: 0; }
-    .q-sur-arw { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0; min-width: 0; text-align: end; } .q-sur-mean { font-size: 0.72rem; color: var(--muted); line-height: 1.4; max-width: 168px; } .q-sur-fav { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); cursor: pointer; } .q-sur-fav svg { display: block; margin-top: -1px; transform: translateY(.31px); } .q-sur-fav:hover { color: var(--text); } .q-sur-fav.on { background: var(--cyan); color: var(--navy); } .q-sur-fav.on:hover { background: var(--cyan); color: var(--navy); }
+    .q-sur-arw { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0; min-width: 0; text-align: end; } .q-sur-mean { font-size: 0.72rem; color: var(--muted); line-height: 1.4; max-width: 168px; } .q-sur-fav { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--muted); cursor: pointer; } .q-sur-fav svg { display: block; margin-top: -1px; transform: translateY(.31px); } .q-sur-fav:hover { color: var(--text); } .q-sur-fav.on { background: var(--lime); color: var(--navy); } .q-sur-fav.on:hover { background: var(--lime); color: var(--navy); }
     .q-results { display: flex; flex-direction: column; gap: 8px; }
     .q-res { border: 0; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
     .q-res:hover { background: var(--surface-3); } .q-res-h { display: flex; align-items: center; gap: 8px; } .q-res-h small { color: var(--muted); font-size: 0.82rem; } .q-res .badge { background: var(--surface-3); border-radius: 999px; }
@@ -2719,11 +2719,21 @@ body.has-pron .q-w-pr { display: block; }
 .qp-study-text strong { font-size: .92rem; font-weight: 700; }
 .qp-study-toggle { width: 38px; height: 38px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #e2e7ee; color: var(--text); cursor: pointer; }
 .qp-study-toggle .ms { font-size: 20px; }
-#qBody .qp-study-card.qp-reading-time { background: linear-gradient(100deg, #00ccff 0%, #44d4e0 18%, #80e19b 38%, #afe910 50%, #80e19b 62%, #44d4e0 82%, #00ccff 100%); background-size: 220% 100%; animation: qhDrift 9s ease-in-out infinite alternate; color: #000f2f; }
-#qBody .qp-reading-time .qp-study-go, #qBody .qp-reading-time .qp-study-toggle { color: #000f2f; }
-#qBody .qp-reading-time .qp-study-toggle { background: #f2f5f9; }
-#qBody .qp-reading-time .qp-study-text small { color: #000f2f; opacity: .75; }
-@media (prefers-reduced-motion: reduce) { #qBody .qp-study-card.qp-reading-time { animation: none; } }
+/* reading time: card colours stay as they are; only the left icon carries the gradient */
+#qBody .qp-study-card.qp-reading-time { background: var(--surface); color: var(--text); }
+/* reading-time: left hourglass badge (same as the one-minute icon) + pulsing book icon */
+#qBody .qp-study-pill { display: none; }
+#qBody .qp-study-ic { display: none; }
+#qBody .qp-reading-time .qp-study-pill { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; flex: none; color: #fff; background: linear-gradient(120deg, #00ccff, #afe910, #00ccff); background-size: 220% 220%; animation: omSiriFlow 5s ease-in-out infinite, omSiriGlow 3.2s ease-in-out infinite alternate; }
+#qBody .qp-reading-time .qp-study-pill .ms { font-size: 24px; }
+@media (prefers-reduced-motion: reduce) { #qBody .qp-reading-time .qp-study-pill { animation: none; } }
+/* owner: hamd/dua note + tools */
+#hdNoteHamd .hd-note-h strong, #hdNoteDua .hd-note-h strong { font-size: 16px; }
+#hdNoteHamd > p, #hdNoteDua > p { font-size: 16px; }
+#hdNoteHamd > button.hd-note-ok, #hdNoteDua > button.hd-note-ok { padding-left: 10px; padding-right: 10px; }
+.dua-tools .q-hamd-toggle { order: 0; }
+.dua-tools > .mini-btn { order: 1; padding-right: 16px; }
+.dua-tools::before { order: 2; }
 #qDockPlan .qp-wizard { background: var(--surface); }
 #qDockPlan .qp-wizard > small { color: var(--muted); }
 .qp-wizard-nav { display: flex; justify-content: space-between; gap: 10px; }
@@ -2843,7 +2853,7 @@ body.has-pron .q-w-pr { display: block; }
 .q-td-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .q-td-row .q-td { margin-top: 0; }
 .q-td-row .q-sajda { margin-left: auto; background: var(--lime); color: #000f2f; }
-.q-sajda { background: var(--lime); color: #000f2f; }
+.q-sajda { background: var(--lime); color: #000f2f; padding: 5px 12px; }
 #nowPeriodName { display: flex; align-items: center; width: 100%; }
 .hero-timer { margin-left: auto; font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 /* TYPE SCALE phase: home roles per guide sec.4 */
@@ -2893,7 +2903,70 @@ body.has-pron .q-w-pr { display: block; }
 .dua-body .q-ayah .q-w, .dua-body .q-ayah .q-acts .x-btn, .dua-body .q-ayah .q-note { background: var(--surface-2); }
 .chip.q-hamd-toggle.active { background: transparent; color: var(--text); }
 .q-td-row .q-sajda { margin-left: auto; }
+.q-td-row:not(:has(.q-sajda)) .q-mem-chip { margin-left: auto; }
+#nowPeriodName .hero-period-name > span { font-size: 24px; }
+.q-td-btn b { background: color-mix(in srgb, var(--text) 22%, var(--surface-3)) !important; }
+:root[data-theme="light"] .q-td-btn b { background: var(--surface) !important; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .q-td-btn b { background: var(--surface) !important; } }
+/* owner size pass: home/reader/chrome text sizes */
+#qHomeSub { font-size: 16px; }
+.hero-range { font-size: 15px; }
+.hero-count { font-size: 15px; }
+.hero-act-pill > span:not(.ms):not(.hero-right-actions) { font-size: 15px; }
+.top-prog-btn { font-size: 15px; }
+.home-period-card small { font-size: 14px; }
+.hpc-foot, .home-period-card .hpc-count, .home-period-card .hpc-state { font-size: 14px; }
+.eyebrow-prog { font-size: 16px; color: var(--text); }
+.stat-lbl { font-size: 16px; color: var(--text); }
+.om-btn span.om-sub { font-size: 16px; }
+#xHome .x-amal-home small, #xAmalHome .x-amal-home small,
+#xHome button.x-amal-empty small, #xAmalHome button.x-amal-empty small,
+#xHome .x-mis-card small, #xNightTop .x-amal-home small { font-size: 16px; }
+.quick-tile small, .x-mis-card small, .wk-sub { font-size: 16px; }
+.q-sur-fav.on, .q-sur-fav.on:hover { background: var(--cyan); color: #000f2f; }
+/* owner: uniform card padding */
+.quick-tile, #xTiles .quick-tile { padding: 20px; }
+.x-amal-home, button.x-amal-home, #xHome button.x-amal-empty, #xAmalHome button.x-amal-empty { padding: 20px; }
+.om-btn, .wk-home { padding: 20px; }
+.qp-card.qp-prompt { padding: 20px; }
+#qBody .qp-prompt span:nth-child(2) { flex: 1; font-size: 16px; font-weight: 700; }
+#qBody .qp-card.qp-prompt { position: relative; overflow: hidden; width: 100%; height: auto; min-height: 52px; padding: 20px; border: 0; border-radius: 18px; color: #000f2f; line-height: 1.25; background: linear-gradient(100deg, #00ccff 0%, #44d4e0 18%, #80e19b 38%, #afe910 50%, #80e19b 62%, #44d4e0 82%, #00ccff 100%); background-size: 220% 100%; animation: omSiriFlow 5s ease-in-out infinite; }
+#qBody .qp-card.qp-prompt::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent); transform: skewX(-18deg); animation: qhSheen 5.5s ease-in-out infinite; pointer-events: none; }
+#qBody .qp-card.qp-prompt > * { position: relative; z-index: 1; }
+#qBody .qp-card.qp-prompt .ms { animation: qhNudge 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #qBody .qp-card.qp-prompt, #qBody .qp-card.qp-prompt::after, #qBody .qp-card.qp-prompt .ms { animation: none; } }
+#qBody > div:nth-of-type(2) > p, .q-head p { font-size: 16px; }
+#qTabs .chip { font-size: 16px; font-weight: 400; }
+.sci-chips .chip { font-size: 16px; }
+.q-sur-t strong { font-size: 16px; }
+.q-sur-t small { font-size: 14px; }
+.q-sur-mean { font-size: 14px; }
+.q-fs-t { font-size: 15px; }
+.q-mark.q-juz { font-size: 16px; }
+.q-mark { font-size: 16px; }
+.q-mark small { font-size: 15px; }
+.q-mark-qz { font-size: 14px; }
+.q-ayah-top .badge { font-size: 15px; }
+.q-td-btn > span:not(.ms) { font-size: 15px; }
+#qMenu button > span:not(.ms) { font-size: 15px; }
+.tab-btn { font-size: 15px; }
+#hdNoteHamd p, #hdNoteHamd button { font-size: 15px; }
+#hamdCount { font-size: 14px; }
+.info-note { font-size: 15px; }
+#hamdIndex .chip { font-size: 15px; }
+#dh-hamd .title-left > span:not(.ms) { font-size: 16px; }
+.dua-head-t { font-size: 16px; }
+.dua-tools button { font-size: 15px; }
+#dhSubs button { font-size: 16px; }
+#ilmSeg .ms { display: none; }
+.sci-bar-t { font-size: 18px; }
+.sci-lead { font-size: 15px; }
+.sci-count { font-size: 15px; }
 .q-acts .q-mm { border-radius: 999px; }
+.q-td-row .q-td-btn:not(.q-go):not(.q-mem-chip) { margin-right: -2px; }
+.q-tr { line-height: var(--lh-sec); }
+:root[data-theme="light"] .q-td-btn, :root[data-theme="light"] #qVerses .q-td-btn { background: var(--surface-2); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .q-td-btn, :root:not([data-theme="dark"]) #qVerses .q-td-btn { background: var(--surface-2); } }
 .dua-sec:not(.open) { background: var(--surface); }
 .home-period-sheet .hero-act-pill { border-radius: 16px; }
 #nowCard .hero-act-pill, #nowCard .hero-act-pill.done { border-radius: 16px; }
@@ -2915,6 +2988,50 @@ body.has-pron .q-w-pr { display: block; }
   .tab-btn { font-size: var(--t-caption); font-weight: 400; }
   .tab-btn.active { font-weight: 700; }
 }
+.tab-btn { font-size: 15px; }
+.sci-chips .chip { font-size: 16px; }
+.q-aa .q-fs-t { font-size: 15px; }
+#nowCard > #nowPeriodRange { margin-top: -9px !important; }
+#qHomeSearchT { font-size: 16px; }
+.q-hero-sb > span:not(.ms) { font-size: 15px; }
+.q-n { font-size: 16px; }
+.q-sur-mean { font-size: 12px; }
+.hero-count { color: var(--text); font-size: 16px; font-weight: 400; }
+.hero-timer { color: var(--text); font-weight: 700; }
+#qHomeCard .qh-hero .q-logo, #qBody .q-hero .q-logo { width: 100px; height: 100px; margin: 0; }
+.q-mark.q-juz > .ms { background: var(--lime); color: #000f2f; }
+.home-period-card.is-now { background: var(--surface); }
+.home-period-card.is-now .hpc-state { display: inline-flex; align-items: center; gap: 5px; }
+.home-period-card.is-now .hpc-state::before { content: ''; width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: currentColor; animation: pulse 1.6s infinite; }
+#nowQuickActions .hero-act-pill > span:nth-of-type(2) { font-weight: 700; font-size: 16px; }
+.q-hist-p { font-size: 15px; }
+.q-w-bn { font-size: 15px; }
+.q-tools2 .q-sel select { font-size: 15px; font-weight: 700; }
+#qBody .q-toolbar .q-tools2 .q-aa { padding: 0 18px; }
+#qBody .q-toolbar .q-tools2 .q-aa .q-fs-t { font-weight: 700; }
+#hdNoteHamd > p, #hdNoteDua > p { font-size: 16px; }
+.dh-pane .info-note, #dh-hamd .info-note, #dh-dua .info-note, #dh-signs .info-note { background: transparent; background-image: none; padding: 0; font-size: 16px; }
+.dh-pane .search-box { min-height: 52px; height: 52px; padding: 0 18px; }
+.dh-pane .search-box input { height: 48px; font-size: 16px; }
+.dua-tools > .mini-btn { order: -1; padding-right: 16px; }
+.dua-tools .q-hamd-toggle { padding-left: 12px; }
+.q-hamd-switch i { width: 16px; height: 16px; }
+.q-hamd-toggle.active .q-hamd-switch i { transform: translateX(18px); }
+/* dhikr open section keeps its card surface, nested ayat cards step up to surface-2 */
+.dua-sec.open, .dua-sec.open.card { background: var(--surface); --vc-surface: var(--surface-2); }
+.dua-sec.open .dua-body .q-ayah .q-w, .dua-sec.open .dua-body .q-ayah .q-acts .x-btn, .dua-sec.open .dua-body .q-ayah .q-note { background: var(--surface); }
+.dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: var(--surface); }
+#hamdIndex .chip, #duaIndex .chip, #signsIndex .chip { font-size: 16px; }
+#hamdCount, #duaCount, #signsCount { font-size: 15px; }
+#dhSubs .ms { display: none; }
+#dhSubs { width: fit-content; max-width: 100%; justify-content: flex-start; }
+#dhSubs button { flex: 0 0 auto; padding: 0 18px; }
+#ilmSeg { width: fit-content; max-width: 100%; justify-content: flex-start; }
+#ilmSeg button { flex: 0 0 auto; padding: 0 18px; }
+/* ilm pages: heading bar scrolls with the page so its opaque band no longer slices the rounded cards beneath */
+#tab-ilm .sci-bar, #sciPage .sci-bar, #sfPage .sci-bar { position: static; }
+#hdNoteHamd > button.hd-note-ok, #hdNoteDua > button.hd-note-ok { padding-left: 16px; padding-right: 16px; background: var(--cyan); color: #000f2f; }
+.dua-tools > .mini-btn { background: var(--lime); color: #000f2f; }
 
 </style>
 </head>
@@ -3060,7 +3177,7 @@ body.has-pron .q-w-pr { display: block; }
             <span class="badge" id="hamdCount">--</span>
           </div>
           <div class="info-note">আল্লাহর প্রশংসা ও পবিত্রতার ৬৯টি আয়াত, বিষয় ধরে সাজানো। যেকোনো সময় পড়তে পারেন।</div>
-          <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="hamdSearch" placeholder="আয়াত বা বিষয় খুঁজুন" /></label>
+          <label class="search-box"><span class="ms ms-sm">search</span><input type="search" id="hamdSearch" placeholder="তাসবিহ বা হামদ খুঁজুন" /></label>
           <div class="dua-index" id="hamdIndex" data-notr></div>
         </div>
         <div id="hamdContainer" data-notr></div>
@@ -3648,9 +3765,9 @@ body.has-pron .q-w-pr { display: block; }
   <div class="study-sheet-header">
     <span class="study-sheet-handle" aria-hidden="true"></span>
     <div class="study-sheet-heading">
-      <button type="button" class="mini-btn x-btn study-back" data-sheet-back aria-label="তাদাব্বুর মেনুতে ফিরুন" title="ফিরে যান" hidden><span class="ms ms-sm" aria-hidden="true">arrow_back</span></button>
-      <button type="button" class="mini-btn x-btn study-detail-title-icon" aria-label="তাদাব্বুর মেনুতে ফিরুন" title="তাদাব্বুর মেনুতে ফিরুন" hidden><span class="ms" aria-hidden="true"></span></button>
-      <div class="study-sheet-label"><h2 id="q-study-title">তাদাব্বুর</h2><span class="study-profile-subtitle" hidden></span></div>
+      <button type="button" class="mini-btn x-btn study-back" data-sheet-back aria-label="গভীরে যান মেনুতে ফিরুন" title="ফিরে যান" hidden><span class="ms ms-sm" aria-hidden="true">arrow_back</span></button>
+      <button type="button" class="mini-btn x-btn study-detail-title-icon" aria-label="গভীরে যান মেনুতে ফিরুন" title="গভীরে যান মেনুতে ফিরুন" hidden><span class="ms" aria-hidden="true"></span></button>
+      <div class="study-sheet-label"><h2 id="q-study-title">গভীরে যান</h2><span class="study-profile-subtitle" hidden></span></div>
       <button type="button" class="mini-btn x-btn study-reading-settings" onclick="openFontPanel()" aria-label="পাঠের সেটিংস" title="পাঠের সেটিংস"><span class="ms ms-sm" aria-hidden="true">settings</span></button>
       <button type="button" class="mini-btn x-btn" data-sheet-close aria-label="বন্ধ করুন"><span class="ms ms-sm" aria-hidden="true">close</span></button>
     </div>
@@ -4888,7 +5005,7 @@ body.has-pron .q-w-pr { display: block; }
           ['কুরআনের কার্ডে চাপুন। সূরা, পারা, সংগ্রহ, নোট আর শব্দভান্ডার, এই ভাগগুলো পাবেন।', 'Tap the Quran card. You will find surahs, juz, collections, notes and vocabulary.'],
           ['কোনো সূরা খুললে প্রতিটা আয়াতের নিচে অনুবাদ আসে। উপরের বাটনে "শব্দে শব্দে" আর "অনুবাদ" চালু বা বন্ধ করা যায়। A+ আর A- দিয়ে লেখা বড় বা ছোট করুন।', 'Open a surah and each verse shows its translation. Turn "word by word" and "translation" on or off at the top. Use A+ and A- for text size.'],
           ['যেকোনো আরবি শব্দে চাপলে তার অর্থ, ধাতু আর একই ধাতুর অন্য রূপগুলো দেখা যায়। সেখান থেকে শব্দটা "জানি" বা "পরে শিখব" তালিকায় রাখুন।', 'Tap any Arabic word to see its meaning, its root and other forms from the same root. Save it as "known" or "learn later" from there.'],
-          ['আয়াতের বাটনে নোট লিখুন, তাদাব্বুর দেখুন, বা আয়াত সংগ্রহে রাখুন।', 'Use the verse buttons to write a note, open tadabbur, or save the verse to a collection.'],
+          ['আয়াতের বাটনে নোট লিখুন, গভীরে যান, বা আয়াত সংগ্রহে রাখুন।', 'Use the verse buttons to write a note, go deeper, or save the verse to a collection.'],
           ['কুরআনের পাতা থেকে বের হতে উপরের তীর চিহ্নে চাপুন।', 'Use the arrow at the top to leave the reader.']
         ]) +
         G('sync', 'ডেটা সিঙ্ক', 'Syncing your data', [
@@ -4961,10 +5078,22 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.59', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.60', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.60', items: [
+        ['new', 'কুরআন কথনের ফাঁকা ৮টি আরবি আজ ফাঁক পূরণ ও ৩টি সোজা করা হয়েছে (সূরা ৭, ১১, ১৬, ২৭, ২৮, ৫১, ৮৫, ৯৭); সূরা ১-এর ১:৬ ও ১:৭ আলাদা করা হয়েছে।', 'Filled 8 missing Arabic az entries (surahs 7, 11, 16, 27, 28, 51, 85, 97), realigned 3 more, and split 1:6 and 1:7 apart.'],
+        ['fix', 'আংশিক মুখস্থ করার জন্য অংশ সিলেক্ট করলেই এখন প্রায় সাথে সাথেই (০.০৫ সেকেন্ডে) “নির্বাচিত অংশ মুখস্থ করুন” অপশন আসে; সিলেকশন বাতিল করলে সাথে সাথে সরে যায়।', 'Selecting a passage for partial memorization now offers “Memorize selected portion” almost instantly (0.05s), and clears at once when deselected.'],
+        ['change', 'মুখস্থ পিল এখন নিচের সারিতে ডানদিকে; সিজদার আয়াতের পিল একদম ডানে, আর নিচের সারির বাটনগুলোতে gauণ-সংখ্যা ব্যাজ পরিষ্কার করা হয়েছে।', 'The memorize chip moved to the bottom row on the right; the sajda pill stays at the far right, and bottom-row count badges are polished.'],
+        ['change', '“তাদাব্বুর” এখন থেকে “গভীরে যান” / “Go deeper” নামে; আইকন-রঙ ও সিজদা পিলের প্যাডিং ঠিক করা হয়েছে।', 'Tadabbur is now labelled “Go deeper” throughout, with polished icon colours and sajda pill padding.'],
+        ['change', 'ধিকির ও ইলম ট্যাবের সাব-ট্যাব এখন লেখার সমান প্রস্থে বাঁ দিকে সারিবদ্ধ; সাব-ট্যাবের আইকন লুকানো এবং বাটনের মাপ একরকম।', 'Dhikr and Ilm sub-tabs now hug their labels and align left, with icons hidden and uniform button padding.'],
+        ['fix', 'ইলম ট্যাবের হেডিং বার স্ক্রলে কার্ডের কোণা আর কাটে না — বারটি এখন পেজের সাথে স্ক্রল করে।', 'Ilm tab heading bar no longer clips card corners on scroll — it now scrolls with the page.'],
+        ['change', 'হামদ, দুআ ও নিদর্শন ট্যাবের নোট, সার্চ বক্স, চিপ, কাউন্ট ও “সব খুলুন” বাটন (লাইম রঙ) একসাথে মেলানো হয়েছে; হামদ সার্চের প্লেসহোল্ডার “তাসবিহ বা হামদ খুঁজুন”।', 'Harmonised notes, search box, chips, counts and the lime “Expand all” button across Hamd, Du’a and Signs; the Hamd search placeholder now reads “Search tasbih or hamd”.'],
+        ['change', 'হোম কার্ডগুলোর প্যাডিং একরকম ২০px; অধ্যয়নের কার্ডের সময়-অবস্থায় শুধু বাঁ দিকের গোল ঘড়ি আইকনটুকুই অ্যানিমেটেড, কার্ডের রং আগের মতোই।', 'Home cards now share a uniform 20px padding; in the study reading-time state only the left round hourglass badge animates, keeping the card colours unchanged.'],
+        ['change', 'হোমের টিকে “সৎকর্ম শুরু করুন” লেখা, পিরিয়ড কার্ডের হাইলাইট রং সরল করা, এবং লেখার মাপ/ওজন Type Guide অনুযায়ী আরও মেলানো হয়েছে (রিডার, সার্চ, নোট, ইলমসহ)।', 'Home tile copy “Start a good deed”, simplified period-card highlight, and further type size/weight polish across home, reader, search, notes and Ilm.'],
+        ['change', 'অধ্যয়নের কার্ডের পড়ার ইতিহাস অংশ লুকানো হয়েছে (তথ্য মুছা হয়নি)।', 'The reading history section in the study card is hidden (data is kept).']
+      ] },
       { d: '2026-12-16', v: '1.63.59', items: [
         ['fix', 'মুখস্থ বাটনের আইকন এখন সব আয়াতে ব্রেইন (psychology) আইকন।', 'The memorize button now always uses the brain (psychology) icon on every verse.'],
         ['fix', 'আয়াতের অংশ সিলেক্ট করে আংশিক মুখস্থ করার বার এখন স্ক্রলেও হারায় না — স্ক্রলের সাথে জায়গা বদলায়।', 'The partly-memorized selection bar no longer disappears on scroll — it follows the selection.']
@@ -7245,7 +7374,7 @@ body.has-pron .q-w-pr { display: block; }
       const c = xDeed(), p = xPeriod(), night = ['evening', 'night', 'late_night'].includes(p), muh = !!xS().muh[xToday()], shk = !!xS().shukr[xToday()], am = xAmalCount(), amd = xS().amal[xToday()], s = xSignToday(), tf = xS().tf[xToday()];
       const tile = (fn, ic, t, sub) => `<button type="button" class="quick-tile" onclick="${fn}"><span class="ms${ic === 'allahu' ? ' ic-allahu' : ''}">${ic === 'allahu' ? '' : ic}</span><span><strong>${t}</strong><small>${sub}</small></span></button>`;
       const un = (state.urge || {})[xToday()] || 0;
-      const h = xMisHome(), th = `<div class="quick-row qr2 qr4">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenAmal()', 'task_alt', L('আমালুস সালিহা', 'Good deeds'), am.n ? L(`আজ ${toBn(am.n)}টির মধ্যে ${toBn(am.d)}টি হয়েছে`, `${am.d} of ${am.n} done today`) : L('আজকের সংকল্প ঠিক করুন', 'Set today\u2019s intentions'))}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
+      const h = xMisHome(), th = `<div class="quick-row qr2 qr4">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenAmal()', 'task_alt', L('আমালুস সালিহা', 'Good deeds'), am.n ? L(`আজ ${toBn(am.n)}টির মধ্যে ${toBn(am.d)}টি হয়েছে`, `${am.d} of ${am.n} done today`) : L('সৎকর্ম শুরু করুন', 'Start a good deed'))}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
 `;
       if (force || h !== xHomeHtml) { xHomeHtml = h; el.innerHTML = h; }
       const tl = document.getElementById('xTiles'); if (tl && (force || th !== tl.dataset.h)) { tl.dataset.h = th; tl.innerHTML = th; }
@@ -8336,7 +8465,7 @@ async function oaSync() {
     function qMem() { if (!state.qm || !Array.isArray(state.qm.v)) state.qm = { v: [] }; return state.qm; }
     function qMemGet(n, a) { return qMem().v.find(x => x.n === n && x.a === a) || null; }
     function qMemIn(rec, i) { return !!rec && rec.t === 'part' && (rec.r || []).some(r => i >= r[0] && i <= r[1]); }
-    function qMemChip(rec) { const full = rec.t === 'full'; return `<span class="badge q-mem-chip"><span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}</span>`; }
+    function qMemChip(rec) { const full = rec.t === 'full'; return `<span class="badge q-mem-chip q-td-btn"><span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}</span>`; }
 
     function qMemSet(n, a, t, r, txt) {
       const v = qMem().v, i = v.findIndex(x => x.n === n && x.a === a);
@@ -8358,13 +8487,18 @@ async function oaSync() {
       document.querySelectorAll('.q-ayah[data-n="' + n + '"][data-a="' + a + '"]').forEach(el => {
         el.classList.toggle('q-mem', full);
         el.classList.toggle('q-memp', !!rec && !full);
-        const top = el.querySelector('.q-ayah-top');
-        if (top) {
-          let chip = top.querySelector('.q-mem-chip');
-          if (rec && !chip) { chip = document.createElement('span'); chip.className = 'badge q-mem-chip'; top.insertBefore(chip, top.querySelector('.q-acts')); }
-          if (rec && chip) chip.innerHTML = `<span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}`;
-          else if (chip) chip.remove();
-        }
+        let row = el.querySelector('.q-td-row');
+        let chip = row ? row.querySelector('.q-mem-chip') : el.querySelector('.q-mem-chip');
+        if (rec) {
+          if (!row) {
+            row = document.createElement('div'); row.className = 'q-td-row';
+            const note = el.querySelector('.q-note');
+            if (note) el.insertBefore(row, note); else el.appendChild(row);
+          }
+          if (!chip) { chip = document.createElement('span'); chip.className = 'badge q-mem-chip q-td-btn'; }
+          if (chip.parentElement !== row) { const saj = row.querySelector('.q-sajda'); if (saj) row.insertBefore(chip, saj); else row.appendChild(chip); }
+          chip.innerHTML = `<span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}`;
+        } else if (chip) chip.remove();
         const b = el.querySelector('.q-mm');
         if (b) { b.classList.toggle('on', !!rec); b.innerHTML = `<span class="ms ms-sm">psychology</span>`; }
         el.querySelectorAll('.q-words .q-w').forEach((wd, i) => wd.classList.toggle('q-memw', qMemIn(rec, i)));
@@ -8422,7 +8556,7 @@ async function oaSync() {
         `<button type="button" class="qmem-x" onclick="qMemSelHide()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms">close</span></button>`;
       document.body.appendChild(m);
       const w = m.offsetWidth, h = m.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
-      let top = rect.top - h - 10; if (top < 64) top = Math.min(rect.bottom + 10, vh - h - 8);
+      let top = rect.bottom + 10; if (top + h > vh - 8) top = Math.max(8, rect.top - h - 10);
       let left = rect.left + rect.width / 2 - w / 2;
       left = Math.max(8, Math.min(left, vw - w - 8));
       m.style.top = Math.round(top) + 'px'; m.style.left = Math.round(left) + 'px';
@@ -8486,8 +8620,15 @@ async function oaSync() {
     }
 
     // selecting text inside a verse offers the save action, right where the finger or cursor is
-    document.addEventListener('mouseup', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; setTimeout(qMemSelCheck, 10); });
-    document.addEventListener('touchend', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; setTimeout(qMemSelCheck, 140); });
+    document.addEventListener('mouseup', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; qMemSelSoon(50); });
+    document.addEventListener('touchend', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; qMemSelSoon(50); });
+    let qMemSelTimer = 0;
+    function qMemSelSoon(ms) { clearTimeout(qMemSelTimer); qMemSelTimer = setTimeout(() => { qMemSelTimer = 0; qMemSelCheck(); }, ms); }
+    document.addEventListener('selectionchange', () => {
+      const s = window.getSelection();
+      if (!s || s.isCollapsed) { clearTimeout(qMemSelTimer); qMemSelTimer = 0; qMemSelCheck(); return; }
+      qMemSelSoon(50);
+    });
     let qMemSelRaf = 0;
     document.addEventListener('scroll', e => {
       if (!e.target || (e.target.id !== 'qPage' && e.target !== document)) return;
@@ -8662,12 +8803,7 @@ async function oaSync() {
     // past khatms in the study card: tap one to see its completion screen again
     const qpDate = k => !k ? '—' : LANG === 'en' ? new Date(k + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : shortBnDate(k);
 
-    function qpHistList() {
-      const hist = qpHist();
-      if (!hist.length) return '';
-      const rows = hist.map((h, i) => `<button type="button" class="qp-hist-p" onclick="qpKhatmPage(qpHist()[${i}])"><span>${L(`মোট ${toBn(h.cal)} দিন, এর মধ্যে ${toBn(h.repeats)} দিন আবার পড়া`, `${h.cal} days in all, ${h.repeats} read again`)}</span><small>${h.start && h.end ? `${qpDate(h.start)} → ${qpDate(h.end)}` : ''}</small></button>`).join('');
-      return `<div class="qp-hist"><strong>${L('অধ্যয়নের ইতিহাস', 'Reading history')}</strong>${rows}</div>`;
-    }
+    function qpHistList() { return ''; } // history kept in state data, section hidden
 
     // where the current run stands: days so far, and how many of them were read again
     function qpRunStatsLine() {
@@ -8685,7 +8821,7 @@ async function oaSync() {
       const col = qpCollapsed(), chip = `<span class="badge qp-goal"><span class="ms ms-sm">flag</span>${L(`${toBn(p.years)} বছরের লক্ষ্য`, `${p.years} year goal`)}</span>`;
       const act = qpReadingPeriod(), k = dateKey(getBDNow());
       const time = d && d.d && (act ? !!(state.checks[k] || {})[act] : true) ? L('আজকের অংশ পড়া হয়েছে', "Today's part is done") : act === 'act_m_quran' ? L(`ভোরে পড়বেন ${toBn(d.n)}টি আয়াত`, `Read ${d.n} verses this morning`) : act === 'act_nt_quran' ? L(`আজ রাতে পড়বেন ${toBn(d.n)}টি আয়াত`, `Read ${d.n} verses tonight`) : L(`আজ পড়বেন ${toBn(d.n)}টি আয়াত`, `Read ${d.n} verses today`);
-      const head = `<div class="qp-study-head"><button type="button" class="qp-study-go" onclick="qpOpen()" aria-label="${L('আজকের অধ্যয়ন খুলুন', "Open today's study")}"><span class="qp-study-text"><small>${fin ? L('পুরো কুরআন পড়া হয়েছে', 'The whole Quran is complete') : time}</small><strong>${fin ? L('অধ্যয়ন সম্পন্ন', 'Study complete') : qpRange(d)}</strong></span></button><button type="button" class="qp-study-toggle" onclick="qpToggle()" aria-expanded="${col ? 'false' : 'true'}" aria-label="${col ? L('অগ্রগতি দেখুন', 'Show progress') : L('অগ্রগতি বন্ধ করুন', 'Hide progress')}"><span class="ms">${col ? 'expand_more' : 'expand_less'}</span></button></div>`;
+      const head = `<div class="qp-study-head"><button type="button" class="qp-study-go" onclick="qpOpen()" aria-label="${L('আজকের অধ্যয়ন খুলুন', "Open today's study")}"><span class="qp-study-pill" aria-hidden="true"><span class="ms">hourglass_top</span></span><span class="qp-study-text"><small>${fin ? L('পুরো কুরআন পড়া হয়েছে', 'The whole Quran is complete') : time}</small><strong>${fin ? L('অধ্যয়ন সম্পন্ন', 'Study complete') : qpRange(d)}</strong></span></button><button type="button" class="qp-study-toggle" onclick="qpToggle()" aria-expanded="${col ? 'false' : 'true'}" aria-label="${col ? L('অগ্রগতি দেখুন', 'Show progress') : L('অগ্রগতি বন্ধ করুন', 'Hide progress')}"><span class="ms">${col ? 'expand_more' : 'expand_less'}</span></button></div>`;
       if (col) return `<div class="qp-card qp-study-card${qpCardActive() ? ' qp-reading-time' : ''}" data-day="${k}">${head}</div>`;
       return `<div class="qp-card qp-study-card${qpCardActive() ? ' qp-reading-time' : ''}" data-day="${k}">${head}` +
         `<div class="qp-bar"><i style="width:${Math.max(0.5, st.pct)}%"></i></div>` +
@@ -9105,7 +9241,7 @@ async function oaSync() {
 
     function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
 
-    const Q_ASSET_PATH = 'quran/60d0194731042b09/';
+    const Q_ASSET_PATH = 'quran/60d0194731042b0a/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
@@ -9519,7 +9655,9 @@ async function oaSync() {
       if (ev) { ev.stopPropagation(); ev.preventDefault(); }
       const f = qFav(), i = f.indexOf(n);
       if (i >= 0) f.splice(i, 1); else f.push(n);
-      saveState(); qIndex();
+      saveState();
+      const p = document.getElementById('qPage'); if (p) qv.pageScroll = p.scrollTop;
+      qIndex();
     }
     function qSurRow(m) {
       const on = qFav().includes(m.n);
@@ -9813,9 +9951,9 @@ async function oaSync() {
        const goBtn = opts.goQuran ? `<button type="button" class="q-td-btn q-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}"><span class="ms ms-sm">menu_book</span></button>` : '';
       return (jz ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
          (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
-        `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>${mem ? qMemChip(mem) : ''}` +
+        `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>` +
         qActs(n, a, on) + `</div>` +
-          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d, opts)}${tdBtn || goBtn || sj ? `<div class="q-td-row">${tdBtn}${goBtn}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
+          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d, opts)}${tdBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
     }
 
@@ -10428,7 +10566,7 @@ async function oaSync() {
 
     function qTdBtn(n, a) {
       const it = Q_TD[n + ':' + a] || (qv.cache[n] ? qTdItems(n, a) : null);
-      return `<div class="q-td"><button type="button" class="q-td-btn" id="qtdb${n}_${a}" onclick="qTd(${n}, ${a}, this)" aria-expanded="false"><span class="ms ms-sm">psychology</span><span>${L('তাদাব্বুর', 'Tadabbur')}</span>${it ? `<b>${qNum(it.length)}</b>` : ''}<span class="ms ms-sm q-td-ar">expand_more</span></button><div class="q-td-body" id="qtd${n}_${a}" hidden></div></div>`;
+      return `<div class="q-td"><button type="button" class="q-td-btn" id="qtdb${n}_${a}" onclick="qTd(${n}, ${a}, this)" aria-expanded="false"><span class="ms ms-sm">psychology</span><span>${L('গভীরে যান', 'Go deeper')}</span>${it ? `<b>${qNum(it.length)}</b>` : ''}<span class="ms ms-sm q-td-ar">expand_more</span></button><div class="q-td-body" id="qtd${n}_${a}" hidden></div></div>`;
     }
 
     function qTd(n, a, el) {
@@ -10541,13 +10679,13 @@ const qStudy = (() => {
     const count = available(n+':'+a).length;
     return count ? '<div class="q-td"><button type="button" class="q-td-btn" id="qtdb'+
     n+'_'+a+'" onclick="qStudy.open('+n+','+a+',this)" aria-haspopup="dialog" aria-expanded="false"><span>'+
-    L('তাদাব্বুর','Tadabbur')+'</span><b>'+bn(count)+'</b></button></div>' : '';
+    L('গভীরে যান','Go deeper')+'</span><b>'+bn(count)+'</b></button></div>' : '';
   };
   function showMenu() {
     trail=[];
     sheet.classList.remove('is-detail');
     sheet.classList.add('is-menu');
-    sheetTitle.textContent=L('তাদাব্বুর','Tadabbur');
+    sheetTitle.textContent=L('গভীরে যান','Go deeper');
     titleIcon.hidden=true; backBtn.hidden=true;
     profileSubtitle.hidden=true;
     menu.hidden=false;
