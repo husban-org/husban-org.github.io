@@ -4961,10 +4961,14 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.58', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.59', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.59', items: [
+        ['fix', 'মুখস্থ বাটনের আইকন এখন সব আয়াতে ব্রেইন (psychology) আইকন।', 'The memorize button now always uses the brain (psychology) icon on every verse.'],
+        ['fix', 'আয়াতের অংশ সিলেক্ট করে আংশিক মুখস্থ করার বার এখন স্ক্রলেও হারায় না — স্ক্রলের সাথে জায়গা বদলায়।', 'The partly-memorized selection bar no longer disappears on scroll — it follows the selection.']
+      ] },
       { d: '2026-12-16', v: '1.63.58', items: [
         ['fix', 'ডেটা লোড ব্যর্থ হলেও এখন আর "লোড হয়নি" বার্তা দেখায় না — পেছনে নিজে থেকেই বারবার চেষ্টা করে, সংযোগ ফিরলেই কন্টেন্ট চলে আসে।', 'If data fails to load, the app now retries silently instead of showing a load-error message — content appears as soon as the connection returns.']
       ] },
@@ -8362,7 +8366,7 @@ async function oaSync() {
           else if (chip) chip.remove();
         }
         const b = el.querySelector('.q-mm');
-        if (b) { b.classList.toggle('on', !!rec); b.innerHTML = `<span class="ms ms-sm">${rec ? 'psychology' : 'menu_book'}</span>`; }
+        if (b) { b.classList.toggle('on', !!rec); b.innerHTML = `<span class="ms ms-sm">psychology</span>`; }
         el.querySelectorAll('.q-words .q-w').forEach((wd, i) => wd.classList.toggle('q-memw', qMemIn(rec, i)));
       });
       if (qv.tab === 'mem' && !qv.n && document.getElementById('qList')) qMemList();
@@ -8478,13 +8482,18 @@ async function oaSync() {
         else if (qData(x.n)) snip = qEsc(qData(x.n).t[x.a - 1] || '');
         return `<div class="q-col-item"><button type="button" class="q-res" onclick="qMemOpen(${x.n}, ${x.a})"><span class="q-res-h"><span class="badge">${qRef(x.n, x.a)}</span><small>${L('সূরা', 'Surah')} ${qName(Q_META[x.n - 1])}</small></span><span class="q-res-dim">${label}</span>${snip ? `<div class="q-res-t q-res-dim">${snip}</div>` : ''}</button><button type="button" class="q-col-x" onclick="event.stopPropagation(); qMemListDel(${x.n}, ${x.a})" aria-label="${L('মুছুন', 'Remove')}"><span class="ms ms-sm">delete</span></button></div>`;
       }).join('') + `</div>`
-        : `<div class="sci-empty">${L('এখনো কোনো আয়াত মুখস্থ হিসেবে সংরক্ষণ করা হয়নি। আয়াতের পাশের বুক আইকনে চাপ দিন, অথবা আয়াতের কোনো অংশ সিলেক্ট করুন।', 'Nothing memorized yet. Tap the book icon beside a verse, or select a part of a verse.')}</div>`);
+        : `<div class="sci-empty">${L('এখনো কোনো আয়াত মুখস্থ হিসেবে সংরক্ষণ করা হয়নি। আয়াতের পাশের মেমোরি আইকনে চাপ দিন, অথবা আয়াতের কোনো অংশ সিলেক্ট করুন।', 'Nothing memorized yet. Tap the memory icon beside a verse, or select a part of a verse.')}</div>`);
     }
 
     // selecting text inside a verse offers the save action, right where the finger or cursor is
     document.addEventListener('mouseup', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; setTimeout(qMemSelCheck, 10); });
     document.addEventListener('touchend', e => { if (e.target && e.target.closest && e.target.closest('#qMemSel, #qMemMenu')) return; setTimeout(qMemSelCheck, 140); });
-    document.addEventListener('scroll', e => { if (e.target && (e.target.id === 'qPage' || e.target === document)) qMemSelHide(); }, true);
+    let qMemSelRaf = 0;
+    document.addEventListener('scroll', e => {
+      if (!e.target || (e.target.id !== 'qPage' && e.target !== document)) return;
+      if (!document.getElementById('qMemSel') || qMemSelRaf) return;
+      qMemSelRaf = requestAnimationFrame(() => { qMemSelRaf = 0; qMemSelCheck(); });
+    }, true);
     document.addEventListener('pointerdown', e => { const m = document.getElementById('qMemMenu'); if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('.q-mm'))) qMemMenuClose(); }, true);
 
 
@@ -9794,7 +9803,7 @@ async function oaSync() {
       return qVersesReady(ns) ? html() : qDeferredMarkup(qVerseKeys(ns), html);
     }
 
-    function qActs(n, a, on) { const mm = qMemGet(n, a); return `<span class="q-acts"><button type="button" class="mini-btn x-btn" onclick="qCopy(${n}, ${a})" aria-label="${L('কপি', 'Copy')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="mini-btn x-btn" onclick="qShare(${n}, ${a})" aria-label="${L('শেয়ার', 'Share')}"><span class="ms ms-sm">share</span></button><button type="button" class="mini-btn x-btn q-bm${on ? ' on' : ''}" id="qbm${n}_${a}" onclick="qPick(${n}, ${a})" aria-label="${L('সংগ্রহে রাখুন', 'Save to a collection')}"><span class="ms ms-sm">${on ? 'bookmark_added' : 'bookmark'}</span></button><button type="button" class="mini-btn x-btn q-nb${qNotes()[n + ':' + a] ? ' on' : ''}" id="qnb${n}_${a}" onclick="qNoteToggle(${n}, ${a}, this)" aria-label="${L('নোট লিখুন', 'Write a note')}"><span class="ms ms-sm">edit_note</span></button><button type="button" class="mini-btn x-btn q-mm${mm ? ' on' : ''}" onclick="qMemBtn(this, ${n}, ${a})" aria-label="${L('মুখস্থ হিসেবে সংরক্ষণ করুন', 'Save as memorized')}"><span class="ms ms-sm">${mm ? 'psychology' : 'menu_book'}</span></button></span>`; }
+    function qActs(n, a, on) { const mm = qMemGet(n, a); return `<span class="q-acts"><button type="button" class="mini-btn x-btn" onclick="qCopy(${n}, ${a})" aria-label="${L('কপি', 'Copy')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="mini-btn x-btn" onclick="qShare(${n}, ${a})" aria-label="${L('শেয়ার', 'Share')}"><span class="ms ms-sm">share</span></button><button type="button" class="mini-btn x-btn q-bm${on ? ' on' : ''}" id="qbm${n}_${a}" onclick="qPick(${n}, ${a})" aria-label="${L('সংগ্রহে রাখুন', 'Save to a collection')}"><span class="ms ms-sm">${on ? 'bookmark_added' : 'bookmark'}</span></button><button type="button" class="mini-btn x-btn q-nb${qNotes()[n + ':' + a] ? ' on' : ''}" id="qnb${n}_${a}" onclick="qNoteToggle(${n}, ${a}, this)" aria-label="${L('নোট লিখুন', 'Write a note')}"><span class="ms ms-sm">edit_note</span></button><button type="button" class="mini-btn x-btn q-mm${mm ? ' on' : ''}" onclick="qMemBtn(this, ${n}, ${a})" aria-label="${L('মুখস্থ হিসেবে সংরক্ষণ করুন', 'Save as memorized')}"><span class="ms ms-sm">psychology</span></button></span>`; }
 
     function qVerse(n, a, m, d, opts = {}) {
       const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a), mem = qMemGet(n, a);
