@@ -1334,7 +1334,14 @@
     .gw-chips { display: flex; flex-wrap: wrap; gap: 8px; } .gw-main { margin-bottom: 4px; }
     .gw { display: inline-flex; flex-direction: column; gap: 3px; background: var(--surface); border-radius: 14px; padding: 10px 16px; line-height: 1.45; } .gw b { font-weight: 600; font-size:15px; } .gw i { font-style: normal; font-family: 'Outfit', sans-serif; font-size:14px; color: var(--muted); }
     .gw-main .gw:first-child { background: var(--primary-soft); }
-    .gw-seg { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; } .gw-ar { font-family: var(--font-ar); font-size:24px; line-height: 1.7; min-width: 56px; text-align: center; background: var(--surface); border-radius: 14px; padding: 4px 12px; flex-shrink: 0; }
+    .gw-seg { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .gw-verbs { display: grid; gap: 8px; }
+    .gw-verb { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-radius: 16px; padding: 10px 14px; }
+    .gw-verb-l { min-width: 0; }
+    .gw-verb-l b { display: block; font-weight: 600; font-size:15px; line-height: 1.4; }
+    .gw-verb-l small { display: block; color: var(--muted); font-size:13px; line-height: 1.4; }
+    .gw-verb-ar { font-family: var(--font-ar); font-size:24px; line-height: 1.8; text-align: end; flex-shrink: 0; }
+    .gw-ar { font-family: var(--font-ar); font-size:24px; line-height: 1.7; min-width: 56px; text-align: center; background: var(--surface); border-radius: 14px; padding: 4px 12px; flex-shrink: 0; }
     .mini-btn.gw-on { background: var(--cyan) !important; color: #000f2f !important; }
     .hide-ar .gw-word, .hide-ar .gw-ar { display: none !important; }
     .gw-card { margin-bottom: 12px; } .gw-pct { display: flex; align-items: baseline; gap: 12px; margin: 6px 0 8px; } .gw-pct b { font-size:24px; font-weight: 600; } .gw-pct span { color: var(--muted); font-size:14px; line-height: 1.4; }
@@ -5093,10 +5100,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.62', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.63', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.63', items: [
+        ['new', 'শব্দের পরিচয় শিটে “ক্রিয়ার রূপ ও বাবসমূহ (ফর্ম I–X)” যোগ হয়েছে: মাদী, মুদারি, আমর, ইসমে ফায়েল, ইসমে মাফঊল ও মাসদার।', 'Added “Verb Forms (I–X)” to the word sheet: perfect, imperfect, imperative, active participle, passive participle and verbal noun.']
+      ] },
       { d: '2026-12-16', v: '1.63.62', items: [
         ['change', 'পুরো অ্যাপে এক টাইপ স্কেল প্রয়োগ: শুধু ১৪, ১৫, ১৬, ১৮, ২০, ২২ ও ২৪px ব্যবহৃত হয় (লেবেল থেকে বড় শিরোনাম পর্যন্ত)।', 'One type scale across the app: only 14, 15, 16, 18, 20, 22 and 24px are used, from labels to the largest titles.'],
         ['change', 'কুরআন রেফারেন্স মোডাল নতুন বিন্যাস: শিরোনামে সময়+আমল (যেমন “রাতের সালাত”), সেকশন লেবেলে সেই নামসহ “কুরআনিক নির্দেশনা ও রেফারেন্স”, সাথে তথ্য বাটন; সাব-টাইটেল ও সাব-হেডিং বাদ।', 'Reworked the Quran reference modal: the title is time + deed (e.g. “Night Salah”), the section label carries the same name with “Quranic guidance & references” plus an info button, and the sub-title and sub-headings are gone.'],
@@ -9271,7 +9281,7 @@ async function oaSync() {
 
     function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1] || ''; const r = qv.cache[k + n]; if (r) return r[a - 1] || ''; if (k === 'if') return (d && (d.t || d.mk)) ? ((d.t && d.t[a - 1]) || (d.mk && d.mk[a - 1]) || '') : ''; const fallback = d && (d.t || d.mk); return fallback ? (fallback[a - 1] || '') : ''; }
 
-    const Q_ASSET_PATH = 'quran/60d0194731042b0a/';
+    const Q_ASSET_PATH = 'quran/60d0194731042b0b/';
     const qPending = new Map();
     let qPlaceholderId = 0;
 
@@ -11148,12 +11158,27 @@ const qStudy = (() => {
 
     let qWd = null;
 
+    // verb forms of a word (মাদী, মুদারি, আমর, ইসমে ফায়েল, ইসমে মাফঊল, মাসদার): data.v[ayah-1][word-1]
+    const QV_FORMS = [
+      ['মাদী (অতীতকালের রূপ)', 'Perfect (past)', 'Form / perfect'],
+      ['মুদারি (বর্তমান/ভবিষ্যৎ রূপ)', 'Imperfect (present/future)', 'Form / imperfect'],
+      ['আমর (আদেশ/প্রার্থনাসূচক রূপ)', 'Imperative (command)', 'Form / imperative'],
+      ['ইসমে ফায়েল (কর্তৃবাচক বিশেষ্য)', 'Active participle', 'Form / active participle'],
+      ['ইসমে মাফঊল (কর্মবাচক বিশেষ্য)', 'Passive participle', 'Form / passive participle'],
+      ['মাসদার (ক্রিয়াবিশেষ্য)', 'Verbal noun', 'Form / verbal noun']
+    ];
+
+    function qVerbForms(n, a, i) {
+      const d = qData(n), row = d && d.v && d.v[a - 1], v = row && row[i];
+      return Array.isArray(v) && v.some(Boolean) ? v : null;
+    }
+
     function qWord(n, a, i) {
       const sl = window.getSelection(); if (sl && !sl.isCollapsed && sl.toString().trim()) return; // a text selection just happened, don't pop the word over it
       const d = qData(n), tok = d.g && d.g[a - 1] ? d.g[a - 1].split(' ')[i] : null; if (!tok) return;
       const g = qgParse(tok), ar = d.w[a - 1][i * 2], bn = qWordBn(d, a, i), root = g.lem[2] >= 0 ? Q_ROOTS[g.lem[2]] : null;
       qWd = { n, a, i, li: g.li, ar, bn }; qFcOn = false;
-      const nl = root ? qFmLis(g.li).length : 1, sec = (ic, t) => `<p class="gw-sec"><span class="ms ms-sm">${ic}</span><span>${t}</span></p>`;
+      const nl = root ? qFmLis(g.li).length : 1, vf = qVerbForms(n, a, i), sec = (ic, t) => `<p class="gw-sec"><span class="ms ms-sm">${ic}</span><span>${t}</span></p>`;
       const main = g.tag === 'N' ? QG.N : g.tag === 'V' ? QG.V : QG.Pt, feats = qgFeats(g.stem, g.tag);
       const seg = (s, ctx) => { const [f, t] = s.split('='), c = qgFeats(f.split('|'), ctx); return `<div class="gw-seg"><span class="gw-ar" lang="ar" dir="rtl">${t}</span><span class="gw-chips">${c.map(qgChip).join('') || qgChip(QG.Pt)}</span></div>`; };
       xOpen('translate', L('শব্দের পরিচয়', 'About this word'), `<div class="gw-head"><div class="verse-ar gw-word" lang="ar" dir="rtl">${ar}</div><strong>${qEsc(bn)}</strong><button type="button" class="x-vref" onclick="xClose(); qGo(${a})">${qFull(n, a)}</button></div>
@@ -11161,6 +11186,7 @@ const qStudy = (() => {
         <div class="om-actions gw-act" id="qWdAct"></div><p class="gw-note" id="qWdPct"></p>
         ${sec('rule', L('ব্যাকরণ', 'Grammar'))}
         <div class="gw-chips gw-main">${qgChip(main)}${feats.map(qgChip).join('')}</div>
+        ${vf ? `${sec('compare_arrows', L('ক্রিয়ার রূপ ও বাবসমূহ (Verb Forms • ফর্ম I–X)', 'Verb Forms • Forms I–X'))}<div class="gw-verbs">${vf.map((f, k) => f ? `<div class="gw-verb"><div class="gw-verb-l"><b>${L(QV_FORMS[k][0], QV_FORMS[k][1])}</b><small>${QV_FORMS[k][2]}</small></div><span class="gw-verb-ar" lang="ar" dir="rtl">${f}</span></div>` : '').join('')}</div>` : ''}
         ${g.pre.length ? `${sec('first_page', L('সামনে যুক্ত অংশ', 'Attached in front'))}${g.pre.map(s => seg(s, 'pre')).join('')}` : ''}
         ${g.suf.length ? `${sec('last_page', L('পিছনে যুক্ত অংশ', 'Attached at the end'))}${g.suf.map(s => seg(s, 'suf')).join('')}` : ''}
         ${sec('travel_explore', root ? L(`ধাতু ${root[0].split('').join(' ')} কুরআনে এসেছে ${toBn(root[1])} বার, ${toBn(nl)}টি শব্দে`, `Root ${root[0].split('').join(' ')} appears ${root[1]} times in ${nl} words`) : L(`কুরআনে এসেছে ${toBn(g.lem[3])} বার`, `Appears ${g.lem[3]} times in the Quran`))}<div id="qWdForms"><p class="hint">${L('খোঁজা হচ্ছে…', 'Searching…')}</p></div>`);
