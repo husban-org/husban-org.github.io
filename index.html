@@ -5121,10 +5121,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.64', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.65', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.65', items: [
+        ['change', 'শুরুর স্ক্রিন নতুন ব্যবহারকারীর প্রথমবার এবং নতুন সংস্করণের প্রথমবার দেখাবে, রিফ্রেশে আর দেখাবে না।', 'The startup screen appears on a first visit and once per new version, but not on refresh.']
+      ] },
       { d: '2026-12-16', v: '1.63.64', items: [
         ['new', 'ফন্ট প্যানেলে আরবি লেখার মাপ এখন ৫০px পর্যন্ত: ২৬, ২৮, ৩০, ৩২, ৩৬, ৪০, ৪৪ ও ৫০ যোগ হয়েছে।', 'Arabic text size in the font panel now goes up to 50px: 26, 28, 30, 32, 36, 40, 44 and 50 added.'],
         ['fix', 'ধিকর/দুআ সেকশনের আয়াত কার্ডের রং কুরআন রিডারের সাথে মিলিয়ে দেওয়া হয়েছে (ডার্ক ও লাইট দুই থিমে)।', 'Ayah cards in the dhikr/dua sections now match the Quran reader colours in both dark and light themes.'],
@@ -7918,11 +7921,12 @@ body.has-pron .q-w-pr { display: block; }
     function xAsmaSpeed(s) { xAs.sp = s; if (xAs.play) { xAs.play = false; xAsmaPlay(); } else xAsmaPaint(); }
 
     function xSplash() {
-      if (!state.settings.tour || !popupsAllowed() || xS().splash === false || document.getElementById('xSplash')) return;
+      if (!popupsAllowed() || xS().splash === false || document.getElementById('xSplash')) return;
+      try { if (localStorage.getItem('husban-splash-version') === HUSBAN_VERSION) return; } catch (e) {}
       const a = ASMA[xAsmaNow()], el = document.createElement('div');
       el.id = 'xSplash'; el.setAttribute('data-notr', '');
       el.innerHTML = `<div class="x-splash-in"><small>${L('আল্লাহকে চিনুন', 'Know Allah')}</small><div class="verse-ar x-asma-ar">${a[0]}</div><strong>${a[1]}</strong><span class="x-asma-mean">${L(a[2], a[3])}</span><p>${a[6]}</p><em>${xRefLabel(a[4])}</em><div class="x-splash-prog"><i class="x-splash-bar"></i><span class="x-splash-sec" data-notr>${qNum(0)}.${qNum(0)} ${L('সে', 's')}</span></div><div class="x-splash-foot"><button type="button" class="x-splash-pause" aria-label="${L('থামান', 'Pause')}"><span class="ms">pause</span></button><button type="button" class="x-splash-pause x-splash-skip" aria-label="${L('স্কিপ করুন', 'Skip')}"><span class="ms">skip_next</span></button></div></div><span class="x-splash-ver" data-notr>${L(`সংস্করণ ${toBn(HUSBAN_VERSION)}${HUSBAN_BETA()}`, `Version ${HUSBAN_VERSION}${HUSBAN_BETA()}`)}</span>`;
-      const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 380); };
+      const close = () => { el.classList.add('out'); setTimeout(() => { el.remove(); if (document.readyState === 'complete') startTour(false); }, 380); };
       const TOTAL = 3000, secEl = el.querySelector('.x-splash-sec'); let timer = setTimeout(close, TOTAL), paused = false, elapsed = 0, t0 = Date.now();
       const fmt = ms => { const v = Math.min(TOTAL, ms) / 1000; return `${qNum(Math.floor(v))}.${qNum(Math.floor((v % 1) * 10))} ${L('সে', 's')}`; };
       const tick = setInterval(() => { if (!document.body.contains(el)) return clearInterval(tick); if (!paused) secEl.textContent = fmt(elapsed + Date.now() - t0); }, 50);
@@ -7934,6 +7938,7 @@ body.has-pron .q-w-pr { display: block; }
         ic.textContent = paused ? 'play_arrow' : 'pause'; pb.setAttribute('aria-label', paused ? L('চালু করুন', 'Resume') : L('থামান', 'Pause'));
       };
       el.querySelector('.x-splash-skip').onclick = e => { e.stopPropagation(); clearTimeout(timer); close(); }; document.body.appendChild(el);
+      try { localStorage.setItem('husban-splash-version', HUSBAN_VERSION); } catch (e) {}
     }
 
 
@@ -15875,7 +15880,7 @@ function pushInit() {
     const Q_CUM = (() => { const o = [0]; Q_META.forEach(m => o.push(o[o.length - 1] + m.v)); return o; })();
 /* startup */
 
-    window.addEventListener('load', () => setTimeout(() => startTour(false), 700));
+    window.addEventListener('load', () => setTimeout(() => { if (!document.getElementById('xSplash')) startTour(false); }, 700));
 /* startup */
 
     (function xLayout() {
