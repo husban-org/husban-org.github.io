@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 506 506">
+  <defs>
+    <style>
+      .cls-1{fill:url(#linear-gradient-1)}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="54" y1="26.904" x2="468.947" y2="466.006" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00ccff"/>
+      <stop offset="0.32" stop-color="#00ccff"/>
+      <stop offset="0.64" stop-color="#52db8c"/>
+      <stop offset="1" stop-color="#afe910"/>
+    </linearGradient>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g id="rosette_cyan_lime_gradient.svg">
+      <polygon points="252,0 215,38.286 253,76.573 290,38.286" class="cls-1"/>
+      <polygon points="190,50.703 169,74.503 170,156.249 221,177.98 249,109.685" class="cls-1"/>
+      <polygon points="314,50.703 257,109.685 285,177.98 335,156.249 335,73.468" class="cls-1"/>
+      <polygon points="78,82.781 78,145.902 144,143.832 144,81.746" class="cls-1"/>
+      <polygon points="361,81.746 362,144.867 428,145.902 427,82.781" class="cls-1"/>
+      <polygon points="161,169.701 74,171.771 53,193.501 110,250.413 182,219.37" class="cls-1"/>
+      <polygon points="325,219.37 397,250.413 453,192.466 432,171.771 346,169.701" class="cls-1"/>
+      <polygon points="37,216.266 0,253.517 39,291.804 76,253.517" class="cls-1"/>
+      <polygon points="467,216.266 430,253.517 468,291.804 506,253.517" class="cls-1"/>
+      <polygon points="453,313.534 397,256.622 325,287.665 346,337.333 432,336.299" class="cls-1"/>
+      <polygon points="54,313.534 76,336.299 161,337.333 182,287.665 109,257.656" class="cls-1"/>
+      <polygon points="221,329.055 170,350.785 170,432.532 191,455.297 249,396.315" class="cls-1"/>
+      <polygon points="286,329.055 258,396.315 316,455.297 336,433.566 336,350.785" class="cls-1"/>
+      <polygon points="428,361.133 363,363.202 362,427.358 428,425.288" class="cls-1"/>
+      <polygon points="78,362.168 79,425.288 145,427.358 144,363.202" class="cls-1"/>
+      <polygon points="253,428.393 216,466.679 253,506 290,466.679" class="cls-1"/>
+    </g>
+  </g>
+</svg>

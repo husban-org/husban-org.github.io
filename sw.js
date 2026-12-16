@@ -1,9 +1,9 @@
 /* The release builder replaces the revision using the public file checksums. */
-const SHELL = 'husban-shell-v16365';
+const SHELL = 'husban-shell-v16366';
 const QURAN = 'husban-quran-v1';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
-const shellFiles = ['./', './manual.html', './icons/husban-icon.png']
+const shellFiles = ['./', './manual.html', './icons/husban-icon.png', './icons/husban-splash-logo.svg']
   .map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -42,7 +42,7 @@ self.addEventListener('fetch', event => {
         (await (await caches.open(SHELL)).match(fallback)) || Response.error()));
     } else if (/^quran\/[0-9a-f]{16}\/(?:(?:if|az|l)?\d+|search|study)\.json$/.test(path)) {
       event.respondWith(cacheFirst(request, QURAN));
-    } else if (url.href === shellFiles[2]) {
+    } else if (url.href === shellFiles[2] || url.href === shellFiles[3]) {
       event.respondWith(cacheFirst(request, SHELL));
     }
   } else if (request.destination === 'image' &&
