@@ -5078,10 +5078,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.60', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.61', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.61', items: [
+        ['fix', 'কিছু সূরায় (যেমন তওবা 9:121) মোবাইলে অনুবাদ/আয়াত লোড না হওয়া বা আটকে থাকার সমস্যা ঠিক করা হয়েছে — অনুবাদ cache miss হলে fallback দেখাবে এবং base আয়াত সাথে সাথে রেন্ডার হবে।', 'Fixed some surahs (e.g. Tawbah 9:121) where ayahs/translations failed to load or got stuck on mobile — translation falls back when cache misses and base ayahs render immediately.']
+      ] },
       { d: '2026-12-16', v: '1.63.60', items: [
         ['new', 'কুরআন কথনের ফাঁকা ৮টি আরবি আজ ফাঁক পূরণ ও ৩টি সোজা করা হয়েছে (সূরা ৭, ১১, ১৬, ২৭, ২৮, ৫১, ৮৫, ৯৭); সূরা ১-এর ১:৬ ও ১:৭ আলাদা করা হয়েছে।', 'Filled 8 missing Arabic az entries (surahs 7, 11, 16, 27, 28, 51, 85, 97), realigned 3 more, and split 1:6 and 1:7 apart.'],
         ['fix', 'আংশিক মুখস্থ করার জন্য অংশ সিলেক্ট করলেই এখন প্রায় সাথে সাথেই (০.০৫ সেকেন্ডে) “নির্বাচিত অংশ মুখস্থ করুন” অপশন আসে; সিলেকশন বাতিল করলে সাথে সাথে সরে যায়।', 'Selecting a passage for partial memorization now offers “Memorize selected portion” almost instantly (0.05s), and clears at once when deselected.'],
@@ -9239,7 +9242,7 @@ async function oaSync() {
 
     const qTrKeys = n => qTrOn().filter(k => k !== 'mk').map(k => k + n);
 
-    function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1]; const r = qv.cache[k + n]; return r ? r[a - 1] || '' : ''; }
+    function qTrText(n, a, k, d) { if (k === 'mk') return (d.mk || d.t)[a - 1] || ''; const r = qv.cache[k + n]; if (r) return r[a - 1] || ''; if (k === 'if') return (d && (d.t || d.mk)) ? ((d.t && d.t[a - 1]) || (d.mk && d.mk[a - 1]) || '') : ''; const fallback = d && (d.t || d.mk); return fallback ? (fallback[a - 1] || '') : ''; }
 
     const Q_ASSET_PATH = 'quran/60d0194731042b0a/';
     const qPending = new Map();
@@ -9259,7 +9262,9 @@ async function oaSync() {
             if (!/^\d+$/.test(String(key))) return qv.cache[key] = data;
             // the surah file carries Muhiuddin Khan's line; the default Bangla text everywhere is Islamic Foundation, so swap it in (the original stays in .mk)
             data.mk = data.t;
-            return qLoad('if' + key).then(r => { if (Array.isArray(r) && r.length === data.t.length) data.t = r; }).catch(() => {}).then(() => qv.cache[key] = data);
+            qv.cache[key] = data; // show ayahs immediately; don't block on ifN (mobile/network)
+            qLoad('if' + key).then(r => { if (Array.isArray(r) && r.length === data.mk.length) data.t = r; }).catch(() => {});
+            return data;
           });
         const request = (async () => {
           let lastErr;
@@ -9934,7 +9939,7 @@ async function oaSync() {
     }
     // every verse in the app comes from here: same card, same translations, same font size as the reader
     const qVerseKeys = ns => ns.flatMap(n => [n, ...qTrOn().filter(k => k !== 'mk').map(k => k + n)]);
-    const qVersesReady = ns => ns.every(n => qData(n)) && qTrOn().every(k => k === 'mk' || ns.every(n => qv.cache[k + n]));
+    const qVersesReady = ns => ns.every(n => qData(n));
     function qVersesFor(ref, opts) {
       const list = xRefList(ref); if (!list.length) return '';
       const ns = [...new Set(list.map(x => x[0]))], html = () => list.map(([n, a], i) => qVerseCard(n, a, qData(n), false, i === 0 || !opts ? opts : Object.assign({}, opts, { coreBn: null }))).join('');
