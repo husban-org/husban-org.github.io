@@ -5147,10 +5147,14 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.67', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.68', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.68', items: [
+        ['fix', 'রিফ্রেশের সময় অপ্রয়োজনীয় ফাঁকা পর্দা সরানো হয়েছে এবং থিম শুরুতেই প্রয়োগ হয়।', 'Removed the unnecessary blank refresh overlay and applied the selected theme earlier.'],
+        ['change', 'প্রশ্নসংখ্যার তথ্য আলাদা metadata থেকে দেখানো হয়।', 'The question count is now read from shared metadata.']
+      ] },
       { d: '2026-12-16', v: '1.63.67', items: [
         ['fix', 'মূল অ্যাপ ও প্রশ্নোত্তর পেজের থিম দুই দিকেই মিলবে।', 'Theme changes now stay in sync between the main app and the questions page.'],
         ['change', 'শুরুর স্ক্রিনে লোডিং বারের নিচে সংস্করণ নম্বর দেখানো হয়।', 'The startup screen now shows the version below the loading bar.']
