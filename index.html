@@ -3057,6 +3057,22 @@ body.has-pron .q-w-pr { display: block; }
 #hdNoteHamd > button.hd-note-ok, #hdNoteDua > button.hd-note-ok { padding-left: 16px; padding-right: 16px; background: var(--cyan); color: #000f2f; }
 .dua-tools > .mini-btn { background: var(--lime); color: #000f2f; }
 
+/* Quran life entry */
+.life-home-link { display:flex; align-items:center; gap:14px; padding:20px; border:0; border-radius:16px; background:var(--surface); color:var(--text); text-decoration:none; }
+.life-home-icon { position:relative; overflow:hidden; display:grid; place-items:center; flex:0 0 52px; width:52px; height:52px; border-radius:50%; background:linear-gradient(120deg, #00ccff, #afe910, #00ccff); background-size:220% 220%; color:#000f2f; animation:omSiriFlow 5s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce) { .life-home-icon { animation:none; } }
+.life-home-icon svg { width:20px; height:20px; flex-shrink:0; }
+.life-home-arrow { width:16px; height:16px; flex-shrink:0; }
+.life-home-icon svg { position:relative; z-index:1; color:#fff; }
+.life-home-copy { flex:1; min-width:0; }
+.life-home-copy strong { display:block; font-size:var(--t-body); font-weight:700; line-height:var(--lh-ui); }
+.life-home-copy small { display:block; font-size:var(--t-body); font-weight:400; line-height:var(--lh-sec); color:var(--text); }
+.life-home-action { display:inline-flex; align-items:center; gap:var(--sp-2); min-height:40px; margin-top:var(--sp-2); padding:6px 12px; border-radius:999px; background:var(--surface-2); color:var(--text); font-size:var(--t-body); font-weight:400; line-height:var(--lh-ui); }
+:root[data-theme="dark"] .life-home-action { background:#262a2f; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .life-home-action { background:#262a2f; } }
+.life-home-break { display:none; }
+@media (max-width:720px) { .life-home-break { display:inline; } }
+.life-home-link:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -3162,6 +3178,10 @@ body.has-pron .q-w-pr { display: block; }
         </div>
 
         <div class="side-col">
+          <a class="life-home-link" href="quran-life.html">
+            <span class="life-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
+            <span class="life-home-copy"><strong>দৈনন্দিন জীবনের ১০০৫টি প্রশ্ন<br class="life-home-break"> ও কুরআনমুখী সমাধান</strong><small>জীবনের নানা প্রশ্নে কুরআনের দিকনির্দেশনা</small><span class="life-home-action">সকল প্রশ্নোত্তর দেখুন <svg class="life-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+          </a>
           <div class="card x-go" role="button" tabindex="0" onclick="switchTab('tracker'); trSwitch('progress'); window.scrollTo(0, 0)" onkeydown="if (event.key === 'Enter') { switchTab('tracker'); trSwitch('progress'); window.scrollTo(0, 0); }">
             <div class="eyebrow eyebrow-prog"><span class="ms ms-sm">trending_up</span><span id="topProgressPrefix">আজকের</span> অগ্রগতি</div>
             <div class="stat-pair">
