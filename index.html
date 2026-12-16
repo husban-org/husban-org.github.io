@@ -4961,10 +4961,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.57', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
+    const HUSBAN_VERSION = '1.63.58', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৬ ডিসেম্বর ২০২৬', '16 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-16', v: '1.63.58', items: [
+        ['fix', 'ডেটা লোড ব্যর্থ হলেও এখন আর "লোড হয়নি" বার্তা দেখায় না — পেছনে নিজে থেকেই বারবার চেষ্টা করে, সংযোগ ফিরলেই কন্টেন্ট চলে আসে।', 'If data fails to load, the app now retries silently instead of showing a load-error message — content appears as soon as the connection returns.']
+      ] },
       { d: '2026-12-16', v: '1.63.57', items: [
         ['new', 'দোয়া ও হামদ ট্যাবের আয়াত এখন মূল রিডারের কার্ডের মতোই — শব্দে শব্দে অর্থ, বুকমার্ক, নোট ও মুখস্থসহ; সাথে "মূল অংশ দেখান" টগল।', 'Dua and Hamd tab verses now use the main reader card — word-by-word meaning, bookmark, note and memorization — with a core-part toggle.'],
         ['new', 'আরবি ভয়েস মোড নিলেই নির্দেশনার ঠিক পরপরই মাইক চালু হয়ে যায়, আলাদা করে ক্লিক করতে হয় না।', 'Arabic voice mode now starts listening right after the instruction — no extra tap on the mic.'],
@@ -9029,7 +9032,7 @@ async function oaSync() {
     async function qQuiz(n, ri) {
       // wrong options come from other surahs, so a few of them are loaded first (files, not inline data)
       const far = []; while (far.length < 6) { const k = 1 + Math.floor(Math.random() * 114); if (Math.abs(k - n) >= 2 && !far.includes(k)) far.push(k); }
-      try { await Promise.all([n].concat(far).map(qLoad)); } catch (e) { showToast(L('কুরআনের ডেটা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Quran data did not load. Check your connection and try again.'), 'info'); return; }
+      try { await Promise.all([n].concat(far).map(qLoad)); } catch (e) { return; }
       const qs = qzMake(n, ri); if (!qs.length) { showToast(L('এই রুকুর জন্য কুইজ বানানো গেল না।', 'Could not make a quiz for this ruku.'), 'info'); return; }
       qz = { n, ri, qs, i: 0, score: 0, pick: null };
       xOpen('quiz', L(`রুকু ${toBn(ri + 1)} এর কুইজ`, `Quiz on ruku ${ri + 1}`), `<div id="qzBody"></div>`); qzPaint();
@@ -9102,7 +9105,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        let request = fetch(Q_ASSET_PATH + key + '.json')
+        const once = () => fetch(Q_ASSET_PATH + key + '.json')
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
             return response.json();
@@ -9113,7 +9116,13 @@ async function oaSync() {
             data.mk = data.t;
             return qLoad('if' + key).then(r => { if (Array.isArray(r) && r.length === data.t.length) data.t = r; }).catch(() => {}).then(() => qv.cache[key] = data);
           });
-        request = request.finally(() => qPending.delete(key));
+        const request = (async () => {
+          let lastErr;
+          for (let i = 0; i < 5; i++) {
+            try { return await once(); } catch (e) { lastErr = e; if (i < 4) await new Promise(r => setTimeout(r, 500 * Math.pow(2, i) + Math.random() * 250)); }
+          }
+          throw lastErr;
+        })().finally(() => qPending.delete(key));
         qPending.set(key, request);
       }
       return qPending.get(key);
@@ -9131,18 +9140,20 @@ async function oaSync() {
           await Promise.all(keys.map(k => /^\d+$/.test(String(k)) ? qLoad(k) : qLoad(k).catch(() => {})));
           if (placeholder.isConnected) placeholder.outerHTML = render();
         } catch {
-          const retry = document.createElement('button');
-          retry.type = 'button';
-          retry.className = 'mini-btn';
-          retry.textContent = L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry');
-          retry.onclick = load;
-          placeholder.replaceChildren(retry);
-          if (location.protocol === 'file:') {
-            const note = document.createElement('p');
-            note.className = 'hint';
-            note.textContent = L('ফাইল হিসেবে সরাসরি খুললে কুরআনের ডেটা আসে না। husban-org.github.io থেকে খুলুন।', 'Quran data does not load when the page is opened as a file. Open it from husban-org.github.io.');
-            placeholder.append(note);
-          }
+          let delay = 3000;
+          const retryLoop = async () => {
+            while (placeholder.isConnected) {
+              await new Promise(r => setTimeout(r, delay));
+              delay = Math.min(Math.round(delay * 1.6), 20000);
+              if (!placeholder.isConnected) return;
+              try {
+                await Promise.all(keys.map(k => /^\d+$/.test(String(k)) ? qLoad(k) : qLoad(k).catch(() => {})));
+                if (placeholder.isConnected) placeholder.outerHTML = render();
+                return;
+              } catch { /* keep trying silently */ }
+            }
+          };
+          retryLoop();
         }
       };
       queueMicrotask(load);
@@ -9205,7 +9216,7 @@ async function oaSync() {
         await qCacheAll(4, (d, t) => { if (button.isConnected) qDlPaint(button, 'busy', d, t); });
         if (button.isConnected) qDlPaint(button, 'done');
       } catch {
-        if (button.isConnected) qDlPaint(button, 'retry');
+        if (button.isConnected) { qDlPaint(button, 'busy', 0, 1); setTimeout(() => { if (button.isConnected) qDownloadOffline(button); }, 8000); }
       }
     }
 
@@ -10613,8 +10624,12 @@ const qStudy = (() => {
     details.innerHTML=(lesson?'<div class="study-lessons" data-lessons>'+qLoadLabel()+'</div>':'')+(ruling ? rulingAll(key,lesson,profileId) : profile ? profileMarkup(profile) : (data.index[selectedRef][key]?.length ? detailMarkup(key,selectedRef) : ''))+(key==='science'&&!profileId?articleCards(selectedRef):'');
     if(lesson){
       const ref=selectedRef, n=ref.split(':')[0];
-      qLoad('l'+n).then(rows=>{ const list=(rows[ref]||{})[key]||[]; const need=[...new Set([ref,...list.flatMap(x=>lessonRefs(x,ref))].map(r=>r.split(':')[0]))]; return Promise.all(qVerseKeys(need.map(Number)).map(k=>qLoad(k))).then(()=>{ const box=details.querySelector('[data-lessons]'); if(box && active===key && selectedRef===ref) box.outerHTML=lessonMarkup(list,key,ref); }); })
-        .catch(()=>{ const box=details.querySelector('[data-lessons]'); if(box) box.textContent=L('লোড হয়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।','Could not load. Turn on the internet and try again.'); });
+      let lTries = 0;
+      const loadLessons = () => {
+        qLoad('l'+n).then(rows=>{ const list=(rows[ref]||{})[key]||[]; const need=[...new Set([ref,...list.flatMap(x=>lessonRefs(x,ref))].map(r=>r.split(':')[0]))]; return Promise.all(qVerseKeys(need.map(Number)).map(k=>qLoad(k))).then(()=>{ const box=details.querySelector('[data-lessons]'); if(box && active===key && selectedRef===ref) box.outerHTML=lessonMarkup(list,key,ref); }); })
+          .catch(()=>{ const box=details.querySelector('[data-lessons]'); if(box && lTries++ < 10) setTimeout(loadLessons, Math.min(3000 * Math.pow(1.5, lTries), 20000)); });
+      };
+      loadLessons();
     }
     sheet.scrollTop=0;
     sheetBody.scrollTop=0;
@@ -11000,11 +11015,11 @@ const qStudy = (() => {
             if (box && box.isConnected && qFm === job) box.innerHTML = `<p class="hint">${L('খোঁজা হচ্ছে…', 'Searching…')} ${toBn(Math.min(114, n + 4))} / ${toBn(114)}</p>`;
           }
         } catch (e) {
-          if (qFm === job && box) { qFm = null; box.innerHTML = `<button type="button" class="mini-btn" onclick="qFormsLoad(${li})">${L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry')}</button>`; }
+          if (qFm === job && box) { qFm = null; if (box.isConnected) setTimeout(() => { if (box.isConnected) qFormsLoad(li); }, 4000); }
           return;
         }
         job.forms = lis.map(x => job.map[x]).filter(f => f.c).sort((x, y) => y.c - x.c);
-        if (!job.forms.length && loadFails > 0 && box && box.isConnected) { qFm = null; box.innerHTML = `<button type="button" class="mini-btn" onclick="qFormsLoad(${li})">${L('লোড হয়নি। আবার চেষ্টা করুন', 'Could not load. Retry')}</button>`; return; }
+        if (!job.forms.length && loadFails > 0 && box && box.isConnected) { qFm = null; setTimeout(() => { if (box.isConnected) qFormsLoad(li); }, 4000); return; }
         qFormsPaint();
       })();
     }
