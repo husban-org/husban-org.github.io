@@ -3226,7 +3226,7 @@ body.has-pron .q-w-pr { display: block; }
         </div>
 
         <div class="side-col">
-          <a class="life-home-link" href="quran-life.html?v=1.63.75">
+          <a class="life-home-link" href="quran-life.html?v=1.63.76">
             <span class="life-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
             <span class="life-home-copy"><strong>দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন<br class="life-home-break"> ও কুরআনমুখী সমাধান</strong><small>জীবনের নানা প্রশ্নে কুরআনের দিকনির্দেশনা</small><span class="life-home-action">সকল প্রশ্নোত্তর দেখুন <svg class="life-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
           </a>
@@ -5173,10 +5173,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.75', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.76', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.76', items: [
+        ['fix', 'মডাল বা শিট বন্ধ করার পর কখনো নিজে থেকে আবার খুলে যাওয়ার সমস্যা ঠিক করা হয়েছে।', 'Fixed modals and sheets sometimes reopening right after they are closed.']
+      ] },
       { d: '2026-12-17', v: '1.63.75', items: [
         ['new', 'কুরআন অনুসন্ধানে “প্রশ্নোত্তর” ট্যাব যোগ হয়েছে — কীওয়ার্ড লিখলে দৈনন্দিন জীবনের মিলে যাওয়া প্রশ্নোত্তরও দেখায়; ট্যাপ করলে পূর্ণ উত্তর ও সংশ্লিষ্ট আয়াত খোলে', 'Added a Q&A tab to Quran search: typing keywords also brings matching daily-life questions; tapping one opens the full answer and related verses.']
       ] },
@@ -16507,7 +16510,8 @@ try { pushInit(); } catch (e) {}
 <script>
 /* Browser navigation for the single-page app. */
 (function () {
-  var busy = false, lastApplied = '', observer, pendingClose = false, activeLayer = null;
+  var SID = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  var busy = false, lastApplied = '', observer;
   var original = {
     switchTab: switchTab, dhSwitch: dhSwitch, ilmSwitch: ilmSwitch, trSwitch: trSwitch,
     openQuran: openQuran, closeQuran: closeQuran, openQuranSearch: openQuranSearch,
@@ -16515,6 +16519,31 @@ try { pushInit(); } catch (e) {}
     sciShow: sciShow, sciBack: sciBack, sfShow: sfShow, sfBack: sfBack
   };
   var tabs = ['timeline', 'dhikr', 'ilm', 'tracker', 'moon'];
+
+  /* Tracked overlays (modals, dialogs, full-page sheets) form a stack.
+     Each open instance gets a unique key and exactly one history entry.
+     This keeps Back/Forward and programmatic open/close in sync without
+     resurrecting a closed modal from a stale history entry. */
+  var stack = [], layerSeq = 0, ordSeq = 0, curOrd = 0;
+  var backPending = false, deadKeys = new Set(), forwardKeys = new Set(), closingKeys = new Set(), adoptKey = {};
+
+  function isLayerEl(el) {
+    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage)')));
+  }
+  function isOpen(el) { return el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'); }
+  function findKey(key) {
+    for (var i = 0; i < stack.length; i++) if (stack[i].key === key) return i;
+    return -1;
+  }
+  function nextOrd() { if (ordSeq < curOrd) ordSeq = curOrd; return ++ordSeq; }
+  function closeClearTimer() {
+    setTimeout(function () { closingKeys.clear(); }, 0);
+  }
+  function markClosingForward(layer) {
+    forwardKeys.add(layer.key); closingKeys.add(layer.key);
+    closeClearTimer();
+  }
+
   function routeForTab(name) {
     if (name === 'timeline') return '#/';
     if (name === 'dhikr') return '#/dhikr/' + dhSub;
@@ -16525,18 +16554,41 @@ try { pushInit(); } catch (e) {}
   function run(fn) {
     var was = busy; busy = true;
     try { return fn(); }
-    finally { if (observer) observer.takeRecords(); busy = was; }
+    finally { busy = was; }
   }
   function saveScroll() {
     var state = Object.assign({}, history.state || {});
     state.husbanScroll = [window.scrollX, window.scrollY, document.getElementById('qPage').scrollTop];
     history.replaceState(state, '', location.href);
   }
+  function staleLayerState() {
+    var st = history.state || {};
+    if (st.husbanSid !== SID || !st.husbanLayer) return false;
+    var el = document.getElementById(st.husbanLayer);
+    return !el || !isOpen(el);
+  }
   function navigate(hash, replace) {
-    if (busy || location.hash === hash) return;
-    var state = { husbanRoute: hash };
-    if (replace) history.replaceState(state, '', hash);
-    else history.pushState(state, '', hash);
+    if (busy) return;
+    var st = history.state || {};
+    if (staleLayerState()) replace = true;
+    if (location.hash === hash) {
+      if (replace) {
+        var sameOrd = (st.husbanSid === SID && typeof st.husbanOrd === 'number') ? st.husbanOrd : curOrd;
+        history.replaceState({ husbanRoute: hash, husbanSid: SID, husbanOrd: sameOrd }, '', hash);
+        curOrd = sameOrd;
+      }
+      return;
+    }
+    var ord = replace ? ((st.husbanSid === SID && typeof st.husbanOrd === 'number') ? st.husbanOrd : curOrd) : nextOrd();
+    var state = { husbanRoute: hash, husbanSid: SID, husbanOrd: ord };
+    if (replace) {
+      history.replaceState(state, '', hash);
+      if (ord > ordSeq) ordSeq = ord;
+      curOrd = ord;
+    } else {
+      history.pushState(state, '', hash);
+      curOrd = ord;
+    }
     lastApplied = hash;
   }
   switchTab = function (name) {
@@ -16693,7 +16745,6 @@ try { pushInit(); } catch (e) {}
     var pos = state && state.husbanScroll;
     if (pos) requestAnimationFrame(function () { window.scrollTo(pos[0], pos[1]); document.getElementById('qPage').scrollTop = pos[2] || 0; });
   }
-  function isOpen(el) { return el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'); }
   function closeLayer(el) {
     if (el.tagName === 'DIALOG') el.close();
     else if (el.id === 'qDockPlan') qpSheetClose();
@@ -16709,72 +16760,189 @@ try { pushInit(); } catch (e) {}
     else if (el.id === 'misPage') { hPushView('mission', 'misPage', window.scrollY); el.classList.add('open'); document.body.classList.add('sci-lock'); }
     else el.classList.add('open');
   }
-  function applyHistory(event) {
-    pendingClose = false;
-    var state = event.state || {}, targetLayer = state.husbanLayer || null;
-    run(function () {
-      var previous = activeLayer && document.getElementById(activeLayer);
-      if (previous && isOpen(previous) && state.husbanParent === previous.id && state.husbanParentHidden) {
-        if (previous.tagName === 'DIALOG') previous.close();
-        else previous.classList.remove('open');
-      }
-      if (previous && isOpen(previous) && previous.id !== targetLayer && state.husbanParent !== previous.id) closeLayer(previous);
-      if (targetLayer) {
-        var el = document.getElementById(targetLayer);
-        if (el && !isOpen(el)) openLayer(el, state);
-      }
-    });
-    activeLayer = targetLayer;
-    if (!targetLayer && (location.hash || '#/') !== lastApplied) renderRoute(location.hash || '#/', state);
+  function layerState(layer, ord) {
+    return { husbanRoute: location.hash || '#/', husbanSid: SID, husbanOrd: ord, husbanLayer: layer.id, husbanKey: layer.key };
   }
+  function closeStackAbove(idx, markForward) {
+    var copy = stack.slice(idx + 1);
+    for (var i = copy.length - 1; i >= 0; i--) {
+      var l = copy[i];
+      if (markForward) markClosingForward(l);
+      var el = document.getElementById(l.id);
+      if (el && isOpen(el)) closeLayer(el);
+    }
+  }
+  function closeAllLayers(markForward) {
+    var copy = stack.slice();
+    for (var i = copy.length - 1; i >= 0; i--) {
+      var l = copy[i];
+      if (markForward) markClosingForward(l);
+      var el = document.getElementById(l.id);
+      if (el && isOpen(el)) closeLayer(el);
+    }
+  }
+
+  /* Reconcile the browser history pointer with the tracked overlay stack. */
+  function syncHistory() {
+    if (backPending) return;
+    for (var guard = 0; guard < 40; guard++) {
+      var st = history.state || {};
+      var mine = st.husbanSid === SID && st.husbanLayer;
+      var cur = mine ? (st.husbanKey || '') : '';
+      var curIdx = cur ? findKey(cur) : -1;
+      if (curIdx >= 0) {
+        var pushed = false;
+        for (var i = curIdx + 1; i < stack.length; i++) {
+          var l = stack[i];
+          if (l.pushed) continue;
+          var ord = nextOrd();
+          history.pushState(layerState(l, ord), '', location.href);
+          l.pushed = true; curOrd = ord; pushed = true;
+        }
+        if (pushed) continue;
+        break;
+      }
+      if (cur) {
+        // The current entry belongs to a layer that is no longer open.
+        var firstNew = -1;
+        for (var j = 0; j < stack.length; j++) if (!stack[j].pushed) { firstNew = j; break; }
+        if (firstNew >= 0) {
+          // A new layer replaced the closed one in the same batch: reuse this entry.
+          var fl = stack[firstNew];
+          var rord = (st.husbanSid === SID && typeof st.husbanOrd === 'number') ? st.husbanOrd : curOrd;
+          history.replaceState(layerState(fl, rord), '', location.href);
+          if (rord > ordSeq) ordSeq = rord;
+          curOrd = rord;
+          fl.pushed = true;
+          continue;
+        }
+        backPending = true;
+        history.back();
+        break;
+      }
+      // Current entry is a route/base entry.
+      var firstU = -1;
+      for (var k = 0; k < stack.length; k++) if (!stack[k].pushed) { firstU = k; break; }
+      if (firstU < 0) break;
+      for (var m = firstU; m < stack.length; m++) {
+        var lm = stack[m];
+        if (lm.pushed) continue;
+        var nord = nextOrd();
+        history.pushState(layerState(lm, nord), '', location.href);
+        lm.pushed = true; curOrd = nord;
+      }
+      break;
+    }
+  }
+
+  function applyHistory(event) {
+    var state = event.state || {};
+    var mine = state.husbanSid === SID;
+    var targetKey = mine && state.husbanLayer ? (state.husbanKey || '') : '';
+    var targetId = mine && state.husbanLayer ? state.husbanLayer : null;
+    var tOrd = mine && typeof state.husbanOrd === 'number' ? state.husbanOrd : null;
+    var dir = '';
+    if (tOrd !== null) {
+      if (tOrd < curOrd) dir = 'back';
+      else if (tOrd > curOrd) dir = 'forward';
+      curOrd = tOrd;
+    } else curOrd = -1;
+    var wasPending = backPending;
+    backPending = false;
+
+    if (wasPending) {
+      // Our own history.back() finished. Keep layers opened while it was in flight;
+      // if we landed on another stale layer entry, keep going back past it.
+      if (targetKey && findKey(targetKey) === -1) {
+        backPending = true; history.back();
+        return;
+      }
+      syncHistory();
+      return;
+    }
+
+    if (targetKey) {
+      var idx = findKey(targetKey);
+      if (idx >= 0) {
+        if (idx < stack.length - 1) closeStackAbove(idx, dir === 'back');
+        syncHistory();
+        return;
+      }
+      if (forwardKeys.has(targetKey)) {
+        var fel = document.getElementById(targetId);
+        if (fel && isLayerEl(fel) && !isOpen(fel)) {
+          adoptKey[targetId] = { key: targetKey, pushed: true };
+          forwardKeys.delete(targetKey);
+          deadKeys.delete(targetKey);
+          openLayer(fel, state);
+          return;
+        }
+        forwardKeys.delete(targetKey);
+        deadKeys.add(targetKey);
+      }
+      if (dir === 'forward') {
+        // A closed/dead entry in forward history: cancel the forward move.
+        backPending = true; history.back();
+        return;
+      }
+      if (dir === 'back') {
+        // A stale entry slipped below the current pointer: close live layers
+        // and skip past it so a closed modal never reopens.
+        closeAllLayers(true);
+        backPending = true; history.back();
+        return;
+      }
+    }
+
+    if (stack.length) closeAllLayers(dir !== 'forward');
+    if ((location.hash || '#/') !== lastApplied) renderRoute(location.hash || '#/', state);
+    else syncHistory();
+  }
+
   window.addEventListener('popstate', applyHistory);
   window.addEventListener('hashchange', function () {
     if (location.hash.indexOf('#/') === 0 && location.hash !== lastApplied) renderRoute(location.hash, history.state);
   });
   observer = new MutationObserver(function (records) {
-    if (busy) return;
-    var current = history.state || {};
-    var currentElement = current.husbanLayer && document.getElementById(current.husbanLayer);
-    var parentElement = current.husbanParent && document.getElementById(current.husbanParent);
-    if (!pendingClose && currentElement && !isOpen(currentElement) && parentElement && isOpen(parentElement)) {
-      pendingClose = true;
-      history.back();
-      return;
-    }
-    var openingLayer = records.some(function (record) {
-      var el = record.target;
-      if (!el.id || !(el.matches('.modal-backdrop, .sci-page:not(#qPage)') || el.tagName === 'DIALOG')) return false;
-      var wasOpen = el.tagName === 'DIALOG' ? record.oldValue !== null : /(^|\s)open(\s|$)/.test(record.oldValue || '');
-      return !wasOpen && isOpen(el);
-    });
+    var newly = [];
     records.forEach(function (record) {
       var el = record.target;
-      if (!el.id || !(el.matches('.modal-backdrop, .sci-page:not(#qPage)') || el.tagName === 'DIALOG')) return;
-      var nowOpen = isOpen(el);
-      var wasOpen = el.tagName === 'DIALOG' ? record.oldValue !== null : /(^|\s)open(\s|$)/.test(record.oldValue || '');
-      if (nowOpen === wasOpen) return;
-      if (nowOpen) {
-        saveScroll();
-        var state = { husbanRoute: location.hash || '#/', husbanLayer: el.id, husbanParent: activeLayer };
-        if (activeLayer) {
-          var parent = document.getElementById(activeLayer);
-          state.husbanParentHidden = !!parent && !isOpen(parent);
-        }
-        if (el.id === 'sciPage') { state.husbanItem = sci.id; state.husbanLibrary = sci.lib; }
-        if (el.id === 'sfPage') { state.husbanItem = sf.id; state.husbanBook = sf.book; }
-        history.pushState(state, '', location.href);
-        activeLayer = el.id;
-      } else if (!openingLayer && history.state && history.state.husbanLayer === el.id && !pendingClose) {
-        pendingClose = true; history.back();
+      if (!isLayerEl(el)) return;
+      var idx = -1;
+      for (var i = 0; i < stack.length; i++) if (stack[i].id === el.id) { idx = i; break; }
+      if (isOpen(el)) {
+        if (idx === -1 && newly.indexOf(el) === -1) newly.push(el);
+      } else if (idx !== -1) {
+        var l = stack.splice(idx, 1)[0];
+        if (closingKeys.has(l.key)) closingKeys.delete(l.key);
+        else if (!forwardKeys.has(l.key)) deadKeys.add(l.key);
       }
     });
+    newly.forEach(function (el) {
+      var ad = adoptKey[el.id], layer;
+      if (ad) { delete adoptKey[el.id]; layer = { id: el.id, key: ad.key, pushed: ad.pushed }; }
+      else layer = { id: el.id, key: SID + ':' + (++layerSeq), pushed: false };
+      stack.push(layer);
+    });
+    syncHistory();
   });
-  observer.observe(document.body, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'open'] });
+  observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'open'] });
+
+  var initState = Object.assign({}, history.state || {});
   if (!location.hash) {
-    history.replaceState({ husbanRoute: '#/' }, '', '#/');
-    lastApplied = '#/';
+    history.replaceState({ husbanRoute: '#/', husbanSid: SID, husbanOrd: 0 }, '', '#/');
+    lastApplied = '#/'; curOrd = 0;
   } else if (location.hash.indexOf('#/') === 0) {
-    renderRoute(location.hash, history.state);
+    delete initState.husbanLayer; delete initState.husbanKey; delete initState.husbanParent; delete initState.husbanParentHidden;
+    initState.husbanRoute = location.hash; initState.husbanSid = SID; initState.husbanOrd = 0;
+    history.replaceState(initState, '', location.href);
+    lastApplied = ''; curOrd = 0;
+    renderRoute(location.hash, initState);
+  } else {
+    delete initState.husbanLayer; delete initState.husbanKey; delete initState.husbanParent; delete initState.husbanParentHidden;
+    initState.husbanSid = SID; initState.husbanOrd = 0;
+    try { history.replaceState(initState, '', location.href); } catch (e) {}
+    curOrd = 0;
   }
 })();
 </script>
