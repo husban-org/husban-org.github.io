@@ -230,6 +230,7 @@
     .ref-bullet { color: var(--muted); margin-top: 3px; }
     .warn-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size:14px; font-weight: 500; margin-left: 4px; vertical-align: middle; }
     .cite-pill { display: inline-block; padding: 0 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size:14px; font-weight: 500; margin: 0 2px; font-variant-numeric: tabular-nums; }
+    button.cite-pill { border: 0; cursor: pointer; font-family: inherit; line-height: inherit; } button.cite-pill:hover { filter: brightness(0.97); }
 
     /* Verses */
     .tasbih-divider { margin: 16px 0 10px; padding-top: 14px; border-top: 1px solid var(--border); }
@@ -344,10 +345,10 @@
     .info-btn:hover { background: var(--brand); color: var(--navy); }
     .ref-panel { display: block; }
     #refModalTitle { font-size:20px; }
-    #refModalLabel { font-size:16px; font-weight:700; color: var(--text); margin-bottom:12px; }
+    #refModalLabel { font-size:16px; font-weight:700; color: var(--text); margin-bottom:12px; gap:10px; }
     .ref-info-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:var(--brand); color:var(--navy); cursor:pointer; flex:none; }
     .ref-info-btn .ms { font-size:18px; }
-    #refModalBody .ref-item { padding:12px 16px; margin-bottom:12px; }
+    #refModalBody .ref-item { padding:12px 16px; margin-bottom:4px; }
     #refModalBody .ref-item > div { font-size:16px; font-weight:400; }
     #refModalBody .ref-item { background: var(--surface); max-width: none; }
 
@@ -2015,7 +2016,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-translation + .study-tr-source + .study-translation { margin-top: 12px !important; }
 .q-trmiss { color: var(--muted); font-size:14px; }
 .q-trsel { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--surface-2, var(--surface-3)); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
-.q-trck { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); color: transparent; }
+.q-trck { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-3); color: transparent; }
 .q-trsel.on .q-trck { background: var(--lime, #afe910); color: #000f2f; }
 .q-trnm { flex: 1; min-width: 0; }
 .q-trsel.on { font-weight: 600; }
@@ -2889,7 +2890,7 @@ body.has-pron .q-w-pr { display: block; }
 .q-td-row .q-sajda { margin-left: auto; background: var(--lime); color: #000f2f; }
 .q-sajda { background: var(--lime); color: #000f2f; padding: 5px 12px; }
 #nowPeriodName { display: flex; align-items: center; width: 100%; }
-.hero-timer { margin-left: auto; font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.hero-timer { margin-left: auto; font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; display: inline-flex; align-items: center; line-height: 1; }
 /* TYPE SCALE phase: home roles per guide sec.4 */
 .hero-timer { font-weight: 400; }
 .q-hero-t { font-size: var(--t-page); line-height: var(--lh-title); }
@@ -2980,7 +2981,7 @@ body.has-pron .q-w-pr { display: block; }
 .q-mark { font-size:16px; }
 .q-mark small { font-size:15px; }
 .q-mark-qz { font-size:14px; }
-.q-ayah-top .badge { font-size:15px; }
+.q-ayah-top .badge { font-size:15px; line-height: 1.15; }
 .q-td-btn > span:not(.ms) { font-size:15px; }
 #qMenu button > span:not(.ms) { font-size:15px; }
 .tab-btn { font-size:15px; }
@@ -2994,6 +2995,7 @@ body.has-pron .q-w-pr { display: block; }
 #dhSubs button { font-size:16px; }
 #ilmSeg .ms { display: none; }
 .sci-bar-t { font-size:18px; }
+#qPage.smr-open .sci-bar-t { margin-left: 4px; }
 .sci-lead { font-size:15px; }
 .sci-count { font-size:15px; }
 .q-acts .q-mm { border-radius: 999px; }
@@ -3001,6 +3003,9 @@ body.has-pron .q-w-pr { display: block; }
 /* q-go matches the toolbox buttons above (round icon button) and sits at the far right */
 .q-td-row .q-go { margin-left: auto; width: 36px; height: 36px; min-width: 36px; padding: 0; justify-content: center; border-radius: 50%; background: var(--surface); color: var(--text); }
 .q-td-row:has(.q-sajda) .q-go, .q-td-row:has(.q-mem-chip) .q-go { margin-left: 0; }
+/* মহিমা ঘোষণা (glorification) page: go-to-ayah always at the far right */
+.q-ayah[data-tasbih-id] .q-td-row .q-go { margin-left: auto; }
+.q-ayah[data-tasbih-id] .q-td-row .q-sajda, .q-ayah[data-tasbih-id] .q-td-row .q-mem-chip { margin-left: 0; }
 .q-tr { line-height: var(--lh-sec); }
 :root[data-theme="light"] .q-td-btn, :root[data-theme="light"] #qVerses .q-td-btn { background: var(--surface-2); }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .q-td-btn, :root:not([data-theme="dark"]) #qVerses .q-td-btn { background: var(--surface-2); } }
@@ -4515,7 +4520,7 @@ body.has-pron .q-w-pr { display: block; }
         }
         return {
           checks: raw.checks || {},
-          tasbih: raw.tasbih || {}, notes: raw.notes || {}, sci: raw.sci || {}, qw: raw.qw || {}, ct: raw.ct || {}, q: raw.q || null, qp: raw.qp || null, x: raw.x || null, tq: raw.tq || null, qvoc: raw.qvoc || null, qm: raw.qm || null, sf: raw.sf || null, qz: raw.qz || null, om: raw.om || {}, act: raw.act || {}, inbox: (raw.inbox || []).filter(x => x && x.type !== 'nudge'), inboxGone: raw.inboxGone || [], inboxMuted: raw.inboxMuted || {}, urge: raw.urge || {}, usage: raw.usage || {}, sxdev: raw.sxdev || {}, lastSeen: raw.lastSeen || 0,
+          tasbih: raw.tasbih || {}, notes: raw.notes || {}, sci: raw.sci || {}, qw: raw.qw || {}, ct: raw.ct || {}, q: raw.q || null, qp: raw.qp || null, x: raw.x || null, tq: raw.tq || null, qvoc: raw.qvoc || null, qm: raw.qm || null, sf: raw.sf || null, qz: raw.qz || null, om: raw.om || {}, act: raw.act || {}, inbox: (raw.inbox || []).filter(x => x && x.type !== 'nudge'), inboxGone: raw.inboxGone || [], inboxMuted: raw.inboxMuted || {}, urge: raw.urge || {}, usage: raw.usage || {}, sxdev: raw.sxdev || {}, smrLog: raw.smrLog || [], lastSeen: raw.lastSeen || 0,
           settings: Object.assign({ city:'dhaka', mode:'1', dark:null, showAr:true, lang:'bn', pron:false }, raw.settings || {}),
           alarms: {
             master: savedAlarms.master !== undefined ? !!savedAlarms.master : true,
@@ -4821,9 +4826,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     function styleRefText(raw) {
-      let html = raw.replace(/\(([০-৯0-9]+:[০-৯0-9\-]+(?:[,;]\s*[০-৯0-9]+:[০-৯0-9\-]+)*)\)/g, (_, ref) =>
-        `<span class="cite-pill">${ref}</span>`
-      );
+      let html = raw.replace(/\(([০-৯0-9]+:[০-৯0-9\-]+(?:[,;]\s*[০-৯0-9]+:[০-৯0-9\-]+)*)\)/g, (_, ref) => {
+        const m = (typeof toEnDigits === 'function' ? toEnDigits(ref) : ref).match(/(\d+)\s*:\s*(\d+)/);
+        const click = m ? ` onclick="xGoVerse(${+m[1]},${+m[2]})"` : '';
+        const tag = m ? 'button' : 'span';
+        const type = m ? ' type="button"' : '';
+        return `<${tag}${type} class="cite-pill"${click}>${ref}</${tag}>`;
+      });
       html = html.replace(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g, m => {
         if (m === 'ﷺ') return `<span class="ar" style="font-size:18px">ﷺ</span>`;
         return `<span class="ar" style="font-size:18px; color:var(--text); padding:0 3px">${m}</span>`;
@@ -4911,7 +4920,8 @@ body.has-pron .q-w-pr { display: block; }
       xDeathDone(); xStopTimers();
       const b = document.querySelector('#xModal .modal-box');
       if (typeof qv !== 'undefined') qv.returnModalScroll = b ? b.scrollTop : 0;
-      closeModal('xModal'); closeModal('aboutModal'); closeModal('weeklyModal');
+      closeModal('xModal'); closeModal('aboutModal'); closeModal('weeklyModal'); closeModal('refModal');
+      if (typeof smrStop === 'function') smrStop(); document.getElementById('qPage')?.classList.remove('smr-open');
       const sp = document.getElementById('xSplash'); if (sp) sp.remove(); openQuran(n, a);
     }
 
@@ -5134,10 +5144,21 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.72', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.73', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.73', items: [
+        ['fix', 'প্রশ্নোত্তর সার্চ ট্যাবের কাউন্টার ডার্ক মোডে পড়া যাচ্ছে', 'Question search tab counters are readable in dark mode.'],
+        ['fix', 'মহিমা ঘোষণার রেফারেন্স পিল মাঝ বরাবর, আয়াতে যাওয়ার বাটন ডানে, এবং “গভীরে যান” ফিরিয়ে আনা হয়েছে', 'Glorification reference pill aligned, go-to-ayah moved to the right, and “Go deeper” restored.'],
+        ['fix', 'তাসবিহ/দোয়ার আয়াতে রুকু/পারা মার্কিং লুকানো হয়েছে (মূল কুরআন রিডারে থাকবে)', 'Ruku/para marks hidden in tasbih/dua ayahs (kept in main Quran reader).'],
+        ['change', 'সূরা হাশরের শেষ ৩ আয়াত এখন আলাদা কার্ডে আলাদা অনুবাদসহ দেখায়', 'Last 3 ayahs of Surah Al-Hashr now show as separate cards with separate translations.'],
+        ['new', 'প্রতিদিনের তাসবিহে ধারাবাহিক আয়াত গ্রুপ একসাথে দেখায় (৫ স্লট/পিরিয়ড)', 'Daily tasbih shows consecutive ayah groups together (5 slots/period).'],
+        ['new', '“স্মরণ” পেজ: একটি বিষয় নির্বাচন করলেই টাইমার শুরু, আগে/বিরতি/পরে নিয়ন্ত্রণ, এবং সময় সেভ হয়', 'New “Smaran” page: tap a topic to start timer, with prev/pause/next controls and saved time.'],
+        ['fix', 'প্রতিদিনের কুরআন অধ্যয়নে অনুবাদ সিলেক্ট/টগল ঠিকভাবে কাজ করে', 'Daily Quran study translation selection/toggle now updates correctly.'],
+        ['fix', '“গভীরে যান > মিল থাকা অংশ”-এ গ্লোবাল অনুবাদ সেটিং অনুসরণ করে', '“Go deeper > Matching phrases” now follows the global translation setting.'],
+        ['fix', 'রেফারেন্স মোডালের আয়াত নম্বর ক্লিক করলে ওই আয়াতে যায়; হিরো সময় সারি ও অনুবাদ চেকমার্ক সামঞ্জস্য করা হয়েছে', 'Reference modal ayah pills open the ayah; hero time row and translation checkmark aligned.']
+      ] },
       { d: '2026-12-17', v: '1.63.72', items: [
         ['change', 'সেটিংস থেকে "খোলার সময় আল্লাহর পরিচয়" অপশনটি সরানো হয়েছে।', 'Removed the "Name of Allah on opening" option from Settings.']
       ] },
@@ -6416,7 +6437,7 @@ body.has-pron .q-w-pr { display: block; }
       const k = dKey || activeEntryDate;
       if (!force && xAutoTickGate(actionId, k)) { updateAllViews(); return; }
       if (!force && k === dateKey(getBDNow()) && (state.checks[k] || {})[actionId] && xAutoOnly(actionId)) { showToast(L('এই টিক নিজে থেকে পড়েছে। হাতে বদলানো যায় না।', 'This tick was set automatically. It cannot be changed by hand.'), 'check_circle'); updateAllViews(); return; }
-      if (!force && /_dhikr$/.test(actionId) && !(state.checks[k] || {})[actionId] && k === dateKey(getBDNow())) { xOpenDhikr(actionId); updateAllViews(); return; }
+      if (!force && /_dhikr$/.test(actionId) && !(state.checks[k] || {})[actionId] && k === dateKey(getBDNow())) { openSmaranPage(actionId); updateAllViews(); return; }
       if (!state.checks[k]) state.checks[k] = {};
       state.checks[k][actionId] = !state.checks[k][actionId];
       if (!state.checks[k][actionId]) delete state.checks[k][actionId];
@@ -6689,7 +6710,7 @@ body.has-pron .q-w-pr { display: block; }
               <div class="action-meta">
                 ${a.cat === 'quran' && isToday ? qpPill(a.id) : ''}
                 ${verses.length ? `<button type="button" class="mini-btn" onclick="toggleRefCard('${a.id}')" aria-expanded="${open}"><span>${toBn(readN)}/${toBn(verses.length)}<span class="vc-word"> আয়াত</span></span><span class="ms ms-sm">${open ? 'expand_less' : 'expand_more'}</span></button>` : ''}
-                <button type="button" class="info-btn" onclick="openRefModal('${a.id}')" title="কুরআনিক রেফারেন্স দেখুন" aria-label="কুরআনিক রেফারেন্স দেখুন"><span class="ms">info</span><span>${toBn(refCount)}</span></button>
+                <button type="button" class="info-btn" onclick="openRefModal('${a.id}')" title="কুরআনিক রেফারেন্স দেখুন" aria-label="কুরআনিক রেফারেন্স দেখুন"><span class="ms">info</span><span>${toBn(refCount)}</span></button>${/_dhikr$/.test(a.id) ? `<button type="button" class="mini-btn" onclick="openSmaranPage('${a.id}')" title="${L('স্মরণ পেজ খুলুন', 'Open Remembrance page')}" aria-label="${L('স্মরণ পেজ খুলুন', 'Open Remembrance page')}"><span class="ms ms-sm">timer</span><span>${L('স্মরণ', 'Remembrance')}</span></button>` : ''}
               </div>
             </div>
             ${verses.length && open ? `<div class="ref-panel">
@@ -6994,7 +7015,7 @@ body.has-pron .q-w-pr { display: block; }
             if (q && !(d[1] + ' ' + s.t + ' ' + duaRefLabel(d) + ' ' + d[2]).toLowerCase().includes(q)) return '';
             shown++; hits++;
             if (!open) return '';
-            if (xRefList(d[2]).length) return qVersesFor(d[2], { coreAr: d[0] || null, coreBn: d[1], coreOn: duaCoreOnly, coreLabel: L('মূল দোয়া অংশের অনুবাদ', 'Translation of the core Dua part') });
+            if (xRefList(d[2]).length) return qVersesFor(d[2], { hideMarks: true, coreAr: d[0] || null, coreBn: d[1], coreOn: duaCoreOnly, coreLabel: L('মূল দোয়া অংশের অনুবাদ', 'Translation of the core Dua part') });
             return `<div class="verse-card">
               ${d[0] ? `<div class="verse-ar-row"><button type="button" class="copy-btn" onclick="duaAct(${gi},${si},${ii},'ar')" title="${L('আরবি কপি করুন', 'Copy Arabic')}"><span class="ms ms-sm">content_copy</span></button><div class="verse-ar">${d[0]}</div></div>` : ''}
               <div class="verse-bn">${d[1]}</div>
@@ -7041,7 +7062,7 @@ body.has-pron .q-w-pr { display: block; }
     const hamdRefLabel = v => v.ref.replace(/^\[|\]$/g, '');
 
     // reference in the same style as the dua tab: "সূরা আল-ইখলাস (১১২:১-৪)"; long lists show the first three
-    const hamdRefList = v => v.ref.replace(/^\[|\]$/g, '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const m = x.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/^(\d{1,3})\/(\d{1,3})(?:-(\d{1,3}))?$/); return m ? [parseInt(m[1], 10), m[2] + (m[3] ? '-' + m[3] : '')] : null; }).filter(Boolean);
+    const hamdRefList = v => { let last = null; return v.ref.replace(/^\[|\]$/g, '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const s = x.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); const m = s.match(/^(\d{1,3})\/(\d{1,3})(?:-(\d{1,3}))?$/); if (m) { last = parseInt(m[1], 10); return [last, m[2] + (m[3] ? '-' + m[3] : '')]; } const b = s.match(/^(\d{1,3})$/); return b && last && +b[1] <= Q_META[last - 1].v ? [last, b[1]] : null; }).filter(Boolean); };
     function hamdRefNice(v) {
       const r = hamdRefList(v); if (!r.length) return `${L('সূরা', 'Surah')} ${hamdRefLabel(v)}`;
       const one = x => `${L('সূরা ' + SURAH_BN[x[0] - 1], 'Surah ' + SURAH_EN[x[0] - 1])} (${toBn(x[0] + ':' + x[1])})`;
@@ -7084,7 +7105,7 @@ body.has-pron .q-w-pr { display: block; }
           const v = TASBIH_BY_ID[id]; if (!v) return '';
           if (q && !(v.bn + ' ' + t[0] + ' ' + hamdRefLabel(v) + ' ' + v.ar).toLowerCase().includes(q)) return '';
           shown++; hits++; if (!open) return '';
-          const rl = hamdRefList(v), refStr = rl.length ? rl.map(x => x[0] + ':' + x[1]).join(',') : (String(v.ref).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/\d{1,3}\/\d{1,3}(?:-\d{1,3})?/g) || []).map(x => x.replace('/', ':')).join(','); if (refStr) return qVersesFor(refStr, { coreAr: v.ar, coreBn: v.bn, coreOn: hamdCoreOnly, coreLabel: L('মূল হামদ অংশের অনুবাদ', 'Translation of the core Hamd part') });
+          const rl = hamdRefList(v), refStr = rl.length ? rl.map(x => x[0] + ':' + x[1]).join(',') : (String(v.ref).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/\d{1,3}\/\d{1,3}(?:-\d{1,3})?/g) || []).map(x => x.replace('/', ':')).join(','); if (refStr) return qVersesFor(refStr, { hideMarks: true, coreAr: v.ar, coreBn: v.bn, coreBnList: v.bnParts || null, coreOn: hamdCoreOnly, coreLabel: L('মূল হামদ অংশের অনুবাদ', 'Translation of the core Hamd part') });
           return `<div class="verse-card"><div class="verse-ar-row"><button type="button" class="copy-btn" onclick="hamdAct('${id}','ar')" title="${L('আরবি কপি করুন', 'Copy Arabic')}"><span class="ms ms-sm">content_copy</span></button><div class="verse-ar">${v.ar}</div></div><div class="verse-bn">${v.bn}</div>
             <div class="verse-foot"><span><strong>${hamdRefNice(v)}</strong></span>${xVGo(hamdFirstRef(v.ref))}<button type="button" class="copy-btn" onclick="hamdAct('${id}','bn')" title="${L('অনুবাদ ও রেফারেন্স কপি করুন', 'Copy translation and reference')}"><span class="ms ms-sm">content_copy</span></button><button type="button" class="copy-btn" onclick="hamdAct('${id}','share')" title="${L('শেয়ার করুন', 'Share')}"><span class="ms ms-sm">share</span></button></div></div>`;
         }).join('');
@@ -8297,6 +8318,162 @@ async function oaSync() {
     }
 
 
+    // ---------- স্মরণ: dedicated page, multi-topic choice + timer ----------
+    const SMR_TOPICS = [
+      { key: 'talk', icon: 'favorite', bn: 'আল্লাহর সাথে কথা বলা', en: 'Talk to Allah', src: [0] },
+      { key: 'reflect', icon: 'psychology', bn: 'তাফাক্কুর করা', en: 'Tafakkur', src: [1], signs: true },
+      { key: 'creation', icon: 'landscape', bn: 'আল্লাহর সৃষ্টি নিয়ে চিন্তা', en: 'Reflect on creation', src: [2, 3] },
+      { key: 'science', icon: 'science', bn: 'কুরআন বিজ্ঞানের নির্দিষ্ট বিষয়', en: 'Quran and science', src: [4] },
+      { key: 'miracle', icon: 'auto_awesome', bn: 'কুরআনের নিদর্শন', en: 'Signs of the Quran', src: [6] },
+      { key: 'math', icon: 'calculate', bn: 'কুরআনের গাণিতিক সৌন্দর্য', en: 'Mathematical beauty', src: [5] },
+      { key: 'ayah', icon: 'menu_book', bn: 'নির্দিষ্ট কোনো আয়াত', en: 'A specific verse', src: [] }
+    ];
+    let smrAct = null, smrTopics = new Set(), smrAyahs = [], smrTick = null, smrElapsed = 0, smrPaused = false, smrIdx = 0, smrItems = [], smrSince = 0, smrActive = false, smrSaved = false, smrT0 = 0, smrEndReason = 'close';
+
+    function smrStop() {
+      if (smrTick) { clearInterval(smrTick); smrTick = null; }
+      smrPaused = false;
+      if (smrActive && !smrSaved && smrElapsed > 0) smrSaveSession();
+      smrActive = false;
+    }
+
+    // session duration log: saved to state.smrLog (localStorage via saveState) for a future report; no report UI yet
+    function smrSaveSession() {
+      smrSaved = true;
+      const log = (state.smrLog = state.smrLog || []);
+      log.push({ d: dateKey(getBDNow()), t0: smrT0 || null, t1: Date.now(), sec: smrElapsed, topics: [...smrTopics], ayahs: smrAyahs.map(r => [r[0], r[1]]), act: smrAct || null, end: smrEndReason || 'close' });
+      if (log.length > 200) log.splice(0, log.length - 200);
+      saveState();
+    }
+
+    function openSmaranPage(actId) {
+      smrStop();
+      smrAct = actId || null; smrTopics = new Set(); smrAyahs = []; smrElapsed = 0; smrItems = []; smrIdx = 0; smrSaved = false; smrEndReason = 'close';
+      if (typeof qv !== 'undefined' && qv) qv.hamdPage = false;
+      const page = document.getElementById('qPage');
+      page.classList.add('open'); page.classList.add('smr-open'); document.body.classList.add('sci-lock'); qApplyPrefs();
+      smrPaintSetup();
+      page.scrollTop = 0;
+    }
+
+    function smrReady() {
+      if (!smrTopics.size) return false;
+      if (smrTopics.size === 1 && smrTopics.has('ayah') && !smrAyahs.length) return false;
+      return true;
+    }
+
+    function smrPaintSetup() {
+      const qBody = document.getElementById('qBody'); if (qBody) { qBody.style.display=''; qBody.style.flexDirection=''; qBody.style.minHeight=''; }
+      const chips = SMR_TOPICS.map(t => `<button type="button" class="chip${smrTopics.has(t.key) ? ' active' : ''}" style="justify-content:flex-start;border-radius:14px;text-align:left;min-height:56px" onclick="smrToggleTopic('${t.key}')" aria-pressed="${smrTopics.has(t.key)}"><span class="ms ms-sm">${t.icon}</span><span style="flex:1;margin-left:2px">${L(t.bn, t.en)}</span><span class="ms ms-sm" style="margin-left:auto;opacity:.7">chevron_right</span></button>`).join('');
+      const ayahBox = smrTopics.has('ayah') ? `<div class="card" style="margin-top:14px"><div class="ref-section-label">${L('সূরা ও আয়াত নম্বর দিন', 'Surah and ayah number')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="smrSurah" type="number" min="1" max="114" inputmode="numeric" placeholder="${L('সূরা', 'Surah')}" style="width:90px" class="search-input"><input id="smrAyah" type="number" min="1" inputmode="numeric" placeholder="${L('আয়াত', 'Ayah')}" style="width:90px" class="search-input"><button type="button" class="mini-btn om-main" onclick="smrAddAyah()"><span class="ms ms-sm">add</span><span>${L('যোগ করুন', 'Add')}</span></button></div>${smrAyahs.length ? `<div class="sci-chips" style="margin-top:10px">${smrAyahs.map((r, i) => `<span class="chip active">${qRef(r[0], r[1])} <button type="button" class="mini-btn" style="min-height:24px;padding:0 6px" onclick="smrDelAyah(${i})" aria-label="${L('সরান', 'Remove')}"><span class="ms ms-sm">close</span></button></span>`).join('')}</div>` : `<p class="hint">${L('অন্তত একটি আয়াত যোগ করুন, অথবা অন্য বিষয় বেছে নিন।', 'Add at least one verse, or pick another topic.')}</p>`}</div>` : '';
+      document.getElementById('qBody').innerHTML = qBar(L('স্মরণ', 'Remembrance')) +
+        `<div class="q-head"><h2>${L('স্মরণের সময়', 'Time for remembrance')}</h2><p>${L('একটি বিষয় বেছে নিন — বাছাই করলেই টাইমার শুরু হবে।', 'Pick one topic — the timer starts when you choose.')}</p></div>` +
+        `<p class="x-lead" style="margin-bottom:2px">${L('একটি বিষয় বেছে নিন — টাইমার সাথে সাথে শুরু হবে। ওই বিষয়ের আয়াতগুলো একের পর এক আসবে।', 'Pick one topic — the timer will start right away. Its verses will appear one by one.')}</p>` +
+        `<div class="sci-chips" style="flex-direction:column;overflow-x:visible;margin-bottom:-8px">${chips}</div>` + ayahBox;
+    }
+
+    function smrToggleTopic(key) { smrTopics = new Set([key]); if (key === 'ayah') smrPaintSetup(); else smrStart(); }
+    function smrAddAyah() {
+      const n = parseInt((document.getElementById('smrSurah') || {}).value, 10), a = parseInt((document.getElementById('smrAyah') || {}).value, 10);
+      if (!n || n < 1 || n > 114 || !a || a < 1 || a > Q_META[n - 1].v) { showToast(L('সূরা (১–১১৪) ও সঠিক আয়াত নম্বর দিন', 'Enter surah (1-114) and a valid ayah number'), 'info'); return; }
+      if (!smrAyahs.some(r => r[0] === n && r[1] === a)) smrAyahs.push([n, a]);
+      smrStart();
+    }
+    function smrDelAyah(i) { smrAyahs.splice(i, 1); smrPaintSetup(); }
+
+    function smrBuildItems() {
+      const items = [], seen = new Set();
+      const push = it => { const k = it.kind + ':' + it.n + ':' + it.a; if (!seen.has(k)) { seen.add(k); items.push(it); } };
+      smrTopics.forEach(key => {
+        const t = SMR_TOPICS.find(x => x.key === key); if (!t) return;
+        (t.src || []).forEach(ti => (X_DH_TOPICS[ti].verses || []).forEach(ref => { const r = xRefList(ref)[0]; if (r) push({ kind: 'verse', n: r[0], a: r[1], topic: t }); }));
+        if (t.signs) X_SIGNS.forEach(s => { const r = xRefList(s[4])[0]; if (r) push({ kind: 'sign', n: r[0], a: r[1], sign: s, topic: t }); });
+        if (key === 'ayah') smrAyahs.forEach(r => push({ kind: 'verse', n: r[0], a: r[1], topic: t }));
+      });
+      if (items.length > 1) { const rot = Math.abs(xDayNum()) % items.length; return items.slice(rot).concat(items.slice(0, rot)); }
+      return items;
+    }
+
+    function smrStart() {
+      if (!smrReady()) return;
+      smrItems = smrBuildItems(); smrIdx = 0; smrSince = 0; smrPaused = false;
+      smrElapsed = 0; smrActive = true; smrSaved = false; smrT0 = Date.now(); smrEndReason = 'close';
+      const ns = [...new Set(smrItems.map(x => x.n))].filter(n => !qData(n));
+      const go = () => { smrRenderSession(); smrStartTick(); };
+      if (ns.length) { document.getElementById('qBody').innerHTML = qBar(L('স্মরণ', 'Remembrance')) + qLoadLabel(); Promise.all(ns.map(n => qLoad(n))).then(go).catch(go); }
+      else go();
+    }
+
+    function smrRenderSession() {
+      const topic = SMR_TOPICS.find(x => smrTopics.has(x.key));
+      const topicsTxt = topic ? L(topic.bn, topic.en) : [...smrTopics].map(k => { const t = SMR_TOPICS.find(x => x.key === k); return t ? L(t.bn, t.en) : ''; }).filter(Boolean).join(' · ');
+      const how = {
+        talk: L('মনোযোগ দিয়ে আয়াত পড়ুন, তারপর নিজের কথায় আল্লাহর কাছে বলুন।', 'Read the verse with attention, then speak to Allah in your own words.'),
+        reflect: L('নিদর্শনটি লক্ষ্য করুন, আয়াত পড়ুন, আর এর ভেতরের অর্থ নিয়ে ভাবুন।', 'Observe the sign, read the verse, and reflect on its meaning.'),
+        creation: L('আয়াত পড়ুন এবং আল্লাহর সৃষ্টির দিকে তাকিয়ে ভাবুন।', 'Read the verse and reflect while thinking about Allah\'s creation.'),
+        science: L('আয়াতটি ধীরে পড়ুন এবং এতে উল্লেখিত বিষয়টি নিয়ে চিন্তা করুন।', 'Read the verse slowly and think about the matter mentioned in it.'),
+        miracle: L('আয়াতটি পড়ুন এবং এতে থাকা নিদর্শনের দিকে মনোযোগ দিন।', 'Read the verse and pay attention to the sign within it.'),
+        math: L('আয়াতটি পড়ুন এবং সংখ্যাগত/গাঠনিক সৌন্দর্য লক্ষ্য করুন।', 'Read the verse and notice its numerical or structural beauty.'),
+        ayah: L('আয়াতটি ধীরে পড়ুন, অর্থ বুঝুন, এবং মনে মনে স্মরণ করুন।', 'Read the verse slowly, understand its meaning, and remember it mindfully.')
+      };
+      const howTxt = topic && how[topic.key] ? how[topic.key] : '';
+      const qBody = document.getElementById('qBody');
+      qBody.style.display = 'flex';
+      qBody.style.flexDirection = 'column';
+      qBody.style.minHeight = 'calc(100dvh - 120px)';
+      qBody.innerHTML = qBar(L('স্মরণ', 'Remembrance')) +
+        `<div class="q-head"><h2>${L('স্মরণ চলছে', 'Remembrance in progress')}</h2><p>${topicsTxt}</p></div>` +
+        `<div style="text-align:center;margin:10px 0 4px"><div id="smrTime" style="font-size:44px;font-weight:700;line-height:1.2;margin-top:-28px">${xMMSS(smrElapsed * 1000)}</div><div id="smrCount" class="hint" style="margin-bottom:4px"></div>${howTxt ? `<p id="smrHow" class="hint" style="margin-top:0;margin-bottom:12px">${howTxt}</p>` : ''}</div>` +
+        `<div id="smrCard" style="flex:0 0 auto"></div>` +
+        `<div class="qp-foot-btns" style="margin-top:auto;padding-top:24px;padding-bottom:8px;flex-direction:column;position:sticky;bottom:0;background:var(--bg)"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%"><button type="button" class="mini-btn" style="width:100%" id="smrPrevBtn" onclick="smrStep(-1)"><span class="ms ms-sm">arrow_back</span><span>${L('আগে', 'Previous')}</span></button><button type="button" class="mini-btn" style="width:100%" id="smrPauseBtn" onclick="smrPauseToggle()"><span class="ms ms-sm">pause</span><span>${L('বিরতি', 'Pause')}</span></button><button type="button" class="mini-btn" style="width:100%" id="smrNextBtn" onclick="smrStep(1)"><span>${L('পরে', 'Next')}</span><span class="ms ms-sm">arrow_forward</span></button></div><button type="button" class="mini-btn om-main" style="flex:none" onclick="smrFinish()"><span class="ms ms-sm">check</span><span>${L('শেষ করুন', 'Finish')}</span></button></div>`;
+      smrShow();
+    }
+
+    function smrShow() {
+      const box = document.getElementById('smrCard'); if (!box || !smrItems.length) return;
+      const it = smrItems[smrIdx];
+      const tc = document.getElementById('smrCount'); if (tc) tc.textContent = `${qNum(smrIdx + 1)} / ${qNum(smrItems.length)} · ${L(it.topic.bn, it.topic.en)}`;
+      const verseHtml = qVersesFor(it.n + ':' + it.a, { hideMarks: true });
+      box.innerHTML = it.kind === 'sign'
+        ? `<div class="card"><h3 class="x-h">${qEsc(it.sign[1])}</h3><div class="om-q" style="margin-top:12px"><span class="ms">visibility</span><span>${qEsc(it.sign[3])}</span></div></div>${verseHtml}<div class="om-q" style="margin-top:12px"><span class="ms">psychology</span><span>${qEsc(it.sign[5])}</span></div>`
+        : verseHtml;
+      const prev = document.getElementById('smrPrevBtn'), next = document.getElementById('smrNextBtn');
+      if (prev) { const off = smrIdx <= 0; prev.disabled = off; prev.style.opacity = off ? '.45' : ''; prev.style.pointerEvents = off ? 'none' : ''; }
+      if (next) { const off = smrIdx >= smrItems.length - 1; next.disabled = off; next.style.opacity = off ? '.45' : ''; next.style.pointerEvents = off ? 'none' : ''; }
+      const page = document.getElementById('qPage'); if (page) page.scrollTop = 0;
+    }
+
+    function smrStartTick() {
+      if (smrTick) { clearInterval(smrTick); smrTick = null; } smrPaused = false;
+      smrTick = setInterval(() => {
+        const tEl = document.getElementById('smrTime');
+        if (!tEl) { smrStop(); return; }
+        if (smrPaused) return;
+        smrElapsed++; smrSince++;
+        tEl.textContent = xMMSS(smrElapsed * 1000);
+        if (smrSince >= 45 && smrItems.length > 1 && smrIdx < smrItems.length - 1) { smrSince = 0; smrStep(1); }
+      }, 1000);
+    }
+
+    function smrStep(d) { if (!smrItems.length) return; const ni = smrIdx + d; if (ni < 0 || ni >= smrItems.length) return; smrIdx = ni; smrSince = 0; smrShow(); }
+
+    function smrPauseToggle() { smrPaused = !smrPaused; const b = document.getElementById('smrPauseBtn'); if (b) b.innerHTML = smrPaused ? `<span class="ms ms-sm">play_arrow</span><span>${L('চালু করুন', 'Resume')}</span>` : `<span class="ms ms-sm">pause</span><span>${L('বিরতি', 'Pause')}</span>`; }
+
+    function smrFinish() {
+      smrEndReason = 'finish';
+      smrStop();
+      const id = smrAct; smrAct = null;
+      if (id && !(getEntryChecks(dateKey(getBDNow())) || {})[id]) toggleCoreAction(id, dateKey(getBDNow()), null, true);
+      showToast(L('আলহামদুলিল্লাহ্‌ — স্মরণ সম্পন্ন হয়েছে', 'Alhamdulillah — remembrance complete'), 'check_circle');
+      closeQuran();
+    }
+
+    function smrDone() {
+      const id = smrAct; smrAct = null; smrStop();
+      if (id && !(getEntryChecks(dateKey(getBDNow())) || {})[id]) toggleCoreAction(id, dateKey(getBDNow()), null, true);
+      closeQuran();
+    }
+
     // ---------- gratitude before sleep ----------
     let xShA = {};
 
@@ -8943,9 +9120,11 @@ async function oaSync() {
       const page = document.getElementById('qPage'); page.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
       qv.n = null; qv.sub = null; qv.study = true; qv.qpBusy = false; qv.qpAct = actId || qpReadingPeriod(); const p = qpSt();
       const d = qpToday(), s = qSt(), st = qpStats(); let h = '';
-      const pending = Q_META.filter(m => Q_CUM[m.n] > d.f && Q_CUM[m.n - 1] < d.f + d.n && !qData(m.n));
-      if (pending.length) {
-        qWaitForPage(pending.map(m => m.n), () => qpOpen(actId));
+      const surahs = [];
+      for (let i = d.f; i < d.f + d.n; i++) { const [n] = qpAt(i); if (!surahs.includes(n)) surahs.push(n); }
+      const need = qVerseKeys(surahs).filter(k => !qData(k));
+      if (need.length) {
+        qWaitForPage(need, () => qpOpen(actId));
         return;
       }
       for (let i = d.f; i < d.f + d.n; i++) { const [n, a] = qpAt(i), m = Q_META[n - 1]; if (a === 1 || i === d.f) h += `<div class="qp-sur"><strong>${L('সূরা', 'Surah')} ${qName(m)}</strong><span lang="ar">${m.ar}</span></div>` + (a === 1 && n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : ''); h += qVerse(n, a, m, qData(n)); }
@@ -9608,6 +9787,9 @@ async function oaSync() {
     }
 
     function closeQuran() {
+      if (typeof smrStop === 'function') smrStop();
+      document.getElementById('qPage')?.classList.remove('smr-open');
+      const _qBody = document.getElementById('qBody'); if (_qBody) { _qBody.style.display=''; _qBody.style.flexDirection=''; _qBody.style.minHeight=''; }
       qv.back.length = 0; qv.opening = false; qv.n = null; qv.study = false; qv.source = null; qv.srch = false; qv.fromHome = false; qv.wordReturn = null; qv.wordStack = []; saveState();
       const qs = document.getElementById('q-study-sheet'); if (qs && qs.open) qs.close();
       document.getElementById('qPage').classList.remove('open'); document.body.classList.remove('sci-lock'); renderQHome();
@@ -10026,10 +10208,10 @@ async function oaSync() {
     }
     // every verse in the app comes from here: same card, same translations, same font size as the reader
     const qVerseKeys = ns => ns.flatMap(n => [n, ...qTrOn().filter(k => k !== 'mk').map(k => k + n)]);
-    const qVersesReady = ns => ns.every(n => qData(n));
+    const qVersesReady = ns => qVerseKeys(ns).every(k => qData(k));
     function qVersesFor(ref, opts) {
       const list = xRefList(ref); if (!list.length) return '';
-      const ns = [...new Set(list.map(x => x[0]))], html = () => list.map(([n, a], i) => qVerseCard(n, a, qData(n), false, i === 0 || !opts ? opts : Object.assign({}, opts, { coreBn: null }))).join('');
+      const ns = [...new Set(list.map(x => x[0]))], html = () => list.map(([n, a], i) => qVerseCard(n, a, qData(n), false, !opts ? opts : opts.coreBnList ? Object.assign({}, opts, { coreBn: opts.coreBnList[i] || null }) : (i === 0 ? opts : Object.assign({}, opts, { coreBn: null })))).join('');
       return qVersesReady(ns) ? html() : qDeferredMarkup(qVerseKeys(ns), html);
     }
 
@@ -10039,10 +10221,10 @@ async function oaSync() {
       const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a), mem = qMemGet(n, a);
        let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = opts.coreAr ? qHamdWordClass(n, a, wi, opts.coreAr, opts.coreOn) : (typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''); words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
-       const tdBtn = qv.hamdPage || opts.hideStudy ? '' : qStudy.button(n, a);
+       const tdBtn = opts.hideStudy ? '' : qStudy.button(n, a);
        const goBtn = opts.goQuran ? `<button type="button" class="q-td-btn q-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}"><span class="ms ms-sm">menu_book</span></button>` : '';
-      return (jz ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
-         (ri >= 0 ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
+      return (jz && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
+         (ri >= 0 && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
         `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>` +
         qActs(n, a, on) + `</div>` +
           `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d, opts)}${tdBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
@@ -10053,9 +10235,9 @@ async function oaSync() {
       if (opts && opts.coreOn && opts.coreBn) return `<div class="q-trs"><div class="q-tr1"><p class="q-tr">${qEsc(opts.coreBn)}</p><small class="q-trn">${opts.coreLabel || L('মূল অংশের অনুবাদ', 'Core part translation')}</small></div></div>`;
       if (qv.hamdPage && qHamdOnly && typeof qHamdTranslationHtml === 'function') return qHamdTranslationHtml();
       const tag = k => { const t = Q_TRS.find(x => x[0] === k); return `<small class="q-trn">${L(t[1], t[2])}</small>`; };
-      let on = qTrOn().filter(k => k === 'mk' || qv.cache[k + n]);
+      let on = qTrOn().filter(k => k === 'mk' || k === 'if' || qv.cache[k + n]);
       on = on.filter(k => String(qTrText(n, a, k, d) || '').trim());
-      if (!on.length) on = ['mk'];
+      if (!on.length) on = ['if'];
       return `<div class="q-trs">${on.map(k => { const t = qTrText(n, a, k, d); return `<div class="q-tr1"><p class="q-tr">${t ? qEsc(t) : `<span class="q-trmiss">${L('এই আয়াতের অনুবাদ এই সংস্করণে নেই', 'This verse is not in this translation')}</span>`}</p>${tag(k)}</div>`; }).join('')}</div>`;
     }
 
@@ -10070,9 +10252,10 @@ async function oaSync() {
 
     function qTrToggle(k) {
       const s = qSt(), i = s.trs.indexOf(k);
-      if (i >= 0) { if (s.trs.length === 1) { showToast(L('অন্তত একটা অনুবাদ চালু থাকতে হবে', 'At least one translation must stay on'), 'info'); return; } s.trs.splice(i, 1); } else s.trs.push(k);
+      if (i >= 0) { if (s.trs.length === 1) { showToast(L('অন্তত একটি অনুবাদ চালু রাখতে হবে', 'At least one translation must stay on'), 'info'); return; } s.trs.splice(i, 1); } else s.trs.push(k);
       s.trs = Q_TRS.map(t => t[0]).filter(x => s.trs.includes(x)); saveState(); qTrPaint();
-      if (qv.n) { const n = qv.n, at = (s.last && s.last[0] === n) ? s.last[1] : 1, p = document.getElementById('qPage'), top = p.scrollTop; qOpen(n, at > 1 ? at : undefined, false); setTimeout(() => { p.scrollTop = top; }, 60); }
+      if (qv.study) { qpOpen(qv.qpAct); }
+      else if (qv.n) { const n = qv.n, at = (s.last && s.last[0] === n) ? s.last[1] : 1, p = document.getElementById('qPage'), top = p.scrollTop; qOpen(n, at > 1 ? at : undefined, false); setTimeout(() => { p.scrollTop = top; }, 60); }
       if (window.caches && qSaved()) qCacheAll(2).catch(() => {});
     }
 
@@ -11113,7 +11296,8 @@ const qStudy = (() => {
 
   function loadTimeline(refs, render) {
     const chapters = [...new Set(refs.map(ref=>split(ref)[0]))];
-    return qDeferredMarkup(chapters,()=>verseTimeline(refs.map(render)));
+    const keys = qVerseKeys(chapters);
+    return keys.every(k=>qData(k)) ? verseTimeline(refs.map(render)) : qDeferredMarkup(keys,()=>verseTimeline(refs.map(render)));
   }
   function fillPhrase(section) {
     const body=section.querySelector('.study-phrase-hits');
@@ -11762,16 +11946,16 @@ const qStudy = (() => {
     // All 69 unique verses from "আল কুরআনুল কারীমের আলোকে হামদ"
     const TASBIH_SETS = {
       morning: [
-        { id:'t1', ar:'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ٢ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ٣ مَـٰلِكِ يَوْمِ ٱلدِّينِ ٤', bn:'সমস্ত প্রশংসা আল্লাহর জন্য, যিনি মহাবিশ্বের প্রতিপালক, পরম করুণাময় অতি দয়ালু, বিচার দিনের অধিপতি।', ref:'[১/২-৪]' },
+        { id:'t1', ar:'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ٢ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ٣ مَـٰلِكِ يَوْمِ ٱلدِّينِ ٤', bn:'সমস্ত প্রশংসা আল্লাহর জন্য, যিনি মহাবিশ্বের প্রতিপালক, পরম করুণাময় অতি দয়ালু, বিচার দিনের অধিপতি।', bnParts:['সমস্ত প্রশংসা আল্লাহর জন্য, যিনি মহাবিশ্বের প্রতিপালক','পরম করুণাময় অতি দয়ালু','বিচার দিনের অধিপতি।'], ref:'[১/২-৪]' },
         { id:'t2', ar:'ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَجَعَلَ ٱلظُّلُمَـٰتِ وَٱلنُّورَ', bn:'সমস্ত প্রশংসা আল্লাহর জন্য যিনি আসমানসমূহ ও যমীন সৃষ্টি করেছেন আর সৃষ্টি করেছেন অন্ধকার ও আলো,…', ref:'[৬/১]' },
         { id:'t3', ar:'۞ ٱللَّهُ نُورُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍۢ فِيهَا مِصْبَاحٌ ۖ ٱلْمِصْبَاحُ فِى زُجَاجَةٍ ۖ ٱلزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌ دُرِّىٌّ يُوقَدُ مِن شَجَرَةٍۢ مُّبَـٰرَكَةٍۢ زَيْتُونَةٍۢ لَّا شَرْقِيَّةٍۢ وَلَا غَرْبِيَّةٍۢ يَكَادُ زَيْتُهَا يُضِىٓءُ وَلَوْ لَمْ تَمْسَسْهُ نَارٌ ۚ نُّورٌ عَلَىٰ نُورٍۢ ۗ يَهْدِى ٱللَّهُ لِنُورِهِۦ مَن يَشَآءُ ۚ وَيَضْرِبُ ٱللَّهُ ٱلْأَمْثَـٰلَ لِلنَّاسِ ۗ وَٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمٌ', bn:'আল্লাহ আকাশমণ্ডলী ও পৃথিবীর জ্যোতি, তাঁর জ্যোতির উপমা যেন একটি দীপাধার, যার মধ্যে আছে একটি প্রদীপ; প্রদীপটি একটি কাঁচের আবরণের মধ্যে স্থাপিত, কাঁচের আবরণটি উজ্জ্বল নক্ষত্র সদৃশ; এটা প্রজ্জ্বলিত করা হয় পুতঃপবিত্র যাইতূন বৃক্ষের তেল দ্বারা যা প্রাচ্যের নয়, প্রতিচ্যেরও নয়, আগুন ওকে স্পর্শ না করলেও যেন ওর তেল উজ্জ্বল আলো দিচ্ছে; জ্যোতির উপর জ্যোতি! আল্লাহ যাকে ইচ্ছা পথ নির্দেশ করেন তাঁর জ্যোতির দিকে; আল্লাহ মানুষের জন্য উপমা দিয়ে থাকেন এবং আল্লাহ সর্ব বিষয়ে সর্বজ্ঞ।', ref:'[২৪/৩৫]' },
         { id:'t4', ar:'يُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَيُخْرِجُ ٱلْمَيِّتَ مِنَ ٱلْحَىِّ وَيُحْىِ ٱلْأَرْضَ بَعْدَ مَوْتِهَا', bn:'তিনিই জীবন্তকে বের করেন মৃত থেকে আর মৃতকে বের করেন জীবন্ত থেকে। যমীনকে তিনিই পুনরায় জীবিত করেন তার মৃত্যুর পর,…', ref:'[৩০/১৯]' },
-        { id:'t5', ar:'ٱللَّهُمَّ مَـٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُ ۖ بِيَدِكَ ٱلْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ ٢٦ تُولِجُ ٱلَّيْلَ فِى ٱلنَّهَارِ وَتُولِجُ ٱلنَّهَارَ فِى ٱلَّيْلِ ۖ وَتُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَتُخْرِجُ ٱلْمَيِّتَ مِنَ ٱلْحَىِّ ۖ وَتَرْزُقُ مَن تَشَآءُ بِغَيْرِ حِسَابٍۢ ٢٧', bn:'হে আল্লাহ! তুমি সার্বভৌম শক্তির মালিক, যাকে ইচ্ছে রাজ্য দান কর আর যার থেকে ইচ্ছে রাজ্য কেড়ে নাও এবং যাকে ইচ্ছে সম্মানিত কর আর যাকে ইচ্ছে অপদস্থ কর, তোমারই হাতে সব রকম কল্যাণ, নিশ্চয়ই তুমি সকল বস্তুর উপর ক্ষমতাবান। তুমি রাতকে দিনে পরিবর্তিত কর এবং দিনকে রাতে পরিণত কর, এবং তুমিই জীবিতকে মৃত হতে বের কর এবং মৃতকে জীবিত হতে বের কর আর যাকে ইচ্ছে বেহিসাব রিযক্ব দান কর।', ref:'[৩/২৬-২৭]' },
+        { id:'t5', ar:'ٱللَّهُمَّ مَـٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُ ۖ بِيَدِكَ ٱلْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ ٢٦ تُولِجُ ٱلَّيْلَ فِى ٱلنَّهَارِ وَتُولِجُ ٱلنَّهَارَ فِى ٱلَّيْلِ ۖ وَتُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَتُخْرِجُ ٱلْمَيِّتَ مِنَ ٱلْحَىِّ ۖ وَتَرْزُقُ مَن تَشَآءُ بِغَيْرِ حِسَابٍۢ ٢٧', bn:'হে আল্লাহ! তুমি সার্বভৌম শক্তির মালিক, যাকে ইচ্ছে রাজ্য দান কর আর যার থেকে ইচ্ছে রাজ্য কেড়ে নাও এবং যাকে ইচ্ছে সম্মানিত কর আর যাকে ইচ্ছে অপদস্থ কর, তোমারই হাতে সব রকম কল্যাণ, নিশ্চয়ই তুমি সকল বস্তুর উপর ক্ষমতাবান। তুমি রাতকে দিনে পরিবর্তিত কর এবং দিনকে রাতে পরিণত কর, এবং তুমিই জীবিতকে মৃত হতে বের কর এবং মৃতকে জীবিত হতে বের কর আর যাকে ইচ্ছে বেহিসাব রিযক্ব দান কর।', bnParts:['হে আল্লাহ! তুমি সার্বভৌম শক্তির মালিক, যাকে ইচ্ছে রাজ্য দান কর আর যার থেকে ইচ্ছে রাজ্য কেড়ে নাও এবং যাকে ইচ্ছে সম্মানিত কর আর যাকে ইচ্ছে অপদস্থ কর, তোমারই হাতে সব রকম কল্যাণ, নিশ্চয়ই তুমি সকল বস্তুর উপর ক্ষমতাবান।','তুমি রাতকে দিনে পরিবর্তিত কর এবং দিনকে রাতে পরিণত কর, এবং তুমিই জীবিতকে মৃত হতে বের কর এবং মৃতকে জীবিত হতে বের কর আর যাকে ইচ্ছে বেহিসাব রিযক্ব দান কর।'], ref:'[৩/২৬-২৭]' },
         { id:'t6', ar:'رَبُّنَا ٱللَّهُ', bn:'আমাদের প্রতিপালক আল্লাহ।', ref:'[২২/৪০, ৪০/২৮, ৪১/৩, ৪৬/১৩]' },
         { id:'t7', ar:'لَآ إِلَـٰهَ إِلَّا هُوَ', bn:'তিনি ছাড়া কোন ইলাহ নেই।', ref:'[২/১৬৩, ২/২৫৫, ৩/২, ৩/৬, ৩/১৮, ৪/৮৭, ৬/১০২, ৬/১০৬, ৭/১৫৮, ৯/৩১, ৯/১২৯, ১১/১৪, ১৩/৩০, ২০/৮, ২০/৯৮, ২৩/১১৬, ২৭/২৬, ২৮/৭০, ২৮/৮৮, ৩৫/৩, ৩৯/৬, ৪০/৩, ৪০/৬২, ৪০/৬৫]' },
         { id:'t8', ar:'ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ', bn:'আল্লাহ, তিনি ছাড়া কোন ইলাহ নেই।', ref:'[২/২৫৫, ৩/২, ৪/৮৭, ৯/১২৯, ২০/৮, ২৭/২৬, ২৮/৭০, ৬৪/১৩]' },
         { id:'t9', ar:'ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ', bn:'আল্লাহ, তিনি ছাড়া কোন ইলাহ নেই, তিনি চিরঞ্জীব, চিরপ্রতিষ্ঠিত ধারক।', ref:'[৩/২; ২/২৫৫]' },
-        { id:'t10', ar:'هُوَ ٱللَّهُ أَحَدٌ ١ ٱللَّهُ ٱلصَّمَدُ ٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ٣ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ٤', bn:'তিনিই আল্লাহ, একক/অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেয়া হয়নি। এবং তাঁর সমতুল্য কেহই নেই।', ref:'[১১২/১-৪]' },
+        { id:'t10', ar:'هُوَ ٱللَّهُ أَحَدٌ ١ ٱللَّهُ ٱلصَّمَدُ ٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ٣ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ٤', bn:'তিনিই আল্লাহ, একক/অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেয়া হয়নি। এবং তাঁর সমতুল্য কেহই নেই।', bnParts:['তিনিই আল্লাহ, একক/অদ্বিতীয়।','আল্লাহ অমুখাপেক্ষী।','তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেয়া হয়নি।','এবং তাঁর সমতুল্য কেহই নেই।'], ref:'[১১২/১-৪]' },
         { id:'t11', ar:'ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَـٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجَاۜ', bn:'সকল প্রশংসা আল্লাহর জন্য যিনি তাঁর বান্দার উপর কিতাব নাযিল করেছেন এবং তাতে তিনি রাখেননি কোন বক্রতা।', ref:'[১৮/১]' },
         { id:'t12', ar:'ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ', bn:'আল্লাহ, তিনি ছাড়া কোন (সত্য) ইলাহ নেই; সুন্দর নামসমূহ তাঁরই।', ref:'[২০/৮]' }
       ],
@@ -11792,7 +11976,7 @@ const qStudy = (() => {
         { id:'t24', ar:'تَبَارَكَ ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ', bn:'বরকতময় আল্লাহ বিশ্বজগতের প্রতিপালক।', ref:'[৭/৫৪ (৪০/৬৪)]' },
         { id:'t25', ar:'وَسُبْحَـٰنَ ٱللَّهِ رَبِّ ٱلْعَـٰلَمِينَ', bn:'জগতসমূহের প্রতিপালক আল্লাহ মহাপবিত্র, মহিমান্বিত।', ref:'[২৭/৮]' },
         { id:'t26', ar:'خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ ۚ تَعَـٰلَىٰ عَمَّا يُشْرِكُونَ', bn:'তিনি যথাযথভাবে সৃষ্টি করেছেন আকাশমণ্ডলী ও পৃথিবী; তারা যাকে শরীক করে তিনি তার ঊর্ধ্বে।', ref:'[১৬/৩]' },
-        { id:'t27', ar:'فَلِلَّهِ ٱلْحَمْدُ رَبِّ ٱلسَّمَـٰوَٰتِ وَرَبِّ ٱلْأَرْضِ رَبِّ ٱلْعَـٰلَمِينَ ٣٦ وَلَهُ ٱلْكِبْرِيَآءُ فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ ٣٧', bn:'অতএব প্রশংসা আল্লাহরই জন্য যিনি আসমানের প্রতিপালনকারী, যমীনের প্রতিপালনকারী, বিশ্বজগতের প্রতিপালনকারী। আকাশমণ্ডলী ও পৃথিবীতে তাঁরই শ্রেষ্ঠত্ব ও প্রাধান্য, আর তিনি মহাপরাক্রমশালী, প্রজ্ঞাময়।', ref:'[৪৫/৩৬-৩৭]' },
+        { id:'t27', ar:'فَلِلَّهِ ٱلْحَمْدُ رَبِّ ٱلسَّمَـٰوَٰتِ وَرَبِّ ٱلْأَرْضِ رَبِّ ٱلْعَـٰلَمِينَ ٣٦ وَلَهُ ٱلْكِبْرِيَآءُ فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ ٣٧', bn:'অতএব প্রশংসা আল্লাহরই জন্য যিনি আসমানের প্রতিপালনকারী, যমীনের প্রতিপালনকারী, বিশ্বজগতের প্রতিপালনকারী। আকাশমণ্ডলী ও পৃথিবীতে তাঁরই শ্রেষ্ঠত্ব ও প্রাধান্য, আর তিনি মহাপরাক্রমশালী, প্রজ্ঞাময়।', bnParts:['অতএব প্রশংসা আল্লাহরই জন্য যিনি আসমানের প্রতিপালনকারী, যমীনের প্রতিপালনকারী, বিশ্বজগতের প্রতিপালনকারী।','আকাশমণ্ডলী ও পৃথিবীতে তাঁরই শ্রেষ্ঠত্ব ও প্রাধান্য, আর তিনি মহাপরাক্রমশালী, প্রজ্ঞাময়।'], ref:'[৪৫/৩৬-৩৭]' },
         { id:'t28', ar:'ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ', bn:'আল্লাহ, তিনি ছাড়া কোন ইলাহ্ নেই, (তিনি) মহান আরশের অধিপতি।', ref:'[২৭/২৬ (৯/১২৯)]' },
         { id:'t29', ar:'فَتَعَـٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ ۖ لَآ إِلَـٰهَ إِلَّا هُوَ رَبُّ ٱلْعَرْشِ ٱلْكَرِيمِ', bn:'সুতরাং সত্যিকারের মালিক আল্লাহ মহিমান্বিত, তিনি ছাড়া কোন ইলাহ নেই; তিনি সম্মানিত আরশের অধিপতি।', ref:'[২৩/১১৬ (২০/১১৪)]' },
         { id:'t30', ar:'فَتَعَـٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ', bn:'আল্লাহ অতি মহান, প্রকৃত অধিপতি।', ref:'[২০/১১৪]' }
@@ -11808,7 +11992,7 @@ const qStudy = (() => {
         { id:'t38', ar:'سُبْحَـٰنَهُۥ وَتَعَـٰلَىٰ عَمَّا يَقُولُونَ عُلُوًّا كَبِيرًا', bn:'তিনি পবিত্র ও অতি উচ্চ, তারা যা বলে তা থেকে অনেক অনেক ঊর্ধ্বে।', ref:'[১৭/৪৩]' }
       ],
       evening: [
-        { id:'t39', ar:'هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَـٰهَ إِلَّا هُوَ ۖ عَـٰلِمُ ٱلْغَيْبِ وَٱلشَّهَـٰدَةِ ۖ هُوَ ٱلرَّحْمَـٰنُ ٱلرَّحِيمُ ٢٢ هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْمَلِكُ ٱلْقُدُّوسُ ٱلسَّلَـٰمُ ٱلْمُؤْمِنُ ٱلْمُهَيْمِنُ ٱلْعَزِيزُ ٱلْجَبَّارُ ٱلْمُتَكَبِّرُ ۚ سُبْحَـٰنَ ٱللَّهِ عَمَّا يُشْرِكُونَ ٢٣ هُوَ ٱللَّهُ ٱلْخَـٰلِقُ ٱلْبَارِئُ ٱلْمُصَوِّرُ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ ۚ يُسَبِّحُ لَهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ ٢٤', bn:'তিনিই আল্লাহ, যিনি ছাড়া কোন ইলাহ নেই, অদৃশ্য ও দৃশ্যের জ্ঞানের অধিকারী, তিনিই পরম করুণাময়, দয়ালু। তিনিই আল্লাহ, যিনি ছাড়া কোন ইলাহ নেই, তিনিই অধিপতি, তিনিই পবিত্র, তিনিই শান্তি, তিনিই নিরাপত্তা বিধায়ক, তিনিই রক্ষক, তিনিই পরাক্রমশালী, তিনিই প্রবল, তিনিই অতীব মহিমান্বিত; তারা যা শরীক স্থির করে আল্লাহ তা হতে পবিত্র, মহান। তিনিই আল্লাহ, স্রষ্টা, উদ্ভাবনকর্তা, আকৃতিদানকারী; সকল উত্তম নাম তাঁরই। আকাশ ও পৃথিবীতে যা কিছু আছে সমস্তই তাঁর পবিত্রতা ও মহিমা ঘোষণা করে। তিনি পরাক্রমশালী, প্রজ্ঞাময়।', ref:'[৫৯/২২, ২৩, ২৪]' },
+        { id:'t39', ar:'هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَـٰهَ إِلَّا هُوَ ۖ عَـٰلِمُ ٱلْغَيْبِ وَٱلشَّهَـٰدَةِ ۖ هُوَ ٱلرَّحْمَـٰنُ ٱلرَّحِيمُ ٢٢ هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْمَلِكُ ٱلْقُدُّوسُ ٱلسَّلَـٰمُ ٱلْمُؤْمِنُ ٱلْمُهَيْمِنُ ٱلْعَزِيزُ ٱلْجَبَّارُ ٱلْمُتَكَبِّرُ ۚ سُبْحَـٰنَ ٱللَّهِ عَمَّا يُشْرِكُونَ ٢٣ هُوَ ٱللَّهُ ٱلْخَـٰلِقُ ٱلْبَارِئُ ٱلْمُصَوِّرُ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ ۚ يُسَبِّحُ لَهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ وَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ ٢٤', bn:'তিনিই আল্লাহ, যিনি ছাড়া কোন ইলাহ নেই, অদৃশ্য ও দৃশ্যের জ্ঞানের অধিকারী, তিনিই পরম করুণাময়, দয়ালু। তিনিই আল্লাহ, যিনি ছাড়া কোন ইলাহ নেই, তিনিই অধিপতি, তিনিই পবিত্র, তিনিই শান্তি, তিনিই নিরাপত্তা বিধায়ক, তিনিই রক্ষক, তিনিই পরাক্রমশালী, তিনিই প্রবল, তিনিই অতীব মহিমান্বিত; তারা যা শরীক স্থির করে আল্লাহ তা হতে পবিত্র, মহান। তিনিই আল্লাহ, স্রষ্টা, উদ্ভাবনকর্তা, আকৃতিদানকারী; সকল উত্তম নাম তাঁরই। আকাশ ও পৃথিবীতে যা কিছু আছে সমস্তই তাঁর পবিত্রতা ও মহিমা ঘোষণা করে। তিনি পরাক্রমশালী, প্রজ্ঞাময়।', bnParts:['তিনিই আল্লাহ, যিনি ছাড়া কোন ইলাহ নেই, অদৃশ্য ও দৃশ্যের জ্ঞানের অধিকারী, তিনিই পরম করুণাময়, দয়ালু।','তিনিই আল্লাহ, যিনি ছাড়া কোন ইলাহ নেই, তিনিই অধিপতি, তিনিই পবিত্র, তিনিই শান্তি, তিনিই নিরাপত্তা বিধায়ক, তিনিই রক্ষক, তিনিই পরাক্রমশালী, তিনিই প্রবল, তিনিই অতীব মহিমান্বিত; তারা যা শরীক স্থির করে আল্লাহ তা হতে পবিত্র, মহান।','তিনিই আল্লাহ, স্রষ্টা, উদ্ভাবনকর্তা, আকৃতিদানকারী; সকল উত্তম নাম তাঁরই। আকাশ ও পৃথিবীতে যা কিছু আছে সমস্তই তাঁর পবিত্রতা ও মহিমা ঘোষণা করে। তিনি পরাক্রমশালী, প্রজ্ঞাময়।'], ref:'[৫৯/২২, ২৩, ২৪]' },
         { id:'t40', ar:'تَبَارَكَ ٱلَّذِى جَعَلَ فِى ٱلسَّمَآءِ بُرُوجًا وَجَعَلَ فِيهَا سِرَٰجًا وَقَمَرًا مُّنِيرًا', bn:'কতই না কল্যাণময় তিনি যিনি আসমানে নক্ষত্ররাজির সমাবেশ ঘটিয়েছেন আর তাতে স্থাপন করেছেন প্রদীপ আর আলো বিকিরণকারী চন্দ্র।', ref:'[২৫/৬১]' },
         { id:'t41', ar:'تَبَارَكَ ٱلَّذِى نَزَّلَ ٱلْفُرْقَانَ عَلَىٰ عَبْدِهِۦ لِيَكُونَ لِلْعَـٰلَمِينَ نَذِيرًا', bn:'মহা কল্যাণময় তিনি যিনি তাঁর বান্দার উপর সত্য-মিথ্যার পার্থক্যকারী (কিতাব) নাযিল করেছেন যাতে সে বিশ্বজগতের জন্য সতর্ককারী হতে পারে।', ref:'[২৫/১]' },
         { id:'t42', ar:'تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ', bn:'মহা কল্যাণময় তিনি, সর্বময় কর্তৃত্ব ও রাজত্ব যাঁর হাতে; তিনি সব কিছুর উপর ক্ষমতাবান।', ref:'[৬৭/১]' },
@@ -11822,7 +12006,7 @@ const qStudy = (() => {
       ],
       late_night: [
         { id:'t50', ar:'ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ', bn:'আল্লাহ, তিনি ছাড়া কোন (সত্য) ইলাহ নেই, তিনি চিরঞ্জীব, সুপ্রতিষ্ঠিত ধারক। তাঁকে তন্দ্রা ও নিদ্রা স্পর্শ করে না। তাঁর জন্যই আসমানসমূহে যা রয়েছে তা এবং যমীনে যা আছে তা। কে সে, যে তাঁর নিকট সুপারিশ করবে তাঁর অনুমতি ছাড়া? তিনি জানেন যা আছে তাদের সামনে এবং যা আছে তাদের পেছনে। আর তারা তাঁর জ্ঞানের সামান্য পরিমাণও আয়ত্ত করতে পারে না, তবে তিনি যা চান তা ছাড়া। তাঁর কুরসী আসমানসমূহ ও যমীন পরিব্যাপ্ত করে আছে এবং এ দু’টোর সংরক্ষণ তাঁর জন্য বোঝা হয় না। আর তিনি সুউচ্চ, মহান।', ref:'[২/২৫৫]' },
-        { id:'t51', ar:'إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ ١٣ وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ ١٤ ذُو ٱلْعَرْشِ ٱلْمَجِيدُ ١٥ فَعَّالٌ لِّمَا يُرِيدُ ١٦', bn:'তিনিই প্রথমবার সৃষ্টি করেন অতঃপর সৃষ্টির আবর্তন ঘটান। এবং তিনি ক্ষমাশীল, প্রেমময়, আরশের অধিপতি, মহা সম্মানিত; যা করতে চান তাই করেন।', ref:'[৮৫/১৩-১৬]' },
+        { id:'t51', ar:'إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ ١٣ وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ ١٤ ذُو ٱلْعَرْشِ ٱلْمَجِيدُ ١٥ فَعَّالٌ لِّمَا يُرِيدُ ١٦', bn:'তিনিই প্রথমবার সৃষ্টি করেন অতঃপর সৃষ্টির আবর্তন ঘটান। এবং তিনি ক্ষমাশীল, প্রেমময়, আরশের অধিপতি, মহা সম্মানিত; যা করতে চান তাই করেন।', bnParts:['তিনিই প্রথমবার সৃষ্টি করেন অতঃপর সৃষ্টির আবর্তন ঘটান।','এবং তিনি ক্ষমাশীল, প্রেমময়','আরশের অধিপতি, মহা সম্মানিত','যা করতে চান তাই করেন।'], ref:'[৮৫/১৩-১৬]' },
         { id:'t52', ar:'سُبْحَـٰنَهُۥٓ ۚ إِذَا قَضَىٰٓ أَمْرًا فَإِنَّمَا يَقُولُ لَهُۥ كُن فَيَكُونُ', bn:'তিনি পবিত্র, মহিমাময়; তিনি যখন কিছু করার সিদ্ধান্ত করেন তখন বলেন: ‘হও’ আর তা হয়ে যায়।', ref:'[১৯/৩৫]' },
         { id:'t53', ar:'سُبْحَـٰنَهُۥ ۖ بَل لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۖ كُلٌّ لَّهُۥ قَـٰنِتُونَ', bn:'তিনি পবিত্র মহান; বরং আসমানসমূহ ও যমীনে যা কিছু আছে তা তাঁরই। সবকিছু একান্ত তাঁরই অনুগত।', ref:'[২/১১৬]' },
         { id:'t54', ar:'لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ', bn:'আপনি ছাড়া কোন ইলাহ নেই; আপনি পবিত্র, মহান; নিশ্চয়ই আমি যালেমদের অন্তর্ভুক্ত হয়ে গেছি।', ref:'[২১/৮৭]' },
@@ -11870,8 +12054,18 @@ const qStudy = (() => {
     function tasbihFor(periodId, dKey) {
       const k = dKey || activeEntryDate;
       if (!tasbihDayCache[k]) {
-        const list = tasbihDayList(k); let pos = 0; const day = {};
-        TASBIH_SLOTS.forEach(([id, len]) => { day[id] = list.slice(pos, pos + len); pos += len; });
+        // slot-aware assignment: each period gets 5 ayah slots; a consecutive-ayah group is taken whole or left for a later period (never split)
+        const pool = [...tasbihDayList(k)]; const day = {};
+        TASBIH_SLOTS.forEach(([id]) => {
+          const out = []; let slots = 0;
+          for (let i = 0; i < pool.length && slots < 5; i++) {
+            const c = tasbihSlotCount(pool[i]);
+            if (slots > 0 && slots + c > 5) continue;
+            out.push(pool.splice(i, 1)[0]); slots += c; i--;
+          }
+          if (slots < 5 && pool.length) { const v = pool.shift(); if (v) out.push(v); }
+          day[id] = out;
+        });
         tasbihDayCache[k] = day;
       }
       return tasbihDayCache[k][periodId];
@@ -11888,6 +12082,7 @@ const qStudy = (() => {
     let qHamdPage = false;
     let qHamdOnly = true;
     let qHamdCurrent = null;
+    let qHamdCurrentBn = null;
     let qHamdPeriod = null;
     let qHamdDate = null;
     let qHamdVerses = [];
@@ -11897,6 +12092,10 @@ const qStudy = (() => {
       const m = s.match(/(\d+)\s*\/\s*(\d+(?:\s*[-,]\s*\d+)*)/);
       return m ? [+m[1], +m[2].match(/\d+/)[0]] : null;
     }
+
+    // consecutive ayahs of the entry's primary reference, e.g. [১/২-৪] -> 1:2,1:3,1:4 and [৫৯/২২, ২৩, ২৪] -> 59:22,59:23,59:24 (one slot per ayah)
+    function tasbihRunRefs(v) { const list = hamdRefList(v); if (!list.length) return []; const n0 = list[0][0]; const m = String(list[0][1]).match(/^(\d+)(?:-(\d+))?$/); if (!m) return []; const out = []; const end = m[2] ? +m[2] : +m[1]; for (let a = +m[1]; a <= end; a++) out.push([n0, a]); for (let i = 1; i < list.length; i++) { if (list[i][0] !== n0 || String(list[i][1]).includes('-')) break; const a = parseInt(list[i][1], 10); if (a === out[out.length - 1][1] + 1) out.push([n0, a]); else break; } return out; }
+    function tasbihSlotCount(v) { return Math.max(1, tasbihRunRefs(v).length); }
 
     function qHamdNorm(s) {
       return String(s || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
@@ -11929,7 +12128,7 @@ const qStudy = (() => {
     }
 
     function qHamdTranslationHtml() {
-      const text = qHamdCurrent && qHamdCurrent.bn;
+      const text = qHamdCurrentBn || (qHamdCurrent && qHamdCurrent.bn);
       return `<div class="q-trs"><div class="q-tr1"><p class="q-tr">${text ? qEsc(text) : `<span class="q-trmiss">${L('এই অংশের অনুবাদ নেই', 'This part has no translation')}</span>`}</p><small class="q-trn">${L('মূল হামদ অংশের অনুবাদ', 'Translation of the core Hamd part')}</small></div></div>`;
     }
 
@@ -12050,17 +12249,26 @@ const qStudy = (() => {
     function renderGlorificationPage(periodId, dKey, verses) {
       const page = document.getElementById('qPage');
       if (!page) return;
+      page.classList.remove('smr-open');
+      const _qBody = document.getElementById('qBody'); if (_qBody) { _qBody.style.display=''; _qBody.style.flexDirection=''; _qBody.style.minHeight=''; }
       page.classList.add('open'); document.body.classList.add('sci-lock'); qApplyPrefs();
       let h = '';
       verses.forEach((v, i) => {
         const ref = qHamdRef(v);
         if (!ref || !qData(ref[0])) return;
         qHamdCurrent = v;
-        h += `<div class="q-ayah" data-tasbih-id="${v.id}">${qVerse(ref[0], ref[1], Q_META[ref[0] - 1], qData(ref[0]), { goQuran: true })}</div>`;
+        const run = tasbihRunRefs(v);
+        if (run.length > 1) {
+          run.forEach((x, xi) => { const nn = x[0], aa = x[1]; if (!qData(nn)) return; qHamdCurrentBn = (v.bnParts && v.bnParts[xi]) || qTrText(nn, aa, 'if', qData(nn)) || null; h += `<div class="q-ayah" data-tasbih-id="${v.id}">${qVerse(nn, aa, Q_META[nn - 1], qData(nn), { goQuran: true })}</div>`; });
+          qHamdCurrentBn = null;
+        } else {
+          h += `<div class="q-ayah" data-tasbih-id="${v.id}">${qVerse(ref[0], ref[1], Q_META[ref[0] - 1], qData(ref[0]), { goQuran: true })}</div>`;
+        }
       });
-      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('এই সময়ের মহিমা', 'Glorification for this time')}</h2><p>${L(`${toBn(verses.length)}টি কুরআন আয়াত`, `${verses.length} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip q-hamd-toggle${qHamdOnly ? ' active' : ''}" onclick="qHamdToggle()" aria-pressed="${qHamdOnly}"><span class="q-hamd-switch" aria-hidden="true"><i></i></span><span>${L('মূল হামদ অংশ দেখান', 'Show core Hamd')}</span></button></div><div id="qVerses">${h}</div><button type="button" class="qp-prog done qp-donebtn q-hamd-done" onclick="qHamdDone('${periodId}', '${dKey}')"><span class="ms ms-sm">check_circle</span><span>${L('আল্লাহ্‌র মহত্ত্ব স্মরণ করেছি', "I remembered Allah's greatness")}</span></button>`;
+      const slotTotal = verses.reduce((s, v) => s + tasbihSlotCount(v), 0);
+      document.getElementById('qBody').innerHTML = qBar(L('মহিমা ঘোষণা', 'Glorification')) + `<div class="q-head"><h2>${L('এই সময়ের মহিমা', 'Glorification for this time')}</h2><p>${L(`${toBn(slotTotal)}টি কুরআন আয়াত`, `${slotTotal} Quran verses`)}</p></div><div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip q-hamd-toggle${qHamdOnly ? ' active' : ''}" onclick="qHamdToggle()" aria-pressed="${qHamdOnly}"><span class="q-hamd-switch" aria-hidden="true"><i></i></span><span>${L('মূল হামদ অংশ দেখান', 'Show core Hamd')}</span></button></div><div id="qVerses">${h}</div><button type="button" class="qp-prog done qp-donebtn q-hamd-done" onclick="qHamdDone('${periodId}', '${dKey}')"><span class="ms ms-sm">check_circle</span><span>${L('আল্লাহ্‌র মহত্ত্ব স্মরণ করেছি', "I remembered Allah's greatness")}</span></button>`;
       page.scrollTop = 0;
-      qHamdCurrent = null;
+      qHamdCurrent = null; qHamdCurrentBn = null;
     }
 
     function renderStandaloneTasbihAcc(periodId, ctxKey, query = '', dKey = null) {
@@ -12069,6 +12277,7 @@ const qStudy = (() => {
       if (!verses || !verses.length) return '';
       const dayT = getEntryTasbih(targetKey);
       const doneCount = verses.filter(v => dayT[v.id]).length;
+      const doneSlots = verses.filter(v => dayT[v.id]).reduce((s, v) => s + tasbihSlotCount(v), 0), totalSlots = verses.reduce((s, v) => s + tasbihSlotCount(v), 0);
       const accId = `${ctxKey}_${periodId}`;
       const isOpen = !!openTasbihAcc[accId];
 
@@ -12079,7 +12288,7 @@ const qStudy = (() => {
             <span data-notr>${L(`মহিমা ঘোষণা করুন এই ${toBn(verses.length)}টি আয়াতের মাধ্যমে`, `Glorify through these ${verses.length} verses`)}</span>
           </span>
           <span class="action-meta">
-            <span class="badge">${toBn(doneCount)}/${toBn(verses.length)} পঠিত</span>
+            <span class="badge">${toBn(doneSlots)}/${toBn(totalSlots)} পঠিত</span>
             <span class="ms">${isOpen ? 'expand_less' : 'expand_more'}</span>
           </span>
         </button>
