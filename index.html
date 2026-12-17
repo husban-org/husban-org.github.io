@@ -3122,7 +3122,7 @@ body.has-pron .q-w-pr { display: block; }
 .life-home-break { display:none; }
 @media (max-width:720px) { .life-home-break { display:inline; } }
 .life-home-link:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
-/* Orb artwork sits behind the icons, not across the card backgrounds. */
+/* Supplied orb artwork behind each home action icon. */
 #tab-timeline > .om-btn { --home-orb:url("images/gradient-orbs/01-emerald-lime.svg"); }
 #xHome .x-mis-card0 { --home-orb:url("images/gradient-orbs/02-lavender-cobalt.svg"); }
 #xAmalHome .x-amal-home { --home-orb:url("images/gradient-orbs/03-magenta-sunset.svg"); }
@@ -3139,14 +3139,11 @@ body.has-pron .q-w-pr { display: block; }
   width:52px; height:52px; flex:0 0 52px; box-sizing:border-box;
   display:inline-flex; align-items:center; justify-content:center;
   border-radius:50%; color:#fff;
-  background:var(--home-orb) center / 112% 112% no-repeat;
-  animation:homeOrbFlow 7s ease-in-out infinite alternate;
+  background:var(--home-orb) center / 140% 140% no-repeat;
+  text-shadow:none;
+  animation:omSiriFlow 5s ease-in-out infinite;
 }
-#xTiles .home-orb-icon .ic-allahu { background:currentColor; color:#fff; }
-@keyframes homeOrbFlow {
-  from { background-size:112% 112%; background-position:50% 50%; }
-  to { background-size:145% 145%; background-position:60% 40%; }
-}
+#xTiles .home-orb-icon .ic-allahu { background:currentColor; color:inherit; }
 @media (prefers-reduced-motion:reduce) {
   #tab-timeline > .om-btn > .ms:first-child,
   #xHome .x-mis-card0 > .ms:first-child,
@@ -5206,10 +5203,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.79', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.80', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.80', items: [
+        ['change', 'হোমের আইকনে অ্যানিমেটেড গ্রেডিয়েন্ট অরব ব্যবহার করা হয়েছে।', 'Home icons now use animated gradient orb artwork.']
+      ] },
       { d: '2026-12-17', v: '1.63.79', items: [
         ['change', 'হোমের আইকনের পেছনের গ্রেডিয়েন্টে মৃদু অ্যানিমেশন যোগ হয়েছে।', 'Added gentle animation to the gradients behind the home icons.']
       ] },
