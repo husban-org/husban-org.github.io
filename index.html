@@ -3490,9 +3490,6 @@ body.has-pron .q-w-pr { display: block; }
       <div class="set-row"><span class="set-lbl">দিনের শুরুতে মৃত্যুর স্মরণ</span>
         <button type="button" class="ctrl-btn" onclick="xDeathToggle()"><span class="ms ms-sm">hourglass_bottom</span><span id="xDeathLabel" data-notr>চালু</span></button>
       </div>
-      <div class="set-row"><span class="set-lbl">খোলার সময় আল্লাহর পরিচয়</span>
-        <button type="button" class="ctrl-btn" onclick="xSplashToggle()"><span class="ms ms-sm ic-allahu"></span><span id="xSplashLabel" data-notr>চালু</span></button>
-      </div>
       <div class="set-row"><span class="set-lbl">জানা ও শিখছি শব্দের ডট</span>
         <button type="button" class="ctrl-btn" onclick="xDotToggle()"><span class="ms ms-sm">circle</span><span id="xDotLabel" data-notr>চালু</span></button>
       </div>
@@ -5137,10 +5134,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.71', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.72', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.72', items: [
+        ['change', 'সেটিংস থেকে "খোলার সময় আল্লাহর পরিচয়" অপশনটি সরানো হয়েছে।', 'Removed the "Name of Allah on opening" option from Settings.']
+      ] },
       { d: '2026-12-17', v: '1.63.71', items: [
         ['change', 'অ্যাপে বেশিক্ষণ থাকলে যে ফোন রাখার সংকেত আসত, সেটি বন্ধ করা হয়েছে। ইনবক্সেও আর জমা হবে না।', 'Removed the put-the-phone-down nudge. It no longer appears in the app or the inbox.']
       ] },
@@ -7470,7 +7470,7 @@ body.has-pron .q-w-pr { display: block; }
       if (sf.inline) { const pn = document.getElementById('ilm-sf'); if (pn) pn.scrollIntoView(); }
     }
 
-    function xSetPaint() { document.body.classList.toggle('q-nodot', xS().dot === false); const o = document.getElementById('xDotLabel'); if (o) o.textContent = xS().dot === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); const l = document.getElementById('xSplashLabel'); if (l) l.textContent = xS().splash === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); const d = document.getElementById('xDeathLabel'); if (d) d.textContent = xS().death === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); }
+    function xSetPaint() { document.body.classList.toggle('q-nodot', xS().dot === false); const o = document.getElementById('xDotLabel'); if (o) o.textContent = xS().dot === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); const d = document.getElementById('xDeathLabel'); if (d) d.textContent = xS().death === false ? L('বন্ধ', 'Off') : L('চালু', 'On'); }
 
 
     // ---------- home pieces and the week comparison ----------
@@ -7973,7 +7973,6 @@ body.has-pron .q-w-pr { display: block; }
     }
 
 
-    function xSplashToggle() { const s = xS(); s.splash = s.splash === false; saveState(); xSetPaint(); }
 /* Load article images near the viewport and share one queue across retries. */
 const OI_MAX = 4, OI_DELAYS = [1500, 4000, 9000];
 const oiQ = [], oiActive = new Map();
