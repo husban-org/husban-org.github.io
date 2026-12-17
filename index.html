@@ -3122,20 +3122,7 @@ body.has-pron .q-w-pr { display: block; }
 .life-home-break { display:none; }
 @media (max-width:720px) { .life-home-break { display:inline; } }
 .life-home-link:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
-/* Artwork on the home action cards; keep it behind the controls and copy. */
-#tab-timeline > .om-btn,
-#xHome .x-mis-card0,
-#xAmalHome .x-amal-home,
-#xTiles .quick-tile { position:relative; isolation:isolate; overflow:hidden; }
-#tab-timeline > .om-btn::before,
-#xHome .x-mis-card0::before,
-#xAmalHome .x-amal-home::before,
-#xTiles .quick-tile::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background-image:var(--home-orb);
-  background-repeat:no-repeat; background-position:right -20px center;
-  background-size:180px; opacity:.20;
-}
+/* Orb artwork sits behind the icons, not across the card backgrounds. */
 #tab-timeline > .om-btn { --home-orb:url("images/gradient-orbs/01-emerald-lime.svg"); }
 #xHome .x-mis-card0 { --home-orb:url("images/gradient-orbs/02-lavender-cobalt.svg"); }
 #xAmalHome .x-amal-home { --home-orb:url("images/gradient-orbs/03-magenta-sunset.svg"); }
@@ -3143,17 +3130,19 @@ body.has-pron .q-w-pr { display: block; }
 #xTiles .quick-tile:nth-child(2) { --home-orb:url("images/gradient-orbs/05-amber-coral.svg"); }
 #xTiles .quick-tile:nth-child(3) { --home-orb:url("images/gradient-orbs/06-aqua-teal.svg"); }
 #xTiles .quick-tile:nth-child(4) { --home-orb:url("images/gradient-orbs/07-violet-indigo.svg"); }
-#xTiles .quick-tile::before { background-size:145px; background-position:right -36px bottom -35px; }
-:root[data-theme="dark"] #tab-timeline > .om-btn::before,
-:root[data-theme="dark"] #xHome .x-mis-card0::before,
-:root[data-theme="dark"] #xAmalHome .x-amal-home::before,
-:root[data-theme="dark"] #xTiles .quick-tile::before { opacity:.28; }
-@media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) #tab-timeline > .om-btn::before,
-  :root:not([data-theme="light"]) #xHome .x-mis-card0::before,
-  :root:not([data-theme="light"]) #xAmalHome .x-amal-home::before,
-  :root:not([data-theme="light"]) #xTiles .quick-tile::before { opacity:.28; }
+#tab-timeline > .om-btn > .ms:first-child,
+#xHome .x-mis-card0 > .ms:first-child,
+#xAmalHome .x-amal-empty > .ms:first-child,
+#xAmalHome .x-amal-hd > span > .ms:first-child,
+#xTiles .quick-tile > .ms:first-child,
+#xTiles .quick-tile > .home-orb-icon {
+  width:52px; height:52px; flex:0 0 52px; box-sizing:border-box;
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:50%; color:#fff;
+  background:var(--home-orb) center / 112% 112% no-repeat;
+  animation:none;
 }
+#xTiles .home-orb-icon .ic-allahu { background:currentColor; color:#fff; }
 </style>
 </head>
 <body>
@@ -5205,10 +5194,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.77', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.78', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.78', items: [
+        ['change', 'হোম কার্ডের ব্যাকগ্রাউন্ডের বদলে আইকনের পেছনে গ্রেডিয়েন্ট দেখানো হয়েছে।', 'Moved the gradients from the home card backgrounds to the icons.']
+      ] },
       { d: '2026-12-17', v: '1.63.77', items: [
         ['change', 'হোমের কাজের কার্ডগুলোয় নতুন গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড যোগ হয়েছে।', 'Added gradient backgrounds to the home action cards.']
       ] },
@@ -7573,7 +7565,7 @@ body.has-pron .q-w-pr { display: block; }
     function xRenderHome(force) {
       const el = document.getElementById('xHome'); if (!el) return;
       const c = xDeed(), p = xPeriod(), night = ['evening', 'night', 'late_night'].includes(p), muh = !!xS().muh[xToday()], shk = !!xS().shukr[xToday()], am = xAmalCount(), amd = xS().amal[xToday()], s = xSignToday(), tf = xS().tf[xToday()];
-      const tile = (fn, ic, t, sub) => `<button type="button" class="quick-tile" onclick="${fn}"><span class="ms${ic === 'allahu' ? ' ic-allahu' : ''}">${ic === 'allahu' ? '' : ic}</span><span><strong>${t}</strong><small>${sub}</small></span></button>`;
+      const tile = (fn, ic, t, sub) => `<button type="button" class="quick-tile" onclick="${fn}">${ic === 'allahu' ? '<span class="home-orb-icon"><span class="ms ic-allahu"></span></span>' : `<span class="ms">${ic}</span>`}<span><strong>${t}</strong><small>${sub}</small></span></button>`;
       const un = (state.urge || {})[xToday()] || 0;
       const h = xMisHome(), th = `<div class="quick-row qr2 qr4">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenAmal()', 'task_alt', L('আমালুস সালিহা', 'Good deeds'), am.n ? L(`আজ ${toBn(am.n)}টির মধ্যে ${toBn(am.d)}টি হয়েছে`, `${am.d} of ${am.n} done today`) : L('সৎকর্ম শুরু করুন', 'Start a good deed'))}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
 `;
