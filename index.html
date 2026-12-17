@@ -3130,6 +3130,14 @@ body.has-pron .q-w-pr { display: block; }
 #xTiles .quick-tile:nth-child(2) { --home-orb:url("images/gradient-orbs/05-amber-coral.svg"); }
 #xTiles .quick-tile:nth-child(3) { --home-orb:url("images/gradient-orbs/06-aqua-teal.svg"); }
 #xTiles .quick-tile:nth-child(4) { --home-orb:url("images/gradient-orbs/07-violet-indigo.svg"); }
+#tab-timeline > .om-btn { --flow-a:rgba(164,245,69,.65); --flow-b:rgba(25,205,190,.6); }
+#xHome .x-mis-card0 { --flow-a:rgba(193,157,255,.6); --flow-b:rgba(77,128,239,.55); }
+#xAmalHome .x-amal-home { --flow-a:rgba(255,125,181,.6); --flow-b:rgba(255,174,104,.55); }
+#xTiles .quick-tile:nth-child(1) { --flow-a:rgba(40,157,235,.6); --flow-b:rgba(71,92,216,.55); }
+#xTiles .quick-tile:nth-child(2) { --flow-a:rgba(255,187,90,.6); --flow-b:rgba(245,113,132,.55); }
+#xTiles .quick-tile:nth-child(3) { --flow-a:rgba(60,219,204,.6); --flow-b:rgba(36,155,211,.55); }
+#xTiles .quick-tile:nth-child(4) { --flow-a:rgba(174,129,249,.6); --flow-b:rgba(106,110,225,.55); }
+#xTiles .quick-tile:hover { background:var(--surface); }
 #tab-timeline > .om-btn > .ms:first-child,
 #xHome .x-mis-card0 > .ms:first-child,
 #xAmalHome .x-amal-empty > .ms:first-child,
@@ -3139,11 +3147,20 @@ body.has-pron .q-w-pr { display: block; }
   width:52px; height:52px; flex:0 0 52px; box-sizing:border-box;
   display:inline-flex; align-items:center; justify-content:center;
   border-radius:50%; color:#fff;
-  background:var(--home-orb) center / 140% 140% no-repeat;
+  background-image:radial-gradient(circle, var(--flow-a), transparent 68%), radial-gradient(circle, var(--flow-b), transparent 68%), var(--home-orb);
+  background-size:180% 180%, 180% 180%, 112% 112%;
+  background-repeat:no-repeat;
+  background-position:0% 20%, 100% 80%, center;
   text-shadow:none;
-  animation:omSiriFlow 5s ease-in-out infinite;
+  animation:homeOrbColorFlow 8s ease-in-out infinite alternate;
 }
 #xTiles .home-orb-icon .ic-allahu { background:currentColor; color:inherit; }
+@keyframes homeOrbColorFlow {
+  0% { background-position:0% 20%, 100% 80%, center; }
+  35% { background-position:90% 0%, 10% 100%, center; }
+  70% { background-position:100% 90%, 0% 15%, center; }
+  100% { background-position:20% 100%, 85% 0%, center; }
+}
 @media (prefers-reduced-motion:reduce) {
   #tab-timeline > .om-btn > .ms:first-child,
   #xHome .x-mis-card0 > .ms:first-child,
@@ -5203,10 +5220,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.80', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.81', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.81', items: [
+        ['change', 'হোমের আইকনে মসৃণ রঙের অ্যানিমেশন এবং কার্ডের হোভার প্রভাব সরানো হয়েছে।', 'Added smooth color animation to home icons and removed the tile hover effect.']
+      ] },
       { d: '2026-12-17', v: '1.63.80', items: [
         ['change', 'হোমের আইকনে অ্যানিমেটেড গ্রেডিয়েন্ট অরব ব্যবহার করা হয়েছে।', 'Home icons now use animated gradient orb artwork.']
       ] },
