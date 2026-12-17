@@ -2486,6 +2486,35 @@ body.has-pron .q-w-pr { display: block; }
 /* v1.49 */
 .q-cn { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; margin-inline-start: 8px; border-radius: 999px; background: var(--surface-3); color: var(--text); font-size:14px; font-weight: 700; line-height: 1; }
 .q-stabs button.active .q-cn { background: rgba(0, 15, 47, 0.16); color: #000f2f; }
+/* v1.63.75 Q&A search tab: four segments on narrow screens */
+.q-stabs { height: auto; min-height: 48px; padding: 3px; gap: 2px; }
+.q-stabs button { font-size: 12.5px; padding: 5px 2px; gap: 2px; line-height: 1.3; white-space: nowrap; }
+.q-stabs .q-cn { min-width: 16px; height: 16px; padding: 0 4px; margin-inline-start: 1px; font-size: 11px; }
+@media (min-width: 400px) {
+  .q-stabs { gap: 3px; }
+  .q-stabs button { font-size: 14px; padding: 5px 4px; gap: 4px; }
+  .q-stabs .q-cn { min-width: 19px; height: 19px; padding: 0 5px; margin-inline-start: 4px; font-size: 12.5px; }
+}
+@media (min-width: 700px) {
+  .q-stabs { min-height: 50px; }
+  .q-stabs button { font-size: 15px; padding: 5px 8px; gap: 6px; }
+  .q-stabs .q-cn { min-width: 22px; height: 22px; padding: 0 7px; margin-inline-start: 6px; font-size: 14px; }
+}
+.q-qa-meta { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.q-qa-meta .badge { background: var(--surface); border-radius: 999px; }
+.q-qa-meta small { color: var(--muted); font-size: 14px; }
+.q-qa-t { font-weight: 700; line-height: 1.55; }
+.q-qa-s { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.q-qa-term { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0 0 10px; }
+.q-qa-a { background: var(--surface); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; line-height: 1.8; }
+.q-qa-a-h { display: flex; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 4px; }
+.q-qa-a p { margin: 0; }
+.q-qa-cite { border: 0; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 13px; padding: 1px 7px; border-radius: 999px; cursor: pointer; }
+.q-qa-note { display: flex; gap: 6px; color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+.q-qa-ref-h { font-size: 14px; color: var(--muted); margin: 14px 0 8px; }
+.q-qa-refs { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-qa-ref { border: 0; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; line-height: 1.5; padding: 7px 12px; border-radius: 999px; cursor: pointer; text-align: start; }
+.q-qa-ref:hover { background: var(--surface-3); }
 .q-srch-mic { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--text); border-radius: 50%; cursor: pointer; }
 .q-srch-mic.on { background: #00ccff; color: #000f2f; animation: hxBlink 1.1s ease-in-out infinite; }
 .qh-open, .qh-open:hover { background: var(--hg); color: #000f2f; }
@@ -3197,7 +3226,7 @@ body.has-pron .q-w-pr { display: block; }
         </div>
 
         <div class="side-col">
-          <a class="life-home-link" href="quran-life.html?v=1.63.74">
+          <a class="life-home-link" href="quran-life.html?v=1.63.75">
             <span class="life-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
             <span class="life-home-copy"><strong>দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন<br class="life-home-break"> ও কুরআনমুখী সমাধান</strong><small>জীবনের নানা প্রশ্নে কুরআনের দিকনির্দেশনা</small><span class="life-home-action">সকল প্রশ্নোত্তর দেখুন <svg class="life-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
           </a>
@@ -5144,10 +5173,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.74', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
+    const HUSBAN_VERSION = '1.63.75', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৭ ডিসেম্বর ২০২৬', '17 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-17', v: '1.63.75', items: [
+        ['new', 'কুরআন অনুসন্ধানে “প্রশ্নোত্তর” ট্যাব যোগ হয়েছে — কীওয়ার্ড লিখলে দৈনন্দিন জীবনের মিলে যাওয়া প্রশ্নোত্তরও দেখায়; ট্যাপ করলে পূর্ণ উত্তর ও সংশ্লিষ্ট আয়াত খোলে', 'Added a Q&A tab to Quran search: typing keywords also brings matching daily-life questions; tapping one opens the full answer and related verses.']
+      ] },
       { d: '2026-12-17', v: '1.63.74', items: [
         ['fix', 'কুরআনমুখী সমাধান পাতায় শিরোনামের নিচে মূল বিভাগ ও উপবিভাগের সংখ্যা সরানো হয়েছে, সঙ্গে যথাযথ ফাঁক', 'On the Quran-life page, the category count now sits below the title with proper spacing.']
       ] },
@@ -10538,20 +10570,140 @@ async function oaSync() {
     const qEscRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const qMk = (txt, q) => { const s = String(txt), i = q ? s.toLowerCase().indexOf(q) : -1; return i < 0 ? qEsc(s) : qEsc(s.slice(0, i)) + '<mark>' + qEsc(s.slice(i, i + q.length)) + '</mark>' + qEsc(s.slice(i + q.length)); };
 
+    // ---------- daily-life questions (masail-qa.json) in search ----------
+    const QA_URL = 'masail-qa.json?v=' + HUSBAN_VERSION;
+    let qaData = null, qaLoadP = null, qaDocs = null, qaById = null, qaDf = null, qaCats = null, qaN = 0, qaFail = false, qaLim = 40;
+    const QA_STOP = new Set('আমি আমার আমাদের আপনি আপনার সে তিনি তারা এই ওই যে যা কি কেন কিভাবে কখন কোথায় কোন কোনো সব অনেক বেশি কম না নয় হয় হবে হয়েছে আছে নেই করে করেন করার করা করতে করেছে যায় যাবে দিয়ে সাথে মধ্যে উপর নিচে আগে পরে থেকে জন্য এবং ও আর বা যদি তবে কিন্তু তাহলে যেন কারণে সময় দিন আজ কাল এখন তখন তাই এভাবে ওভাবে সম্পর্কে বিষয়ে জানতে চাই বলুন বলে নিয়ে দয়া করে'.split(' '));
+    const QA_SUF = ['দেরকে', 'থেকে', 'পর্যন্ত', 'গুলো', 'গুলি', 'দের', 'রা', 'খানা', 'সাথে', 'ছাড়া', 'ের', 'ে', 'তে', 'য়', 'র', 'কে'];
+    const QA_SYN = [
+      ['জমি', 'ভূমি', 'সম্পত্তি', 'উত্তরাধিকার'], ['ভাই', 'ভাইবোন', 'ভ্রাতা', 'বোন', 'সহোদর'], ['বিরোধ', 'দ্বন্দ্ব', 'ঝগড়া', 'বিবাদ', 'মীমাংসা', 'মধ্যস্থতা', 'বিবদমান'],
+      ['উত্তরাধিকার', 'ওয়ারিশ', 'মিরাস'], ['স্বামী', 'পতি'], ['স্ত্রী', 'পত্নী'], ['মা', 'মাতা'], ['বাবা', 'পিতা'],
+      ['ছেলে', 'সন্তান', 'শিশু'], ['মেয়ে', 'কন্যা'], ['টাকা', 'অর্থ', 'পয়সা'], ['ঋণ', 'ধার', 'দেনা', 'করজ'], ['বিয়ে', 'বিবাহ', 'নিকাহ'], ['তালাক', 'طلاق', 'বিচ্ছেদ'],
+      ['সালাত', 'নামাজ', 'নামায'], ['সিয়াম', 'রোজা', 'রোযা'], ['প্রার্থনা', 'দুআ', 'দোয়া', 'দুয়া', 'দোয়া'], ['তওবা', 'অনুতাপ'], ['রিবা', 'সুদ'], ['হজ্জ', 'হজ', 'হাজ্জ', 'হজ্ব'],
+      ['যাকাত', 'জাকাত', 'দান', 'সাদাকাহ', 'সদকা'], ['ইবাদত', 'উপাসনা'], ['অসুস্থ', 'রোগ', 'অসুখ'], ['চিকিৎসা', 'ঔষধ', 'ওষুধ'], ['মৃত্যু', 'মারা', 'মৃত'], ['পর্দা', 'হিজাব', 'নিকাব'],
+      ['ফিরিশতা', 'মালাইকা', 'ফেরেশতা'], ['জান্নাত', 'জান্নাহ', 'বেহেশত'], ['শয়তান', 'শাইতান'], ['অজু', 'ওজু', 'ওযু', 'উযূ', 'উযু'], ['রমাদান', 'রামাদান', 'রমযান', 'রোজা'],
+      ['মনোযোগ', 'মনযোগ', 'খুশু', 'খুশূ', 'একাগ্রতা', 'একাগ্র', 'বিনয়', 'বিনম্রতা']
+    ];
+    const qaStem = w => { let ch = true; while (ch) { ch = false; for (const suf of QA_SUF) { if (w.length > suf.length + 2 && w.slice(-suf.length) === suf) { w = w.slice(0, -suf.length); ch = true; break; } } } return w; };
+    const qaTok = s => toEnDigits(String(s || '').toLowerCase()).split(/[^\u0980-\u09FFa-z0-9]+/).filter(Boolean);
+    const qaCtoks = s => { const out = []; qaTok(s).forEach(t => { if (!QA_STOP.has(t)) { const st = qaStem(t); if (st.length >= 2) out.push(st); } }); return out; };
+    const qaSynMap = (() => { const m = {}; QA_SYN.forEach(g => { const st = g.map(qaStem); st.forEach(a => { const cur = m[a] || (m[a] = []); st.forEach(b => { if (b !== a && cur.indexOf(b) === -1) cur.push(b); }); }); }); return m; })();
+    function qaIndex(j) {
+      qaData = j; qaById = {}; qaCats = j.cats || {};
+      const docs = [], df = {};
+      (j.items || []).forEach(p => {
+        qaById[p.id] = p;
+        const cat = qaCats[p.cat] || {}, tf = {};
+        const add = (text, w) => { qaCtoks(text).forEach(t => { tf[t] = (tf[t] || 0) + w; }); };
+        add(p.topic, 3); add(p.summary, 2); add(p.guidance, 1); add(p.notes || '', 1); add(p.terms || '', 2); add(cat.bn || '', 2); add(cat.parentBn || '', 2);
+        (p.refs || []).forEach(r => add(r.l || '', 1));
+        Object.keys(tf).forEach(t => { df[t] = (df[t] || 0) + 1; });
+        docs.push({ p, tf });
+      });
+      qaDocs = docs; qaDf = df; qaN = docs.length; qv.qaCache = null;
+    }
+    function qaEnsure() {
+      if (qaData || qaLoadP) return;
+      qaFail = false;
+      qaLoadP = fetch(QA_URL).then(r => { if (!r.ok) throw new Error('qa'); return r.json(); }).then(j => { qaLoadP = null; qaIndex(j); qaRefresh(); }).catch(() => { qaLoadP = null; qaFail = true; qaRefresh(); });
+    }
+    function qaRefresh() {
+      if (qv.srch && qv.q.trim() && document.getElementById('qList') && document.querySelector('#qList .q-stabs')) qRunSearch();
+    }
+    function qaRetry() { qaFail = false; if (!qaData) { qaLoadP = null; qaEnsure(); } qRunSearch(); }
+    function qaFind(raw) {
+      if (!qaDocs) return [];
+      const toks = Array.from(new Set(qaCtoks(raw)));
+      if (!toks.length) return [];
+      const N = qaN, idfm = {}, terms = Array.from(new Set(toks.reduce((a, t) => a.concat([t], qaSynMap[t] || []), [])));
+      terms.forEach(t => { idfm[t] = Math.log(1 + N / (1 + (qaDf[t] || 0))); });
+      const need = toks.length <= 2 ? toks.length : Math.max(2, Math.ceil(toks.length * 0.6));
+      const phrase = toEnDigits(raw.trim().toLowerCase()), res = [];
+      for (const d of qaDocs) {
+        let score = 0, matched = 0;
+        for (const t of toks) {
+          let best = 0;
+          for (const v of [t].concat(qaSynMap[t] || [])) {
+            const tf = d.tf[v] || 0; if (!tf) continue;
+            const s = idfm[v] * tf; if (s > best) best = s;
+          }
+          if (best > 0) { matched++; score += best; }
+        }
+        if (!matched || matched < need) continue;
+        let s = score * matched;
+        if (phrase.length > 3 && (d.p.topic + ' ' + d.p.summary + ' ' + d.p.guidance).toLowerCase().indexOf(phrase) !== -1) s += 8;
+        res.push({ p: d.p, s });
+      }
+      res.sort((a, b) => (b.s - a.s) || (a.p.id - b.p.id));
+      return res;
+    }
+    function qaResults(raw) {
+      if (qv.qaCache && qv.qaCache.raw === raw) return qv.qaCache.res;
+      const res = qaFind(raw);
+      qv.qaCache = { raw, res };
+      return res;
+    }
+    function qQaMore() { qaLim += 40; qRunSearch(); }
+    function qQaSearch(body, raw, q) {
+      if (!qaDocs) {
+        if (!qaFail) qaEnsure();
+        body.innerHTML = `<div class="sci-empty">${qaFail ? L('প্রশ্নোত্তর আনা যায়নি।', 'Could not load the questions.') + ` <button type="button" class="mini-btn" onclick="qaRetry()">${L('আবার চেষ্টা করুন', 'Try again')}</button>` : L('প্রশ্নোত্তর আনা হচ্ছে...', 'Loading questions...')}</div>`;
+        return;
+      }
+      const res = qaResults(raw);
+      if (!res.length) { body.innerHTML = `<div class="sci-empty">${L('এই খোঁজে কোনো প্রশ্নোত্তর মেলেনি', 'No Q&A matches this search')}</div>`; return; }
+      const items = res.slice(0, qaLim);
+      body.innerHTML = `<div class="sci-count">${L(`${toBn(res.length)}টি প্রশ্নোত্তর পাওয়া গেছে`, `Found ${res.length} questions · Q&A text is in Bangla`)}</div><div class="q-results q-qa-list">` + items.map(({ p }) => {
+        const cat = qaCats[p.cat] || {};
+        return `<button type="button" class="q-res q-qa" onclick="qQaOpen(${p.id})"><span class="q-res-h"><span class="badge">${qEsc(cat.bn || '')}</span><small>${qEsc(cat.parentBn || '')}</small></span><span class="q-qa-t">${qMk(p.topic, q)}</span><span class="q-qa-s">${qMk(p.summary, q)}</span></button>`;
+      }).join('') + `</div>` + (res.length > qaLim ? `<button type="button" class="q-more" onclick="qQaMore()">${L('আরও দেখুন', 'Show more')}</button>` : '');
+    }
+    function qaGuideHtml(p) {
+      let html = '', cursor = 0, m; const re = /\((সূরা [^)]+)\)/g, map = {};
+      (p.refs || []).forEach(r => { if (r.l && r.k && r.k[0]) map[r.l] = r.k[0]; });
+      while ((m = re.exec(p.guidance))) {
+        html += qEsc(p.guidance.slice(cursor, m.index)) + '<span class="q-qa-cites">[';
+        html += m[1].split('; ').map(label => {
+          const key = map[label] || map[label.trim()];
+          if (!key) return qEsc(label);
+          const short = label.replace(/^সূরা\s+.+?\s+(?=[০-৯]+\s*:)/, '');
+          return `<button type="button" class="q-qa-cite" onclick="qQaGo('${key}')">${qEsc(short)}</button>`;
+        }).join('; ');
+        html += ']</span>'; cursor = re.lastIndex;
+      }
+      return html + qEsc(p.guidance.slice(cursor));
+    }
+    function qQaOpen(id) {
+      const p = qaById && qaById[id]; if (!p) return;
+      const cat = qaCats[p.cat] || {};
+      let html = (cat.bn ? `<div class="q-qa-meta"><span class="badge">${qEsc(cat.bn)}</span>${cat.parentBn ? `<small>${qEsc(cat.parentBn)}</small>` : ''}</div>` : '') + `<p class="x-lead">${qEsc(p.summary)}</p>`;
+      if (p.terms) html += `<p class="q-qa-term"><strong>${L('সহজ অর্থ:', 'Simple meaning:')}</strong> ${qEsc(p.terms)}</p>`;
+      html += `<div class="q-qa-a"><div class="q-qa-a-h"><span class="ms ms-sm" aria-hidden="true">lightbulb</span><span>${L('কুরআনের শিক্ষা ও প্রয়োগ', 'Quranic guidance and application')}</span></div><p>${qaGuideHtml(p)}</p></div>`;
+      if (p.notes) html += `<p class="q-qa-note"><span class="ms ms-sm" aria-hidden="true">info</span><span>${qEsc(p.notes)}</span></p>`;
+      if (p.refs && p.refs.length) html += `<div class="q-qa-ref-h">${L('সংশ্লিষ্ট আয়াত', 'Related verses')}</div><div class="q-qa-refs">` + p.refs.map(r => {
+        const key = r.k && r.k[0];
+        return key ? `<button type="button" class="q-qa-ref" onclick="qQaGo('${key}')">${qEsc(r.l)}</button>` : `<span class="q-qa-ref">${qEsc(r.l)}</span>`;
+      }).join('') + `</div>`;
+      xOpen('menu_book', p.topic, html);
+    }
+    function qQaGo(key) { const parts = String(key).split(':').map(Number); if (!parts[0] || !parts[1]) return; xGoVerse(parts[0], parts[1]); }
+
     function qRunSearch() {
       const list = document.getElementById('qList'); if (!list) return;
       const raw = qFixQ(qv.q.trim().normalize('NFC')), q = toEnDigits(raw).toLowerCase();
       if (qv.qRef) return qRunVerseSearch(list);
       if (raw.length < 2 || /^\d{1,3}$/.test(q) || /^(\d{1,3})\s*(?:[:,/.।\-،，٫;]|\s)\s*(\d{1,3})$/.test(q)) return qRunVerseSearch(list);
-      const tab = qv.stab || 'ayah', tabs = [['ayah', 'আয়াত', 'Verses'], ['topic', 'বিষয়', 'Topics'], ['art', 'আর্টিকেল', 'Articles']];
+      const tab = qv.stab || 'ayah', tabs = [['ayah', 'আয়াত', 'Verses'], ['topic', 'বিষয়', 'Topics'], ['qa', 'প্রশ্নোত্তর', 'Q&A'], ['art', 'আর্টিকেল', 'Articles']];
+      if (qv.qLimRaw !== raw) { qv.qLimRaw = raw; qaLim = 40; }
       qv.sTok = (qv.sTok || 0) + 1;
       const cn = qSearchCounts(raw, q);
       list.innerHTML = `<div class="tr-seg q-stabs" role="tablist">` + tabs.map(x => `<button type="button" role="tab" class="${x[0] === tab ? 'active' : ''}" onclick="qStab('${x[0]}')"><span>${L(x[1], x[2])}</span>${cn[x[0]] > 0 ? `<span class="q-cn">${LANG === 'en' ? cn[x[0]] : toBn(cn[x[0]])}</span>` : ''}</button>`).join('') + `</div><div id="qStBody"></div>`;
       const body = document.getElementById('qStBody');
-      if (tab === 'topic') qTopicSearch(body, raw, q); else if (tab === 'art') qArtSearch(body, raw, q); else qRunVerseSearch(body);
+      if (tab === 'topic') qTopicSearch(body, raw, q); else if (tab === 'qa') qQaSearch(body, raw, q); else if (tab === 'art') qArtSearch(body, raw, q); else qRunVerseSearch(body);
     }
     function qSearchCounts(raw, q) {
-      const out = { ayah: 0, topic: Q_TOPICS.filter(t => t.bn.includes(raw) || t.en.toLowerCase().includes(q) || t.kw.some(k => k.includes(raw))).length, art: qArtFind(raw, q).length };
+      const out = { ayah: 0, topic: Q_TOPICS.filter(t => t.bn.includes(raw) || t.en.toLowerCase().includes(q) || t.kw.some(k => k.includes(raw))).length, qa: qaDocs ? qaResults(raw).length : 0, art: qArtFind(raw, q).length };
+      if (!qaData && !qaFail) qaEnsure();
       const search = qData('search');
       if (!search) { qDeferredMarkup(['search'], () => { qRunSearch(); return ''; }); return out; }
       const isAr = /[؀-ۿ]/.test(raw), key = isAr ? qNorm(raw).replace(/\s+/g, ' ') : q;
