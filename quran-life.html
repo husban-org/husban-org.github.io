@@ -193,8 +193,9 @@ code {
   min-width: 0;
 }
 .hero > * { position: relative; z-index: 1; }
-.hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; border-radius: 0; text-align: center; }
-.hero-eyebrow .badge { background: transparent; color: var(--accent); padding: 0 0 var(--sp-2); border: 0; border-radius: 0; font-size: 15px; }
+.hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; border-radius: 0; text-align: center; margin: 2px 0 0; }
+.hero-eyebrow .badge { background: transparent; color: var(--accent); padding: 0; border: 0; border-radius: 0; font-size: 15px; }
+.hero-eyebrow + .hero-sub { margin-top: 2px; }
 .live-pill {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--cyan); color: var(--navy);
@@ -1731,8 +1732,8 @@ body.has-pron .q-w-pr { display: block; }
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
     grid-template-areas:
-      "eyebrow search"
       "title   search"
+      "eyebrow search"
       "sub     search";
     column-gap: 34px;
     row-gap: 10px;
@@ -1802,10 +1803,10 @@ body.has-pron .q-w-pr { display: block; }
   <!-- ================= HOME ================= -->
   <main id="viewHome" class="view">
     <section class="hero" aria-label="সারসংক্ষেপ">
+      <h1 class="hero-title">দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন <span class="hero-title-tail">ও কুরআনমুখী সমাধান</span></h1>
       <div class="hero-eyebrow">
         <span class="badge">১০টি মূল বিভাগ · ৪৬টি উপবিভাগ</span>
       </div>
-      <h1 class="hero-title">দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন <span class="hero-title-tail">ও কুরআনমুখী সমাধান</span></h1>
       <p class="hero-sub">কুরআন না পড়া, অর্থ না বুঝে পড়া বা অর্থ বুঝেও সমাধান বের করতে না পারা এমন সকল মানুষের জন্যই দৈনন্দিন প্রশ্নোত্তরে প্রাসঙ্গিক আয়াতের রেফারেন্স যুক্ত করা হয়েছে, যাতে সমাধানে কুরআনের নির্দেশনা নিজেই বুঝতে পারেন।</p>
       <form class="search-bar home-search" id="homeSearchForm" role="search">
         <span class="ms">search</span>
