@@ -1778,12 +1778,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .study-ayah-content .study-phrase{margin:14px 0 0}
 .study-ayah-content .study-phrase{padding:14px 22px 20px 16px}
 .study-ayah-content .study-phrase>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:8px 0}
-.study-phrase>summary>.ms{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--surface-3);line-height:1}
+.study-phrase>summary>.ms{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--surface-3);line-height:1;align-self:flex-start;margin-top:18px}
 .study-ayah-content :is(.study-ayah-content > .hint.study-context-reading:first-child,.study-profile-related > .hint){align-items:flex-start;padding:16px;margin-bottom:16px;border-radius:12px;background:var(--demo-feature-tint);color:var(--text)}
 .study-ayah-content :is(.study-ayah-content > .hint.study-context-reading:first-child,.study-profile-related > .hint) > .ms{line-height:1.55;height:1lh;font-size:inherit;transform:translateY(2px);color:var(--cyan)}
 .study-phrase-label{flex:1;min-width:0;display:grid;gap:1px}
 .study-phrase-label small{color:var(--muted);font-size:16px;margin-top:-16px}
-.study-phrase-ar{display:block;text-align:left;font-family: var(--font-ar);font-size:24px;line-height:1.75;overflow-wrap:anywhere;padding:8px 16px 16px 0;font-weight:700;margin:0 0 2px}
+.study-phrase-ar{display:block;text-align:left;font-family: var(--font-ar);font-size:24px;line-height:1.75;overflow-wrap:anywhere;padding:8px 16px 16px 0;font-weight:400;margin:0 0 2px}
 .study-verse-timeline{--verse-gap:16px;list-style:none;margin:10px 0 0;padding:0}
 .study-ayah-content{--verse-indent:17px}
 .study-verse-timeline .study-context-step{--context-ref-height:24px;padding-inline-start:var(--verse-indent);padding-bottom:0}
@@ -5221,10 +5221,13 @@ body.has-pron .q-w-pr { display: block; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.82', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
+    const HUSBAN_VERSION = '1.63.83', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-18', v: '1.63.83', items: [
+        ['fix', '“গভীরে যান > মিল থাকা অংশ”-এর বাক্যাংশ আরবি টেক্সট bold নয় এবং expand আইকন অপটিক্যালভাবে মাঝ বরাবর', 'In “Go deeper > Matching phrases”, phrase Arabic text is no longer bold and the expand icon is optically centered.']
+      ] },
       { d: '2026-12-18', v: '1.63.82', items: [
         ['change', 'সূরা তালিকায় আরবি নামের নতুন ক্যালিগ্রাফি এবং আয়াত ও রুকুর তথ্যের নতুন বিন্যাস।', 'New Arabic calligraphy and a refined verse and ruku layout in the surah list.']
       ] },
