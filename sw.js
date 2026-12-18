@@ -1,5 +1,5 @@
 /* The release builder replaces the revision using the public file checksums. */
-const SHELL = 'husban-shell-v16385';
+const SHELL = 'husban-shell-v16398';
 const QURAN = 'husban-quran-v1';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
       const fallback = path === 'manual.html' ? shellFiles[1] : shellFiles[0];
       event.respondWith(fetch(request).catch(async () =>
         (await (await caches.open(SHELL)).match(fallback)) || Response.error()));
-    } else if (/^quran\/[0-9a-f]{16}\/(?:(?:if|az|l)?\d+|search|study)\.json$/.test(path)) {
+    } else if (/^quran\/[0-9a-f]{16}\/(?:(?:if|az|l)?\d+|search|study|qtopics|qtreqs)\.json$/.test(path)) {
       event.respondWith(cacheFirst(request, QURAN));
     } else if (url.href === shellFiles[2] || url.href === shellFiles[3]) {
       event.respondWith(cacheFirst(request, SHELL));
