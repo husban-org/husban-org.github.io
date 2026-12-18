@@ -2050,6 +2050,7 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 /* search suggestions */
 .q-suggestions { display: flex; flex-direction: column; gap: 4px; }
 .q-suggestions:empty { display: none; }
+.q-suggestions:not(:empty) { margin-bottom: 12px; }
 .q-suggestion { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; text-align: start; padding: 8px 12px; cursor: pointer; }
 .q-suggestion .ms { color: var(--muted); }
 
@@ -2510,15 +2511,25 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-art-g { color: var(--muted); font-size:14px; line-height: 1.5; }
 .q-more { display: block; width: 100%; height: 48px; margin-top: 12px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
 /* v1.63.86 topic browser: categories -> topics -> sub-topics + verses */
-.q-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.q-cat { border: 0; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.q-cat:hover { background: var(--surface-3); }
-.q-cat-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.q-cat-h strong { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.q-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.q-cat { border: 0; background: var(--surface); color: var(--text); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.q-cat-h { display: flex; align-items: flex-start; gap: 10px; min-width: 0; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.q-cat-title { flex: 1; min-width: 0; }
+.q-cat-h strong { display: block; font-size: 18px; font-weight: 700; line-height: 1.35; }
 .q-cat-ic { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--surface-3); color: var(--text); display: grid; place-items: center; }
 .q-cat-ic svg { width: 20px; height: 20px; display: block; }
-.q-cat small { color: var(--muted); font-size: 13px; line-height: 1.45; display: block; }
-.q-cat-n { color: var(--muted); font-size: 12.5px; margin-top: auto; }
+.q-cat small { color: var(--muted); font-size: 15px; line-height: 1.45; display: block; margin-top: 3px; }
+.q-cat-n { flex: none; border-radius: 999px; padding: 3px 9px; background: var(--surface-3); color: var(--text); font-size: 15px; font-weight: 400; white-space: nowrap; }
+.q-cat-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-cat-topic { border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; text-align: start; padding: 6px 10px; max-width: 100%; overflow-wrap: anywhere; cursor: pointer; }
+.q-cat-topic:hover { background: var(--cyan); color: var(--navy); }
+.q-cat-topic span { color: var(--muted); white-space: nowrap; }
+.q-cat-foot { border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.q-cat-foot small { margin: 0; }
+.q-cat-open { border: 0; padding: 4px 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; white-space: nowrap; }
+.q-cat-open .ms { font-size: 18px; }
+.q-topic-search { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; }
+.q-topic-search-results .q-tp-list { margin-top: 8px; }
 .q-tp-crumb, .q-tp-cats { margin-top: 4px; }
 .q-tp-back { display: inline-flex; align-items: center; gap: 4px; margin: 8px 0 2px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 2px; min-height: 36px; text-align: start; }
 .q-tp-back:hover { color: var(--text); }
@@ -3291,7 +3302,7 @@ body.secondary-page .topbar-page-title { display: flex; }
         <span class="ms ms-sm">category</span>
         <span>বিষয়</span>
       </button>
-      <a class="tab-btn" href="quran-life.html?v=1.63.100">
+      <a class="tab-btn" href="quran-life.html?v=1.63.101">
         <span class="ms ms-sm tab-ic"><svg class="tab-lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
         <span>জিজ্ঞাসা</span>
       </a>
@@ -3340,7 +3351,7 @@ body.secondary-page .topbar-page-title { display: flex; }
         </div>
 
         <div class="side-col">
-          <a class="life-home-link" href="quran-life.html?v=1.63.100">
+          <a class="life-home-link" href="quran-life.html?v=1.63.101">
             <span class="life-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
             <span class="life-home-copy"><strong>দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন<br class="life-home-break"> ও কুরআনমুখী সমাধান</strong><small>জীবনের নানা প্রশ্নে কুরআনের দিকনির্দেশনা</small><span class="life-home-action">সকল প্রশ্নোত্তর দেখুন <svg class="life-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
           </a>
@@ -5291,10 +5302,13 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.100', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
+    const HUSBAN_VERSION = '1.63.101', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-18', v: '1.63.101', items: [
+        ['change', 'বিষয় বিভাগের কার্ডে এখন নির্বাচিত বিষয়, আয়াতসংখ্যা ও সব বিষয় দেখার বাটন রয়েছে।', 'Topic category cards now preview topics and verse counts, with a button to see all topics.']
+      ] },
       { d: '2026-12-18', v: '1.63.100', items: [
         ['change', 'বিষয় পেজের উপরের ব্যাক বাটনে বিভাগ ও উপবিষয় অনুযায়ী আগের ধাপে ফেরা যায়; জিজ্ঞাসার নেভিগেশন আইকনও স্পষ্ট করা হয়েছে।', 'The Topics header back button now returns through categories and subtopics, and the Ask navigation icon is clearer.']
       ] },
@@ -9756,7 +9770,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const once = () => fetch(Q_ASSET_PATH + key + '.json')
+        const once = () => fetch(Q_ASSET_PATH + key + '.json' + (key === 'qtopics' ? '?v=2' : ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
             return response.json();
@@ -9990,10 +10004,8 @@ async function oaSync() {
     function qPaintSuggestions(v) {
       const box = document.getElementById('qSug'); if (!box) return;
       const q = String(v || '').trim(); if (!q) { box.innerHTML = ''; return; }
-      const names = Q_META.filter(m => m.bn.toLowerCase().includes(q.toLowerCase()) || m.en.toLowerCase().includes(q.toLowerCase())).slice(0, 5);
       const refs = /^\d{1,3}$/.test(q) ? [[+q, 1], [+q, 2]] : [];
-      const items = names.map(m => ({ text: `${L('সূরা', 'Surah')} ${qName(m)} (${qNum(m.n)})`, action: `qOpen(${m.n})` }))
-        .concat(refs.filter(([n]) => Q_META[n - 1]).map(([n,a]) => ({ text: `${qFull(n,a)}`, action: `qOpen(${n},${a})` })));
+      const items = refs.filter(([n]) => Q_META[n - 1]).map(([n,a]) => ({ text: `${qFull(n,a)}`, action: `qOpen(${n},${a})` }));
       box.innerHTML = items.length ? items.map(x => `<button type="button" class="q-suggestion" onclick="${x.action}"><span class="ms ms-sm">search</span><span>${qEsc(x.text)}</span></button>`).join('') : '';
     }
     function qSrchClear() { const i = document.getElementById('qSearch'); i.value = ''; qSrchIn(i); i.focus(); }
@@ -11029,7 +11041,12 @@ async function oaSync() {
       return `<button type="button" class="q-tp-back" onclick="${onclick}"><span class="ms ms-sm">arrow_back</span>${qEsc(label)}</button>`;
     }
     function qTopicCatCards(tp) {
-      return `<div class="q-cats">` + tp.cats.map(c => `<button type="button" class="q-cat" onclick="qTopicHomeCat('${c.id}')"><span class="q-cat-h"><span class="q-cat-ic">${qTopicIcon(c)}</span><strong>${qEsc(qTopicCatName(c))}</strong></span><small>${qEsc(qTopicCatDesc(c))}</small><span class="q-cat-n">${L(`${toBn(c.tc)}টি বিষয়`, `${c.tc} topics`)}</span></button>`).join('') + `</div>`;
+      return `<div class="q-cats">` + tp.cats.map(c => {
+        const roots = qTopicRoots(tp, c.id);
+        return `<div class="q-cat"><button type="button" class="q-cat-h" onclick="qTopicHomeCat('${c.id}')"><span class="q-cat-ic">${qTopicIcon(c)}</span><span class="q-cat-title"><strong>${qEsc(qTopicCatName(c))}</strong><small>${qEsc(qTopicCatDesc(c))}</small></span><span class="q-cat-n">${L(`${toBn(c.tc)}টি`, `${c.tc}`)}</span></button>` +
+          `<div class="q-cat-topics">` + roots.slice(0, 6).map(i => `<button type="button" class="q-cat-topic" onclick="qTopicHomeCatPick('${c.id}', ${i})">${qEsc(qTopicLabel(tp.topics[i]))} <span>(${qNum(tp.topics[i].c)})</span></button>`).join('') + `</div>` +
+          `<div class="q-cat-foot"><small>${L(`${toBn(roots.length)}টি মূল বিষয় · মোট ${toBn(c.tc)}টি বিষয়`, `${roots.length} main topics · ${c.tc} topics total`)}</small><button type="button" class="q-cat-open" onclick="qTopicHomeCat('${c.id}')">${L('সব দেখুন', 'See all')}<span class="ms" aria-hidden="true">chevron_right</span></button></div></div>`;
+      }).join('') + `</div>`;
     }
     function qTopicCatChips(tp, active) {
       return `<div class="sci-chips q-tp-cats" role="tablist"><button type="button" role="tab" class="chip${active ? '' : ' active'}" onclick="qTopicSearchCat(null)">${L('সব ক্যাটাগরি', 'All categories')}</button>` +
@@ -11078,15 +11095,41 @@ async function oaSync() {
       });
     }
     function qTopicHomeCat(id) { qv.tcat = id || null; qv.ttopic = null; qv.tlim = 40; qv.tcatLim = 40; qTopicHomeRender(true); }
+    function qTopicHomeCatPick(id, i) { qv.tcat = id; qv.ttopic = i; qv.tlim = 40; qv.tcatLim = 40; qTopicHomeRender(true); }
     function qTopicHomeBack() { qv.ttopic = null; qv.tlim = 40; qTopicHomeRender(true); }
     function qTopicHomePick(i) { qv.ttopic = i; qv.tlim = 40; qTopicHomeRender(true); }
     function qTopicMoreTopics() { qv.tcatLim = (qv.tcatLim || 40) + 40; qTopicHomeRender(false); }
+
+    function qTopicSearchInput(el) {
+      qv.topicQuery = el.value;
+      const clear = document.getElementById('qTopicSearchClear'); if (clear) clear.hidden = !el.value;
+      const box = document.getElementById('qTopicSearchResults'), tp = qTp(); if (!box || !tp) return;
+      const raw = el.value.trim().normalize('NFC');
+      if (!raw) { box.innerHTML = qTopicCatCards(tp); return; }
+      const matches = qTopicFind(tp, raw, toEnDigits(qFixQ(raw)).toLowerCase(), null);
+      const rows = matches.slice(0, qv.topicSearchLimit || 60).map(i => {
+        const t = tp.topics[i], cat = tp.cats.find(c => c.id === t.cat);
+        return `<button type="button" class="q-tp-row" onclick="qTopicHomeCatPick('${t.cat}', ${i})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong><small>${cat ? qEsc(qTopicCatName(cat)) : ''}</small></span><span class="q-tp-n">${qNum(t.c)}</span></button>`;
+      }).join('');
+      box.innerHTML = `<div class="sci-count" role="status">${L(`${toBn(matches.length)}টি বিষয় মিলেছে`, `${matches.length} topics found`)}</div>` +
+        (rows ? `<div class="q-tp-list">${rows}</div>` : `<div class="sci-empty">${L('কোনো বিষয় মেলেনি। অন্য শব্দে খুঁজুন।', 'No topics found. Try another search.')}</div>`) +
+        (matches.length > (qv.topicSearchLimit || 60) ? `<button type="button" class="q-more" onclick="qTopicSearchMore()">${L('আরও বিষয় দেখুন', 'Show more topics')}</button>` : '');
+    }
+    function qTopicSearchMore() { qv.topicSearchLimit = (qv.topicSearchLimit || 60) + 60; const el = document.getElementById('qTopicSearch'); if (el) qTopicSearchInput(el); }
+    function qTopicSearchClear() { const el = document.getElementById('qTopicSearch'); if (!el) return; el.value = ''; qv.topicSearchLimit = 60; qTopicSearchInput(el); el.focus(); }
+    function qTopicVoice() {
+      const el = document.getElementById('qTopicSearch'); if (!el) return;
+      const update = text => { if (!el.isConnected) return; el.value = text; qv.topicSearchLimit = 60; qTopicSearchInput(el); };
+      qListen(document.getElementById('qTopicMic'), update, update);
+    }
 
     function qTopicHomeView(box) {
       const tp = qTp();
       if (!tp) { box.innerHTML = qDeferredMarkup(['qtopics'], () => { qTopicsRefresh(); return ''; }); return; }
       if (!qv.tcat) {
-        box.innerHTML = `<div class="sci-count">${L('ক্যাটাগরি বেছে বিষয়ভিত্তিক আয়াত দেখুন', 'Choose a category to browse verses by topic')}</div>` + qTopicCatCards(tp);
+        box.innerHTML = `<div class="sci-count">${L('ক্যাটাগরি বেছে বিষয়ভিত্তিক আয়াত দেখুন', 'Choose a category to browse verses by topic')}</div>` +
+          `<div class="q-topic-search"><div class="q-srch-f"><span class="ms ms-sm q-srch-ic" aria-hidden="true">search</span><input type="search" id="qTopicSearch" value="${qEsc(qv.topicQuery || '')}" autocomplete="off" enterkeyhint="search" placeholder="${L('বিষয় খুঁজুন', 'Search topics')}" aria-label="${L('বিষয় খুঁজুন', 'Search topics')}" oninput="qv.topicSearchLimit = 60; qTopicSearchInput(this)" onkeydown="if (event.key === 'Enter') this.blur()" /><button type="button" class="q-srch-mic q-mic" id="qTopicMic" onclick="qTopicVoice()" aria-label="${L('ভয়েসে বিষয় খুঁজুন', 'Search topics by voice')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><button type="button" class="q-srch-x" id="qTopicSearchClear" onclick="qTopicSearchClear()" aria-label="${L('মুছুন', 'Clear')}"${qv.topicQuery ? '' : ' hidden'}><span class="ms ms-sm">close</span></button></div><div id="qTopicSearchResults"></div>`;
+        qTopicSearchInput(document.getElementById('qTopicSearch'));
         return;
       }
       const cat = tp.cats.find(c => c.id === qv.tcat);

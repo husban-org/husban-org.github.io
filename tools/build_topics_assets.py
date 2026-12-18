@@ -131,6 +131,7 @@ def main():
 
     # Strip build-only helper fields from topics.
     for t in topics:
+        t['bn'] = t['bn'].replace('মুহাম্মাদ ﷺ', 'মুহাম্মাদ (আ)')
         del t['sub']
 
     os.makedirs(out_dir, exist_ok=True)
