@@ -5302,10 +5302,13 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.101', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
+    const HUSBAN_VERSION = '1.63.103', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-19', v: '1.63.103', items: [
+        ['change', 'বিষয়ভিত্তিক নতুন সংযোজন সাময়িকভাবে প্রত্যাহার করা হয়েছে কুরআনুল করিম ও মুসলিমবাংলা থেকে যোগ হওয়া বিষয়গুলো আরও যাচাই-বাছাইয়ের জন্য রাখা হয়েছে। বিষয় তালিকা আগের অবস্থায় (১,৮৫৬টি বিষয়)।', 'The newly added topic mappings were pulled back for further review while the topics from Quranul Karim and MuslimBangla are curated. The topic list is back to its previous state (1,856 topics).']
+      ] },
       { d: '2026-12-18', v: '1.63.101', items: [
         ['change', 'বিষয় বিভাগের কার্ডে এখন নির্বাচিত বিষয়, আয়াতসংখ্যা ও সব বিষয় দেখার বাটন রয়েছে।', 'Topic category cards now preview topics and verse counts, with a button to see all topics.']
       ] },
@@ -9770,7 +9773,8 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const once = () => fetch(Q_ASSET_PATH + key + '.json' + (key === 'qtopics' ? '?v=2' : ''))
+        const Q_ASSET_V = { qtopics: '?v=5', qtreqs: '?v=2' };
+        const once = () => fetch(Q_ASSET_PATH + key + '.json' + (Q_ASSET_V[key] || ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
             return response.json();
