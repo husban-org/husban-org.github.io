@@ -3289,7 +3289,7 @@ body.secondary-page .topbar-page-title { display: flex; }
         <span class="ms ms-sm">category</span>
         <span>বিষয়</span>
       </button>
-      <a class="tab-btn" href="quran-life.html?v=1.63.98">
+      <a class="tab-btn" href="quran-life.html?v=1.63.99">
         <span class="ms ms-sm tab-ic"><svg class="tab-lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
         <span>জিজ্ঞাসা</span>
       </a>
@@ -3338,7 +3338,7 @@ body.secondary-page .topbar-page-title { display: flex; }
         </div>
 
         <div class="side-col">
-          <a class="life-home-link" href="quran-life.html?v=1.63.98">
+          <a class="life-home-link" href="quran-life.html?v=1.63.99">
             <span class="life-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
             <span class="life-home-copy"><strong>দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন<br class="life-home-break"> ও কুরআনমুখী সমাধান</strong><small>জীবনের নানা প্রশ্নে কুরআনের দিকনির্দেশনা</small><span class="life-home-action">সকল প্রশ্নোত্তর দেখুন <svg class="life-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
           </a>
@@ -5289,10 +5289,13 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.98', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
+    const HUSBAN_VERSION = '1.63.99', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-18', v: '1.63.99', items: [
+        ['change', 'জিজ্ঞাসার শিরোনাম সংক্ষিপ্ত করা হয়েছে এবং প্রশ্নসংখ্যা বিভাগের সংখ্যার পাশে দেখানো হয়েছে।', 'Simplified the Ask page heading and moved the question count beside the category counts.']
+      ] },
       { d: '2026-12-18', v: '1.63.98', items: [
         ['fix', 'জিজ্ঞাসা থেকে অন্য ট্যাবে যাওয়ার সময় হোম পেজের ঝলক সরানো হয়েছে।', 'Removed the home-page flash when switching from Ask to another tab.']
       ] },
