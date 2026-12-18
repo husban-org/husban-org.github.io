@@ -2486,6 +2486,8 @@ body.has-pron .q-w-pr { display: block; }
 #tab-moon.sci-page.open { display: block; }
 .tabs a.tab-btn { text-decoration: none; }
 .topbar-page-title { display: none; grid-area: logo; align-items: center; gap: 10px; min-width: 0; font-size: 18px; font-weight: 700; }
+.topbar-page-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#topicsCatalog > .q-tp-back { display: none; }
 body.secondary-page .topbar > .logo { display: none; }
 body.secondary-page .topbar-page-title { display: flex; }
 @media (max-width: 720px) {
@@ -3274,7 +3276,7 @@ body.secondary-page .topbar-page-title { display: flex; }
     </g>
   </g>
 </svg>
-      <div class="topbar-page-title"><button type="button" class="ctrl-btn icon-only" onclick="goHome()" aria-label="পেছনে" title="পেছনে"><span class="ms ms-sm" aria-hidden="true">arrow_back</span></button><span id="topbarPageTitle">জিকর</span></div>
+      <div class="topbar-page-title"><button type="button" class="ctrl-btn icon-only" onclick="topbarPageBack()" aria-label="পেছনে" title="পেছনে"><span class="ms ms-sm" aria-hidden="true">arrow_back</span></button><span id="topbarPageTitle">জিকর</span></div>
       <h1 class="sr-only">হুসবান</h1>
       <nav class="tabs">
       <button class="tab-btn active" data-tab="timeline">
@@ -3289,7 +3291,7 @@ body.secondary-page .topbar-page-title { display: flex; }
         <span class="ms ms-sm">category</span>
         <span>বিষয়</span>
       </button>
-      <a class="tab-btn" href="quran-life.html?v=1.63.99">
+      <a class="tab-btn" href="quran-life.html?v=1.63.100">
         <span class="ms ms-sm tab-ic"><svg class="tab-lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
         <span>জিজ্ঞাসা</span>
       </a>
@@ -3338,7 +3340,7 @@ body.secondary-page .topbar-page-title { display: flex; }
         </div>
 
         <div class="side-col">
-          <a class="life-home-link" href="quran-life.html?v=1.63.99">
+          <a class="life-home-link" href="quran-life.html?v=1.63.100">
             <span class="life-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4"/><path d="M12 17h.01"/></svg></span>
             <span class="life-home-copy"><strong>দৈনন্দিন জীবনের <span data-count-problems>১০০৬</span>টি প্রশ্ন<br class="life-home-break"> ও কুরআনমুখী সমাধান</strong><small>জীবনের নানা প্রশ্নে কুরআনের দিকনির্দেশনা</small><span class="life-home-action">সকল প্রশ্নোত্তর দেখুন <svg class="life-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
           </a>
@@ -5289,10 +5291,13 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.99', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
+    const HUSBAN_VERSION = '1.63.100', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-18', v: '1.63.100', items: [
+        ['change', 'বিষয় পেজের উপরের ব্যাক বাটনে বিভাগ ও উপবিষয় অনুযায়ী আগের ধাপে ফেরা যায়; জিজ্ঞাসার নেভিগেশন আইকনও স্পষ্ট করা হয়েছে।', 'The Topics header back button now returns through categories and subtopics, and the Ask navigation icon is clearer.']
+      ] },
       { d: '2026-12-18', v: '1.63.99', items: [
         ['change', 'জিজ্ঞাসার শিরোনাম সংক্ষিপ্ত করা হয়েছে এবং প্রশ্নসংখ্যা বিভাগের সংখ্যার পাশে দেখানো হয়েছে।', 'Simplified the Ask page heading and moved the question count beside the category counts.']
       ] },
@@ -10954,8 +10959,25 @@ async function oaSync() {
     const qTopicLabel = t => LANG === 'en' ? t.k : t.bn;
 
     function topicsTabVisible() { return document.getElementById('tab-topics').classList.contains('active') && !document.getElementById('qPage').classList.contains('open'); }
+    function topbarPageBack() {
+      if (!topicsTabVisible() || !qv.tcat) { goHome(); return; }
+      const tp = qTp(), topic = tp && qv.ttopic != null ? tp.topics[qv.ttopic] : null;
+      if (topic && topic.p >= 0) qTopicHomePick(topic.p);
+      else if (topic) qTopicHomeBack();
+      else qTopicHomeCat(null);
+    }
+    function qTopicHeader() {
+      const title = document.getElementById('topbarPageTitle'), tp = qTp();
+      if (!title || !topicsTabVisible()) return;
+      const topic = tp && qv.ttopic != null ? tp.topics[qv.ttopic] : null;
+      const cat = tp && tp.cats.find(c => c.id === qv.tcat);
+      title.textContent = topic && topic.p >= 0 ? qTopicLabel(tp.topics[topic.p])
+        : topic ? (cat ? qTopicCatName(cat) : L('সব ক্যাটাগরি', 'All categories'))
+        : qv.tcat ? L('সব ক্যাটাগরি', 'All categories') : L('বিষয়', 'Topics');
+    }
     function renderTopicsTab() {
       const box = document.getElementById('topicsCatalog'); if (!box) return;
+      qTopicHeader();
       if (!qTp()) { box.innerHTML = qDeferredMarkup(['qtopics'], () => { if (topicsTabVisible()) renderTopicsTab(); return ''; }); return; }
       qTopicHomeView(box);
     }
