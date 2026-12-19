@@ -5302,7 +5302,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.104', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৯ ডিসেম্বর ২০২৬', '19 December 2026'];
+    const HUSBAN_VERSION = '1.63.103', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -9773,7 +9773,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const Q_ASSET_V = { qtopics: '?v=6', qtreqs: '?v=3' };
+        const Q_ASSET_V = { qtopics: '?v=5', qtreqs: '?v=2' };
         const once = () => fetch(Q_ASSET_PATH + key + '.json' + (Q_ASSET_V[key] || ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
