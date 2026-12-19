@@ -1,6 +1,6 @@
 /* The release builder replaces the revision using the public file checksums. */
 const SHELL = 'husban-shell-v163103';
-const QURAN = 'husban-quran-v1';
+const QURAN = 'husban-quran-v2';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
 const shellFiles = ['./', './manual.html', './icons/husban-icon.png', './icons/husban-splash-logo.svg']
