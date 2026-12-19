@@ -9775,7 +9775,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const Q_ASSET_V = { qtopics: '?v=5', qtreqs: '?v=2' };
+        const Q_ASSET_V = { qtopics: '?v=8', qtreqs: '?v=5' };
         const once = () => fetch(Q_ASSET_PATH + key + '.json' + (Q_ASSET_V[key] || ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
@@ -10960,7 +10960,9 @@ async function oaSync() {
         const rb = document.getElementById('qResBox'); if (!rb || tok !== qv.sTok) return;
         let i = 0; const step = () => {
           if (tok !== qv.sTok || !document.getElementById('qResBox')) return;
-          rb.insertAdjacentHTML('beforeend', shown.slice(i, i + 40).map(h => qResult(h[0], h[1])).join('')); i += 40;
+          rb.insertAdjacentHTML('beforeend', shown.slice(i, i + 40).map(([surah, ayah, heading]) =>
+            (heading ? `<h3 class="q-tp-subh">${qEsc(heading)}</h3>` : '') + qResult(surah, ayah)
+          ).join('')); i += 40;
           if (i < shown.length) requestAnimationFrame(step);
         }; step();
       })();
@@ -11018,16 +11020,30 @@ async function oaSync() {
       }
       return tp._roots[catId] || [];
     }
+    const qTopicVariants = new Map([
+      ['নামাজ', 'সালাত'], ['নামায', 'সালাত'], ['সালাহ', 'সালাত'], ['সালাত', 'সালাত'],
+      ['ওজু', 'ওযু'], ['ওযু', 'ওযু'], ['অজু', 'ওযু'], ['অযু', 'ওযু'],
+      ['রিবা', 'সুদ'], ['সুদ', 'সুদ']
+    ]);
+    function qTopicWords(text) {
+      return (text.toLowerCase().normalize('NFC').match(/[\p{L}\p{M}\p{N}]+/gu) || [])
+        .map(word => qTopicVariants.get(word) || word).join(' ');
+    }
     function qTopicFind(tp, raw, q, cat) {
       const scored = [], ts = tp.topics;
+      const words = qTopicWords(raw);
+      const wholeWord = qTopicVariants.has(raw);
       for (let i = 0; i < ts.length; i++) {
         const t = ts[i];
         if (cat && t.cat !== cat) continue;
         const k = t.k.toLowerCase(), bn = t.bn;
+        const label = qTopicWords(bn);
         let sc = 0;
-        if (bn === raw || k === q) sc = 10;
-        else if (bn.startsWith(raw) || k.startsWith(q)) sc = 8;
-        else if (bn.includes(raw) || bn.includes(q) || k.includes(q)) sc = 6;
+        if (bn === raw || k === q) sc = 24;
+        else if (words && (label === words || label.startsWith(words + ' '))) sc = 18;
+        else if (words && (` ${label} `).includes(` ${words} `)) sc = 12;
+        else if (!wholeWord && (bn.startsWith(raw) || k.startsWith(q))) sc = 8;
+        else if (!wholeWord && (bn.includes(raw) || bn.includes(q) || k.includes(q))) sc = 6;
         if (sc) { if (t.p < 0) sc += 3; if (t.sc) sc += 1; scored.push([sc, i]); }
       }
       if (scored.length) { scored.sort((a, b) => (b[0] - a[0]) || (ts[b[1]].c - ts[a[1]].c) || ts[a[1]].bn.localeCompare(ts[b[1]].bn, 'bn')); return scored.map(x => x[1]); }
@@ -11081,7 +11097,16 @@ async function oaSync() {
         });
         return;
       }
-      const refs = all[tid] || [], vh = document.getElementById('qTopicVH');
+      const row = all[tid] || [];
+      const sections = Array.isArray(row) ? null : [
+        [L('সরাসরি প্রাসঙ্গিক', 'Directly relevant'), row.direct],
+        [L('প্রসঙ্গ', 'Context'), row.context],
+        [L('যাচাই বাকি', 'Pending review'), row.pending]
+      ];
+      const refs = sections ? sections.flatMap(([label, pairs]) =>
+        (pairs || []).map(([surah, ayah], i) => [surah, ayah, i === 0 ? label : ''])
+      ) : row;
+      const vh = document.getElementById('qTopicVH');
       if (vh) vh.textContent = refs.length ? L(`${toBn(refs.length)}টি আয়াত`, `${refs.length} verses`) : '';
       if (!refs.length) { box.innerHTML = `<div class="sci-empty">${L('এই বিষয়ে কোনো আয়াত নেই।', 'No verses in this topic.')}</div>`; return; }
       qDrawHits(box, refs, lim || 40);
