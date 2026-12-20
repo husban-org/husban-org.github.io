@@ -638,7 +638,7 @@ html:not([data-theme="light"]) #tabAsk .hero-card {
 
 #tabAsk #homeSearchForm .voice-btn:not(.listening):hover { background: transparent; color: var(--text); }
 
-#tabAsk #homeSearchForm .voice-btn svg, #tabAsk #catSearchBar .voice-btn svg, #tabAsk #searchViewForm .voice-btn svg { width: 20px; height: 20px; }
+#tabAsk #homeSearchForm .voice-btn svg, #tabAsk #catSearchBar .voice-btn svg, #tabAsk #searchViewForm .voice-btn svg { width: 18px; height: 18px; }
 
 #tabAsk #viewCategory .voice-btn.listening, #tabAsk #searchViewForm .voice-btn.listening {
   color: #ffffff;
