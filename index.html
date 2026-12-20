@@ -3250,10 +3250,13 @@ body.secondary-page .topbar-page-title { display: flex; }
 }
 </style>
   <style id="topbarActions">
-    /* Secondary pages: inbox and settings are off; the close button goes home. The Ask page has its own close. */
+    /* Secondary pages: inbox and settings are off; the close button goes home (Ask included). */
     #homeCloseBtn { display: none !important; }
     body.secondary-page #settingsBtn, body.secondary-page #inboxBtn { display: none !important; }
-    body.secondary-page:not(.ask-page) #homeCloseBtn { display: inline-grid !important; }
+    body.secondary-page #homeCloseBtn { display: inline-grid !important; }
+    /* Search is shown only on the Ask page, beside the theme button. */
+    #topSearchBtn { display: none !important; }
+    body.ask-page #topSearchBtn { display: inline-grid !important; }
 </style>
   <style id="askStyles">
 
@@ -6201,8 +6204,6 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk #themeBtn { display: none; }
 /* The app's .container already gives the page its padding; the Ask wrapper must not add more. */
 #tabAsk > .ak-container { margin: 0; padding: 0; }
-/* The Ask header sits at the top right: tabs, then search and close on the right edge. */
-#tabAsk .ak-top-actions { grid-area: actions; justify-self: end; }
 </style>
 </head>
 <body>
@@ -6269,6 +6270,7 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
       </button>
     </nav>
       <div class="top-actions">
+        <button id="topSearchBtn" class="ctrl-btn icon-only" type="button" title="প্রশ্ন খুঁজুন" aria-label="প্রশ্ন খুঁজুন"><span class="ms">search</span></button>
         <button id="darkBtn" class="ctrl-btn icon-only" title="থিম বদলান" aria-label="থিম বদলান"><span class="ms" id="darkIcon">dark_mode</span></button>
         <button id="settingsBtn" class="ctrl-btn icon-only" title="সেটিংস" aria-label="সেটিংস"><span class="ms">settings</span></button>
         <button id="inboxBtn" class="ctrl-btn icon-only" title="ইনবক্স" aria-label="ইনবক্স" onclick="openInbox()"><span class="ms">inbox</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
@@ -6346,24 +6348,6 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 
 
 <div class="ak-container">
-  <header class="ak-topbar">
-    <div class="topbar-title"><button class="ak-ctrl-btn" type="button" id="brandBtn" aria-label="ফিরে যান" title="ফিরে যান">
-      <span class="ak-ms" aria-hidden="true">arrow_back</span>
-    </button><strong>জিজ্ঞাসা</strong></div>
-
-    <nav class="ak-tabs" aria-label="পৃষ্ঠার অংশ">
-      <button class="ak-tab-btn ak-active" type="button" data-target="home" aria-current="location">হোম</button>
-      <button class="ak-tab-btn" type="button" data-target="categories">বিভাগসমূহ</button>
-      <button class="ak-tab-btn" type="button" data-target="ayahs">আয়াত-সূচি</button>
-      <button class="ak-tab-btn" type="button" data-target="about">পদ্ধতি ও নোট</button>
-    </nav>
-
-    <div class="ak-top-actions">
-      <button class="ak-ctrl-btn" id="topSearchBtn" type="button" title="প্রশ্ন খুঁজুন" aria-label="প্রশ্ন খুঁজুন"><span class="ak-ms">search</span></button>
-      <button class="ak-ctrl-btn" id="themeBtn" type="button" title="থিম বদলান" aria-label="থিম বদলান"><span class="ak-ms" id="themeIcon">dark_mode</span></button>
-      <a class="ak-ctrl-btn" href="./" title="বন্ধ করুন" aria-label="বন্ধ করুন"><span class="ak-ms" aria-hidden="true">close</span></a>
-    </div>
-  </header>
 
   <!-- ================= HOME ================= -->
   <main id="viewHome" class="view">
@@ -9017,7 +9001,7 @@ qStudy = (() => {
       if (currentView === 'search') searchViewInput.focus({ preventScroll: true });
     }, 40);
   }
-  var topSearchBtn = $('#topSearchBtn');
+  var topSearchBtn = document.getElementById('topSearchBtn');
   if (topSearchBtn) topSearchBtn.addEventListener('click', focusSearch);
   var brandBtn = $('#brandBtn');
   if (brandBtn) brandBtn.addEventListener('click', function () { window.location.hash = '#/'; });
