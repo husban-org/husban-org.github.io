@@ -1020,6 +1020,13 @@
       const pageTitle = { dhikr: L('জিকর', 'Dhikr'), topics: L('বিষয়', 'Topics'), ilm: L('ইলম', 'Ilm'), ask: L('জিজ্ঞাসা', 'Ask') }[name];
       document.body.classList.toggle('secondary-page', !!pageTitle);
       document.body.classList.toggle('ask-page', name === 'ask');
+      document.body.classList.toggle('topics-page', name === 'topics');
+      // The top-bar search button searches questions on the Ask page and subjects on the Topics page.
+      const topSearch = document.getElementById('topSearchBtn');
+      if (topSearch) {
+        const label = name === 'topics' ? L('বিষয় খুঁজুন', 'Search topics') : L('প্রশ্ন খুঁজুন', 'Search questions');
+        topSearch.title = label; topSearch.setAttribute('aria-label', label);
+      }
       if (pageTitle) document.getElementById('topbarPageTitle').textContent = pageTitle;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
@@ -1030,6 +1037,14 @@
       if (name === 'ask' && window.askRoute) window.askRoute();
     }
 
+
+    // Top-bar search on the Topics page: show the subject list and focus its search box.
+    // On the Ask page the same button is handled in ask.js.
+    document.getElementById('topSearchBtn')?.addEventListener('click', () => {
+      if (!document.body.classList.contains('topics-page')) return;
+      qTopicHomeCat(null);
+      document.getElementById('qTopicSearch')?.focus();
+    });
 
     function isDarkNow() {
       if (state.settings.dark === true || state.settings.dark === false) return state.settings.dark;
