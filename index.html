@@ -6193,6 +6193,8 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk .ak-topbar { position: static; }
 /* The app's top bar already has the theme switch, so the Ask copy is hidden to keep one control. */
 #tabAsk #themeBtn { display: none; }
+/* The app's .container already gives the page its padding; the Ask wrapper must not add more. */
+#tabAsk > .ak-container { margin: 0; padding: 0; }
 </style>
 </head>
 <body>
