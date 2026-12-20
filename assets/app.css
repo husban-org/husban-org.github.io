@@ -2481,7 +2481,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-cat-n { flex: none; border-radius: 999px; padding: 3px 9px; background: var(--surface-3); color: var(--text); font-size: 15px; font-weight: 400; white-space: nowrap; }
 /* Topic rows on the Topics page use the Ask page's subject-chip colours: a pill that hugs its label and count. */
 .q-cat-topics { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
-:root { --topic-pill-bg: #d3dae4; }
+:root { --topic-pill-bg: #f2f5f9; }
 :root[data-theme="dark"] { --topic-pill-bg: var(--surface-3); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --topic-pill-bg: var(--surface-3); } }
 .q-cat-topic { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; width: auto; max-width: 100%; min-width: 0; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; text-align: start; padding: 8px 14px; cursor: pointer; overflow-wrap: anywhere; }

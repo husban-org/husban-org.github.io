@@ -1306,7 +1306,7 @@ html[data-theme="dark"] #tabAsk .lib-thumb { background: #262a2f; }
 }
 
 #tabAsk .topic-card {
-  --topic-pill-bg: #e2e7ee;
+  --topic-pill-bg: #f2f5f9;
   border: 0;
   background: var(--surface);
   color: var(--text);
