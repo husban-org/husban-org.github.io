@@ -1351,10 +1351,16 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.105', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
+    const HUSBAN_VERSION = '1.63.106', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-20', v: '1.63.106', items: [
+        ['change', 'ছোট পর্দায় জিজ্ঞাসা পেজের বিষয়/আয়াতের ট্যাব পুরো প্রস্থে বিস্তৃত হয়।', 'On small screens the Ask topics/verses tabs fill the full width.'],
+        ['change', 'উপরের বারে থিম বাটন সরানো হয়েছে; থিম এখন মোবাইল বা কম্পিউটারের সেটিং অনুযায়ী চলে।', 'The top-bar theme button is removed; the theme now follows the device setting.'],
+        ['change', 'ইলম ও তাসবিহ পেজের উপরের বারে বন্ধ বাটনের পাশে খোঁজার বাটন যোগ হয়েছে; বাটনে চাপলে সেই পেজের খোঁজার বাক্স ফোকাস হয়।', 'Ilm and Dhikr pages have a search button beside close in the top bar, which focuses that page’s search box.'],
+        ['change', 'হালকা থিমে বিষয়ের সংখ্যার পিলের রং #f2f5f9 করা হয়েছে।', 'In light mode, the subject count pills use the colour #f2f5f9.']
+      ] },
       { d: '2026-12-20', v: '1.63.105', items: [
         ['change', 'জিজ্ঞাসা পেজে সার্চ বার ও বিষয়/আয়াতের ট্যাব এখন হিরো কার্ডের নিচে পুরো প্রস্থে থাকে; ট্যাব বাঁ দিকে সাজানো।', 'On the Ask page the search bar and the topics/verses tabs now sit below the full-width hero card, with the tabs aligned left.'],
         ['change', 'বিষয়ের নাম ও সংখ্যা এখন পূর্ণ পিল আকারে, নিজের আকারে ছোট হয়ে থাকে এবং পাশাপাশি সাজানো হয়; খালি জায়গা ভরার জন্য সারি মিলিয়ে সাজানো হয়।', 'Subject names and counts are now full pills sized to their content, placed side by side, with rows packed to use the empty space.'],
