@@ -1354,6 +1354,16 @@ html[data-theme="dark"] #tabAsk .lib-thumb { background: #262a2f; }
 
 html[data-theme="dark"] #tabAsk .topic-card { --topic-pill-bg: var(--surface-3); }
 
+/* Dark mode: subject chips sit one step above the card, so each row reads as a button. */
+html[data-theme="dark"] #tabAsk .topic-chip { background: var(--surface-3); }
+html[data-theme="dark"] #tabAsk .topic-chip-n { background: rgba(255, 255, 255, 0.14); }
+html[data-theme="dark"] #tabAsk .topic-chip:hover { background: var(--cyan); }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) #tabAsk .topic-chip { background: var(--surface-3); }
+  html:not([data-theme="light"]) #tabAsk .topic-chip-n { background: rgba(255, 255, 255, 0.14); }
+  html:not([data-theme="light"]) #tabAsk .topic-chip:hover { background: var(--cyan); }
+}
+
 @media (prefers-color-scheme: dark) {
 html:not([data-theme="light"]) #tabAsk .topic-card { --topic-pill-bg: var(--surface-3); }
  }
