@@ -2479,14 +2479,14 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-cat-ic svg { width: 20px; height: 20px; display: block; }
 .q-cat small { color: var(--muted); font-size: 15px; line-height: 1.45; display: block; margin-top: 3px; }
 .q-cat-n { flex: none; border-radius: 999px; padding: 3px 9px; background: var(--surface-3); color: var(--text); font-size: 15px; font-weight: 400; white-space: nowrap; }
-.q-cat-topics { display: flex; flex-wrap: wrap; gap: 6px; }
-:root[data-theme="dark"] .q-cat { --topic-chip-bg: var(--surface-3); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-cat { --topic-chip-bg: var(--surface-3); } }
-.q-cat-topic { border: 0; border-radius: 999px; background: var(--topic-chip-bg, #e2e7ee); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; text-align: start; padding: 6px 10px; max-width: 100%; overflow-wrap: anywhere; cursor: pointer; }
+/* Topic rows on the Topics page use the Ask page's subject-chip design: full-width row, label left, count pill right. */
+.q-cat-topics { display: flex; flex-direction: column; gap: 8px; }
+:root { --topic-pill-bg: #d3dae4; }
+:root[data-theme="dark"] { --topic-pill-bg: var(--surface-3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --topic-pill-bg: var(--surface-3); } }
+.q-cat-topic { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-width: 0; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; text-align: start; padding: 10px 12px; cursor: pointer; overflow-wrap: anywhere; }
 .q-cat-topic:hover { background: var(--cyan); color: var(--navy); }
-.q-cat-topic span { color: var(--muted); white-space: nowrap; }
-.q-cat-topic .q-cat-topic-n { display: inline-block; margin-inline-start: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.08); color: var(--muted); font-size: 14px; line-height: 1.5; }
-html[data-theme="dark"] .q-cat-topic .q-cat-topic-n, html:not([data-theme="light"]) .q-cat-topic .q-cat-topic-n { background: rgba(255, 255, 255, 0.14); }
+.q-cat-topic .q-cat-topic-n { flex: none; background: var(--topic-pill-bg); color: var(--text); border-radius: 999px; padding: 2px 9px; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .q-cat-topic:hover .q-cat-topic-n { background: rgba(255, 255, 255, 0.6); color: var(--navy); }
 .q-cat-foot { border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .q-cat-foot small { margin: 0; }
