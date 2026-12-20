@@ -262,9 +262,8 @@ html:not([data-theme="light"]) #tabAsk .ak-hero-info-btn { background: rgba(255,
   width: calc(50% - 6px);
   border-radius: 999px;
   background: linear-gradient(135deg, #35d9ff 0%, var(--cyan) 55%, #00b8ef 100%);
-  box-shadow: 0 4px 14px rgba(0, 204, 255, 0.28);
   pointer-events: none;
-  transition: transform 0.34s cubic-bezier(0.3, 1.25, 0.5, 1), box-shadow 0.2s;
+  transition: transform 0.34s cubic-bezier(0.3, 1.25, 0.5, 1);
 }
 
 #tabAsk .home-tabs[data-active="ayahs"] .home-tab-ind { transform: translateX(calc(100% + 4px)); }
