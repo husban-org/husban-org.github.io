@@ -1337,10 +1337,17 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.104', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
+    const HUSBAN_VERSION = '1.63.105', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-20', v: '1.63.105', items: [
+        ['change', 'জিজ্ঞাসা পেজে সার্চ বার ও বিষয়/আয়াতের ট্যাব এখন হিরো কার্ডের নিচে পুরো প্রস্থে থাকে; ট্যাব বাঁ দিকে সাজানো।', 'On the Ask page the search bar and the topics/verses tabs now sit below the full-width hero card, with the tabs aligned left.'],
+        ['change', 'বিষয়ের নাম ও সংখ্যা এখন পূর্ণ পিল আকারে, নিজের আকারে ছোট হয়ে থাকে এবং পাশাপাশি সাজানো হয়; খালি জায়গা ভরার জন্য সারি মিলিয়ে সাজানো হয়।', 'Subject names and counts are now full pills sized to their content, placed side by side, with rows packed to use the empty space.'],
+        ['change', 'বিষয় পেজে বিষয় কার্ডের সংখ্যা “(১৩৫)” এর বদলে ছোট পিল হিসেবে দেখানো হয়; বিষয় কার্ড থেকে আইকন সরানো হয়েছে।', 'On the Topics page, the subject count shows as a small pill instead of (135), and the icons were removed from the category cards.'],
+        ['fix', 'থিম (ডার্ক/লাইট) এখন অ্যাপ খোলার সময়ই সঠিকভাবে সেট হয়; পুরোনো ক্যাশের কারণে পুরোনো স্টাইল দেখা যাওয়ার সমস্যা ঠিক করা হয়েছে।', 'The dark/light theme is now set as soon as the app opens; fixed the old cached styles that could show after an update.'],
+        ['fix', 'জিজ্ঞাসা পেজের সক্রিয় ট্যাবের নিচে আলোর ছটা (glow) সরানো হয়েছে; ব্রাউজারের ট্যাবে ফেভিকন যোগ করা হয়েছে।', 'Removed the glow under the active Ask tab, and added a favicon to the browser tab.']
+      ] },
       { d: '2026-12-20', v: '1.63.104', items: [
         ['change', 'জিজ্ঞাসা পেজের হিরো কার্ডে হালকা গ্রেডিয়েন্ট, পদ্ধতি ও উৎস এবং সীমাবদ্ধতা ও নির্ভরযোগ্যতা দেখার i বাটন ও মডাল যোগ করা হয়েছে; বিষয়ের তালিকা ও আয়াতের সূচি এখন আলাদা ট্যাব হিসেবে কাজ করে।', 'The Ask page hero now has a light gradient card, an info button and modal for method, sources and limitations, and the topics list and verse index work as separate tabs.'],
         ['change', 'বিষয় কার্ড ও চিপ নতুন স্টাইলে সাজানো হয়েছে; “সব দেখুন” ও আলাদা মূল-বিষয় পেজ সরানো হয়েছে এবং নিচের নেভিগেশনে চলমান ইনডিকেটর যোগ করা হয়েছে।', 'Topic cards and chips use a cleaner style, the see-all and separate parent-topic pages are removed, and the bottom navigation now has a sliding indicator.'],
