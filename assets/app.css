@@ -3226,3 +3226,15 @@ body.secondary-page .topbar-page-title { display: flex; }
 .search-bar, .search-box, .qh-search, .q-srch-f, .q-topic-search, .sci-search, .q-hero-s, .q-hero-sb, #homeSearchForm, #catSearchBar, #searchViewForm {
   box-sizing: border-box !important; height: var(--search-h) !important; min-height: var(--search-h) !important; max-height: var(--search-h) !important;
 }
+
+/* Every search icon in the app: one colour, one weight, one space before the text. The top-bar search keeps its size and position. */
+:root { --search-ic: var(--muted); }
+.qh-search > .ms, .search-box > .ms, .sci-search > .ms, .q-srch-f > .ms, .q-srch-ic, .q-hero-s > .ms, .search-bar > .ak-ms, #homeSearchForm > .ak-ms, #catSearchBar > .ak-ms, #searchViewForm > .ak-ms, #topSearchBtn > .ms {
+  color: var(--search-ic) !important;
+  font-variation-settings: 'wght' 500 !important;
+  font-weight: 500 !important;
+}
+/* Visible gap from each search icon to its text: 10px. The container gap already gives some of it. */
+.qh-search > .ms { margin-inline-end: 0 !important; }
+.search-box > .ms, .sci-search > .ms, .q-srch-f > .ms, .q-srch-ic, .q-hero-s > .ms { margin-inline-end: 2px !important; }
+.search-bar > .ak-ms, #homeSearchForm > .ak-ms, #catSearchBar > .ak-ms, #searchViewForm > .ak-ms { margin-inline-end: 0 !important; }
