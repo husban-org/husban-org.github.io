@@ -3238,3 +3238,6 @@ body.secondary-page .topbar-page-title { display: flex; }
 .qh-search > .ms { margin-inline-end: 0 !important; }
 .search-box > .ms, .sci-search > .ms, .q-srch-f > .ms, .q-srch-ic, .q-hero-s > .ms { margin-inline-end: 2px !important; }
 .search-bar > .ak-ms, #homeSearchForm > .ak-ms, #catSearchBar > .ak-ms, #searchViewForm > .ak-ms { margin-inline-end: 0 !important; }
+
+/* One size for every search and voice icon: 18px, the size of the voice icon. */
+.qh-search > .ms, .search-box > .ms, .sci-search > .ms, .q-srch-f > .ms, .q-srch-ic, .q-hero-s > .ms, .search-bar > .ak-ms, #homeSearchForm > .ak-ms, #catSearchBar > .ak-ms, #searchViewForm > .ak-ms, #topSearchBtn > .ms { font-size: 18px !important; }
