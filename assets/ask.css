@@ -1991,6 +1991,9 @@ html[data-theme="dark"] #tabAsk .bottom-nav { box-shadow: none; }
 
 #tabAsk .ak-hero { padding: 0; }
 
+/* Search and category tabs sit under the full-width hero card. */
+#tabAsk #viewHome .home-nav { display: flex; flex-direction: column; margin-bottom: 8px; }
+
 #tabAsk .home-search { min-height: 52px; margin: 16px 0; }
 
 #tabAsk .lib-row { padding: 10px 13px; min-height: 54px; }
@@ -2865,24 +2868,14 @@ html:not([data-theme="light"]) #tabAsk .ak-qp-study-toggle { background: #363b42
 
 @media (min-width: 900px) {
 #tabAsk #viewHome > .ak-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-    grid-template-areas:
-      "card search"
-      "card tabs";
-    grid-template-rows: 1fr auto;
-    column-gap: 34px;
-    row-gap: 12px;
-    align-items: center;
+    display: block;
     padding: 0;
     border-radius: 0;
     background: transparent;
     border: 0;
   }
 
-#tabAsk #viewHome .hero-card { grid-area: card; padding: 30px 32px; border-radius: 28px; }
-
-#tabAsk #viewHome .home-tabs { grid-area: tabs; }
+#tabAsk #viewHome .hero-card { width: 100%; padding: 30px 32px; border-radius: 28px; }
 
 #tabAsk #viewHome .hero-eyebrow { justify-self: start; text-align: left; }
 
@@ -2903,7 +2896,6 @@ html:not([data-theme="light"]) #tabAsk .ak-qp-study-toggle { background: #363b42
 
 html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: var(--bg); }
 
-#tabAsk #viewHome #homeSuggest { grid-area: search; align-self: end; }
 
 #tabAsk #viewHome .ayah-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 

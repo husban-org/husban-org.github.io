@@ -1055,7 +1055,7 @@
 
     function applyDarkMode() {
       const d = isDarkNow();
-      if (state.settings.dark === true || state.settings.dark === false) document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
       document.getElementById('darkIcon').textContent = d ? 'light_mode' : 'dark_mode';
     }
     function syncThemeFromStorage() {

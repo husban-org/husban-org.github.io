@@ -32,15 +32,15 @@
       window.__husbanTabTransfer = sessionStorage.getItem('husban-tab-transfer') === '1';
       sessionStorage.removeItem('husban-tab-transfer');
     } catch (e) {}
+    let darkBoot = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     try {
       const saved = JSON.parse(localStorage.getItem('quranic_timeline_v5_alarm') || '{}');
-      if (saved.settings && typeof saved.settings.dark === 'boolean') {
-        document.documentElement.setAttribute('data-theme', saved.settings.dark ? 'dark' : 'light');
-      }
+      if (saved.settings && typeof saved.settings.dark === 'boolean') darkBoot = saved.settings.dark;
     } catch (e) {}
+    document.documentElement.setAttribute('data-theme', darkBoot ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="assets/app.css?v=03d95a0534">
-  <link rel="stylesheet" href="assets/ask.css?v=bbd7798760">
+  <link rel="stylesheet" href="assets/app.css?v=86ba61f1b1">
+  <link rel="stylesheet" href="assets/ask.css?v=34aa1788b3">
 </head>
 <body>
   <div class="container">
@@ -110,7 +110,7 @@
         <button id="darkBtn" class="ctrl-btn icon-only" title="থিম বদলান" aria-label="থিম বদলান"><span class="ms" id="darkIcon">dark_mode</span></button>
         <button id="settingsBtn" class="ctrl-btn icon-only" title="সেটিংস" aria-label="সেটিংস"><span class="ms">settings</span></button>
         <button id="inboxBtn" class="ctrl-btn icon-only" title="ইনবক্স" aria-label="ইনবক্স" onclick="openInbox()"><span class="ms">inbox</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
-        <a id="homeCloseBtn" class="ctrl-btn icon-only" href="#/" title="বন্ধ করুন" aria-label="বন্ধ করুন"><span class="ms">close</span></a>
+        <button id="homeCloseBtn" class="ctrl-btn icon-only" type="button" title="বন্ধ করুন" aria-label="বন্ধ করুন" onclick="location.hash = '#/'"><span class="ms">close</span></button>
       </div>
     </header>
 
@@ -196,6 +196,9 @@
         </div>
         <p class="hero-sub">কুরআন না পড়া, অর্থ না বুঝে পড়া বা অর্থ বুঝেও সমাধান বের করতে না পারা এমন সকল মানুষের জন্যই দৈনন্দিন প্রশ্নোত্তরে প্রাসঙ্গিক আয়াতের রেফারেন্স যুক্ত করা হয়েছে, যাতে সমাধানে কুরআনের নির্দেশনা নিজেই বুঝতে পারেন।</p>
       </div>
+    </section>
+
+    <div class="home-nav">
       <form class="search-bar home-search" id="homeSearchForm" role="search">
         <span class="ak-ms">search</span>
         <label class="ak-sr-only" for="homeSearchInput">সব প্রশ্নে খুঁজুন</label>
@@ -209,7 +212,7 @@
         <button class="home-tab ak-active" id="homeTabCategories" type="button" role="tab" data-jump="categories" aria-controls="categories" aria-selected="true" tabindex="0"><span class="ak-ms" aria-hidden="true">category</span>বিষয়ের তালিকা</button>
         <button class="home-tab" id="homeTabAyahs" type="button" role="tab" data-jump="ayahs" aria-controls="ayahs" aria-selected="false" tabindex="-1"><span class="ak-ms" aria-hidden="true">menu_book</span>আয়াতের সূচি</button>
       </div>
-    </section>
+    </div>
 
     <section id="categories" class="section" role="tabpanel" aria-labelledby="homeTabCategories">
       <div class="lib-list" id="parentList"></div>
@@ -1017,7 +1020,7 @@
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script src="assets/app.js?v=85dbb07a5f"></script>
+  <script src="assets/app.js?v=2ccb24edfe"></script>
 
 
 </body>
