@@ -3220,3 +3220,9 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 /* The top-bar theme button is hidden: the theme follows the device setting (light or dark). The element stays in the markup because app.js wires it at startup. */
 #darkBtn { display: none !important; }
+
+/* One search height for every search bar in the app, padding included. */
+:root { --search-h: 52px; }
+.search-bar, .search-box, .qh-search, .q-srch-f, .q-topic-search, .sci-search, .q-hero-s, .q-hero-sb, #homeSearchForm, #catSearchBar, #searchViewForm {
+  box-sizing: border-box !important; height: var(--search-h) !important; min-height: var(--search-h) !important; max-height: var(--search-h) !important;
+}
