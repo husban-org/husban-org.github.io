@@ -7117,7 +7117,7 @@ async function oaSync() {
     function qTopicCatCards(tp) {
       return `<div class="q-cats">` + tp.cats.map(c => {
         const roots = qTopicRoots(tp, c.id);
-        return `<div class="q-cat"><button type="button" class="q-cat-h" onclick="qTopicHomeCat('${c.id}')"><span class="q-cat-ic">${qTopicIcon(c)}</span><span class="q-cat-title"><strong>${qEsc(qTopicCatName(c))}</strong><small>${qEsc(qTopicCatDesc(c))}</small></span><span class="q-cat-n">${L(`${toBn(c.tc)}টি`, `${c.tc}`)}</span></button>` +
+        return `<div class="q-cat"><button type="button" class="q-cat-h" onclick="qTopicHomeCat('${c.id}')"><span class="q-cat-title"><strong>${qEsc(qTopicCatName(c))}</strong><small>${qEsc(qTopicCatDesc(c))}</small></span><span class="q-cat-n">${L(`${toBn(c.tc)}টি`, `${c.tc}`)}</span></button>` +
           `<div class="q-cat-topics">` + roots.slice(0, 6).map(i => `<button type="button" class="q-cat-topic" onclick="qTopicHomeCatPick('${c.id}', ${i})">${qEsc(qTopicLabel(tp.topics[i]))} <span class="q-cat-topic-n">${qNum(tp.topics[i].c)}</span></button>`).join('') + `</div>` +
           `<div class="q-cat-foot"><small>${L(`${toBn(roots.length)}টি মূল বিষয় · মোট ${toBn(c.tc)}টি বিষয়`, `${roots.length} main topics · ${c.tc} topics total`)}</small><button type="button" class="q-cat-open" onclick="qTopicHomeCat('${c.id}')">${L('সব দেখুন', 'See all')}<span class="ms" aria-hidden="true">chevron_right</span></button></div></div>`;
       }).join('') + `</div>`;
