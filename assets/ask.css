@@ -2875,7 +2875,7 @@ html:not([data-theme="light"]) #tabAsk .ak-qp-study-toggle { background: #363b42
 
 #tabAsk #viewHome .hero-card { width: 100%; padding: 30px 32px; border-radius: 28px; }
 
-#tabAsk #viewHome .hero-eyebrow { justify-self: start; text-align: left; }
+#tabAsk #viewHome .hero-eyebrow { justify-self: start; justify-content: flex-start; text-align: left; }
 
 #tabAsk #viewHome .hero-eyebrow .ak-badge { padding: 0; }
 
@@ -2931,6 +2931,6 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk > .ak-container { margin: 0; padding: 0; }
 
 /* Home (Ask): search and category tabs sit under the full-width hero card, with one equal gap between blocks; the tabs align left. */
-#tabAsk #viewHome .home-nav { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+#tabAsk #viewHome .home-nav { display: flex; flex-direction: column; gap: 20px; margin: 20px 0 12px; }
 #tabAsk #viewHome .home-nav > * { margin: 0; }
 #tabAsk #viewHome .home-nav > .home-tabs { align-self: flex-start; width: max-content; }
