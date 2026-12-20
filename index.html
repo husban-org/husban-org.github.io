@@ -11037,25 +11037,39 @@ async function oaSync() {
     function qTopicFind(tp, raw, q, cat) {
       const scored = [], ts = tp.topics;
       const words = qTopicWords(raw);
-      const wholeWord = qTopicVariants.has(raw);
+      if (!words) return [];
+      const wholeWord = qTopicVariants.has(raw.toLowerCase().normalize('NFC'));
+      const categoryMatches = new Set(tp.cats.filter(c =>
+        [c.bn, c.en, c.sb, c.se].some(name => {
+          const text = qTopicWords(name || '');
+          return text && (` ${text} `).includes(` ${words} `);
+        })
+      ).map(c => c.id));
       for (let i = 0; i < ts.length; i++) {
         const t = ts[i];
         if (cat && t.cat !== cat) continue;
         const k = t.k.toLowerCase(), bn = t.bn;
         const label = qTopicWords(bn);
         let sc = 0;
-        if (bn === raw || k === q) sc = 24;
-        else if (words && (label === words || label.startsWith(words + ' '))) sc = 18;
-        else if (words && (` ${label} `).includes(` ${words} `)) sc = 12;
-        else if (!wholeWord && (bn.startsWith(raw) || k.startsWith(q))) sc = 8;
-        else if (!wholeWord && (bn.includes(raw) || bn.includes(q) || k.includes(q))) sc = 6;
-        if (sc) { if (t.p < 0) sc += 3; if (t.sc) sc += 1; scored.push([sc, i]); }
+        if (bn.toLowerCase().normalize('NFC') === raw.toLowerCase().normalize('NFC') || k === q) sc = 100;
+        else if (label === words) sc = 95;
+        else if (label.startsWith(words + ' ')) sc = 80;
+        else if ((` ${label} `).includes(` ${words} `)) sc = 70;
+        else if (!wholeWord && (bn.startsWith(raw) || k.startsWith(q))) sc = 45;
+        else if (!wholeWord && (bn.includes(raw) || bn.includes(q) || k.includes(q))) sc = 30;
+        // Category match is supporting evidence, never proof of verse relevance.
+        if (sc) {
+          if (categoryMatches.has(t.cat)) sc += 5;
+          if (t.p < 0) sc += 3;
+          if (t.sc) sc += 1;
+          scored.push([sc, i]);
+        }
       }
       if (scored.length) { scored.sort((a, b) => (b[0] - a[0]) || (ts[b[1]].c - ts[a[1]].c) || ts[a[1]].bn.localeCompare(ts[b[1]].bn, 'bn')); return scored.map(x => x[1]); }
       const out = [];
       for (const c of tp.cats) {
         if (cat && c.id !== cat) continue;
-        if (c.bn.includes(raw) || c.bn.includes(q) || c.en.toLowerCase().includes(q) || c.sb.includes(raw) || c.se.toLowerCase().includes(q)) {
+        if (categoryMatches.has(c.id)) {
           for (const i of qTopicRoots(tp, c.id)) out.push(i);
         }
       }
