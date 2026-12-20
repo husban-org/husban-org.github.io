@@ -21,6 +21,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CATS_FILE = os.path.join(HERE, 'topics_categories.json')
 
+# Reviewed additions and exclusions, keyed by the existing catalog topic.
+VERSE_CORRECTIONS = {
+    'Debts': {
+        'add': [(2, 283)],
+        'remove': [(4, 11), (4, 12)],  # Already indexed under inheritance.
+    },
+    'Divorce': {
+        'add': [(2, 227)],
+        'remove': [(58, 2), (58, 3), (58, 4), (58, 22)],
+    },
+    'Offspring, He bestows male and female, upon whom He wills': {
+        'add': [(42, 50)],  # Continues the discussion in 42:49.
+    },
+    'Prayer': {
+        'remove': [(1, ayah) for ayah in range(1, 8)],
+    },
+    'The disputing woman': {
+        'add': [(58, 3), (58, 4)],  # Zihar and its expiation continue from 58:2.
+    },
+    'Usury (Riba)': {
+        'remove': [(2, 280)],  # Debtor relief remains under Debts.
+    },
+}
+
 
 def nfc(s):
     return unicodedata.normalize('NFC', str(s))
@@ -114,6 +138,9 @@ def main():
             [c['id'] for c in cats], list(counts)))
 
     # Verse references per topic, in catalog order.
+    missing_corrections = VERSE_CORRECTIONS.keys() - index_by_key.keys()
+    if missing_corrections:
+        raise SystemExit('reviewed topic keys missing from catalog: ' + ', '.join(sorted(missing_corrections)))
     refs = []
     total_refs = 0
     for t in topics:
@@ -124,6 +151,13 @@ def main():
             if not (1 <= s <= 114 and 1 <= a <= 286):
                 raise SystemExit('bad ref %s:%s in %s' % (s, a, t['k']))
             arr.append([s, a])
+        correction = VERSE_CORRECTIONS.get(t['k'])
+        if correction:
+            reviewed = set(map(tuple, arr))
+            reviewed.difference_update(correction.get('remove', ()))
+            reviewed.update(correction.get('add', ()))
+            arr = [list(ref) for ref in sorted(reviewed)]
+            t['c'] = len(arr)
         if not arr:
             raise SystemExit('topic without verses: ' + t['k'])
         total_refs += len(arr)

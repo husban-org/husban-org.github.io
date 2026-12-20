@@ -85,10 +85,19 @@ def proposals(old, new, aliases):
 def review_rows(old, new, matches, decisions, all_verses):
     editorial = decisions['topics']
     source_notes = decisions['new_source_exclusions']
+    source_reviews = decisions.get('new_source_reviews', {})
     defaults = decisions.get('defaults', {})
-    if editorial.keys() - old.keys() or source_notes.keys() - new.keys():
+    if editorial.keys() - old.keys() or (source_notes.keys() | source_reviews.keys()) - new.keys():
         raise ValueError('An editorial decision refers to an unknown topic')
     source_exclusions = {key: parse_refs(note.get('refs', '')) for key, note in source_notes.items()}
+    for key, entry in source_reviews.items():
+        if matches[key][1] == 'reviewed-alias':
+            raise ValueError(f'{key}: source-only review cannot override a reviewed alias')
+        groups = [parse_refs(entry.get(status, '')) for status in ('direct', 'context', 'exclude')]
+        decided = set().union(*groups)
+        if (sum(map(len, groups)) != len(decided) or not decided <= new[key][1]
+                or decided & source_exclusions.get(key, set())):
+            raise ValueError(f'{key}: conflicting or unlinked source-only review')
     candidates = defaultdict(dict)
     for key, (_, verses, _) in new.items():
         if not source_exclusions.get(key, set()) <= verses:
@@ -135,7 +144,9 @@ def review_rows(old, new, matches, decisions, all_verses):
     return reviewed, source_exclusions
 
 
-def source_audit(rows, target_for, reviewed, source_exclusions, source_notes, all_verses, unmatched_status='pending'):
+def source_audit(rows, target_for, reviewed, source_exclusions, source_notes, all_verses,
+                 unmatched_status='pending', source_reviews=None):
+    source_reviews = source_reviews or {}
     status_counts = Counter()
     category_counts = defaultdict(Counter)
     subgroup_counts = defaultdict(Counter)
@@ -146,6 +157,8 @@ def source_audit(rows, target_for, reviewed, source_exclusions, source_notes, al
         reliable_match = match_type in ('canonical', 'reviewed-alias')
         groups = reviewed[target] if reliable_match else {}
         by_status = {status: valid & groups.get(status, set()) for status in STATUSES}
+        for status in ('direct', 'context', 'exclude'):
+            by_status[status].update(parse_refs(source_reviews.get(key, {}).get(status, '')))
         excluded = source_exclusions.get(key, set())
         for status in STATUSES:
             by_status[status] -= excluded
@@ -166,6 +179,8 @@ def source_audit(rows, target_for, reviewed, source_exclusions, source_notes, al
             'target': target, 'match': match_type,
             **{status: sorted(refs) for status, refs in by_status.items() if refs},
             **({'note': source_notes[key]['note']} if key in source_notes else {}),
+            **({'source_review_note': source_reviews[key]['note']}
+               if key in source_reviews and 'note' in source_reviews[key] else {}),
         })
     return {
         'totals': dict(status_counts), 'categories': category_counts, 'subgroups': subgroup_counts,
@@ -179,6 +194,8 @@ def main():
     parser.add_argument('old_backup', type=Path)
     parser.add_argument('new_source', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--strict-review', action='store_true',
+                        help='Leave links without an explicit decision pending')
     args = parser.parse_args()
     destination = args.output.resolve()
     if destination in (QURAN.resolve(), args.old_backup.resolve(), args.new_source.resolve()):
@@ -192,27 +209,53 @@ def main():
     old = inventory(old_catalog, load(args.old_backup / 'qtreqs.json.bak'), all_verses, 'old')
     new = inventory(new_catalog, load(args.new_source / 'refs.json'), all_verses, 'new')
     decisions = load(TOOLS / 'subjective_v3_review.json')
+    if args.strict_review:
+        decisions['defaults'] = {}
     defaults = decisions.get('defaults', {})
     matches = proposals(old, new, decisions['aliases'])
     groups, excluded = review_rows(old, new, matches, decisions, all_verses)
     old_audit = source_audit(old, lambda key: (key, 'canonical'), groups, {}, {}, all_verses)
     new_audit = source_audit(new, matches.__getitem__, groups, excluded, decisions['new_source_exclusions'], all_verses,
-                             defaults.get('unmatched_topic', 'pending'))
+                             defaults.get('unmatched_topic', 'pending'), decisions.get('new_source_reviews', {}))
     audits = {'old': old_audit, 'new': new_audit}
     pending = sum(audit['totals'].get('pending', 0) for audit in audits.values())
 
+    # Defaults assign a display status, not an editorial semantic decision.
+    # Keep default-based or incomplete builds as drafts.
     catalog = {
-        **old_catalog, 'name': NAME, 'v': 3, 'review': 'draft' if pending else 'reviewed',
+        **old_catalog, 'name': NAME, 'v': 3, 'review': 'draft' if pending or defaults else 'reviewed',
         'topics': [dict(topic) for topic in old_catalog['topics']],
     }
-    preview = []
+    rows = []
     for topic in catalog['topics']:
         key = topic['k']
         group = groups[key]
         row = {status: sorted(group[status]) for status in ('direct', 'context')}
         row['pending'] = sorted(group['pending'] & old[key][1])
         topic['c'] = sum(map(len, row.values()))
+        rows.append((topic, row))
+
+    # Topics left with no direct/context verse are dropped from the catalog.
+    # Parent indices are remapped, and category counts are recomputed from the kept topics.
+    keep = [i for i, (topic, _) in enumerate(rows) if topic['c'] > 0]
+    dropped = [rows[i][0]['k'] for i in range(len(rows)) if i not in set(keep)]
+    remap = {old_index: new_index for new_index, old_index in enumerate(keep)}
+    kept_topics, preview = [], []
+    for i in keep:
+        topic, row = rows[i]
+        if topic['p'] != -1:
+            if topic['p'] not in remap:
+                raise SystemExit(f"{topic['k']}: parent topic was dropped as empty")
+            topic['p'] = remap[topic['p']]
+        kept_topics.append(topic)
         preview.append(row)
+    catalog['topics'] = kept_topics
+    tallies = defaultdict(lambda: [0, 0])
+    for topic in kept_topics:
+        tallies[topic['cat']][0] += 1 if topic['p'] == -1 else 0  # mc counts root topics
+        tallies[topic['cat']][1] += 1
+    catalog['cats'] = [{**cat, 'mc': tallies[cat['id']][0], 'tc': tallies[cat['id']][1]}
+                       for cat in catalog['cats']]
 
     destination.mkdir(parents=True, exist_ok=True)
     write(destination / 'qtopics.json', catalog)
@@ -223,9 +266,11 @@ def main():
         'defaults': defaults,
         'editorial_notes': {key: entry['note'] for key, entry in decisions['topics'].items() if 'note' in entry},
         'pending_source_links': pending,
+        'dropped_empty_topics': dropped,
         'inputs': audits,
     })
     print(f'{NAME}: {catalog["review"]}; {len(all_verses)} canonical verses')
+    print(f'topics kept {len(kept_topics)}; dropped empty: {dropped}')
     for label, audit in audits.items():
         print(f"{label}: {len(audit['topics'])} topics; {audit['totals']}")
 
