@@ -300,7 +300,7 @@ html:not([data-theme="light"]) #tabAsk .home-tabs { background: var(--surface-2)
   font-size: 15px;
   line-height: 1.4;
   min-height: 42px;
-  padding: 8px 10px;
+  padding: 8px 18px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
