@@ -1350,7 +1350,7 @@ html[data-theme="dark"] #tabAsk .lib-thumb { background: #262a2f; }
   white-space: nowrap;
 }
 
-#tabAsk .topic-card-topics { display: flex; flex-direction: column; gap: 8px; }
+#tabAsk .topic-card-topics { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 
 html[data-theme="dark"] #tabAsk .topic-card { --topic-pill-bg: var(--surface-3); }
 
@@ -1370,15 +1370,16 @@ html:not([data-theme="light"]) #tabAsk .topic-card { --topic-pill-bg: var(--surf
 
 #tabAsk .topic-chip {
   border: 0;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--surface-2);
   color: var(--text);
   font: inherit;
   font-size: 16px;
   line-height: 1.4;
   text-align: start;
-  padding: 10px 12px;
-  width: 100%;
+  padding: 8px 14px;
+  width: auto;
+  max-width: 100%;
   min-width: 0;
   display: flex;
   align-items: center;
