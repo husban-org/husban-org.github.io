@@ -1349,7 +1349,7 @@ html[data-theme="dark"] #tabAsk .lib-thumb { background: #262a2f; }
   white-space: nowrap;
 }
 
-#tabAsk .topic-card-topics { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+#tabAsk .topic-card-topics { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; }
 
 html[data-theme="dark"] #tabAsk .topic-card { --topic-pill-bg: var(--surface-3); }
 

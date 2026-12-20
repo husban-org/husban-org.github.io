@@ -13531,3 +13531,46 @@ try { pushInit(); } catch (e) {}
       .catch(function () {});
   } catch (e) {}
 })();
+
+// Topic pills (Topics page and Ask cards) wrap into rows. A plain wrap leaves gaps at the end of
+// each row, so this fills them: every pill goes into the first row that still has room, then
+// CSS `order` lists the pills row by row, which the browser wraps into exactly those rows.
+(function () {
+  var GAP = 6;
+  var SEL = '.q-cat-topics, .topic-card-topics';
+  function pack(box) {
+    var items = Array.prototype.slice.call(box.children);
+    if (!items.length) return;
+    var W = box.clientWidth;
+    if (!W) return;
+    items.forEach(function (el, i) { el.style.order = i; });
+    var rows = [];
+    items.forEach(function (el, i) {
+      var w = el.getBoundingClientRect().width;
+      var row = null;
+      for (var r = 0; r < rows.length; r++) { if (rows[r].w + GAP + w <= W + 0.5) { row = rows[r]; break; } }
+      if (row) { row.w += GAP + w; row.idx.push(i); }
+      else rows.push({ w: w, idx: [i] });
+    });
+    var k = 0;
+    rows.forEach(function (row) { row.idx.forEach(function (i) { items[i].style.order = k++; }); });
+  }
+  function packAll(root) {
+    (root || document).querySelectorAll(SEL).forEach(pack);
+  }
+  var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { pack(e.target); });
+  }) : null;
+  function watch(root) {
+    (root || document).querySelectorAll(SEL).forEach(function (box) {
+      if (ro && !box.__packWatched) { box.__packWatched = true; ro.observe(box); }
+    });
+    packAll(root);
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function () { watch(document); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watch(document); });
+  else watch(document);
+})();
