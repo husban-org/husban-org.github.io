@@ -3249,6 +3249,12 @@ body.secondary-page .topbar-page-title { display: flex; }
   #xTiles .quick-tile > .home-orb-icon { animation:none; }
 }
 </style>
+  <style id="topbarActions">
+    /* Secondary pages: inbox and settings are off; the close button goes home. The Ask page has its own close. */
+    #homeCloseBtn { display: none !important; }
+    body.secondary-page #settingsBtn, body.secondary-page #inboxBtn { display: none !important; }
+    body.secondary-page:not(.ask-page) #homeCloseBtn { display: inline-grid !important; }
+</style>
   <style id="askStyles">
 
 
@@ -6195,6 +6201,8 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk #themeBtn { display: none; }
 /* The app's .container already gives the page its padding; the Ask wrapper must not add more. */
 #tabAsk > .ak-container { margin: 0; padding: 0; }
+/* The Ask header sits at the top right: tabs, then search and close on the right edge. */
+#tabAsk .ak-top-actions { grid-area: actions; justify-self: end; }
 </style>
 </head>
 <body>
@@ -6264,6 +6272,7 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
         <button id="darkBtn" class="ctrl-btn icon-only" title="থিম বদলান" aria-label="থিম বদলান"><span class="ms" id="darkIcon">dark_mode</span></button>
         <button id="settingsBtn" class="ctrl-btn icon-only" title="সেটিংস" aria-label="সেটিংস"><span class="ms">settings</span></button>
         <button id="inboxBtn" class="ctrl-btn icon-only" title="ইনবক্স" aria-label="ইনবক্স" onclick="openInbox()"><span class="ms">inbox</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
+        <a id="homeCloseBtn" class="ctrl-btn icon-only" href="#/" title="বন্ধ করুন" aria-label="বন্ধ করুন"><span class="ms">close</span></a>
       </div>
     </header>
 
@@ -10797,6 +10806,7 @@ qStudy = (() => {
     function switchTab(name) {
       const pageTitle = { dhikr: L('জিকর', 'Dhikr'), topics: L('বিষয়', 'Topics'), ilm: L('ইলম', 'Ilm'), ask: L('জিজ্ঞাসা', 'Ask') }[name];
       document.body.classList.toggle('secondary-page', !!pageTitle);
+      document.body.classList.toggle('ask-page', name === 'ask');
       if (pageTitle) document.getElementById('topbarPageTitle').textContent = pageTitle;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
