@@ -1021,10 +1021,11 @@
       document.body.classList.toggle('secondary-page', !!pageTitle);
       document.body.classList.toggle('ask-page', name === 'ask');
       document.body.classList.toggle('topics-page', name === 'topics');
+      document.body.classList.toggle('ilm-page', name === 'ilm');
       // The top-bar search button searches questions on the Ask page and subjects on the Topics page.
       const topSearch = document.getElementById('topSearchBtn');
       if (topSearch) {
-        const label = name === 'topics' ? L('বিষয় খুঁজুন', 'Search topics') : L('প্রশ্ন খুঁজুন', 'Search questions');
+        const label = name === 'topics' ? L('বিষয় খুঁজুন', 'Search topics') : name === 'ilm' ? L('লেখা খুঁজুন', 'Search writings') : L('প্রশ্ন খুঁজুন', 'Search questions');
         topSearch.title = label; topSearch.setAttribute('aria-label', label);
       }
       if (pageTitle) document.getElementById('topbarPageTitle').textContent = pageTitle;
@@ -1041,6 +1042,12 @@
     // Top-bar search on the Topics page: show the subject list and focus its search box.
     // On the Ask page the same button is handled in ask.js.
     document.getElementById('topSearchBtn')?.addEventListener('click', () => {
+      // Ilm page: focus the writings search box.
+      if (document.body.classList.contains('ilm-page')) {
+        const box = document.getElementById('sciSearch');
+        if (box) { box.scrollIntoView({ block: 'center' }); box.focus(); }
+        return;
+      }
       if (!document.body.classList.contains('topics-page')) return;
       qTopicHomeCat(null);
       document.getElementById('qTopicSearch')?.focus();
