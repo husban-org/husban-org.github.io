@@ -1022,10 +1022,11 @@
       document.body.classList.toggle('ask-page', name === 'ask');
       document.body.classList.toggle('topics-page', name === 'topics');
       document.body.classList.toggle('ilm-page', name === 'ilm');
+      document.body.classList.toggle('dhikr-page', name === 'dhikr');
       // The top-bar search button searches questions on the Ask page and subjects on the Topics page.
       const topSearch = document.getElementById('topSearchBtn');
       if (topSearch) {
-        const label = name === 'topics' ? L('বিষয় খুঁজুন', 'Search topics') : name === 'ilm' ? L('লেখা খুঁজুন', 'Search writings') : L('প্রশ্ন খুঁজুন', 'Search questions');
+        const label = name === 'topics' ? L('বিষয় খুঁজুন', 'Search topics') : name === 'ilm' ? L('লেখা খুঁজুন', 'Search writings') : name === 'dhikr' ? L('তাসবিহ খুঁজুন', 'Search dhikr') : L('প্রশ্ন খুঁজুন', 'Search questions');
         topSearch.title = label; topSearch.setAttribute('aria-label', label);
       }
       if (pageTitle) document.getElementById('topbarPageTitle').textContent = pageTitle;
@@ -1042,6 +1043,12 @@
     // Top-bar search on the Topics page: show the subject list and focus its search box.
     // On the Ask page the same button is handled in ask.js.
     document.getElementById('topSearchBtn')?.addEventListener('click', () => {
+      // Dhikr page: focus the search box of the section that is showing.
+      if (document.body.classList.contains('dhikr-page')) {
+        const box = Array.from(document.querySelectorAll('#tab-dhikr input[type=search]')).find(i => i.offsetParent);
+        if (box) { box.scrollIntoView({ block: 'center' }); box.focus(); }
+        return;
+      }
       // Ilm page: focus the writings search box.
       if (document.body.classList.contains('ilm-page')) {
         const box = document.getElementById('sciSearch');

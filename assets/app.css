@@ -3216,7 +3216,7 @@ body.secondary-page .topbar-page-title { display: flex; }
     body.secondary-page #homeCloseBtn { display: inline-grid !important; }
     /* Search is shown on the Ask page (questions) and the Topics page (subjects), beside the theme button. */
     #topSearchBtn { display: none !important; }
-    body.ask-page #topSearchBtn, body.topics-page #topSearchBtn, body.ilm-page #topSearchBtn { display: inline-grid !important; }
+    body.ask-page #topSearchBtn, body.topics-page #topSearchBtn, body.ilm-page #topSearchBtn, body.dhikr-page #topSearchBtn { display: inline-grid !important; }
 
 /* The top-bar theme button is hidden: the theme follows the device setting (light or dark). The element stays in the markup because app.js wires it at startup. */
 #darkBtn { display: none !important; }
