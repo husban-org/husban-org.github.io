@@ -125,8 +125,13 @@ def review_rows(old, new, matches, decisions, all_verses):
         if sum(map(len, groups.values())) != len(decided) or not decided <= all_verses:
             raise ValueError(f'{key}: conflicting or invalid editorial references')
         linked = verses | set(candidates[key])
-        if decided - linked:
-            raise ValueError(f'{key}: review contains unlinked references: {sorted(decided - linked)}')
+        # 'added' holds references brought in by reviewed range expansions. They must be valid verses
+        # and must be decided; they are the only decided references allowed outside the source links.
+        added = parse_refs(entry.get('added', '')) if (entry := editorial.get(key, {})) else set()
+        if not added <= decided or not added <= all_verses:
+            raise ValueError(f'{key}: added references must be decided and valid')
+        if decided - linked - added:
+            raise ValueError(f'{key}: review contains unlinked references: {sorted(decided - linked - added)}')
         for ref in sorted(verses - decided):
             status = defaults.get('old_refs')
             if status:
