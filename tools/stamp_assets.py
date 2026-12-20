@@ -11,6 +11,10 @@ fetch it again, while unchanged files keep their cached copy.
 
 assets/ask.js also loads assets/ask-data.json. It reads its own query string to version
 that data file, so its hash covers both files.
+
+It also sets the service worker's cache name in sw.js (`const SHELL = 'husban-shell-<hash>'`)
+from the hash of all stamped assets. The service worker serves a cached copy of an assets/
+URL, so a changed file must come with a new cache name, or old copies stay in use.
 """
 import hashlib
 import pathlib
@@ -51,6 +55,30 @@ def main():
         print('index.html already up to date')
     for r in refs:
         print('  ', r)
+    stamp_shell()
+
+
+def stamp_shell():
+    # One cache name for the whole set of stamped assets; it changes only when one of them changes.
+    paths = sorted({p for deps in DEPENDS.values() for p in deps} | {p for p in refs_paths()})
+    h = hashlib.sha256()
+    for p in paths:
+        h.update((ROOT / p).read_bytes())
+    name = f"husban-shell-{h.hexdigest()[:10]}"
+    sw = ROOT / 'sw.js'
+    text = sw.read_text(encoding='utf-8')
+    new, n = re.subn(r"const SHELL = '[^']*';", f"const SHELL = '{name}';", text)
+    assert n == 1, 'sw.js: const SHELL line not found'
+    if new != text:
+        sw.write_text(new, encoding='utf-8')
+        print('updated sw.js SHELL:', name)
+    else:
+        print('sw.js SHELL already:', name)
+
+
+def refs_paths():
+    html = INDEX.read_text(encoding='utf-8')
+    return sorted(set(re.findall(r'(?:src|href)="(assets/[^"?]+)(?:\?[^"]*)?"', html)))
 
 
 if __name__ == '__main__':

@@ -1991,8 +1991,6 @@ html[data-theme="dark"] #tabAsk .bottom-nav { box-shadow: none; }
 
 #tabAsk .ak-hero { padding: 0; }
 
-/* Search and category tabs sit under the full-width hero card. */
-#tabAsk #viewHome .home-nav { display: flex; flex-direction: column; margin-bottom: 8px; }
 
 #tabAsk .home-search { min-height: 52px; margin: 16px 0; }
 
@@ -2931,3 +2929,8 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk #themeBtn { display: none; }
 /* The app's .container already gives the page its padding; the Ask wrapper must not add more. */
 #tabAsk > .ak-container { margin: 0; padding: 0; }
+
+/* Home (Ask): search and category tabs sit under the full-width hero card, with one equal gap between blocks; the tabs align left. */
+#tabAsk #viewHome .home-nav { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+#tabAsk #viewHome .home-nav > * { margin: 0; }
+#tabAsk #viewHome .home-nav > .home-tabs { align-self: flex-start; width: max-content; }
