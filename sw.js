@@ -9,6 +9,22 @@ const shellFiles = ['./', './manual.html', './icons/husban-icon.png', './icons/h
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(SHELL);
   await cache.addAll(shellFiles.map(url => new Request(url, { cache: 'reload' })));
+  // index.html loads its CSS/JS from assets/ (versioned URLs); precache those so the app opens offline.
+  // The Ask data file is large and only needed on the Ask page, so it stays runtime-only.
+  const html = await (await cache.match(shellFiles[0])).text();
+  const assetUrls = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map(m => m[1])
+    .filter(p => !p.startsWith('assets/ask-data.json'))
+    .map(p => new URL(p, scope).href);
+  await cache.addAll(assetUrls.map(url => new Request(url, { cache: 'reload' })));
+  // The stylesheets reference their fonts and images with relative url(...) paths; cache those as well.
+  const cssFiles = [];
+  for (const url of assetUrls.filter(u => /\.css(\?|$)/.test(u))) {
+    const css = await (await cache.match(url)).text();
+    for (const m of css.matchAll(/url\(["']?([^"')#][^"')]*)["']?\)/g)) {
+      if (!/^(data:|https?:)/.test(m[1])) cssFiles.push(new URL(m[1], url).href);
+    }
+  }
+  await cache.addAll([...new Set(cssFiles)].map(url => new Request(url, { cache: 'reload' })));
   await self.skipWaiting();
 })()));
 
@@ -42,7 +58,8 @@ self.addEventListener('fetch', event => {
         (await (await caches.open(SHELL)).match(fallback)) || Response.error()));
     } else if (/^quran\/[0-9a-f]{16}\/(?:(?:if|az|l)?\d+|search|study|qtopics|qtreqs)\.json$/.test(path)) {
       event.respondWith(cacheFirst(request, QURAN));
-    } else if (url.href === shellFiles[2] || url.href === shellFiles[3]) {
+    } else if (url.href === shellFiles[2] || url.href === shellFiles[3] || path.startsWith('assets/')) {
+      // assets/ files carry a content hash in their URL (tools/stamp_assets.py), so a cached copy is never stale.
       event.respondWith(cacheFirst(request, SHELL));
     }
   } else if (request.destination === 'image' &&
