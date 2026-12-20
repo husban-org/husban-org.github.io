@@ -3,7 +3,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const html = fs.readFileSync('index.html', 'utf8');
+// The app script moved out of index.html into assets/app.js (see agent.md).
+const html = fs.readFileSync('assets/app.js', 'utf8');
 const start = html.indexOf('    const qTopicVariants');
 const end = html.indexOf('    function qTopicIcon', start);
 assert(start >= 0 && end > start, 'search functions not found');

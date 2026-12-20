@@ -2488,7 +2488,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-cat-foot { border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .q-cat-foot small { margin: 0; }
 .q-cat-open { border: 0; padding: 4px 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 2px; cursor: pointer; white-space: nowrap; }
-.q-cat-open .ms { font-size: 18px; }
+.q-cat-open .ms { font-size: 16px; }
 .q-topic-search { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; }
 .q-topic-search-results .q-tp-list { margin-top: 8px; }
 .q-tp-crumb, .q-tp-cats { margin-top: 4px; }

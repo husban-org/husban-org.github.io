@@ -5798,7 +5798,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const Q_ASSET_V = { qtopics: '?v=8', qtreqs: '?v=5' };
+        const Q_ASSET_V = { qtopics: '?v=9', qtreqs: '?v=6' };
         const once = () => fetch(Q_ASSET_PATH + key + '.json' + (Q_ASSET_V[key] || ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');

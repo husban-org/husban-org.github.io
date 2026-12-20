@@ -231,9 +231,16 @@ def main():
         **old_catalog, 'name': NAME, 'v': 3, 'review': 'draft' if pending or defaults else 'reviewed',
         'topics': [dict(topic) for topic in old_catalog['topics']],
     }
+    # Display-name overrides for existing topics (the catalog itself comes from the old backup).
+    names = decisions.get('catalog_names', {})
+    unknown_names = set(names) - {topic['k'] for topic in catalog['topics']}
+    if unknown_names:
+        raise SystemExit(f'catalog_names refers to unknown topics: {sorted(unknown_names)}')
+
     rows = []
     for topic in catalog['topics']:
         key = topic['k']
+        topic.update(names.get(key, {}))
         group = groups[key]
         row = {status: sorted(group[status]) for status in ('direct', 'context')}
         row['pending'] = sorted(group['pending'] & old[key][1])
@@ -253,6 +260,18 @@ def main():
                 raise SystemExit(f"{topic['k']}: parent topic was dropped as empty")
             topic['p'] = remap[topic['p']]
         kept_topics.append(topic)
+        preview.append(row)
+    # New root topics that do not come from the old catalog. Each one lists its own direct/context refs.
+    # They are appended after the kept topics, so no parent index needs remapping.
+    for key, spec in decisions.get('added_topics', {}).items():
+        if key in {topic['k'] for topic in kept_topics}:
+            raise SystemExit(f'added topic already exists: {key}')
+        direct, context = parse_refs(spec.get('direct', '')), parse_refs(spec.get('context', ''))
+        if not (direct | context) or direct & context or not (direct | context) <= all_verses:
+            raise SystemExit(f'{key}: added topic refs must be non-empty, disjoint and valid')
+        row = {'direct': sorted(direct), 'context': sorted(context), 'pending': []}
+        kept_topics.append({'k': key, 'bn': spec['bn'], 'cat': spec['cat'],
+                            'c': len(direct) + len(context), 'p': -1, 'sc': 0})
         preview.append(row)
     catalog['topics'] = kept_topics
     tallies = defaultdict(lambda: [0, 0])
