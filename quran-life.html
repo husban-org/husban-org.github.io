@@ -195,6 +195,117 @@ code {
   min-width: 0;
 }
 .hero > * { position: relative; z-index: 1; }
+.hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #f7fdff 52%, var(--lime-soft) 100%);
+}
+.hero-info-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.hero-info-btn .ms { font-size: 20px; }
+.hero-info-btn:hover { background: var(--cyan); color: var(--navy); }
+:root[data-theme="dark"] .hero-info-btn { background: rgba(255, 255, 255, 0.1); color: #ccf5ff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-info-btn { background: rgba(255, 255, 255, 0.1); color: #ccf5ff; }
+}
+.hero-card .hero-title { padding-right: 52px; }
+.home-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border-radius: 999px;
+}
+.home-tab-ind {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 6px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #35d9ff 0%, var(--cyan) 55%, #00b8ef 100%);
+  box-shadow: 0 4px 14px rgba(0, 204, 255, 0.28);
+  pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.3, 1.25, 0.5, 1), box-shadow 0.2s;
+}
+.home-tabs[data-active="ayahs"] .home-tab-ind { transform: translateX(calc(100% + 4px)); }
+@keyframes tabPanelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+#viewHome > section[role="tabpanel"] { animation: tabPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .home-tab-ind { transition: none; }
+  #viewHome > section[role="tabpanel"] { animation: none; }
+}
+:root[data-theme="dark"] .home-tabs { background: var(--surface-2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-tabs { background: var(--surface-2); }
+}
+.home-tab {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.home-tab .ms { font-size: 18px; }
+.home-tab:hover { color: var(--text); }
+.home-tab.active { background: transparent; color: var(--navy); font-weight: 700; }
+.home-tab.active:hover { background: transparent; color: var(--navy); }
+.modal-about { display: flex; flex-direction: column; gap: 12px; }
+.modal-about .card { margin-bottom: 0; padding: 0; background: transparent; }
+.modal-about .about-divider { height: 1px; flex: none; margin: 8px 0; background: var(--border); }
+.modal-about .card-desc { font-size: 16px; }
+.modal-about .step { font-size: 16px; background: var(--surface); }
+:root[data-theme="dark"] .modal-about .step { background: var(--surface-2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .modal-about .step { background: var(--surface-2); }
+}
+.modal-about .about-list li { font-size: 16px; }
+:root[data-theme="dark"] .hero-card {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #18242a 52%, var(--lime-soft) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-card {
+    background: linear-gradient(135deg, var(--accent-soft) 0%, #18242a 52%, var(--lime-soft) 100%);
+  }
+}
+@media (max-width: 720px) {
+  .hero-card { border-radius: 18px; }
+}
 .hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; border-radius: 0; text-align: center; margin: 2px 0 0; }
 .hero-eyebrow .badge { background: transparent; color: var(--accent); padding: 0; border: 0; border-radius: 0; font-size: 15px; }
 .hero-eyebrow + .hero-sub { margin-top: 2px; }
@@ -359,12 +470,6 @@ code {
 }
 .sec-ic { flex-shrink: 0; }
 .sec-ic .ms { font-size: 22px; }
-#categoriesTitle { margin-top: 12px; font-size: 18px; }
-#categories .sec-head > div > div > #categoriesTitle { margin-top: 0; }
-#categories .sec-head { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
-#categories .sec-head > div { text-align: left; width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 18px; background: var(--lime-soft); border-radius: 18px; }
-#categories .sec-head > div > div { min-width: 0; }
-#categories .sec-head .badge { font-size: 16px; font-weight: 700; padding: 6px 16px; background: var(--lime); color: var(--navy); }
 #ayahsTitle { font-size: 20px; }
 #ayahs .card-head .badge { font-size: 15px; }
 #ayahs .card-desc { font-size: 16px; }
@@ -421,12 +526,12 @@ code {
 .voice-btn svg { width: 18px; height: 18px; display: block; position: relative; z-index: 1; }
 .voice-btn:hover { background: var(--primary); color: var(--on-primary); }
 /* Category search voice: plain in regular state, like the search icon. */
-#viewCategory .voice-btn, #viewParent .voice-btn, #searchViewForm .voice-btn { background: transparent; color: var(--muted); }
-#viewCategory .voice-btn:hover, #viewParent .voice-btn:hover, #searchViewForm .voice-btn:hover { background: transparent; color: var(--text); }
+#viewCategory .voice-btn, #searchViewForm .voice-btn { background: transparent; color: var(--muted); }
+#viewCategory .voice-btn:hover, #searchViewForm .voice-btn:hover { background: transparent; color: var(--text); }
 #homeSearchForm .voice-btn:not(.listening) { background: transparent; color: var(--muted); }
 #homeSearchForm .voice-btn:not(.listening):hover { background: transparent; color: var(--text); }
-#homeSearchForm .voice-btn svg, #viewParent .voice-btn svg, #catSearchBar .voice-btn svg, #searchViewForm .voice-btn svg { width: 20px; height: 20px; }
-#viewCategory .voice-btn.listening, #viewParent .voice-btn.listening, #searchViewForm .voice-btn.listening {
+#homeSearchForm .voice-btn svg, #catSearchBar .voice-btn svg, #searchViewForm .voice-btn svg { width: 20px; height: 20px; }
+#viewCategory .voice-btn.listening, #searchViewForm .voice-btn.listening {
   color: #ffffff;
   background: linear-gradient(120deg, var(--brand), var(--lime), var(--brand));
   background-size: 300% 300%;
@@ -813,20 +918,20 @@ code {
   width: 4px; height: 4px; border-radius: 50%; background: var(--faint);
 }
 
-/* ---------------- Views: home / parent / category / search ---------------- */
+/* ---------------- Views: home / category / search ---------------- */
 .view { animation: viewIn 0.18s ease; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .hero { padding: 0; gap: var(--sp-3); margin: 0; }
 .hero-sub { font-size: 16px; text-align: justify; max-width: none; }
-#homeSearchForm { padding: 6px; margin-top: 8px; }
+#homeSearchForm { padding: 6px; margin: 0; }
 #homeSearchForm > .ms:first-child { margin-left: 12px; }
 #homeSearchForm .voice-btn { margin-right: 6px; }
-#parentSearchBar, #catSearchBar, #searchViewForm { padding: 14px 6px; margin: 16px 0; background: var(--surface-2); }
-#parentSearchBar, #catSearchBar, #searchViewForm { padding-top: 6px; padding-bottom: 6px; }
-:root:not([data-theme="dark"]) #parentSearchBar, :root:not([data-theme="dark"]) #catSearchBar, :root:not([data-theme="dark"]) #searchViewForm { background: var(--surface); }
-#parentSearchBar > .ms:first-child, #catSearchBar > .ms:first-child, #searchViewForm > .ms:first-child { margin-left: 12px; }
-#parentSearchBar .voice-btn, #catSearchBar .voice-btn, #searchViewForm .voice-btn { margin-right: 10px; }
-#parentSearchBar .search-input, #catSearchBar .search-input, #searchViewForm .search-input { font-size: 16px; }
+#catSearchBar, #searchViewForm { padding: 14px 6px; margin: 16px 0; background: var(--surface-2); }
+#catSearchBar, #searchViewForm { padding-top: 6px; padding-bottom: 6px; }
+:root:not([data-theme="dark"]) #catSearchBar, :root:not([data-theme="dark"]) #searchViewForm { background: var(--surface); }
+#catSearchBar > .ms:first-child, #searchViewForm > .ms:first-child { margin-left: 12px; }
+#catSearchBar .voice-btn, #searchViewForm .voice-btn { margin-right: 10px; }
+#catSearchBar .search-input, #searchViewForm .search-input { font-size: 16px; }
 .home-search {
   min-height: 52px; margin: 16px 0;
   background: var(--surface-2); border: 0;
@@ -883,8 +988,6 @@ code {
   transition: background 0.14s;
 }
 .lib-row + .lib-row { border-top: 1px solid var(--border); }
-#parentList .lib-row, #subList .lib-row { padding-top: 20px; padding-bottom: 20px; }
-:root #parentList .lib-row:hover, :root #subList .lib-row:hover { background: transparent; }
 .lib-row:hover { background: var(--surface); }
 .lib-row:active { background: var(--surface-3); }
 .lib-thumb {
@@ -892,15 +995,11 @@ code {
   background: #e2e7ee; color: var(--text);
   display: inline-grid; place-items: center; flex-shrink: 0;
 }
-#parentList .lib-thumb, #subList .lib-thumb { border-radius: 12px; }
 .lib-thumb .ms { font-size: 20px; }
 :root[data-theme="dark"] .lib-thumb { background: #262a2f; }
 .lib-row:hover .lib-thumb { background: var(--primary); color: var(--on-primary); }
 .lib-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .lib-txt strong { font-size: var(--t-body); font-weight: 400; line-height: var(--lh-ui); overflow-wrap: anywhere; }
-#parentList .lib-txt strong { font-size: 18px; font-weight: 700; }
-#parentList .lib-txt small { font-size: 16px; text-align: left; line-height: 1.4; }
-#subList .lib-txt strong { font-size: 18px; font-weight: 700; }
 .lib-txt small {
   color: var(--muted); font-size: 15px; line-height: var(--lh-sec);
   overflow: hidden; text-overflow: ellipsis;
@@ -908,6 +1007,104 @@ code {
 }
 .lib-go { color: var(--faint); font-size: 20px; flex-shrink: 0; transition: transform 0.14s, color 0.14s; }
 .lib-row:hover .lib-go { color: var(--accent); transform: translateX(2px); }
+
+/* Parent category cards (জিজ্ঞাসা) — matches the q-cat card style */
+#parentList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+.topic-card {
+  --topic-pill-bg: #e2e7ee;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.topic-card-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+.topic-card-title { flex: 1; min-width: 0; }
+.topic-card-title strong { display: block; font-size: 18px; font-weight: 700; line-height: 1.35; }
+.topic-card small {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+  display: block;
+  margin-top: 3px;
+}
+.topic-card-n {
+  flex: none;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: var(--topic-pill-bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.topic-card-topics { display: flex; flex-direction: column; gap: 8px; }
+:root[data-theme="dark"] .topic-card { --topic-pill-bg: var(--surface-3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .topic-card { --topic-pill-bg: var(--surface-3); } }
+.topic-chip {
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: start;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+.topic-chip:hover { background: var(--cyan); color: var(--navy); }
+.topic-chip-lbl { min-width: 0; overflow-wrap: anywhere; }
+.topic-chip-n {
+  flex: none;
+  background: var(--topic-pill-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.topic-chip:hover .topic-chip-n { background: rgba(255, 255, 255, 0.6); color: var(--navy); }
+.topic-card-foot {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topic-card-foot small { margin: 0; }
+@media (max-width: 720px) {
+  #parentList { grid-template-columns: 1fr; }
+  .topic-card { border-radius: 14px; }
+}
+
 .hero-meta {
   display: flex; align-items: center; gap: 12px;
   background: var(--lime-soft); border-radius: 16px;
@@ -1060,7 +1257,7 @@ code {
 }
 .modal-head {
   display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 10px; margin-bottom: 10px;
+  gap: 10px; margin-bottom: 0;
 }
 .modal-eyebrow {
   display: inline-flex; align-items: center; gap: 5px;
@@ -1205,7 +1402,23 @@ code {
     box-shadow: 0 -6px 22px rgba(0, 15, 47, 0.12);
   }
   :root[data-theme="dark"] .bottom-nav { box-shadow: none; }
+  .bn-ind {
+    position: absolute;
+    top: 0; left: 0;
+    width: 56px; height: 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #35d9ff 0%, var(--cyan) 55%, #00b8ef 100%);
+    box-shadow: 0 4px 14px rgba(0, 204, 255, 0.3);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: transform 0.34s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.34s cubic-bezier(0.3, 1.25, 0.5, 1), height 0.34s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.2s;
+  }
+  .bn-ind.show { opacity: 1; }
+  .bn-ind.no-anim { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .bn-ind { transition: none; } }
   .bn-btn {
+    position: relative; z-index: 1;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; padding: 2px; min-height: 56px; min-width: 0; text-decoration: none;
     color: var(--muted); font-size: var(--t-caption); font-weight: 400; line-height: var(--lh-ui);
@@ -1215,13 +1428,13 @@ code {
   .bn-ic {
     width: 56px; height: 28px; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center;
-    transition: background 0.16s, color 0.16s;
+    transition: background 0.16s, color 0.2s, transform 0.25s cubic-bezier(0.3, 1.25, 0.5, 1);
   }
   .bn-ic .ms { font-size: 20px; }
   .bn-ic svg { width: 20px; height: 20px; }
-  .bottom-nav a:first-child .bn-ic svg { stroke: currentColor; stroke-width: 4.3; stroke-linejoin: round; }
+  .bottom-nav a.bn-btn:first-of-type .bn-ic svg { stroke: currentColor; stroke-width: 4.3; stroke-linejoin: round; }
   .bn-btn.active { color: var(--text); font-weight: 700; }
-  .bn-btn.active .bn-ic { background: var(--cyan); color: var(--navy); }
+  .bn-btn.active .bn-ic { background: transparent; color: var(--navy); transform: scale(1.08); }
   .container { padding: 14px 18px calc(96px + env(safe-area-inset-bottom)); }
   .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
@@ -1738,25 +1951,26 @@ body.has-pron .q-w-pr { display: block; }
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
     grid-template-areas:
-      "title   search"
-      "eyebrow search"
-      "sub     search";
+      "card search"
+      "card tabs";
+    grid-template-rows: 1fr auto;
     column-gap: 34px;
-    row-gap: 10px;
-    align-items: start;
-    padding: 30px 32px;
-    border-radius: 28px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    row-gap: 12px;
+    align-items: center;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
   }
-  :root:not([data-theme="dark"]) #viewHome > .hero { background: var(--surface); }
-  #viewHome .hero-eyebrow { grid-area: eyebrow; justify-self: start; text-align: left; }
+  #viewHome .hero-card { grid-area: card; padding: 30px 32px; border-radius: 28px; }
+  #viewHome .home-tabs { grid-area: tabs; }
+  #viewHome .hero-eyebrow { justify-self: start; text-align: left; }
   #viewHome .hero-eyebrow .badge { padding: 0; }
-  #viewHome .hero-title { grid-area: title; text-align: left; font-size: 28px; line-height: 1.4; }
-  #viewHome .hero-sub { grid-area: sub; text-align: left; line-height: 1.8; }
+  #viewHome .hero-title { text-align: left; font-size: 28px; line-height: 1.4; }
+  #viewHome .hero-sub { text-align: left; line-height: 1.8; }
   #viewHome #homeSearchForm {
     grid-area: search;
-    align-self: center;
+    align-self: end;
     margin: 0;
     width: 100%;
     background: var(--surface-2);
@@ -1809,11 +2023,14 @@ body.has-pron .q-w-pr { display: block; }
   <!-- ================= HOME ================= -->
   <main id="viewHome" class="view">
     <section class="hero" aria-label="সারসংক্ষেপ">
-      <h1 class="hero-title">দৈনন্দিন জীবনের প্রশ্ন <span class="hero-title-tail">ও কুরআনমুখী সমাধান</span></h1>
-      <div class="hero-eyebrow">
-        <span class="badge"><span data-count-problems>১০০৬</span>টি প্রশ্ন · ১০টি মূল বিভাগ · ৪৬টি উপবিভাগ</span>
+      <div class="hero-card">
+        <button class="hero-info-btn" id="heroInfoBtn" type="button" aria-label="পদ্ধতি ও উৎস এবং সীমাবদ্ধতা ও নির্ভরযোগ্যতা" title="পদ্ধতি ও উৎস এবং সীমাবদ্ধতা ও নির্ভরযোগ্যতা"><span class="ms" aria-hidden="true">info</span></button>
+        <h1 class="hero-title">দৈনন্দিন জীবনের প্রশ্ন <span class="hero-title-tail">ও কুরআনমুখী সমাধান</span></h1>
+        <div class="hero-eyebrow">
+          <span class="badge"><span data-count-problems>১০০৬</span>টি প্রশ্ন · ১০টি মূল বিভাগ · ৪৬টি উপবিভাগ</span>
+        </div>
+        <p class="hero-sub">কুরআন না পড়া, অর্থ না বুঝে পড়া বা অর্থ বুঝেও সমাধান বের করতে না পারা এমন সকল মানুষের জন্যই দৈনন্দিন প্রশ্নোত্তরে প্রাসঙ্গিক আয়াতের রেফারেন্স যুক্ত করা হয়েছে, যাতে সমাধানে কুরআনের নির্দেশনা নিজেই বুঝতে পারেন।</p>
       </div>
-      <p class="hero-sub">কুরআন না পড়া, অর্থ না বুঝে পড়া বা অর্থ বুঝেও সমাধান বের করতে না পারা এমন সকল মানুষের জন্যই দৈনন্দিন প্রশ্নোত্তরে প্রাসঙ্গিক আয়াতের রেফারেন্স যুক্ত করা হয়েছে, যাতে সমাধানে কুরআনের নির্দেশনা নিজেই বুঝতে পারেন।</p>
       <form class="search-bar home-search" id="homeSearchForm" role="search">
         <span class="ms">search</span>
         <label class="sr-only" for="homeSearchInput">সব প্রশ্নে খুঁজুন</label>
@@ -1822,22 +2039,18 @@ body.has-pron .q-w-pr { display: block; }
         <button class="search-clear" id="homeSearchClear" type="button" aria-label="খোঁজা মুছুন" title="খোঁজা মুছুন"><span class="ms ms-sm">close</span></button>
       </form>
       <div class="suggest-box" id="homeSuggest" hidden></div>
+      <div class="home-tabs" role="tablist" aria-label="বিভাগ ও আয়াত" data-active="categories">
+        <span class="home-tab-ind" aria-hidden="true"></span>
+        <button class="home-tab active" id="homeTabCategories" type="button" role="tab" data-jump="categories" aria-controls="categories" aria-selected="true" tabindex="0"><span class="ms" aria-hidden="true">category</span>বিষয়ের তালিকা</button>
+        <button class="home-tab" id="homeTabAyahs" type="button" role="tab" data-jump="ayahs" aria-controls="ayahs" aria-selected="false" tabindex="-1"><span class="ms" aria-hidden="true">menu_book</span>আয়াতের সূচি</button>
+      </div>
     </section>
 
-    <section id="categories" class="section" aria-labelledby="categoriesTitle">
-      <div class="sec-head">
-        <div>
-          <span class="sec-ic" aria-hidden="true"><span class="ms">category</span></span>
-          <div>
-            <h2 class="sec-title" id="categoriesTitle">কোন বিষয়ে জানতে চান?</h2>
-            <p class="sec-sub">বিভাগে ক্লিক করলে তার উপবিভাগের তালিকা খুলবে; সেখান থেকে বিষয় বাছলেই শুধু সেই বিষয়ের প্রশ্নগুলো দেখতে পাবেন।</p>
-          </div>
-        </div>
-      </div>
+    <section id="categories" class="section" role="tabpanel" aria-labelledby="homeTabCategories">
       <div class="lib-list" id="parentList"></div>
     </section>
 
-    <section id="ayahs" class="section" aria-labelledby="ayahsTitle">
+    <section id="ayahs" class="section" role="tabpanel" aria-labelledby="homeTabAyahs" hidden>
       <div class="card">
         <div class="card-head">
           <h2 class="card-title" id="ayahsTitle">আয়াত-সূচি</h2>
@@ -1848,12 +2061,11 @@ body.has-pron .q-w-pr { display: block; }
       </div>
     </section>
 
-    <section id="about" class="section" aria-labelledby="aboutTitle">
+    <section id="about" class="section" aria-labelledby="aboutTitle" hidden>
       <div class="about-grid">
         <div class="card">
           <div class="card-head">
             <h2 class="card-title" id="aboutTitle"><span class="ms">science</span> পদ্ধতি ও উৎস</h2>
-            <span class="badge">গবেষণা নোট</span>
           </div>
           <p class="card-desc">মানুষ দৈনন্দিন জীবনে যেসব প্রশ্নের উত্তর খোঁজে, সেই প্রশ্নগুলোর আলোকেই এই সংগ্রহ তৈরি। প্রতিটি উত্তরে কুরআনের প্রাসঙ্গিক শিক্ষা, আর তা থেকে দৈনন্দিন প্রয়োগের পরামর্শ আলাদা করে দেওয়া হয়েছে।</p>
           <div class="steps">
@@ -1875,7 +2087,6 @@ body.has-pron .q-w-pr { display: block; }
         <div class="card">
           <div class="card-head">
             <h2 class="card-title"><span class="ms">verified</span> সীমাবদ্ধতা ও নির্ভরযোগ্যতা</h2>
-            <span class="badge">জেনে রাখুন</span>
           </div>
           <p class="card-desc">জীবনের প্রশ্ন সামনে রেখে কুরআনের আয়াত পড়া, বোঝা ও কাজে লাগানোই উদ্দেশ্য। আয়াতের শিক্ষাই উত্তরের ভিত্তি, আর ব্যবহারিক প্রয়োগ আমাদের পরিস্থিতিভিত্তিক বোঝাপড়া।</p>
           <p class="card-desc"><strong>পর্যালোচনাযোগ্য খসড়া:</strong> রেফারেন্সের নম্বর, আয়াতের উপস্থিতি ও প্রদর্শন পরীক্ষা করা হয়েছে। প্রতিটি ব্যাখ্যার যথার্থতার স্বাধীন পর্যালোচনা সম্পন্ন হয়েছে; এমন দাবি করা হচ্ছে না। প্রশ্নের উল্লেখ থাকা মানেই সব বিস্তারিতের চূড়ান্ত উত্তর নাও হতে পারে, সংশ্লিষ্ট আরো আয়াতের আলোকে সিদ্ধান্তে আসতে হতে পারে।</p>
@@ -1888,27 +2099,6 @@ body.has-pron .q-w-pr { display: block; }
       </div>
     </section>
 
-  </main>
-
-  <!-- ================= PARENT PAGE ================= -->
-  <main id="viewParent" class="view" hidden>
-    <nav class="breadcrumb" id="parentCrumb" aria-label="পথ"></nav>
-    <div class="page-head">
-      <span class="page-ic"><span class="ms" id="parentIcon">category</span></span>
-      <div class="page-head-text">
-        <h1 class="page-title" id="parentTitle"></h1>
-        <p class="page-meta" id="parentMeta"></p>
-      </div>
-    </div>
-    <p class="page-desc" id="parentDesc"></p>
-    <div class="search-bar" id="parentSearchBar" role="search">
-      <span class="ms">search</span>
-      <label class="sr-only" for="parentSearchInput">উপবিভাগ খুঁজুন</label>
-      <input class="search-input" id="parentSearchInput" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="উপবিভাগ খুঁজুন…" />
-      <button class="voice-btn" type="button" data-voice="parentSearchInput" data-voice-scope="parent" aria-label="ভয়েস দিয়ে খুঁজুন" title="ভয়েস দিয়ে খুঁজুন"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg></button>
-      <button class="search-clear" id="parentSearchClear" type="button" aria-label="খোঁজা মুছুন" title="খোঁজা মুছুন"><span class="ms ms-sm">close</span></button>
-    </div>
-    <div class="lib-list" id="subList"></div>
   </main>
 
   <!-- ================= CATEGORY PAGE ================= -->
@@ -2033,6 +2223,7 @@ body.has-pron .q-w-pr { display: block; }
 </div>
 
 <nav class="bottom-nav" aria-label="দ্রুত নেভিগেশন">
+  <span class="bn-ind" aria-hidden="true"></span>
   <a class="bn-btn" href="./#/">
     <span class="bn-ic"><svg viewBox="0 0 74 74" fill="currentColor" aria-hidden="true"><path d="M71 63.793H3a1 1 0 0 1 0-2h68a1 1 0 0 1 0 2"/><path d="M66.309 63.793a1 1 0 0 1-.985-.838l-3.008-18.369-11.858-9.139a1 1 0 0 1-.318-.42L41.127 12.5l-13.889 5.337-6.365 18.019a1 1 0 1 1-1.886-.666l6.518-18.454a1 1 0 0 1 .584-.6l15.242-5.863a1 1 0 0 1 1.287.562L51.9 34.03l11.953 9.213a1 1 0 0 1 .377.63l3.07 18.758a1 1 0 0 1-.988 1.162z"/><path d="M7.691 63.793a1 1 0 0 1-.126-.008 1 1 0 0 1-.865-1.116l3.075-24.621a1 1 0 0 1 .714-.836l19.2-5.551a1 1 0 1 1 .555 1.921L11.678 38.95l-3 23.967a1 1 0 0 1-.987.876M46.379 63.793H27.621a1 1 0 0 1-.989-1.148l1.759-11.725a1 1 0 0 1 .379-.644l7.62-5.861a1 1 0 0 1 1.22 0l7.62 5.861a1 1 0 0 1 .379.644l1.759 11.725a1 1 0 0 1-.989 1.148m-17.6-2h16.439l-1.527-10.177L37 46.469l-6.691 5.147z"/></svg></span><span>কাহাফ</span>
   </a>
@@ -2051,6 +2242,56 @@ body.has-pron .q-w-pr { display: block; }
       try { sessionStorage.setItem('husban-tab-transfer', '1'); } catch (e) {}
     });
   });
+  (function initBottomNavFlow() {
+    var nav = document.querySelector('.bottom-nav');
+    if (!nav) return;
+    var ind = nav.querySelector('.bn-ind');
+    if (!ind) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function activeLink() { return nav.querySelector('.bn-btn.active'); }
+    function place(target, animate) {
+      if (!target) return;
+      var icon = target.querySelector('.bn-ic');
+      if (!icon) return;
+      var nr = nav.getBoundingClientRect(), ir = icon.getBoundingClientRect();
+      if (!nr.width || !ir.width) return;
+      if (!animate) ind.classList.add('no-anim');
+      ind.style.width = ir.width + 'px';
+      ind.style.height = ir.height + 'px';
+      ind.style.transform = 'translate(' + (ir.left - nr.left) + 'px,' + (ir.top - nr.top) + 'px)';
+      ind.classList.add('show');
+      if (!animate) {
+        void ind.offsetWidth;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.remove('no-anim'); }); });
+      }
+    }
+    place(activeLink(), false);
+    window.addEventListener('resize', function () { place(activeLink(), false); });
+    window.addEventListener('load', function () { place(activeLink(), false); });
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(function () { place(activeLink(), false); }).observe(nav); } catch (e) {}
+    }
+    setTimeout(function () { place(activeLink(), false); }, 300);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { place(activeLink(), false); });
+    }
+    nav.querySelectorAll('.bn-btn').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (link.classList.contains('active')) return;
+        e.preventDefault();
+        nav.querySelectorAll('.bn-btn').forEach(function (l) {
+          l.classList.remove('active');
+          l.removeAttribute('aria-current');
+        });
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+        place(link, true);
+        var href = link.getAttribute('href');
+        if (!href) return;
+        setTimeout(function () { window.location.href = href; }, reduced ? 0 : 300);
+      });
+    });
+  })();
 </script>
 
 <dialog id="q-study-sheet" aria-labelledby="q-study-title">
@@ -3028,11 +3269,6 @@ qStudy = (() => {
           catState.page = 1;
           catSearchClear.classList.toggle('show', catState.q.length > 0);
           renderCategory();
-        } else if (btn.dataset.voiceScope === 'parent') {
-          parentSearchInput.value = finals.trim();
-          parentState.q = parentSearchInput.value;
-          parentSearchClear.classList.toggle('show', parentState.q.length > 0);
-          if (parentState.key) renderParentPage(parentState.key);
         } else go('#/s/' + encodeURIComponent(finals.trim()));
       }
     };
@@ -3063,7 +3299,7 @@ qStudy = (() => {
     });
 
   /* ---------- DOM refs ---------- */
-  var viewHome = $('#viewHome'), viewParent = $('#viewParent'),
+  var viewHome = $('#viewHome'),
       viewCategory = $('#viewCategory'), viewSearch = $('#viewSearch'),
       viewReader = $('#viewReader');
   var parentList = $('#parentList');
@@ -3074,7 +3310,6 @@ qStudy = (() => {
   var toastEl = $('#toast');
   var homeSearchInput = $('#homeSearchInput'), homeSearchClear = $('#homeSearchClear');
   var catSearchInput = $('#catSearchInput'), catSearchClear = $('#catSearchClear');
-  var parentSearchInput = $('#parentSearchInput'), parentSearchClear = $('#parentSearchClear');
   var searchViewInput = $('#searchViewInput'), searchViewClear = $('#searchViewClear');
 
   /* ---------- theme ---------- */
@@ -3163,30 +3398,30 @@ qStudy = (() => {
     '</div>';
   }
 
-  /* ---------- home + parent: compact library rows (Ilm-tab style) ---------- */
-  function libRow(href, icon, title, meta) {
-    return '<a class="lib-row" href="' + href + '">' +
-      '<span class="lib-thumb"><span class="ms">' + icon + '</span></span>' +
-      '<span class="lib-txt"><strong>' + esc(title) + '</strong><small>' + esc(meta) + '</small></span>' +
-      '<span class="ms lib-go">arrow_forward</span>' +
-    '</a>';
-  }
-
   function renderParents() {
     parentList.innerHTML = DATA.parents.map(function (parent) {
       var subs = DATA.cats.filter(function (c) { return c.parent === parent.key; });
-      var meta = toBn(parentCounts[parent.key]) + 'টি প্রশ্ন · ' +
-        subs.map(function (c) { return c.bn; }).join(', ');
-      return libRow('#/p/' + parent.key, parent.icon, parent.bn, meta);
+      var total = parentCounts[parent.key] || 0;
+      var desc = subs.map(function (c) { return c.bn; }).join(', ');
+      var shown = subs.slice(0, 6);
+      var chips = shown.map(function (c) {
+        var n = DATA.problems.filter(function (p) { return p.cat === c.key; }).length;
+        return '<button type="button" class="topic-chip" data-href="#/c/' + c.key + '"><span class="topic-chip-lbl">' + esc(c.bn) + '</span><span class="topic-chip-n">' + toBn(n) + '</span></button>';
+      }).join('');
+      return '<div class="topic-card">' +
+        '<div class="topic-card-h">' +
+          '<span class="topic-card-title"><strong>' + esc(parent.bn) + '</strong><small>' + esc(desc) + '</small></span>' +
+        '</div>' +
+        '<div class="topic-card-topics">' + chips + '</div>' +
+        '<div class="topic-card-foot"><small>' + toBn(subs.length) + 'টি মূল বিষয়</small><span class="topic-card-n">' + toBn(total) + 'টি</span></div>' +
+      '</div>';
     }).join('');
   }
 
-  function subRowHTML(c) {
-    var ps = DATA.problems.filter(function (p) { return p.cat === c.key; });
-    var topics = ps.map(function (p) { return p.topic; }).filter(function (t, i, all) { return all.indexOf(t) === i; });
-    var meta = toBn(ps.length) + 'টি প্রশ্ন · ' + topics.slice(0, 3).join(' · ');
-    return libRow('#/c/' + c.key, c.icon, c.bn, meta);
-  }
+  parentList.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-href]');
+    if (btn) go(btn.getAttribute('data-href'));
+  });
 
   /* ---------- ayah index ---------- */
   function renderAyahIndex() {
@@ -3305,7 +3540,7 @@ qStudy = (() => {
   }
 
   /* ---------- views + routing ---------- */
-  var VIEWS = { home: viewHome, parent: viewParent, category: viewCategory, search: viewSearch, reader: viewReader };
+  var VIEWS = { home: viewHome, category: viewCategory, search: viewSearch, reader: viewReader };
   var currentView = 'home';
   var pendingJump = null;
   var ayahReturn = null;
@@ -3333,39 +3568,6 @@ qStudy = (() => {
     else location.hash = hash;
   }
 
-  var parentState = { key: null, q: '' };
-  function subHaystack(c) {
-    var ps = DATA.problems.filter(function (p) { return p.cat === c.key; });
-    return (c.bn + ' ' + ps.map(function (p) { return p.topic; }).join(' ')).toLowerCase();
-  }
-  function renderParentPage(key) {
-    var parent = parentMap[key];
-    if (parentState.key !== key) {
-      parentState = { key: key, q: '' };
-      parentSearchInput.value = '';
-      parentSearchClear.classList.remove('show');
-    }
-    var subs = DATA.cats.filter(function (c) { return c.parent === key; });
-    var q = parentState.q.trim().toLowerCase();
-    if (q) {
-      var toks = q.split(/\s+/).filter(Boolean);
-      subs = subs.filter(function (c) {
-        var hay = subHaystack(c);
-        return toks.every(function (t) { return hay.indexOf(t) !== -1; });
-      });
-    }
-    $('#parentCrumb').innerHTML = '<a href="#/">হোম</a><span class="breadcrumb-sep">/</span><span>' + esc(parent.bn) + '</span>';
-    $('#parentIcon').textContent = parent.icon;
-    $('#parentTitle').textContent = parent.bn;
-    $('#parentMeta').textContent = q
-      ? toBn(subs.length) + 'টি উপবিভাগ মিলেছে'
-      : toBn(subs.length) + 'টি উপবিভাগ · ' + toBn(parentCounts[key]) + 'টি প্রশ্ন';
-    $('#parentDesc').textContent = 'বিষয় বাছুন: প্রতিটি বিষয়ের নিজস্ব পেজে শুধু সেই বিষয়ের প্রশ্নগুলো থাকবে।';
-    $('#subList').innerHTML = subs.length
-      ? subs.map(subRowHTML).join('')
-      : '<p class="page-desc">কোনো উপবিভাগ মিলল না। অন্য শব্দে খুঁজুন বা খোঁজা মুছে দিন।</p>';
-  }
-
   function catItems() {
     return DATA.problems.filter(function (p) { return p.cat === catState.key; });
   }
@@ -3386,7 +3588,7 @@ qStudy = (() => {
     if (!c) return;
     var parent = parentMap[c.parent];
     $('#catCrumb').innerHTML = '<a href="#/">হোম</a><span class="breadcrumb-sep">/</span>' +
-      '<a href="#/p/' + c.parent + '">' + esc(parent.bn) + '</a><span class="breadcrumb-sep">/</span><span>' + esc(c.bn) + '</span>';
+      '<span>' + esc(parent.bn) + '</span><span class="breadcrumb-sep">/</span><span>' + esc(c.bn) + '</span>';
     $('#catIcon').textContent = c.icon;
     $('#catTitle').textContent = c.bn;
     var all = catItems();
@@ -3523,9 +3725,9 @@ qStudy = (() => {
   function route() {
     var h = location.hash || '#/';
     var m;
-    if ((m = h.match(/^#\/p\/([\w-]+)$/)) && parentMap[m[1]]) {
-      renderParentPage(m[1]);
-      showView('parent');
+    if (/^#\/p\//.test(h)) {
+      history.replaceState(null, '', '#/');
+      showView('home');
       window.scrollTo(0, 0);
       return;
     }
@@ -3810,8 +4012,7 @@ qStudy = (() => {
   }
   function sheetHeaderHTML(eyebrow, title) {
     return '<div class="reader-header"><div class="sheet-handle" aria-hidden="true"></div><div class="modal-head">' +
-      '<div><div class="modal-eyebrow"><span class="ms ms-sm">menu_book</span> ' + esc(eyebrow) + '</div>' +
-      '<h2 class="modal-title" id="modalTitle">' + esc(title) + '</h2></div>' +
+      '<div><h2 class="modal-title" id="modalTitle">' + esc(title) + '</h2></div>' +
       '<button class="modal-close" type="button" aria-label="বন্ধ করুন" title="বন্ধ করুন"><span class="ms">close</span></button></div></div>';
   }
   function openFontPanel() {
@@ -3934,7 +4135,24 @@ qStudy = (() => {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
     lastFocus = null;
+    if (currentView === 'home') updateNavOnScroll();
   }
+
+  var heroInfoBtn = $('#heroInfoBtn');
+  function openAboutModal() {
+    var about = document.querySelector('#about .about-grid');
+    openModal(sheetHeaderHTML('জেনে রাখুন', 'পদ্ধতি ও নির্ভরযোগ্যতা') +
+      '<div class="modal-body"><div class="modal-about">' + (about ? about.innerHTML : '') + '</div></div>');
+    $$('[id]', modalBody).forEach(function (el) { el.removeAttribute('id'); });
+    var cards = $$('.modal-about .card', modalBody);
+    if (cards.length > 1) {
+      var divider = document.createElement('div');
+      divider.className = 'about-divider';
+      divider.setAttribute('role', 'separator');
+      cards[1].parentNode.insertBefore(divider, cards[1]);
+    }
+  }
+  if (heroInfoBtn) heroInfoBtn.addEventListener('click', openAboutModal);
 
   function relatedChips(ids, currentId) {
     return ids.map(function (id) {
@@ -4262,18 +4480,6 @@ qStudy = (() => {
     renderCategory();
     catSearchInput.focus({ preventScroll: true });
   });
-  parentSearchInput.addEventListener('input', function () {
-    parentState.q = parentSearchInput.value;
-    parentSearchClear.classList.toggle('show', parentState.q.length > 0);
-    if (parentState.key) renderParentPage(parentState.key);
-  });
-  parentSearchClear.addEventListener('click', function () {
-    parentSearchInput.value = '';
-    parentState.q = '';
-    parentSearchClear.classList.remove('show');
-    if (parentState.key) renderParentPage(parentState.key);
-    parentSearchInput.focus({ preventScroll: true });
-  });
   $('#searchEmptyHome').addEventListener('click', function () { go('#/'); });
 
   /* ---------- pagination ---------- */
@@ -4520,25 +4726,47 @@ qStudy = (() => {
   if (topSearchBtn) topSearchBtn.addEventListener('click', focusSearch);
   var brandBtn = $('#brandBtn');
   if (brandBtn) brandBtn.addEventListener('click', function () {
-    if (currentView === 'category' && catState.key && catMap[catState.key] && !ayahReturn) {
-      go('#/p/' + catMap[catState.key].parent);
-    } else if (location.hash && location.hash !== '#/') {
+    if (location.hash && location.hash !== '#/') {
       go('#/');
     } else {
       location.href = './';
     }
   });
 
-  /* ---------- nav + scrollspy (home only) ---------- */
-  var HOME_SECTIONS = ['categories', 'ayahs', 'about'];
+  /* ---------- nav + tabs + scrollspy (home only) ---------- */
+  var HOME_SECTIONS = ['categories', 'ayahs'];
   var navButtons = $$('.tab-btn[data-target], .bn-btn[data-target]');
+  var jumpTabs = $$('.home-tab[data-jump]');
+  var activeHomeTab = 'categories';
   var navLock = null, navIdleTimer = 0;
+  function setHomeTab(id) {
+    if (id !== 'categories' && id !== 'ayahs') return;
+    activeHomeTab = id;
+    var bar = document.querySelector('.home-tabs');
+    if (bar) bar.dataset.active = id;
+    ['categories', 'ayahs'].forEach(function (key) {
+      var sec = document.getElementById(key);
+      if (sec) sec.hidden = key !== id;
+      var tab = document.querySelector('.home-tab[data-jump="' + key + '"]');
+      if (!tab) return;
+      var on = key === id;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+  }
   function setActiveNav(id) {
     navButtons.forEach(function (b) {
       var on = b.dataset.target === id;
       b.classList.toggle('active', on);
       if (on) b.setAttribute('aria-current', 'location');
       else b.removeAttribute('aria-current');
+    });
+    jumpTabs.forEach(function (b) {
+      var on = b.dataset.jump === activeHomeTab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
     });
   }
   function releaseNavLockSoon() {
@@ -4550,7 +4778,16 @@ qStudy = (() => {
   }
   function navTo(target) {
     go('#/');
+    if (target === 'about') {
+      setActiveNav('about');
+      setTimeout(function () {
+        setActiveNav('about');
+        openAboutModal();
+      }, 40);
+      return;
+    }
     navLock = target;
+    if (target === 'categories' || target === 'ayahs') setHomeTab(target);
     setActiveNav(target);
     setTimeout(function () {
       if (target === 'home') {
@@ -4565,6 +4802,27 @@ qStudy = (() => {
   navButtons.forEach(function (btn) {
     btn.addEventListener('click', function () { navTo(btn.dataset.target); });
   });
+  jumpTabs.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () {
+      var target = btn.dataset.jump;
+      setHomeTab(target);
+      go('#/');
+      setActiveNav(target);
+      var bar = document.querySelector('.home-tabs');
+      if (bar) {
+        var r = bar.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          bar.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+        }
+      }
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var next = jumpTabs[(idx + (e.key === 'ArrowRight' ? 1 : jumpTabs.length - 1)) % jumpTabs.length];
+      if (next) { next.focus(); next.click(); }
+    });
+  });
   var navTick = false;
   function updateNavOnScroll() {
     if (currentView !== 'home') return;
@@ -4575,18 +4833,23 @@ qStudy = (() => {
       navTick = false;
       var cur = window.scrollY < 220 ? 'home' : 'categories';
       var marker = window.scrollY + Math.min(200, window.innerHeight * 0.3);
-      HOME_SECTIONS.forEach(function (id) {
+      var visibleSections = HOME_SECTIONS.filter(function (id) {
         var el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top + window.scrollY <= marker) cur = id;
+        return el && !el.hidden;
+      });
+      visibleSections.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el.getBoundingClientRect().top + window.scrollY <= marker) cur = id;
       });
       if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4)) {
-        cur = HOME_SECTIONS[HOME_SECTIONS.length - 1];
+        cur = visibleSections[visibleSections.length - 1] || cur;
       }
       setActiveNav(cur);
     });
   }
   window.addEventListener('scroll', updateNavOnScroll, { passive: true });
   window.addEventListener('resize', updateNavOnScroll, { passive: true });
+  setHomeTab('categories');
   setActiveNav('home');
 
   /* ---------- downloads ---------- */

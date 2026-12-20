@@ -5304,10 +5304,15 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.103', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['১৮ ডিসেম্বর ২০২৬', '18 December 2026'];
+    const HUSBAN_VERSION = '1.63.104', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-20', v: '1.63.104', items: [
+        ['change', 'জিজ্ঞাসা পেজের হিরো কার্ডে হালকা গ্রেডিয়েন্ট, পদ্ধতি ও উৎস এবং সীমাবদ্ধতা ও নির্ভরযোগ্যতা দেখার i বাটন ও মডাল যোগ করা হয়েছে; বিষয়ের তালিকা ও আয়াতের সূচি এখন আলাদা ট্যাব হিসেবে কাজ করে।', 'The Ask page hero now has a light gradient card, an info button and modal for method, sources and limitations, and the topics list and verse index work as separate tabs.'],
+        ['change', 'বিষয় কার্ড ও চিপ নতুন স্টাইলে সাজানো হয়েছে; “সব দেখুন” ও আলাদা মূল-বিষয় পেজ সরানো হয়েছে এবং নিচের নেভিগেশনে চলমান ইনডিকেটর যোগ করা হয়েছে।', 'Topic cards and chips use a cleaner style, the see-all and separate parent-topic pages are removed, and the bottom navigation now has a sliding indicator.'],
+        ['fix', 'লাইট মোডে মডালের ধাপগুলোর ব্যাকগ্রাউন্ড ও নিচের নেভিগেশনের কাহাফ আইকনের ওজন ঠিক করা হয়েছে।', 'Fixed the modal step background in light mode and the Kahf icon weight in the bottom navigation.']
+      ] },
       { d: '2026-12-19', v: '1.63.103', items: [
         ['change', 'বিষয়ভিত্তিক নতুন সংযোজন সাময়িকভাবে প্রত্যাহার করা হয়েছে কুরআনুল করিম ও মুসলিমবাংলা থেকে যোগ হওয়া বিষয়গুলো আরও যাচাই-বাছাইয়ের জন্য রাখা হয়েছে। বিষয় তালিকা আগের অবস্থায় (১,৮৫৬টি বিষয়)।', 'The newly added topic mappings were pulled back for further review while the topics from Quranul Karim and MuslimBangla are curated. The topic list is back to its previous state (1,856 topics).']
       ] },
