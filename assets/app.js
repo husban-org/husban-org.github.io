@@ -1351,10 +1351,15 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.106', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
+    const HUSBAN_VERSION = '1.63.107', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-20', v: '1.63.107', items: [
+        ['change', 'সব সার্চ বারের উচ্চতা একই (৫২ পিক্সেল, প্যাডিংসহ)।', 'Every search bar in the app is now the same height (52 px, padding included).'],
+        ['change', 'সব সার্চ আইকন ও ভয়েস আইকনের আকার ১৮ পিক্সেল, ওজন ও রং একই; ভয়েস আইকনের ওজন সার্চ আইকনের সাথে মেলানো হয়েছে।', 'All search and voice icons are 18 px with the same weight and colour; the voice icon weight now matches the search icon.'],
+        ['change', 'হোম কার্ডের শিরোনাম: “দৈনন্দিন জীবনের হাজারো প্রশ্নের কুরআনমুখী সমাধান”।', 'The home card heading now reads “Everyday life’s thousands of questions, answered through the Quran”.']
+      ] },
       { d: '2026-12-20', v: '1.63.106', items: [
         ['change', 'ছোট পর্দায় জিজ্ঞাসা পেজের বিষয়/আয়াতের ট্যাব পুরো প্রস্থে বিস্তৃত হয়।', 'On small screens the Ask topics/verses tabs fill the full width.'],
         ['change', 'উপরের বারে থিম বাটন সরানো হয়েছে; থিম এখন মোবাইল বা কম্পিউটারের সেটিং অনুযায়ী চলে।', 'The top-bar theme button is removed; the theme now follows the device setting.'],
