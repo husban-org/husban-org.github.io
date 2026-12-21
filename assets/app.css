@@ -1904,9 +1904,6 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 /* unified card radius: quick actions and supporting info cards */
 .quick-tile, .info-note, .hero-act-pill { border-radius: 16px; }
 
-/* home tiles under the mission and intention cards */
-#xTiles .quick-row.qr4 { grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
-@media (min-width: 901px) { #xTiles .quick-row.qr4 { grid-template-columns: repeat(4, 1fr); } }
 #xHome:empty, #xAmalHome:empty { display: none; }
 
 /* character mission v2 */
