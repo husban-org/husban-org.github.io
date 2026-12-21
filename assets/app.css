@@ -3324,3 +3324,6 @@ body.home-page #darkBtn { display: inline-grid !important; }
 
 /* Ayah number badge: hugs its text, with equal padding top/bottom and left/right. */
 .q-ayah-top > .badge { display: inline-flex; box-sizing: border-box; width: fit-content; flex: none; align-self: flex-start; align-items: center; padding: 3px 11px; line-height: 1.15; }
+
+/* Go-deeper buttons: more space on the left of the label. */
+.q-td-btn, .ak-q-td-btn { padding-left: 18px !important; }
