@@ -3321,3 +3321,6 @@ body.home-page #darkBtn { display: inline-grid !important; }
 /* Ayah number badge in light mode: white, so it stands out from the #f2f5f9 card. */
 :where(:root:not([data-theme="dark"])) .q-ayah .q-ayah-top .badge,
 :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: #ffffff; }
+
+/* Ayah number badge: hugs its text, with equal padding top/bottom and left/right. */
+.q-ayah-top > .badge { display: inline-flex; box-sizing: border-box; width: fit-content; flex: none; align-self: flex-start; align-items: center; padding: 3px 11px; line-height: 1.15; }
