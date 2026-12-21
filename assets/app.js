@@ -3845,7 +3845,7 @@
       const h = xMisHome(), th = `<div class="quick-row">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
 `;
       if (force || h !== xHomeHtml) { xHomeHtml = h; el.innerHTML = h; }
-      const tl = document.getElementById('xTiles'); if (tl && (force || th !== tl.dataset.h)) { tl.dataset.h = th; tl.innerHTML = th; }
+      const tl = document.getElementById('xTiles'); if (tl && (force || th !== tl.dataset.h)) { tl.dataset.h = th; tl.innerHTML = th; const tr = tl.querySelector('.quick-row'); if (tr && window.xMoonBtn) tr.appendChild(window.xMoonBtn); }
       xStatRings();
       const qs = document.getElementById('xQStat');
       if (qs) {
@@ -12853,6 +12853,7 @@ function pushInit() {
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
       const ah = document.createElement('div'); ah.id = 'xAmalHome'; ah.setAttribute('data-notr', ''); xh.after(ah); const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); ah.after(xt);
       om.classList.add('x-om');
+      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home)');
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
       const sp = document.querySelector('.card.x-go .stat-pair'); if (sp) { const qs = document.createElement('div'); qs.id = 'xQStat'; qs.className = 'stat-q'; qs.setAttribute('data-notr', ''); qs.setAttribute('role', 'button'); qs.tabIndex = 0; qs.onclick = e => { e.stopPropagation(); openQuran(0); }; sp.after(qs); }
       /* v1.63.43: the Quran-and-science card now lives on the Ilm tab, so it is no longer moved onto Home */

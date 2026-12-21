@@ -3170,14 +3170,14 @@ body.secondary-page .topbar-page-title { display: flex; }
 @media (max-width:720px) { .life-home-break { display:inline; } }
 .life-home-link:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 /* Supplied orb artwork behind each home action icon. */
-#tab-timeline > .om-btn { --home-orb:url("../images/gradient-orbs/01-emerald-lime.svg"); }
+#xTiles .om-btn { --home-orb:url("../images/gradient-orbs/01-emerald-lime.svg"); }
 #xHome .x-mis-card0 { --home-orb:url("../images/gradient-orbs/02-lavender-cobalt.svg"); }
 #xAmalHome .x-amal-home { --home-orb:url("../images/gradient-orbs/03-magenta-sunset.svg"); }
 #xTiles .quick-tile:nth-child(1) { --home-orb:url("../images/gradient-orbs/04-deep-ocean.svg"); }
 #xTiles .quick-tile:nth-child(2) { --home-orb:url("../images/gradient-orbs/05-amber-coral.svg"); }
 #xTiles .quick-tile:nth-child(3) { --home-orb:url("../images/gradient-orbs/06-aqua-teal.svg"); }
 #xTiles .quick-tile:nth-child(4) { --home-orb:url("../images/gradient-orbs/07-violet-indigo.svg"); }
-#tab-timeline > .om-btn { --flow-a:rgba(164,245,69,.65); --flow-b:rgba(25,205,190,.6); }
+#xTiles .om-btn { --flow-a:rgba(164,245,69,.65); --flow-b:rgba(25,205,190,.6); }
 #xHome .x-mis-card0 { --flow-a:rgba(193,157,255,.6); --flow-b:rgba(77,128,239,.55); }
 #xAmalHome .x-amal-home { --flow-a:rgba(255,125,181,.6); --flow-b:rgba(255,174,104,.55); }
 #xTiles .quick-tile:nth-child(1) { --flow-a:rgba(40,157,235,.6); --flow-b:rgba(71,92,216,.55); }
