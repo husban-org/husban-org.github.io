@@ -3338,9 +3338,10 @@ body.home-page #darkBtn { display: inline-grid !important; }
 /* Mobile bottom nav: a floating pill. Inactive tabs are icon-only discs; the active tab grows into a capsule with its lime icon disc and label. Desktop is unchanged. */
 @media (max-width: 720px) {
   .topbar nav.tabs {
-    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); top: auto;
-    z-index: 900; margin: 0; max-width: none; box-sizing: border-box;
-    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    position: fixed; left: 50%; right: auto; bottom: calc(12px + env(safe-area-inset-bottom)); top: auto;
+    transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px);
+    z-index: 900; margin: 0; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; gap: 2px;
     padding: 5px; border-radius: 999px; background: var(--surface);
     box-shadow: 0 8px 24px rgba(0, 15, 47, 0.14);
   }

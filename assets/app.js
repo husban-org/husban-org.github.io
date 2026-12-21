@@ -1373,6 +1373,7 @@
       { d: '2026-12-21', v: '1.63.109', items: [
         ['change', 'হোমের "আজকের সংকল্প" কার্ডের নাম এখন "আমালুস সালিহা"; আলাদা "আমালুস সালিহা" টাইল সরানো হয়েছে, তাই একই জিনিস দুবার দেখাবে না।', 'The home "Today\'s intentions" card is now called "Good deeds"; the separate Good deeds tile is removed, so the same thing no longer shows twice.']
         ['change', 'মোবাইলে নিচের মেনু এখন ভাসমান pill: ঘোরানো কোণা, কিনারা থেকে দূরে। সক্রিয় ট্যাব একটা capsule হয়ে লাইম আইকন আর নামসহ খোলে; বাকিগুলো শুধু আইকনের গোল বৃত্ত।', 'On mobile the bottom menu is a floating pill. The active tab opens into a capsule with its lime icon and name; the others are icon-only circles.']
+        ['change', 'মোবাইলের নিচের মেনু এখন মাঝে বসে, ট্যাবগুলো একে অপরের কাছাকাছি; বারের প্রস্থ ট্যাবের সমান।', 'The mobile bottom menu is centred, its tabs sit close together, and the bar is as wide as its tabs.']
       ] },
       { d: '2026-12-21', v: '1.63.108', items: [
         ['change', 'হালকা মোডে কার্ড/রো এবং আয়াত কার্ডের ভেতরের শব্দ, বাটন, ব্যাজ ও নোটের ব্যাকগ্রাউন্ড #e2e7ee থেকে #f2f5f9 করা হয়েছে; সেটিংস মোডালের নিউট্রাল কন্ট্রোলও একই রং পেয়েছে।', 'In light mode, card/row backgrounds and verse-card word, button, badge, and note surfaces were lightened from #e2e7ee to #f2f5f9; Settings modal neutral controls now match.'],
