@@ -3331,3 +3331,6 @@ body.home-page #darkBtn { display: inline-grid !important; }
 /* Light mode: the go-deeper button is white on the grey verse card, but on a white card (dua sections, verse cards inside modals) it takes a light grey so it does not disappear. */
 :where(:root:not([data-theme="dark"])) .modal-box:has(.x-vcard) .q-ayah .q-td-btn,
 :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-td-btn { background: #f2f5f9; }
+/* The count on a light go-deeper button on a white card: a little darker so it stands out from the button. */
+:where(:root:not([data-theme="dark"])) .modal-box:has(.x-vcard) .q-ayah .q-td-btn b,
+:where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-td-btn b { background: #e2e7ee !important; }
