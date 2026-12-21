@@ -3317,3 +3317,7 @@ body.home-page #darkBtn { display: inline-grid !important; }
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) #xAsmaCard { background: var(--surface-2); }
 }
+
+/* Ayah number badge in light mode: a grey of its own, so it does not vanish into the #f2f5f9 card. */
+:where(:root:not([data-theme="dark"])) .q-ayah .q-ayah-top .badge,
+:where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: #e2e7ee; }
