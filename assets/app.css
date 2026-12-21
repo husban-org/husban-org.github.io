@@ -3318,12 +3318,13 @@ body.home-page #darkBtn { display: inline-grid !important; }
   :where(:root:not([data-theme="light"])) #xAsmaCard { background: var(--surface-2); }
 }
 
-/* Ayah number badge in light mode: white, so it stands out from the #f2f5f9 card. */
-:where(:root:not([data-theme="dark"])) .q-ayah .q-ayah-top .badge,
-:where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: #ffffff; }
+/* Ayah number badge in light mode: white on the grey #f2f5f9 card, grey where the card itself is white (dua sections and verse cards inside modals), so it never disappears. */
+:where(:root:not([data-theme="dark"])) .q-ayah .q-ayah-top .badge { background: #ffffff; }
+:where(:root:not([data-theme="dark"])) .modal-box:has(.x-vcard) .q-ayah .q-ayah-top .badge,
+:where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: #e2e7ee; }
 
 /* Ayah number badge: hugs its text, with equal padding top/bottom and left/right. */
-.q-ayah-top > .badge { display: inline-flex; box-sizing: border-box; width: fit-content; flex: none; align-self: flex-start; align-items: center; padding: 3px 11px; line-height: 1.15; }
+.q-ayah-top > .badge { display: inline-flex; box-sizing: border-box; width: fit-content; flex: none; align-self: flex-start; align-items: center; padding: 3px 8px; line-height: 1.15; }
 
 /* Go-deeper buttons: more space on the left of the label. */
 .q-td-btn, .ak-q-td-btn { padding-left: 18px !important; }
