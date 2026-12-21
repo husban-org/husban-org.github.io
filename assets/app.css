@@ -872,7 +872,7 @@
     .sci-page { position: fixed; inset: 0; z-index: 990; background: var(--bg); color: var(--text); overflow-y: auto; display: none; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .sci-page.open { display: block; }
     .sci-wrap { max-width: 860px; margin: 0 auto; padding: 0 18px calc(32px + env(safe-area-inset-bottom)); }
-    .sci-bar { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 14px 0 12px; }
+    .sci-bar { position: sticky; top: 0; z-index: 10; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 14px 0 12px; }
     .sci-bar-t { flex: 1; min-width: 0; font-size:18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sci-bar .x-btn { background: var(--surface); border: 0; flex-shrink: 0; }
     .sci-lead { margin: 2px 0 14px; color: var(--muted); line-height: 1.6; font-size:15px; } .sci-lead b { color: var(--text); font-weight: 500; white-space: nowrap; }
