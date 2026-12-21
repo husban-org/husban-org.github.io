@@ -1286,7 +1286,7 @@
           ['সবার উপরে কুরআনের কার্ড। চাপ দিলে কুরআন পড়ার পাতা খোলে।', 'The Quran card is on top. Tap it to open the reader.'],
           ['তার নিচে "এখন চলছে" কার্ড। দিনের কোন পর্ব চলছে, কতক্ষণ বাকি, আর এই পর্বের আমলগুলো দেখায়। আমল শেষ হলে গোল ঘরে টিক দিন।', 'Below it, the "Now" card shows the current part of the day, the time left and its deeds. Tick the circle when a deed is done.'],
           ['তারপর "এক মিনিট"। মন অস্থির হলে এখানে চাপ দিন। একটা আয়াত আর ছোট একটা কাজ পাবেন।', 'Then "One minute". Tap it when your mind is restless. You get a verse and one small thing to do.'],
-          ['তারপর চরিত্র সংশোধন, আমালুস সালিহা, স্ক্রল স্টপার, তাফাক্কুর আর আল্লাহকে চিনুন।', 'Then character mission, today’s intentions, scroll stopper, good deeds, tafakkur and Know Allah.'],
+          ['তারপর চরিত্র সংশোধন, আজকের সংকল্প, স্ক্রল স্টপার, আমালুস সালিহা, তাফাক্কুর আর আল্লাহকে চিনুন।', 'Then character mission, today’s intentions, scroll stopper, good deeds, tafakkur and Know Allah.'],
           ['উপরের চাঁদ আইকনে চাপলে হালকা বা গাঢ় থিম বদলায়। পাশের গিয়ার আইকনে সেটিংস, আর ইনবক্স আইকনে বার্তা।', 'The moon icon switches light and dark theme. The gear opens settings, and the inbox icon opens messages.']
         ]) +
         G('menu_book', 'কুরআন পড়া', 'Reading the Quran', [
@@ -1324,7 +1324,7 @@
           ['ভুল হয়ে গেলে "আমি ভুল করে ফেলেছি" চাপুন। মিশন আবার প্রথম দিন থেকে শুরু হবে, কিন্তু ভুলের হিসাব থেকে যাবে।', 'If you slip, tap "I made a mistake". The mission goes back to day one, but the count of mistakes stays.'],
           ['মিশন ছেড়ে দিতে চাইলে "মিশন বন্ধ করুন" চাপুন।', 'To give up a mission, tap "End mission".']
         ]) +
-        G('task_alt', 'আমালুস সালিহা', 'Good deeds', [
+        G('task_alt', 'আজকের সংকল্প ও আমালুস সালিহা', 'Intentions and good deeds', [
           ['সকালে আজ কোন কোন সৎকর্ম করবেন তা বেছে নিন। সেগুলো হোমে আসবে।', 'In the morning pick the good deeds you will do. They appear on Home.'],
           ['কাজ শেষ হলে চাপ দিয়ে টিক দিন। দিনের শেষে কতটা হলো দেখা যাবে।', 'Tap to tick a deed when done. At day end you see how many were done.']
         ]) +
@@ -1366,15 +1366,10 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.109', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২১ ডিসেম্বর ২০২৬', '21 December 2026'];
+    const HUSBAN_VERSION = '1.63.108', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২১ ডিসেম্বর ২০২৬', '21 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
-      { d: '2026-12-21', v: '1.63.109', items: [
-        ['change', 'হোমের "আজকের সংকল্প" কার্ডের নাম এখন "আমালুস সালিহা"; আলাদা "আমালুস সালিহা" টাইল সরানো হয়েছে, তাই একই জিনিস দুবার দেখাবে না।', 'The home "Today\'s intentions" card is now called "Good deeds"; the separate Good deeds tile is removed, so the same thing no longer shows twice.']
-        ['change', 'মোবাইলে নিচের মেনু এখন ভাসমান pill: ঘোরানো কোণা, কিনারা থেকে দূরে। সক্রিয় ট্যাব একটা capsule হয়ে লাইম আইকন আর নামসহ খোলে; বাকিগুলো শুধু আইকনের গোল বৃত্ত।', 'On mobile the bottom menu is a floating pill. The active tab opens into a capsule with its lime icon and name; the others are icon-only circles.']
-        ['change', 'মোবাইলের নিচের মেনু এখন মাঝে বসে, ট্যাবগুলো একে অপরের কাছাকাছি; বারের প্রস্থ ট্যাবের সমান।', 'The mobile bottom menu is centred, its tabs sit close together, and the bar is as wide as its tabs.']
-      ] },
       { d: '2026-12-21', v: '1.63.108', items: [
         ['change', 'হালকা মোডে কার্ড/রো এবং আয়াত কার্ডের ভেতরের শব্দ, বাটন, ব্যাজ ও নোটের ব্যাকগ্রাউন্ড #e2e7ee থেকে #f2f5f9 করা হয়েছে; সেটিংস মোডালের নিউট্রাল কন্ট্রোলও একই রং পেয়েছে।', 'In light mode, card/row backgrounds and verse-card word, button, badge, and note surfaces were lightened from #e2e7ee to #f2f5f9; Settings modal neutral controls now match.'],
         ['change', 'খোলা দোয়া/জিকর সেকশনে আয়াত কার্ড সাদা এবং এর ভেতরের অংশ #f2f5f9 করা হয়েছে; আসমা কার্ডও হালকা মোডে সাদা ও ডার্ক মোডে একটু আলাদা দেখায়।', 'In open dua/dhikr sections the verse card is now white with #f2f5f9 inner surfaces; the Asma card is white in light mode and better separated in dark mode.'],
@@ -3847,7 +3842,7 @@
       const c = xDeed(), p = xPeriod(), night = ['evening', 'night', 'late_night'].includes(p), muh = !!xS().muh[xToday()], shk = !!xS().shukr[xToday()], am = xAmalCount(), amd = xS().amal[xToday()], s = xSignToday(), tf = xS().tf[xToday()];
       const tile = (fn, ic, t, sub) => `<button type="button" class="quick-tile" onclick="${fn}">${ic === 'allahu' ? '<span class="home-orb-icon"><span class="ms ic-allahu"></span></span>' : `<span class="ms">${ic}</span>`}<span><strong>${t}</strong><small>${sub}</small></span></button>`;
       const un = (state.urge || {})[xToday()] || 0;
-      const h = xMisHome(), th = `<div class="quick-row">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
+      const h = xMisHome(), th = `<div class="quick-row qr2 qr4">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenAmal()', 'task_alt', L('আমালুস সালিহা', 'Good deeds'), am.n ? L(`আজ ${toBn(am.n)}টির মধ্যে ${toBn(am.d)}টি হয়েছে`, `${am.d} of ${am.n} done today`) : L('সৎকর্ম শুরু করুন', 'Start a good deed'))}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
 `;
       if (force || h !== xHomeHtml) { xHomeHtml = h; el.innerHTML = h; }
       const tl = document.getElementById('xTiles'); if (tl && (force || th !== tl.dataset.h)) { tl.dataset.h = th; tl.innerHTML = th; }
@@ -3866,8 +3861,8 @@
       }
       const ah = document.getElementById('xAmalHome');
       if (ah) {
-        const a2 = amd && amd.items.length ? `<div class="x-amal-home"><div class="x-amal-hd"><span><span class="ms ms-sm">task_alt</span>${L('আমালুস সালিহা', 'Good deeds')}<small>${qNum(am.d)}/${qNum(am.n)}</small></span><button type="button" class="mini-btn" onclick="xOpenAmal()">${L('বদলান', 'Edit')}</button></div>${amd.items.map((it, i) => `<button type="button" class="x-sh ${amd.done[it] ? 'on' : ''}" onclick="xAmalDone(${i})"><span class="ms">${amd.done[it] ? 'check_circle' : 'radio_button_unchecked'}</span><span>${qEsc(xAmalTxt(it))}</span></button>`).join('')}</div>`
-          : `<button type="button" class="x-amal-home x-amal-empty" onclick="xOpenAmal()"><span class="ms">task_alt</span><span><strong>${L('আমালুস সালিহা', 'Good deeds')}</strong><small>${L('আজ কোন সৎকর্ম করব, ঠিক করে নিন', 'Decide which good deeds you will do today')}</small></span><span class="ms om-go">arrow_forward</span></button>`;
+        const a2 = amd && amd.items.length ? `<div class="x-amal-home"><div class="x-amal-hd"><span><span class="ms ms-sm">task_alt</span>${L('আজকের সংকল্প', 'Today\u2019s intentions')}<small>${qNum(am.d)}/${qNum(am.n)}</small></span><button type="button" class="mini-btn" onclick="xOpenAmal()">${L('বদলান', 'Edit')}</button></div>${amd.items.map((it, i) => `<button type="button" class="x-sh ${amd.done[it] ? 'on' : ''}" onclick="xAmalDone(${i})"><span class="ms">${amd.done[it] ? 'check_circle' : 'radio_button_unchecked'}</span><span>${qEsc(xAmalTxt(it))}</span></button>`).join('')}</div>`
+          : `<button type="button" class="x-amal-home x-amal-empty" onclick="xOpenAmal()"><span class="ms">task_alt</span><span><strong>${L('আজকের সংকল্প', 'Today\u2019s intentions')}</strong><small>${L('আজ কোন সৎকর্ম করব, ঠিক করে নিন', 'Decide which good deeds you will do today')}</small></span><span class="ms om-go">arrow_forward</span></button>`;
         if (force || a2 !== xAmalHtml) { xAmalHtml = a2; ah.innerHTML = a2; }
       }
       xSetPaint();
@@ -9060,10 +9055,11 @@ const qStudy = (() => {
       { s: '#nowCard', t: ['এখন কোন সময় চলছে', 'What time it is now'], d: ['চলমান পর্ব, কত সময় বাকি, আর এই সময়ের আমল এক নজরে। এখান থেকেই টিক দেওয়া যায়।', 'The current period, the time left and its practices at a glance. You can tick them right here.'] },
       { s: '.om-btn:not(.q-home)', t: ['এক মিনিট', 'One minute'], d: ['এখন কেমন লাগছে, বেছে নিন: অস্থির, ক্লান্ত, একাকী, রাগ, হিংসা, কৃতজ্ঞ, যা-ই হোক। এক মিনিট শ্বাস নিন, সেই অবস্থার একটা আয়াত নিয়ে ভাবুন। চাইলে আরও আয়াত দেখুন। তারপর ফোনটা রেখে দিন।', 'Pick how you feel: restless, tired, lonely, angry, envious, grateful, anything. Breathe for a minute and reflect on a verse for that state. See more verses if you like. Then put the phone down.'] },
       { s: '#xHome .x-mis-card', t: ['চরিত্র সংশোধন', 'Character mission'], d: ['আল্লাহ যা নিষেধ করেছেন, এমন একটা অভ্যাস বেছে নিয়ে ৪০ দিনের মিশন শুরু করুন। প্রতিদিন জানান মিশনে আছেন কি না। না পারলে কারণটা লিখে রাখুন, নিজেকে চিনতে কাজে দেবে।', 'Pick a habit Allah has forbidden and start a 40 day mission. Each day say whether you kept to it. If you slipped, note why; it helps you know yourself.'] },
-      { s: '#xAmalHome', t: ['আমালুস সালিহা', 'Good deeds'], d: ['আজ যে সৎকর্মগুলো করবেন বলে ঠিক করেছেন, সেগুলো এখানে থাকে। কাজ হয়ে গেলে এখান থেকেই টিক দিন।', 'The good deeds you resolved to do today stay here. Tick them right here as you do them.'] },
+      { s: '#xAmalHome', t: ['আজকের সংকল্প', 'Today\u2019s intentions'], d: ['আজ যে সৎকর্মগুলো করবেন বলে ঠিক করেছেন, সেগুলো এখানে থাকে। কাজ হয়ে গেলে এখান থেকেই টিক দিন।', 'The good deeds you resolved to do today stay here. Tick them right here as you do them.'] },
       { s: '#xTiles .quick-tile:nth-child(1)', t: ['স্ক্রল স্টপার', 'Scroll stopper'], d: ['ফেসবুক বা রিলসে ঢুকতে ইচ্ছে হলে আগে এখানে চাপ দিন। সময়, মৃত্যু আর অনর্থক কাজ থেকে দূরে থাকা নিয়ে একটি আয়াত আসবে। কতবার নিজেকে থামালেন, তার হিসাবও থাকে।', 'When you feel like opening Facebook or reels, tap here first. One verse appears, on time, death and leaving idle things. It also counts how often you stopped yourself.'] },
-      { s: '#xTiles .quick-tile:nth-child(2)', t: ['তাফাক্কুর', 'Tafakkur'], d: ['প্রতিদিন আল্লাহর একটা নিদর্শন। আগে ফোন থেকে চোখ সরিয়ে দেখুন, তারপর আয়াত পড়ুন, শেষে এক মিনিট নীরবে ভেবে নিজের উপলব্ধি লিখে রাখুন।', 'One sign of Allah each day. First look away from the phone, then read the verses, then think in silence for a minute and write what you realised.'] },
-      { s: '#xTiles .quick-tile:nth-child(3)', t: ['আল্লাহকে চিনুন', 'Know Allah'], d: ['কুরআনে আসা আল্লাহর প্রতিটা নাম তাঁর একটা পরিচয়। নামের অর্থ, আমার জীবনে সেই পরিচয় কোথায় দেখা যায়, একটা আয়াত আর একটা প্রশ্ন। চাইলে নিজে নিজে চলতে থাকে।', 'Each name of Allah in the Quran tells who He is. Its meaning, where it shows in my own life, a verse and a question. It can play by itself.'] },
+      { s: '#xTiles .quick-tile:nth-child(2)', t: ['আমালুস সালিহা', 'Good deeds'], d: ['আজ কোন কোন সৎকর্ম করবেন, সকালেই বেছে রাখুন। আল্লাহর উপর ভরসা করে সংকল্প করুন, তারপর একটা একটা করে টিক দিন।', 'Choose in the morning which good deeds you will do today. Resolve with trust in Allah, then tick them off one by one.'] },
+      { s: '#xTiles .quick-tile:nth-child(3)', t: ['তাফাক্কুর', 'Tafakkur'], d: ['প্রতিদিন আল্লাহর একটা নিদর্শন। আগে ফোন থেকে চোখ সরিয়ে দেখুন, তারপর আয়াত পড়ুন, শেষে এক মিনিট নীরবে ভেবে নিজের উপলব্ধি লিখে রাখুন।', 'One sign of Allah each day. First look away from the phone, then read the verses, then think in silence for a minute and write what you realised.'] },
+      { s: '#xTiles .quick-tile:nth-child(4)', t: ['আল্লাহকে চিনুন', 'Know Allah'], d: ['কুরআনে আসা আল্লাহর প্রতিটা নাম তাঁর একটা পরিচয়। নামের অর্থ, আমার জীবনে সেই পরিচয় কোথায় দেখা যায়, একটা আয়াত আর একটা প্রশ্ন। চাইলে নিজে নিজে চলতে থাকে।', 'Each name of Allah in the Quran tells who He is. Its meaning, where it shows in my own life, a verse and a question. It can play by itself.'] },
       { s: '#dayViewSeg', up: '.card', t: ['পুরো দিনের ছবি', 'The whole day'], d: ['বারে দিনের আটটা পর্ব দেখুন। ২৪ ঘণ্টার টাইমলাইনে দেখুন কখন কী করেছেন।', 'See the eight periods on the bar. The 24 hour timeline shows what you did and when.'] },
       { s: '#periodsContainer .period-card', t: ['পর্বের কার্ড', 'Period cards'], d: ['শিরোনামে চাপলে কার্ড খোলে। আমল শেষ হলে টিক দিন। ঘণ্টার আইকনে চাপলে সেই সময়ের অ্যালার্ম চালু হয়, আইকনের রং বদলে যায়।', 'Tap the header to open a card. Tick a practice when it is done. Tap the bell to set an alarm for that time.'] },
       { s: '#sciHome', up: '.card', t: ['পড়ার জন্য লেখা', 'Things to read'], d: ['কুরআন ও বিজ্ঞান নিয়ে দুই শতাধিক লেখা। নিচে আছে কুরআনভিত্তিক আরও কিছু লেখা। পড়া শেষে সেভ বা শেয়ার করা যায়।', 'Over two hundred articles on the Quran and science, with more Quran based writings further down. You can save or share them.'] },
