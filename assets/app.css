@@ -3334,3 +3334,6 @@ body.home-page #darkBtn { display: inline-grid !important; }
 /* The count on a light go-deeper button on a white card: a little darker so it stands out from the button. */
 :where(:root:not([data-theme="dark"])) .modal-box:has(.x-vcard) .q-ayah .q-td-btn b,
 :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-td-btn b { background: #e2e7ee !important; }
+
+/* Mood/section navigator in the Ask answer body: 12px above it. */
+#xBody > .x-sb-nav { margin-top: 12px; }
