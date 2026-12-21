@@ -3366,7 +3366,7 @@ body.home-page #darkBtn { display: inline-grid !important; }
     flex: 0 1 auto; gap: 8px; padding: 0 16px 0 5px; background: var(--surface-2); color: var(--text); font-weight: 600;
   }
   .topbar nav.tabs .tab-btn.active .ms,
-  .topbar nav.tabs .tab-btn.active .tab-ic { background: var(--lime); color: var(--navy); }
+  .topbar nav.tabs .tab-btn.active .tab-ic { background: transparent; color: var(--text); padding: 0; }
   .topbar nav.tabs .tab-btn.active > span:last-child { font-size: 15px; line-height: 1; white-space: nowrap; }
   .topbar nav.tabs .tab-btn .tab-svg, .topbar nav.tabs .tab-btn .tab-lu { width: 1em; height: 1em; }
 }
