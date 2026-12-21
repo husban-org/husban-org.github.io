@@ -1366,10 +1366,18 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.108', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২১ ডিসেম্বর ২০২৬', '21 December 2026'];
+    const HUSBAN_VERSION = '1.63.109', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২১ ডিসেম্বর ২০২৬', '21 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-21', v: '1.63.109', items: [
+        ['fix', 'সূর্য ও চন্দ্রের পেজে উপরের হেডার টাইমলাইনের বর্তমান সময়ের মার্কারের উপরে থাকে; স্ক্রল করলে লেবেল হেডারের ওপর দিয়ে যায় না।', 'On the moon and sun pages the sticky header stays above the timeline marker, so its label no longer slides over the header.'],
+        ['change', 'হালকা মোডে আয়াত নম্বরের ব্যাজ ধূসর কার্ডে সাদা, সাদা কার্ডে (দোয়া সেকশন ও মোডালের ভেতর) হালকা ধূসর; লেখার দুপাশে সমান ৮px ফাঁক।', 'In light mode the ayah number badge is white on grey cards and light grey on white cards (dua sections and modals), with 8px on each side of its text.'],
+        ['change', 'গভীরে যান বাটনের বাঁ-ডান প্যাডিং সমান ১৪px; সাদা কার্ডে বাটন হালকা ধূসর এবং তার সংখ্যার ব্যাজ একটু গাঢ়।', 'Go-deeper buttons have equal 14px left and right padding; on white cards the button is light grey and its count a little darker.'],
+        ['change', 'উত্তরের "মুড" নেভিগেটরের উপরে ১২px ফাঁক।', 'A 12px gap above the mood navigator in answers.'],
+        ['change', 'হোমের আলাদা "আমালুস সালিহা" টাইল সরানো হয়েছে; টাইলগুলো এখন দুই কলামে সাজানো।', 'The separate Good deeds tile is removed from home; the tiles now sit in two columns.'],
+        ['change', 'চন্দ্র ও সূর্য বাটন এখন হোমের টাইল গ্রিডে আল্লাহকে চিনুন-এর পাশে, একই মাপ, লেখার অবস্থান ও সাদা আইকনে।', 'The moon and sun button now sits beside Know Allah in the tile grid, with the same size, text layout and white icon.']
+      ] },
       { d: '2026-12-21', v: '1.63.108', items: [
         ['change', 'হালকা মোডে কার্ড/রো এবং আয়াত কার্ডের ভেতরের শব্দ, বাটন, ব্যাজ ও নোটের ব্যাকগ্রাউন্ড #e2e7ee থেকে #f2f5f9 করা হয়েছে; সেটিংস মোডালের নিউট্রাল কন্ট্রোলও একই রং পেয়েছে।', 'In light mode, card/row backgrounds and verse-card word, button, badge, and note surfaces were lightened from #e2e7ee to #f2f5f9; Settings modal neutral controls now match.'],
         ['change', 'খোলা দোয়া/জিকর সেকশনে আয়াত কার্ড সাদা এবং এর ভেতরের অংশ #f2f5f9 করা হয়েছে; আসমা কার্ডও হালকা মোডে সাদা ও ডার্ক মোডে একটু আলাদা দেখায়।', 'In open dua/dhikr sections the verse card is now white with #f2f5f9 inner surfaces; the Asma card is white in light mode and better separated in dark mode.'],
