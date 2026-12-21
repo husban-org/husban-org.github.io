@@ -3337,3 +3337,6 @@ body.home-page #darkBtn { display: inline-grid !important; }
 
 /* Mood/section navigator in the Ask answer body: 12px above it. */
 #xBody > .x-sb-nav { margin-top: 12px; }
+
+/* home tiles under the mission and intention cards: two per row */
+#xTiles .quick-row { grid-template-columns: repeat(2, 1fr); }
