@@ -3348,13 +3348,13 @@ body.home-page #darkBtn { display: inline-grid !important; }
   .topbar nav.tabs .tab-btn {
     position: relative; flex: 0 0 auto; min-width: 0; box-sizing: border-box;
     display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px;
-    height: 46px; min-height: 46px; padding: 0; border: 0; border-radius: 999px;
+    height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 999px;
     background: transparent; color: var(--muted); font-size: 15px; font-weight: 500;
   }
   .topbar nav.tabs .tab-btn > .ms { flex: none; }
   .topbar nav.tabs .tab-btn .ms,
   .topbar nav.tabs .tab-btn .tab-ic {
-    width: 46px; height: 46px; box-sizing: border-box; padding: 0; margin: 0;
+    width: 40px; height: 40px; box-sizing: border-box; padding: 0; margin: 0;
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 22px; border-radius: 50%; background: transparent; color: var(--muted);
   }
