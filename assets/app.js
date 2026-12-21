@@ -3862,7 +3862,7 @@
       const ah = document.getElementById('xAmalHome');
       if (ah) {
         const a2 = amd && amd.items.length ? `<div class="x-amal-home"><div class="x-amal-hd"><span><span class="ms ms-sm">task_alt</span>${L('আজকের সংকল্প', 'Today\u2019s intentions')}<small>${qNum(am.d)}/${qNum(am.n)}</small></span><button type="button" class="mini-btn" onclick="xOpenAmal()">${L('বদলান', 'Edit')}</button></div>${amd.items.map((it, i) => `<button type="button" class="x-sh ${amd.done[it] ? 'on' : ''}" onclick="xAmalDone(${i})"><span class="ms">${amd.done[it] ? 'check_circle' : 'radio_button_unchecked'}</span><span>${qEsc(xAmalTxt(it))}</span></button>`).join('')}</div>`
-          : `<button type="button" class="x-amal-home x-amal-empty" onclick="xOpenAmal()"><span class="ms">task_alt</span><span><strong>${L('আজকের সংকল্প', 'Today\u2019s intentions')}</strong><small>${L('আজ কোন সৎকর্ম করব, ঠিক করে নিন', 'Decide which good deeds you will do today')}</small></span><span class="ms om-go">arrow_forward</span></button>`;
+          : '';
         if (force || a2 !== xAmalHtml) { xAmalHtml = a2; ah.innerHTML = a2; }
       }
       xSetPaint();
