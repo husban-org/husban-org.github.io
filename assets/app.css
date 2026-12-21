@@ -3334,3 +3334,38 @@ body.home-page #darkBtn { display: inline-grid !important; }
 
 /* Mood/section navigator in the Ask answer body: 12px above it. */
 #xBody > .x-sb-nav { margin-top: 12px; }
+
+/* Mobile bottom nav: a floating pill. Inactive tabs are icon-only discs; the active tab grows into a capsule with its lime icon disc and label. Desktop is unchanged. */
+@media (max-width: 720px) {
+  .topbar nav.tabs {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); top: auto;
+    z-index: 900; margin: 0; max-width: none; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 5px; border-radius: 999px; background: var(--surface);
+    box-shadow: 0 8px 24px rgba(0, 15, 47, 0.14);
+  }
+  .topbar nav.tabs .tab-btn {
+    position: relative; flex: 0 0 auto; min-width: 0; box-sizing: border-box;
+    display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; min-height: 46px; padding: 0; border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted); font-size: 15px; font-weight: 500;
+  }
+  .topbar nav.tabs .tab-btn > .ms { flex: none; }
+  .topbar nav.tabs .tab-btn .ms,
+  .topbar nav.tabs .tab-btn .tab-ic {
+    width: 46px; height: 46px; box-sizing: border-box; padding: 0; margin: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px; border-radius: 50%; background: var(--surface-2); color: var(--muted);
+  }
+  /* inactive tabs keep their name for screen readers but show only the disc */
+  .topbar nav.tabs .tab-btn:not(.active) > span:last-child {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .topbar nav.tabs .tab-btn.active {
+    flex: 0 1 auto; gap: 8px; padding: 0 16px 0 5px; background: var(--surface-2); color: var(--text); font-weight: 600;
+  }
+  .topbar nav.tabs .tab-btn.active .ms,
+  .topbar nav.tabs .tab-btn.active .tab-ic { background: var(--lime); color: var(--navy); }
+  .topbar nav.tabs .tab-btn.active > span:last-child { font-size: 15px; line-height: 1; white-space: nowrap; }
+  .topbar nav.tabs .tab-btn .tab-svg, .topbar nav.tabs .tab-btn .tab-lu { width: 1em; height: 1em; }
+}
