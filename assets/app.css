@@ -3326,5 +3326,8 @@ body.home-page #darkBtn { display: inline-grid !important; }
 /* Ayah number badge: hugs its text, with equal padding top/bottom and left/right. */
 .q-ayah-top > .badge { display: inline-flex; box-sizing: border-box; width: fit-content; flex: none; align-self: flex-start; align-items: center; padding: 3px 8px; line-height: 1.15; }
 
-/* Go-deeper buttons: more space on the left of the label. */
-.q-td-btn, .ak-q-td-btn { padding-left: 18px !important; }
+/* Go-deeper buttons: equal left and right padding. */
+.q-td-btn, .ak-q-td-btn { padding-left: 14px !important; padding-right: 14px !important; }
+/* Light mode: the go-deeper button is white on the grey verse card, but on a white card (dua sections, verse cards inside modals) it takes a light grey so it does not disappear. */
+:where(:root:not([data-theme="dark"])) .modal-box:has(.x-vcard) .q-ayah .q-td-btn,
+:where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-td-btn { background: #f2f5f9; }
