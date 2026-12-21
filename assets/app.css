@@ -3348,3 +3348,6 @@ body.home-page #darkBtn { display: inline-grid !important; }
 #xTiles .om-btn strong { display: block; font-weight: 700; line-height: 1.3; }
 #xTiles .om-btn span.om-sub { display: block; color: var(--muted); opacity: 1; margin-top: 4px; font-size: 16px; line-height: var(--lh-sec); }
 @media (max-width: 720px) { #xTiles .om-btn { flex-direction: column; justify-content: flex-start; align-items: flex-start; } }
+
+/* moon tile icon: white, like the one-minute icon */
+#xTiles .om-btn > .ms:first-child { color: #fff; }
