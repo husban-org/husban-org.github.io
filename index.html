@@ -39,8 +39,8 @@
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', darkBoot ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="assets/app.css?v=d2f3f12198">
-  <link rel="stylesheet" href="assets/ask.css?v=8a89e4aead">
+  <link rel="stylesheet" href="assets/app.css?v=854d0cd8a3">
+  <link rel="stylesheet" href="assets/ask.css?v=8aac873c72">
 </head>
 <body>
   <div class="container">
@@ -109,7 +109,7 @@
         <button id="topSearchBtn" class="ctrl-btn icon-only" type="button" title="প্রশ্ন খুঁজুন" aria-label="প্রশ্ন খুঁজুন"><span class="ms">search</span></button>
         <button id="darkBtn" class="ctrl-btn icon-only" title="থিম বদলান" aria-label="থিম বদলান"><span class="ms" id="darkIcon">dark_mode</span></button>
         <button id="settingsBtn" class="ctrl-btn icon-only" title="সেটিংস" aria-label="সেটিংস"><span class="ms">settings</span></button>
-        <button id="inboxBtn" class="ctrl-btn icon-only" title="ইনবক্স" aria-label="ইনবক্স" onclick="openInbox()"><span class="ms">inbox</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
+        <button id="inboxBtn" class="ctrl-btn icon-only" title="নোটিফিকেশন" aria-label="নোটিফিকেশন" onclick="openInbox()"><span class="ms">notifications</span><i class="ib-dot" id="inboxDot" data-notr hidden></i></button>
         <button id="homeCloseBtn" class="ctrl-btn icon-only" type="button" title="বন্ধ করুন" aria-label="বন্ধ করুন" onclick="location.hash = '#/'"><span class="ms">close</span></button>
       </div>
     </header>
@@ -420,7 +420,7 @@
     </div>
     </section>
     
-    <script src="assets/ask.js?v=934e49e415"></script>
+    <script src="assets/ask.js?v=7581dbc92d"></script>
 
     <!-- TAB 2: TASBIH & HAMD (69) -->
     <section id="tab-dhikr" class="tab-panel">
@@ -654,6 +654,12 @@
         <div class="lang-seg" data-notr role="group" aria-label="Language">
           <button type="button" data-lang="bn" class="active">বাংলা</button>
           <button type="button" data-lang="en">English</button>
+        </div>
+      </div>
+      <div class="set-row"><span class="set-lbl">ডার্ক/লাইট মোড</span>
+        <div class="lang-seg" id="themeSeg" role="group" aria-label="ডার্ক/লাইট মোড">
+          <button type="button" data-theme-opt="light">লাইট</button>
+          <button type="button" data-theme-opt="dark">ডার্ক</button>
         </div>
       </div>
       <div class="set-row"><span class="set-lbl">বিভাগ</span>
@@ -894,7 +900,7 @@
   <div class="modal-backdrop" id="inboxModal">
     <div class="modal-box">
       <div class="card-title">
-        <span class="title-left"><span class="ms">inbox</span><span>ইনবক্স</span></span>
+        <span class="title-left"><span class="ms">notifications</span><span>নোটিফিকেশন</span></span>
         <button class="mini-btn x-btn" onclick="closeModal('inboxModal')" title="বন্ধ" aria-label="বন্ধ"><span class="ms ms-sm">close</span></button>
       </div>
       <div id="inboxBody"></div>
@@ -1020,7 +1026,7 @@
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script src="assets/app.js?v=3e246a9b2e"></script>
+  <script src="assets/app.js?v=cbfa6cc01c"></script>
 
 
 </body>

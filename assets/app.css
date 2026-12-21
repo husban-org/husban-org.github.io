@@ -1260,7 +1260,7 @@
     .x-vfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; } .x-vfoot .q-acts { margin-left: auto; } .x-vfoot .q-acts .x-btn { background: var(--surface); }
     .x-vref { border: 0; background: none; padding: 0; font: inherit; color: var(--muted); font-size:14px; cursor: pointer; text-align: start; } .x-vref:hover { color: var(--text); text-decoration: underline; }
     .x-verse { margin-bottom: 16px; } .x-verse .q-note { background: var(--surface); } .x-pair .x-verse .q-note, .x-pair .x-vfoot .q-acts .x-btn, .x-pair .q-td-it { background: var(--bg); }
-    .q-td-btn { background: none; padding: 5px 0; } .q-td-btn b { background: var(--surface-3); color: var(--text); }
+    .q-td-btn { background: none; padding: 5px 6px; } .q-td-btn b { background: var(--surface-3); color: var(--text); }
     .x-amal-act { margin-bottom: 18px; }
     .x-ring.x-ring-lg { width: 190px; height: 190px; } .x-ring-lg .x-ring-in b { font-size:24px; }
     
@@ -2866,6 +2866,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 #nowPeriodName .live-pill { margin-left: 0; margin-right: 0; }
 #nowPeriodRange { margin-top: -13px; margin-bottom: -6px; }
 .top-prog-btn { margin-top: 12px; align-self: flex-start; }
+#xModal .modal-box .card-title > span.title-left { text-align: left; }
 .ilm-pane[hidden] { display: none; }
 .qp-from-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .qp-mode-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 16px; padding-right: 44px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font: inherit; min-height: 44px; }
@@ -2959,7 +2960,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-td-row .q-td { margin-top: 0; }
 .q-td-row .q-sajda { margin-left: auto; background: var(--lime); color: #000f2f; }
 .q-sajda { background: var(--lime); color: #000f2f; padding: 5px 12px; }
-#nowPeriodName { display: flex; align-items: center; width: 100%; }
+#nowPeriodName { display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
 .hero-timer { margin-left: auto; font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; display: inline-flex; align-items: center; line-height: 1; }
 /* TYPE SCALE phase: home roles per guide sec.4 */
 .hero-timer { font-weight: 400; }
@@ -3072,6 +3073,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-td-row .q-td-btn:not(.q-go):not(.q-mem-chip) { margin-right: -2px; }
 /* q-go matches the toolbox buttons above (round icon button) and sits at the far right */
 .q-td-row .q-go { margin-left: auto; width: 36px; height: 36px; min-width: 36px; padding: 0; justify-content: center; border-radius: 50%; background: var(--surface); color: var(--text); }
+#qVerses .q-td-row .q-go { padding: 0; }
 .q-td-row:has(.q-sajda) .q-go, .q-td-row:has(.q-mem-chip) .q-go { margin-left: 0; }
 /* মহিমা ঘোষণা (glorification) page: go-to-ayah always at the far right */
 .q-ayah[data-tasbih-id] .q-td-row .q-go { margin-left: auto; }
@@ -3079,8 +3081,12 @@ body.secondary-page .topbar-page-title { display: flex; }
 .q-tr { line-height: var(--lh-sec); }
 :root[data-theme="light"] .q-td-btn, :root[data-theme="light"] #qVerses .q-td-btn { background: var(--surface-2); }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .q-td-btn, :root:not([data-theme="dark"]) #qVerses .q-td-btn { background: var(--surface-2); } }
-:root[data-theme="light"] .q-td-row .q-go { background: var(--surface); }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .q-td-row .q-go { background: var(--surface); } }
+:root[data-theme="light"] .q-td-row .q-go { background: #ffffff; }
+:root[data-theme="light"] .x-vcard .q-ayah .q-td-row .q-go,
+:root[data-theme="light"] .modal-box:not(:has(.x-vcard)) .q-ayah .q-td-row .q-go { background: #f2f5f9; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .q-td-row .q-go { background: #ffffff; }
+  :root:not([data-theme="dark"]) .x-vcard .q-ayah .q-td-row .q-go,
+  :root:not([data-theme="dark"]) .modal-box:not(:has(.x-vcard)) .q-ayah .q-td-row .q-go { background: #f2f5f9; } }
 .dua-sec:not(.open) { background: var(--surface); }
 .home-period-sheet .hero-act-pill { border-radius: 16px; }
 #nowCard .hero-act-pill, #nowCard .hero-act-pill.done { border-radius: 16px; }
@@ -3218,8 +3224,9 @@ body.secondary-page .topbar-page-title { display: flex; }
     #topSearchBtn { display: none !important; }
     body.ask-page #topSearchBtn, body.topics-page #topSearchBtn, body.ilm-page #topSearchBtn, body.dhikr-page #topSearchBtn { display: inline-grid !important; }
 
-/* The top-bar theme button is hidden: the theme follows the device setting (light or dark). The element stays in the markup because app.js wires it at startup. */
+/* The top-bar theme button is shown on the home page only; the settings modal carries the theme switcher on every page. The element stays in the markup because app.js wires it at startup. */
 #darkBtn { display: none !important; }
+body.home-page #darkBtn { display: inline-grid !important; }
 
 /* One search height for every search bar in the app, padding included. */
 :root { --search-h: 52px; }
@@ -3241,3 +3248,72 @@ body.secondary-page .topbar-page-title { display: flex; }
 
 /* One size for every search and voice icon: 18px, the size of the voice icon. */
 .qh-search > .ms, .search-box > .ms, .sci-search > .ms, .q-srch-f > .ms, .q-srch-ic, .q-hero-s > .ms, .search-bar > .ak-ms, #homeSearchForm > .ak-ms, #catSearchBar > .ak-ms, #searchViewForm > .ak-ms, #topSearchBtn > .ms { font-size: 18px !important; }
+
+/* Light mode: cards, boxes and rows that used #e2e7ee take the lighter #f2f5f9. */
+:where(:root[data-theme="light"]) .action-card.done,
+:where(:root[data-theme="light"]) .verse-card.done,
+:where(:root[data-theme="light"]) .wk-verse.done,
+:where(:root[data-theme="light"]) .study-lesson-fact,
+:where(:root[data-theme="light"]) .sx-code,
+:where(:root[data-theme="light"]) .sx-dev,
+:where(:root[data-theme="light"]) .st-row,
+:where(:root[data-theme="light"]) #qDockPlan #qPlan .qp-from-selcard { background: #f2f5f9; }
+/* Settings modal: its neutral buttons, selects and segment controls use the same lighter surface. */
+:where(:root[data-theme="light"]) :where(#settingsModal) .mini-btn,
+:where(:root[data-theme="light"]) #settingsModal .modal-box .set-row .ctrl-select,
+:where(:root[data-theme="light"]) #settingsModal .modal-box .set-row .ctrl-btn,
+:where(:root[data-theme="light"]) #settingsModal .modal-box .set-row .lang-seg,
+:where(:root[data-theme="light"]) #settingsModal .set-row .st-btn { background: #f2f5f9; }
+/* Verse contents that used #e2e7ee (surface-3) take #f2f5f9; anything already white or another colour stays as it is. */
+:where(:root[data-theme="light"]) .modal-box .q-ayah .q-w,
+:where(:root[data-theme="light"]) .modal-box .q-ayah .q-w:hover,
+:where(:root[data-theme="light"]) .modal-box .q-ayah .q-acts .x-btn,
+:where(:root[data-theme="light"]) .modal-box .q-ayah .q-note { background: #f2f5f9; }
+:where(:root[data-theme="light"]) .q-ayah .q-w:hover,
+:where(:root[data-theme="light"]) .q-ayah .q-ayah-top .badge,
+:where(:root[data-theme="light"]) .q-ayah .om-ref,
+:where(:root[data-theme="light"]) .dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: #f2f5f9; }
+/* The name-of-Allah card sits white on the #f2f5f9 sheet in light mode. */
+:where(:root[data-theme="light"]) #xAsmaCard { background: #ffffff; }
+:where(:root[data-theme="light"]) .top-prog-btn { background: #ffffff; }
+:where(:root[data-theme="light"]) .dua-head .badge { background: #e2e7ee; }
+:where(:root[data-theme="light"]) .dua-sec.open .dua-body .q-ayah { background: #ffffff; }
+:where(:root[data-theme="light"]) .dua-sec.open .dua-body .q-ayah .q-w,
+:where(:root[data-theme="light"]) .dua-sec.open .dua-body .q-ayah .q-w:hover,
+:where(:root[data-theme="light"]) .dua-sec.open .dua-body .q-ayah .q-acts .x-btn,
+:where(:root[data-theme="light"]) .dua-sec.open .dua-body .q-ayah .q-note { background: #f2f5f9; }
+:root[data-theme="dark"] #xAsmaCard { background: var(--surface-2); }
+@media (prefers-color-scheme: light) {
+  :where(:root:not([data-theme="dark"])) .action-card.done,
+  :where(:root:not([data-theme="dark"])) .verse-card.done,
+  :where(:root:not([data-theme="dark"])) .wk-verse.done,
+  :where(:root:not([data-theme="dark"])) .study-lesson-fact,
+  :where(:root:not([data-theme="dark"])) .sx-code,
+  :where(:root:not([data-theme="dark"])) .sx-dev,
+  :where(:root:not([data-theme="dark"])) .st-row,
+  :where(:root:not([data-theme="dark"])) #qDockPlan #qPlan .qp-from-selcard { background: #f2f5f9; }
+  :where(:root:not([data-theme="dark"])) :where(#settingsModal) .mini-btn,
+  :where(:root:not([data-theme="dark"])) #settingsModal .modal-box .set-row .ctrl-select,
+  :where(:root:not([data-theme="dark"])) #settingsModal .modal-box .set-row .ctrl-btn,
+  :where(:root:not([data-theme="dark"])) #settingsModal .modal-box .set-row .lang-seg,
+  :where(:root:not([data-theme="dark"])) #settingsModal .set-row .st-btn { background: #f2f5f9; }
+  :where(:root:not([data-theme="dark"])) .modal-box .q-ayah .q-w,
+  :where(:root:not([data-theme="dark"])) .modal-box .q-ayah .q-w:hover,
+  :where(:root:not([data-theme="dark"])) .modal-box .q-ayah .q-acts .x-btn,
+  :where(:root:not([data-theme="dark"])) .modal-box .q-ayah .q-note { background: #f2f5f9; }
+  :where(:root:not([data-theme="dark"])) .q-ayah .q-w:hover,
+  :where(:root:not([data-theme="dark"])) .q-ayah .q-ayah-top .badge,
+  :where(:root:not([data-theme="dark"])) .q-ayah .om-ref,
+  :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-ayah-top .badge { background: #f2f5f9; }
+  :where(:root:not([data-theme="dark"])) #xAsmaCard { background: #ffffff; }
+  :where(:root:not([data-theme="dark"])) .top-prog-btn { background: #ffffff; }
+  :where(:root:not([data-theme="dark"])) .dua-head .badge { background: #e2e7ee; }
+  :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah { background: #ffffff; }
+  :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-w,
+  :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-w:hover,
+  :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-acts .x-btn,
+  :where(:root:not([data-theme="dark"])) .dua-sec.open .dua-body .q-ayah .q-note { background: #f2f5f9; }
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) #xAsmaCard { background: var(--surface-2); }
+}

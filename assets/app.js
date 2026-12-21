@@ -651,6 +651,7 @@
     function applyLangMode() {
       document.body.classList.toggle('hide-ar', !state.settings.showAr);
       document.getElementById('langToggleLabel').textContent = state.settings.showAr ? 'আরবিসহ' : 'শুধু অনুবাদ';
+      syncThemeSeg();
     }
 
 
@@ -1019,6 +1020,7 @@
     function switchTab(name) {
       const pageTitle = { dhikr: L('জিকর', 'Dhikr'), topics: L('বিষয়', 'Topics'), ilm: L('ইলম', 'Ilm'), ask: L('জিজ্ঞাসা', 'Ask') }[name];
       document.body.classList.toggle('secondary-page', !!pageTitle);
+      document.body.classList.toggle('home-page', name === 'timeline');
       document.body.classList.toggle('ask-page', name === 'ask');
       document.body.classList.toggle('topics-page', name === 'topics');
       document.body.classList.toggle('ilm-page', name === 'ilm');
@@ -1071,6 +1073,19 @@
       const d = isDarkNow();
       document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
       document.getElementById('darkIcon').textContent = d ? 'light_mode' : 'dark_mode';
+      syncThemeSeg();
+    }
+    // Settings modal theme switcher: the selected option and its labels follow the current theme and language.
+    function syncThemeSeg() {
+      const seg = document.getElementById('themeSeg');
+      if (!seg) return;
+      const dark = isDarkNow();
+      seg.querySelectorAll('button[data-theme-opt]').forEach(b => {
+        const on = (b.dataset.themeOpt === 'dark') === dark;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.textContent = b.dataset.themeOpt === 'dark' ? L('ডার্ক', 'Dark') : L('লাইট', 'Light');
+      });
     }
     function syncThemeFromStorage() {
       try {
@@ -1351,10 +1366,16 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.107', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২০ ডিসেম্বর ২০২৬', '20 December 2026'];
+    const HUSBAN_VERSION = '1.63.108', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২১ ডিসেম্বর ২০২৬', '21 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-21', v: '1.63.108', items: [
+        ['change', 'হালকা মোডে কার্ড/রো এবং আয়াত কার্ডের ভেতরের শব্দ, বাটন, ব্যাজ ও নোটের ব্যাকগ্রাউন্ড #e2e7ee থেকে #f2f5f9 করা হয়েছে; সেটিংস মোডালের নিউট্রাল কন্ট্রোলও একই রং পেয়েছে।', 'In light mode, card/row backgrounds and verse-card word, button, badge, and note surfaces were lightened from #e2e7ee to #f2f5f9; Settings modal neutral controls now match.'],
+        ['change', 'খোলা দোয়া/জিকর সেকশনে আয়াত কার্ড সাদা এবং এর ভেতরের অংশ #f2f5f9 করা হয়েছে; আসমা কার্ডও হালকা মোডে সাদা ও ডার্ক মোডে একটু আলাদা দেখায়।', 'In open dua/dhikr sections the verse card is now white with #f2f5f9 inner surfaces; the Asma card is white in light mode and better separated in dark mode.'],
+        ['change', 'ইনবক্স এখন নোটিফিকেশন নামে ও আইকনে দেখাবে; জিজ্ঞাসা পেজের আয়াত কার্ডের প্যাডিং এবং “গভীরে যান”/কুরআন-খোলার বাটনের প্যাডিং ঠিক করা হয়েছে।', 'Inbox is now labeled Notifications with a matching icon; Ask verse-card padding and Go deeper/Open-in-Quran button padding were fixed.'],
+        ['fix', 'পিরিয়ড শিটের অ্যাকশন পিল চাপলে পেজ ওভারলে মডালের পেছনে খোলার সমস্যা ঠিক করা হয়েছে; প্রোগ্রেস বাটন, সময়ের নামের মাঝামাঝি অ্যালাইনমেন্টও ঠিক করা হয়েছে।', 'Fixed period-sheet action pills opening a page overlay behind the modal; also fixed the progress button background and centered the current-period name.']
+      ] },
       { d: '2026-12-20', v: '1.63.107', items: [
         ['change', 'সব সার্চ বারের উচ্চতা একই (৫২ পিক্সেল, প্যাডিংসহ)।', 'Every search bar in the app is now the same height (52 px, padding included).'],
         ['change', 'সব সার্চ আইকন ও ভয়েস আইকনের আকার ১৮ পিক্সেল, ওজন ও রং একই; ভয়েস আইকনের ওজন সার্চ আইকনের সাথে মেলানো হয়েছে।', 'All search and voice icons are 18 px with the same weight and colour; the voice icon weight now matches the search icon.'],
@@ -2906,7 +2927,7 @@
       const checks = getEntryChecks(activeEntryDate);
       const actions = p.actions.map(a => {
         const done = !!checks[a.id];
-        return `<label class="hero-act-pill ${done ? 'done' : ''}"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${activeEntryDate}'); openHomePeriod('${id}')"><span>${catIcon(a.cat, 'sm')}</span><span>${a.title}</span></label>`;
+        return `<label class="hero-act-pill ${done ? 'done' : ''}"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${activeEntryDate}'); if (document.getElementById('qPage') && document.getElementById('qPage').classList.contains('open')) { closeModal('xModal'); } else { openHomePeriod('${id}'); }"><span>${catIcon(a.cat, 'sm')}</span><span>${a.title}</span></label>`;
       }).join('');
       xOpen('period', p.name, `<div class="x-lead">${fmtRange(r[0], r[1])}</div><div class="period-sheet-actions">${actions}</div>`);
       const modal = document.getElementById('xModal');
@@ -12895,6 +12916,7 @@ function pushInit() {
       citySel.onchange = e => { state.settings.city = e.target.value; saveState(); updateAllViews(); };
       document.getElementById('modeSelect').onchange = e => { state.settings.mode = e.target.value; saveState(); updateAllViews(); };
       document.getElementById('darkBtn').onclick = () => { state.settings.dark = !isDarkNow(); applyDarkMode(); saveState(); };
+      document.querySelectorAll('#themeSeg button[data-theme-opt]').forEach(b => b.onclick = () => { state.settings.dark = b.dataset.themeOpt === 'dark'; applyDarkMode(); saveState(); });
       document.getElementById('langToggleBtn').onclick = () => { state.settings.showAr = !state.settings.showAr; applyLangMode(); saveState(); };
       document.getElementById('settingsBtn').onclick = () => document.getElementById('settingsModal').classList.add('open');
       document.getElementById('modeHelpBtn').onclick = () => document.getElementById('helpModal').classList.add('open');
