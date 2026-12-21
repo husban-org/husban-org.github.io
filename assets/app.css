@@ -3340,3 +3340,11 @@ body.home-page #darkBtn { display: inline-grid !important; }
 
 /* home tiles under the mission and intention cards: two per row */
 #xTiles .quick-row { grid-template-columns: repeat(2, 1fr); }
+
+/* moon tile in the home grid: same size, padding, icon and text as the tiles beside it */
+#xTiles .om-btn { background: var(--surface); color: var(--text); border-radius: 16px; padding: 20px; margin: 0; gap: 10px; align-items: center; min-height: calc(var(--om-h, 84px) + 12px); box-sizing: border-box; width: auto; min-width: 0; }
+#xTiles .om-btn:hover { background: var(--surface-3); }
+#xTiles .om-btn > .ms:first-child { width: auto; height: auto; padding: 0; background: none; color: var(--text); font-size: 24px; border-radius: 0; flex-shrink: 0; animation: none; }
+#xTiles .om-btn .om-go { display: none; }
+#xTiles .om-btn strong { display: block; font-weight: 700; line-height: 1.3; }
+#xTiles .om-btn span.om-sub { display: block; color: var(--muted); opacity: 1; margin-top: 4px; font-size: 16px; line-height: var(--lh-sec); }
