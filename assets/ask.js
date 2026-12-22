@@ -17,11 +17,15 @@
     var s = String(h).replace(/^#\/?/, '');
     return s ? '#/ask/' + s : '#/ask';
   }
+  function askHideSkeleton() {
+    var sk = document.getElementById('askLoader');
+    if (sk && sk.parentNode) sk.parentNode.removeChild(sk);
+  }
   async function askBoot() {
     var askRoot = document.getElementById('tabAsk');
     var qStudy;
 
-const DATA = await askFetchData();
+const DATA = await askFetchData().finally(askHideSkeleton);
 const PR_CONS = {
       'ب': 'ব', 'ت': 'ত', 'ث': 'ছ', 'ج': 'জ', 'ح': 'হ', 'خ': 'খ', 'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য', 'س': 'স', 'ش': 'শ', 'ص': 'স', 'ض': 'দ',
       'ط': 'ত', 'ظ': 'য', 'غ': 'গ', 'ف': 'ফ', 'ق': 'ক্ব', 'ك': 'ক', 'ل': 'ল', 'م': 'ম', 'ن': 'ন', 'ه': 'হ'

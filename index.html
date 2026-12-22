@@ -40,7 +40,7 @@
     document.documentElement.setAttribute('data-theme', darkBoot ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="assets/app.css?v=41aa118436">
-  <link rel="stylesheet" href="assets/ask.css?v=0a081043e3">
+  <link rel="stylesheet" href="assets/ask.css?v=b2bd8169f9">
 </head>
 <body>
   <div class="container">
@@ -183,6 +183,7 @@
     <div id="tabAsk" class="ak-app">
 
 
+
 <div class="ak-container">
 
   <!-- ================= HOME ================= -->
@@ -215,6 +216,10 @@
     </div>
 
     <section id="categories" class="section" role="tabpanel" aria-labelledby="homeTabCategories">
+      <div id="askLoader" class="ask-loader" aria-busy="true" aria-label="প্রশ্নোত্তর লোড হচ্ছে">
+        <img class="ask-loader-logo" src="icons/husban-splash-logo.svg" alt="">
+        <div class="ask-loader-bar" aria-hidden="true"><i></i></div>
+      </div>
       <div class="lib-list" id="parentList"></div>
     </section>
 
@@ -420,7 +425,7 @@
     </div>
     </section>
     
-    <script src="assets/ask.js?v=917bfcd168"></script>
+    <script src="assets/ask.js?v=111d2e8404"></script>
 
     <!-- TAB 2: TASBIH & HAMD (69) -->
     <section id="tab-dhikr" class="tab-panel">
