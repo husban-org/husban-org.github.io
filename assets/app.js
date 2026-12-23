@@ -7087,6 +7087,7 @@ async function oaSync() {
 
     function topicsTabVisible() { return document.getElementById('tab-topics').classList.contains('active') && !document.getElementById('qPage').classList.contains('open'); }
     function topbarPageBack() {
+      if (document.body.classList.contains('ask-page') && typeof window.askBack === 'function') { window.askBack(); return; }
       if (!topicsTabVisible() || !qv.tcat) { goHome(); return; }
       const tp = qTp(), topic = tp && qv.ttopic != null ? tp.topics[qv.ttopic] : null;
       if (topic && topic.p >= 0) qTopicHomePick(topic.p);

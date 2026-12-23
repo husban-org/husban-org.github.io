@@ -116,6 +116,12 @@
     });
   }
   function askSetRoute(fn) { askRouteFn = fn; }
+  function askBack() {
+    var h = location.hash || '';
+    if (h.indexOf('#/ask') === 0 && askCurHash() !== '#/') { history.back(); return; }
+    if (typeof goHome === 'function') goHome();
+  }
+  window.askBack = askBack;
   /* Ask routes live under #/ask so the app router accepts them: #/ask, #/ask/c/…, #/ask/q/…, #/ask/s/… */
   function askCurHash() {
     var h = location.hash || '';
