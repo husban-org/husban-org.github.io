@@ -1532,7 +1532,7 @@ html[data-theme="dark"] #tabAsk .hero-meta p { color: var(--muted); }
 #tabAsk .step {
   display: flex; align-items: flex-start; gap: 10px;
   background: var(--surface-2); border-radius: 14px;
-  padding: 10px 12px;
+  padding: 18px;
   font-size: 15px; line-height: var(--lh-sec); color: var(--muted);
 }
 
@@ -1568,6 +1568,8 @@ html[data-theme="dark"] #tabAsk .hero-meta p { color: var(--muted); }
   display: flex; align-items: flex-start; gap: 8px;
   font-size: 15px; line-height: var(--lh-sec); color: var(--muted);
 }
+#tabAsk .about-list li > span:last-child { padding: 18px; background: var(--surface); border-radius: 14px; }
+html[data-theme="dark"] #tabAsk .about-list li > span:last-child { background: var(--surface-2); }
 
 #tabAsk .about-list li > .ak-ms { color: var(--accent); margin-top: 4px; font-size: 17px; }
 
