@@ -2,9 +2,71 @@
 (function () {
   var askBooted = false, askRouteFn = null, askReady = null;
   /* The data file is versioned by this script's own query string (see tools/stamp_assets.py). */
-  var askDataUrl = 'assets/ask-data.json' + ((document.currentScript && document.currentScript.src) ? new URL(document.currentScript.src).search : '');
-  function askFetchData() {
-    return fetch(askDataUrl).then(function (r) { if (!r.ok) throw new Error('ask data ' + r.status); return r.json(); });
+  var askVer = (document.currentScript && document.currentScript.src) ? new URL(document.currentScript.src).search : '';
+  var askIndexUrl = 'assets/ask-index.json' + askVer;
+  function askChunkUrl(i) { return 'assets/ask-details/' + ('0000' + i).slice(-4) + '.json' + askVer; }
+  function askProgress(frac) {
+    var bar = document.querySelector('#askLoader .ask-loader-bar');
+    var pct = document.getElementById('askLoaderPct');
+    if (!bar) return;
+    var fill = bar.querySelector('i');
+    if (frac == null) { fill.style.animation = ''; fill.style.transform = ''; if (pct) pct.textContent = ''; return; }
+    var p = Math.max(0.02, Math.min(1, frac));
+    fill.style.animation = 'none';
+    fill.style.transform = 'scaleX(' + p + ')';
+    if (pct) pct.textContent = String(Math.round(p * 100)).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }) + '%';
+  }
+  var askDbP = null;
+  function askDb() {
+    if (!askDbP) {
+      askDbP = new Promise(function (resolve, reject) {
+        var req = indexedDB.open('husban-ask', 1);
+        req.onupgradeneeded = function () { req.result.createObjectStore('data'); };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { reject(req.error); };
+      });
+    }
+    return askDbP;
+  }
+  function askCacheGet(key) {
+    var read = askDb().then(function (db) {
+      return new Promise(function (resolve) {
+        var r = db.transaction('data').objectStore('data').get(key);
+        r.onsuccess = function () { resolve(r.result || null); };
+        r.onerror = function () { resolve(null); };
+      });
+    }).catch(function () { return null; });
+    // A stuck IndexedDB connection must never block the page: fall back to the network.
+    var guard = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 2500); });
+    return Promise.race([read, guard]);
+  }
+  function askCachePut(key, val) {
+    askDb().then(function (db) {
+      db.transaction('data', 'readwrite').objectStore('data').put(val, key);
+    }).catch(function () {});
+  }
+  function askFetchJson(url, onProgress) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      var total = +(r.headers.get('Content-Length') || 0);
+      if (!r.body || !r.body.getReader) return r.json();
+      var reader = r.body.getReader(), chunks = [], got = 0;
+      return (function read() {
+        return reader.read().then(function (res) {
+          if (res.done) return new Blob(chunks).text().then(function (txt) { return JSON.parse(txt); });
+          chunks.push(res.value);
+          got += res.value.length;
+          if (onProgress) onProgress(total ? got / total : null);
+          return read();
+        });
+      })();
+    });
+  }
+  function askLoadIndex() {
+    return askCacheGet(askIndexUrl).then(function (cached) {
+      if (cached && cached.problems) return cached;
+      return askFetchJson(askIndexUrl, askProgress).then(function (j) { askCachePut(askIndexUrl, j); return j; });
+    });
   }
   function askSetRoute(fn) { askRouteFn = fn; }
   /* Ask routes live under #/ask so the app router accepts them: #/ask, #/ask/c/…, #/ask/q/…, #/ask/s/… */
@@ -25,7 +87,62 @@
     var askRoot = document.getElementById('tabAsk');
     var qStudy;
 
-const DATA = await askFetchData().finally(askHideSkeleton);
+const DATA = await askLoadIndex().finally(askHideSkeleton);
+DATA.problems.forEach(function (p) { p.guidance = p.guidance || ''; p.notes = p.notes || ''; p.qrefs = p.qrefs || []; p.qprose = p.qprose || []; });
+var askById = {};
+DATA.problems.forEach(function (p) { askById[p.id] = p; });
+var ASK_CHUNK = (DATA.meta && DATA.meta.detailChunk) || 250;
+var askChunkDone = {}, askChunkP = {}, askFillI = 0;
+function askChunkTotal() { return Math.ceil(DATA.problems.length / ASK_CHUNK); }
+function askChunkOf(id) { return Math.floor((+id) / ASK_CHUNK); }
+function askMergeChunk(c) {
+  Object.keys(c.problems || {}).forEach(function (id) { var p = askById[id]; if (!p) return; p.guidance = c.problems[id].guidance || ''; p.notes = c.problems[id].notes || ''; });
+  Object.keys(c.ayahs || {}).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) DATA.ayahs[k] = c.ayahs[k]; });
+  DATA.problems.forEach(function (p) { (p.refs || []).forEach(function (r) { if ((r.keys || []).some(function (k) { return c.ayahs && c.ayahs[k]; })) r.verses = r.keys.map(function (k) { return DATA.ayahs[k]; }); }); });
+}
+function askLoadChunk(i, quiet) {
+  if (i < 0 || i >= askChunkTotal()) return Promise.resolve();
+  if (askChunkDone[i]) return Promise.resolve();
+  if (askChunkP[i]) return askChunkP[i];
+  var url = askChunkUrl(i);
+  askChunkP[i] = askCacheGet(url).then(function (cached) {
+    if (cached) return cached;
+    return askFetchJson(url, quiet ? null : askProgress).then(function (c) { askCachePut(url, c); return c; });
+  }).then(function (c) {
+    if (c) askMergeChunk(c);
+    askChunkDone[i] = true;
+    delete askChunkP[i];
+  }).catch(function () { delete askChunkP[i]; });
+  return askChunkP[i];
+}
+function askSoftRefresh() {
+  var ae = document.activeElement;
+  if (ae && /^(input|textarea|select)$/i.test(ae.tagName)) return;
+  if (!/^#\/ask\/(c\/|q\/)/.test(location.hash)) return;
+  var y = window.scrollY;
+  if (askRouteFn) askRouteFn();
+  window.scrollTo(0, y);
+}
+function askFillAll() {
+  if (askFillI >= askChunkTotal()) return;
+  askLoadChunk(askFillI, true).then(function () {
+    askFillI++;
+    askSoftRefresh();
+    setTimeout(askFillAll, 60);
+  });
+}
+function askCenterShow() {
+  var el = document.getElementById('askCenter');
+  if (!el || !el.hidden) return;
+  el.hidden = false;
+  el.innerHTML = '<div id="askLoader" class="ask-loader"><img class="ask-loader-logo" src="icons/husban-splash-logo.svg" alt=""><div class="ask-loader-bar"><i></i></div><span id="askLoaderPct" class="ask-loader-pct" aria-live="polite"></span></div>';
+}
+function askCenterHide() {
+  var el = document.getElementById('askCenter');
+  if (!el) return;
+  el.hidden = true;
+  el.innerHTML = '';
+}
 const PR_CONS = {
       'ب': 'ব', 'ت': 'ত', 'ث': 'ছ', 'ج': 'জ', 'ح': 'হ', 'خ': 'খ', 'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য', 'س': 'স', 'ش': 'শ', 'ص': 'স', 'ض': 'দ',
       'ط': 'ত', 'ظ': 'য', 'غ': 'গ', 'ف': 'ফ', 'ق': 'ক্ব', 'ك': 'ক', 'ل': 'ল', 'م': 'ম', 'ن': 'ন', 'ه': 'হ'
@@ -836,7 +953,7 @@ qStudy = (() => {
     var v = DATA.ayahs[k];
     verseN++;
     var tf = {};
-    [v.bn, v.translations.if, v.translations.az, v.sn, String(v.s) + ':' + String(v.n)].forEach(function (t) {
+    [v.bn, (v.translations || {}).if, (v.translations || {}).az, v.sn, String(v.s) + ':' + String(v.n)].forEach(function (t) {
       contentTokens(t).forEach(function (x) { tf[x] = (tf[x] || 0) + 1; });
     });
     v._tf = tf;
@@ -1430,6 +1547,27 @@ qStudy = (() => {
   function route() {
     var h = askCurHash();
     var m;
+    var need = [];
+    if ((m = h.match(/^#\/q\/(\d+)\/(\d+)$/))) {
+      var vk = (+m[1]) + ':' + (+m[2]);
+      if (!DATA.ayahs[vk] || !DATA.ayahs[vk].ar) {
+        DATA.problems.forEach(function (p) {
+          if ((p.refs || []).some(function (r) { return (r.keys || []).indexOf(vk) >= 0; })) need.push(askChunkOf(p.id));
+        });
+      }
+    } else if ((m = h.match(/^#\/c\/([\w-]+)$/))) {
+      DATA.problems.filter(function (p) { return p.cat === m[1] && !p.guidance; }).slice(0, 12).forEach(function (p) { need.push(askChunkOf(p.id)); });
+    }
+    var pend = need.filter(function (i) { return !askChunkDone[i]; });
+    if (pend.length) {
+      askCenterShow();
+      Promise.all(pend.map(function (i) { return askLoadChunk(i, false); })).then(function () {
+        askCenterHide();
+        route();
+      });
+      return;
+    }
+    askCenterHide();
     if (/^#\/p\//.test(h)) {
       history.replaceState(null, '', askHash('#/'));
       showView('home');
@@ -2563,6 +2701,7 @@ qStudy = (() => {
   renderAyahIndex();
   route();
   askSetRoute(route);
+  askFillAll();
 })();
 
 

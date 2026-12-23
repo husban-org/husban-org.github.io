@@ -39,8 +39,8 @@
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', darkBoot ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="assets/app.css?v=41aa118436">
-  <link rel="stylesheet" href="assets/ask.css?v=b8f26d81ca">
+  <link rel="stylesheet" href="assets/app.css?v=359377440e">
+  <link rel="stylesheet" href="assets/ask.css?v=711fdc4ee6">
 </head>
 <body>
   <div class="container">
@@ -181,6 +181,7 @@
     <!-- TAB: জিজ্ঞাসা (Ask). Markup, styles and script come from the former quran-life.html. -->
     <section id="tab-ask" class="tab-panel">
     <div id="tabAsk" class="ak-app">
+<div id="askCenter" class="ask-center" hidden></div>
 
 
 
@@ -219,6 +220,7 @@
       <div id="askLoader" class="ask-loader" aria-busy="true" aria-label="প্রশ্নোত্তর লোড হচ্ছে">
         <img class="ask-loader-logo" src="icons/husban-splash-logo.svg" alt="">
         <div class="ask-loader-bar" aria-hidden="true"><i></i></div>
+        <span id="askLoaderPct" class="ask-loader-pct" aria-live="polite"></span>
       </div>
       <div class="lib-list" id="parentList"></div>
     </section>
@@ -425,7 +427,7 @@
     </div>
     </section>
     
-    <script src="assets/ask.js?v=111d2e8404"></script>
+    <script src="assets/ask.js?v=84ac2e73c9"></script>
 
     <!-- TAB 2: TASBIH & HAMD (69) -->
     <section id="tab-dhikr" class="tab-panel">
@@ -1031,7 +1033,7 @@
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script src="assets/app.js?v=0e08af8f76"></script>
+  <script src="assets/app.js?v=296230789a"></script>
 
 
 </body>

@@ -1366,10 +1366,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.110', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২২ ডিসেম্বর ২০২৬', '22 December 2026'];
+    const HUSBAN_VERSION = '1.63.111', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৩ ডিসেম্বর ২০২৬', '23 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-23', v: '1.63.111', items: [
+        ['add', 'জিজ্ঞাসা: লোডিং ভিউ — গ্রেস্কেল লোগো, আসল ডাউনলোড-অগ্রগতির বার ও শতাংশ; একবার লোড হওয়া ডেটা ক্যাশ থেকে সঙ্গে সঙ্গে খোলে।', 'Ask: a loading view with the grayscale logo, a real download progress bar and percentage; data already loaded opens instantly from cache.'],
+      ] },
       { d: '2026-12-22', v: '1.63.110', items: [
         ['add', 'জিজ্ঞাসা সেকশনে ৮৭৭৬টি নতুন কুরআনভিত্তিক প্রশ্নোত্তর (পুরনো ১০০৬টির জায়গায়)।', 'The Ask section now carries 8,776 new Quran-based Q&A entries (replacing the previous 1,006).'],
         ['change', 'প্রশ্নগুলো সংক্ষিপ্ত ও সহজ বাংলায় নতুন করে লেখা হয়েছে; উত্তর শুধু কুরআনের আয়াত থেকে।', 'Questions are rewritten in concise, plain Bengali; answers use only the Quran.']
