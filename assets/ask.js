@@ -1287,7 +1287,9 @@ qStudy = (() => {
 
   function renderParents() {
     parentList.innerHTML = DATA.parents.map(function (parent) {
-      var subs = DATA.cats.filter(function (c) { return c.parent === parent.key; });
+      var subs = DATA.cats.filter(function (c) { return c.parent === parent.key; })
+        .filter(function (c) { return DATA.problems.some(function (p) { return p.cat === c.key; }); });
+      if (!subs.length) return '';
       var total = parentCounts[parent.key] || 0;
       var desc = subs.map(function (c) { return c.bn; }).join(', ');
       var shown = subs.slice(0, 6);
