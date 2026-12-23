@@ -2954,3 +2954,7 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk .ask-center { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: var(--bg); }
 #tabAsk .modal-verses .ak-q-mark { display: none; }
 #tabAsk .modal-verses .q-ayah { margin-top: 12px; }
+#tabAsk .pg-nums { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+#tabAsk .pg-num { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13px; line-height: 1; }
+#tabAsk .pg-num.active { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+#tabAsk .pg-gap { color: var(--muted); font-size: 13px; padding: 0 2px; }

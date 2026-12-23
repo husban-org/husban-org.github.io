@@ -1409,7 +1409,7 @@ qStudy = (() => {
   }
 
   /* ---------- paged card lists ---------- */
-  var PAGE_SIZE = 12;
+  var PAGE_SIZE = 25;
 
   function queryTokens(q) {
     return bnDigitsToEn(String(q || '').trim()).toLowerCase().split(/\s+/).filter(Boolean);
@@ -1420,6 +1420,20 @@ qStudy = (() => {
       if (p._hay.indexOf(tokens[i]) === -1) return false;
     }
     return true;
+  }
+
+  function pageNumsHTML(current, total) {
+    var out = [], last = 0, pick = [];
+    for (var i = 1; i <= total; i++) {
+      if (i === 1 || i === total || (i >= current - 2 && i <= current + 2)) pick.push(i);
+    }
+    pick.forEach(function (n) {
+      if (last && n - last > 1) out.push('<span class="pg-gap">…</span>');
+      out.push('<button type="button" class="pg-num' + (n === current ? ' active' : '') + '" data-page="' + n + '"' +
+        (n === current ? ' aria-current="page"' : '') + '>' + toBn(n) + '</button>');
+      last = n;
+    });
+    return out.join('');
   }
 
   function renderPaged(stateObj, items, gridEl, pager) {
@@ -1437,6 +1451,9 @@ qStudy = (() => {
       : '';
     pager.prev.disabled = stateObj.page <= 1;
     pager.next.disabled = stateObj.page >= pageCount;
+    var pgNums = pager.nav.querySelector('.pg-nums');
+    if (!pgNums) { pgNums = document.createElement('span'); pgNums.className = 'pg-nums'; pager.nav.appendChild(pgNums); }
+    pgNums.innerHTML = pageNumsHTML(stateObj.page, pageCount);
     applyReaderPrefs();
   }
 
@@ -2417,6 +2434,16 @@ qStudy = (() => {
     if (scope === 'cat') renderCategory(); else renderSearch();
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }
+  [['cat', catPager], ['search', searchPager]].forEach(function (pair) {
+    pair[1].nav.addEventListener('click', function (e) {
+      var b = e.target.closest('.pg-num');
+      if (!b) return;
+      var st = pair[0] === 'cat' ? catState : searchState;
+      st.page = +b.dataset.page;
+      if (pair[0] === 'cat') renderCategory(); else renderSearch();
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    });
+  });
   catPager.prev.addEventListener('click', function () { pageTurn('cat', -1); });
   catPager.next.addEventListener('click', function () { pageTurn('cat', 1); });
   searchPager.prev.addEventListener('click', function () { pageTurn('search', -1); });
