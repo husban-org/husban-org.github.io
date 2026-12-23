@@ -2952,3 +2952,4 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 @media (prefers-reduced-motion: reduce) { .ask-loader-bar i { animation: none; width: 100%; } }
 #tabAsk .ask-loader-pct { display: block; min-height: 1.2em; margin-top: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 #tabAsk .ask-center { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+#tabAsk .modal-verses .ak-q-mark { display: none; }
