@@ -1367,10 +1367,14 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.111', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৩ ডিসেম্বর ২০২৬', '23 December 2026'];
+    const HUSBAN_VERSION = '1.63.112', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৩ ডিসেম্বর ২০২৬', '23 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-23', v: '1.63.112', items: [
+        ['change', 'জিজ্ঞাসার আয়াত-কার্ড এখন কুরআন রিডারের সেটিংসই ব্যবহার করে: কোন অনুবাদ দেখাবে, শব্দে শব্দে, আরবি-বাংলার আকার, ফন্ট ও উচ্চারণ।', 'Verse cards in Ask now use the Quran reader settings: translation choice, word-by-word, Arabic and Bangla size, font and pronunciation.'],
+        ['change', 'মুখস্থ/জানা শব্দের তালিকাও কুরআন অ্যাপের সঙ্গে একই স্টোরে থাকে।', 'Memorized/known words are shared with the Quran app in the same store.']
+      ] },
       { d: '2026-12-23', v: '1.63.111', items: [
         ['add', 'জিজ্ঞাসা: লোডিং ভিউ — গ্রেস্কেল লোগো, আসল ডাউনলোড-অগ্রগতির বার ও শতাংশ; একবার লোড হওয়া ডেটা ক্যাশ থেকে সঙ্গে সঙ্গে খোলে।', 'Ask: a loading view with the grayscale logo, a real download progress bar and percentage; data already loaded opens instantly from cache.'],
       ] },
