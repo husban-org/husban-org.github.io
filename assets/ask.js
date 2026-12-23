@@ -1505,9 +1505,12 @@ qStudy = (() => {
       for (var n = range[0]; n <= range[1]; n++) {
         var v = DATA.ayahs[ss + ':' + n];
         if (!v || !v.ar) continue;
-        out.push('<div class="ctx-ayah' + (n === aa ? ' cur' : '') + '">' +
-          (n === aa ? '<span class="ctx-now">এই আয়াত</span>' : '') +
-          readerVerseHTML(v, { goQuran: true }) + '</div>');
+        var cardHtml = readerVerseHTML(v, { goQuran: true });
+        if (n === aa) {
+          var badge = '<span class="ak-badge">' + toBn(ss) + ':' + toBn(n) + '</span>';
+          cardHtml = cardHtml.replace(badge, badge + '<span class="ctx-now">এই আয়াত</span>');
+        }
+        out.push('<div class="ctx-ayah' + (n === aa ? ' cur' : '') + '">' + cardHtml + '</div>');
       }
       host.innerHTML = out.join('') || '<p class="ak-hint">প্রসঙ্গ পাওয়া যায়নি।</p>';
     });
