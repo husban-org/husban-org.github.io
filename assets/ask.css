@@ -1652,7 +1652,7 @@ html[data-theme="dark"] #tabAsk .ak-modal-box { box-shadow: none; border: 0; }
 
 #tabAsk .modal-context { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--muted); }
 
-#tabAsk .modal-verses { display: flex; flex-direction: column; gap: 10px; }
+#tabAsk .modal-verses { display: flex; flex-direction: column; gap: 10px; margin-top: -12px; }
 
 #tabAsk .ak-modal-box .verse-tile { background: var(--surface); }
 
