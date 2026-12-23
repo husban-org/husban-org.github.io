@@ -92,6 +92,17 @@
       })();
     });
   }
+  function askPruneCache() {
+    askDb().then(function (db) {
+      var c = db.transaction('data', 'readwrite').objectStore('data').openCursor();
+      c.onsuccess = function () {
+        var cur = c.result;
+        if (!cur) return;
+        if (String(cur.key).indexOf(askVer) === -1) cur.delete();
+        cur.continue();
+      };
+    }).catch(function () {});
+  }
   function askLoadIndex() {
     return Promise.all([askCacheGet(askIndexUrl), askManifest()]).then(function (x) {
       var cached = x[0], man = x[1];
@@ -116,7 +127,7 @@
     askBootTimer = setTimeout(function () {
       var sk = document.getElementById('askLoader');
       if (sk) sk.hidden = false;
-    }, 250);
+    }, 1000);
   }
   function askHideSkeleton() {
     clearTimeout(askBootTimer);
@@ -130,6 +141,7 @@
 
 const DATA = await askLoadIndex().finally(askHideSkeleton);
 DATA.problems.forEach(function (p) { p.guidance = p.guidance || ''; p.notes = p.notes || ''; p.qrefs = p.qrefs || []; p.qprose = p.qprose || []; });
+setTimeout(askPruneCache, 8000);
 var askById = {};
 DATA.problems.forEach(function (p) { askById[p.id] = p; });
 var ASK_CHUNK = (DATA.meta && DATA.meta.detailChunk) || 250;
@@ -199,7 +211,7 @@ function askCenterShow() {
     if (!el || !el.hidden) return;
     el.hidden = false;
     el.innerHTML = '<div id="askLoader" class="ask-loader"><img class="ask-loader-logo" src="icons/husban-splash-logo.svg" alt=""><div class="ask-loader-bar"><i></i></div><span id="askLoaderPct" class="ask-loader-pct" aria-live="polite"></span></div>';
-  }, 250);
+  }, 600);
 }
 function askCenterHide() {
   clearTimeout(askCenterTimer);
@@ -1446,23 +1458,31 @@ qStudy = (() => {
   function askEnsureSurah(n) {
     if (!askSurahP[n]) {
       var base = (typeof Q_ASSET_PATH === 'string' ? Q_ASSET_PATH : 'quran/');
-      askSurahP[n] = Promise.all([
+      var cacheKey = 'surah:' + n + ':' + askVer;
+      askSurahP[n] = askCacheGet(cacheKey).then(function (cached) {
+        if (cached && Object.keys(cached).length) {
+          Object.keys(cached).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) DATA.ayahs[k] = cached[k]; });
+          return 'cached';
+        }
+        return Promise.all([
         fetch(base + n + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }),
         fetch(base + 'if' + n + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
         fetch(base + 'az' + n + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
       ]).then(function (x) {
-        var d = x[0], ifS = x[1] || [], azS = x[2] || [];
+        var d = x[0], ifS = x[1] || [], azS = x[2] || [], store = {};
         for (var a = 1; a <= d.x.length; a++) {
           var key = n + ':' + a;
           if (DATA.ayahs[key] && DATA.ayahs[key].ar) continue;
-          DATA.ayahs[key] = {
+          DATA.ayahs[key] = store[key] = {
             s: n, n: a, sn: (DATA.surahNames || [])[n - 1] || '',
             ar: d.x[a - 1] || '', bn: d.t[a - 1] || '',
             words: askWordPairs(d.w[a - 1]),
             translations: { mk: d.t[a - 1] || '', if: ifS[a - 1] || '', az: azS[a - 1] || '' }
           };
         }
+        askCachePut(cacheKey, store);
       }).catch(function () { delete askSurahP[n]; });
+      });
     }
     return askSurahP[n];
   }
