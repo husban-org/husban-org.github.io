@@ -1760,7 +1760,7 @@ html[data-theme="dark"] #tabAsk .ak-modal-box { box-shadow: none; border: 0; }
 
 #tabAsk .rel-q-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; text-align: left; background: var(--surface); border-radius: 14px; padding: 14px; color: var(--text); }
 
-#tabAsk .rel-q-row:hover { background: #e2f7ff; }
+#tabAsk .rel-q-row:hover { background: var(--accent-soft); }
 
 #tabAsk .rel-q-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 
