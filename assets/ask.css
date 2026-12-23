@@ -2146,7 +2146,7 @@ html[data-theme="dark"] #tabAsk .bottom-nav { box-shadow: none; }
 
 #tabAsk .ak-q-td-btn b { background: #f2f5f9 !important; color: var(--text) !important; font-weight: 400 !important; border-radius: 99px; min-width: 20px; padding: 0 7px !important; font-size: 0.78rem; line-height: 20px; text-align: center; }
 
-html[data-theme="dark"] #tabAsk .ak-q-td-btn b { background: rgba(255, 255, 255, 0.55) !important; color: var(--navy) !important; }
+html[data-theme="dark"] #tabAsk .ak-q-td-btn b { background: var(--surface-3) !important; color: var(--text) !important; }
 
 #tabAsk .ak-q-pick { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; max-height: 42vh; overflow-y: auto; }
 
