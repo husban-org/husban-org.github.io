@@ -2103,7 +2103,7 @@ qStudy = (() => {
           '<button class="modal-back" type="button" data-modal-back aria-label="ফিরে যান" title="ফিরে যান"><span class="ak-ms">arrow_back</span></button>' +
           '<h2 class="modal-title" id="modalTitle">' + esc(opts.title) + '</h2>' +
         '</div>' +
-        '<span class="modal-head-btns"><button class="ak-x-btn" type="button" data-open-fontpanel aria-label="পাঠের সেটিংস" title="পাঠের সেটিংস"><span class="ak-ms">settings</span></button>' +
+        '<span class="modal-head-btns">' +
         '<button class="modal-close" type="button" aria-label="বন্ধ করুন" title="বন্ধ করুন"><span class="ak-ms">close</span></button></span>' +
       '</div></div>' +
       '<div class="modal-body">' +
