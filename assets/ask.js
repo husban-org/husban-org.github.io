@@ -1370,12 +1370,17 @@ qStudy = (() => {
         }).join('; ');
         html += ']</span>';
       } else {
-        var key = bnDigitsToEn(match[2]) + ':' + bnDigitsToEn(match[3]);
-        var idx = (p.refs || []).findIndex(function (ref) { return (ref.keys || []).indexOf(key) >= 0; });
-        var shown = match[2] + ':' + match[3] + (match[4] ? '-' + match[4] : '');
-        html += idx < 0 ? esc(shown)
-          : '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + idx +
-            '" aria-label="সূরা ' + esc(key) + ' পড়ুন">' + esc(shown) + '</button>';
+        var ss = match[2], from = +bnDigitsToEn(match[3]), upto = match[4] ? +bnDigitsToEn(match[4]) : from;
+        var parts = [];
+        for (var n = from; n <= upto && n - from < 20; n++) {
+          var key = bnDigitsToEn(ss) + ':' + n;
+          var idx = (p.refs || []).findIndex(function (ref) { return (ref.keys || []).indexOf(key) >= 0; });
+          var shown = ss + ':' + String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; });
+          parts.push(idx < 0 ? esc(shown)
+            : '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + idx +
+              '" aria-label="সূরা ' + esc(key) + ' পড়ুন">' + esc(shown) + '</button>');
+        }
+        html += parts.join('; ');
       }
       cursor = pattern.lastIndex;
     }
