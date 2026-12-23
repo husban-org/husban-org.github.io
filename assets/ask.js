@@ -362,8 +362,19 @@ function qNum(n) { return String(n).replace(/\d/g, function (d) { return '০১
 var SCI_META = DATA.sciMeta || [];
 var SCI_ICONS = DATA.sciIcons || [];
 var state = { q: {}, qm: { v: [] }, settings: {} };
+try {
+  var _sharedState = JSON.parse(localStorage.getItem('quranic_timeline_v5_alarm') || 'null');
+  if (_sharedState && _sharedState.qm && Array.isArray(_sharedState.qm.v)) state.qm = _sharedState.qm;
+} catch (e) {}
 var qv = { n: null };
-function saveState() { try { localStorage.setItem('husban-life-mem', JSON.stringify({ v: state.qm.v })); } catch (e) {} }
+function saveState() {
+  try { localStorage.setItem('husban-life-mem', JSON.stringify({ v: state.qm.v })); } catch (e) {}
+  try {
+    var st = JSON.parse(localStorage.getItem('quranic_timeline_v5_alarm') || '{}') || {};
+    st.qm = { v: state.qm.v };
+    localStorage.setItem('quranic_timeline_v5_alarm', JSON.stringify(st));
+  } catch (e) {}
+}
 function qData(key) {
   if (key === 'study') return DATA.studyFull;
   var s = null;
@@ -1818,6 +1829,33 @@ qStudy = (() => {
     { key: 'az', label: 'কুরআনান আজাবান' },
     { key: 'mk', label: 'মুহিউদ্দীন খান' }
   ];
+  var QURAN_APP_KEY = 'quranic_timeline_v5_alarm';
+  function quranAppState() {
+    try { return JSON.parse(localStorage.getItem(QURAN_APP_KEY) || 'null'); } catch (e) { return null; }
+  }
+  (function () {
+    var st = quranAppState() || {}, cfg = st.settings || {}, q = st.q || {};
+    readerPrefs.words = q.wbw !== false;
+    readerPrefs.translation = q.tr !== false;
+    if (Array.isArray(q.trs) && q.trs.length) readerPrefs.translations = q.trs.slice();
+    if (cfg.arSize) readerPrefs.arSize = cfg.arSize;
+    if (cfg.bnSize) readerPrefs.bnSize = cfg.bnSize;
+    if (cfg.arFont) readerPrefs.arFont = cfg.arFont;
+    readerPrefs.pron = !!cfg.pron;
+  })();
+  function askSyncQuranApp() {
+    var st = quranAppState() || {};
+    st.settings = st.settings || {};
+    st.q = st.q || {};
+    st.settings.arSize = readerPrefs.arSize;
+    st.settings.bnSize = readerPrefs.bnSize;
+    st.settings.arFont = readerPrefs.arFont;
+    st.settings.pron = !!readerPrefs.pron;
+    st.q.wbw = !!readerPrefs.words;
+    st.q.tr = !!readerPrefs.translation;
+    st.q.trs = (readerPrefs.translations || []).slice();
+    try { localStorage.setItem(QURAN_APP_KEY, JSON.stringify(st)); } catch (e) {}
+  }
   try {
     var savedReader = JSON.parse(localStorage.getItem(READER_KEY) || 'null');
     if (savedReader) {
@@ -2147,6 +2185,7 @@ qStudy = (() => {
 
   function saveReaderPrefs(rerender) {
     saveLS(READER_KEY, readerPrefs);
+    askSyncQuranApp();
     applyReaderPrefs(rerender);
   }
 
