@@ -2969,3 +2969,4 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk .ctx-ar { font-family: var(--font-ar); font-size: 1.35rem; line-height: 2; text-align: right; margin: 4px 0 8px; }
 #tabAsk .ctx-bn { color: var(--muted); font-size: 15px; line-height: 1.7; }
 #tabAsk .modal-about .card-desc strong { color: var(--text); }
+html[data-theme="dark"] #tabAsk .modal-about .card-desc strong { color: var(--muted); }
