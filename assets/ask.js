@@ -2109,8 +2109,8 @@ qStudy = (() => {
       '<div class="modal-body">' +
         (opts.context ? '<div class="modal-context">' + opts.context + '</div>' : '') +
         '<div id="wordMeaning" class="word-meaning" role="status" hidden></div>' +
-        relatedHtml +
         '<div class="modal-verses">' + opts.verses.map(function (v) { return readerVerseHTML(v, { goQuran: true }); }).join('') + '</div>' +
+        relatedHtml +
       '</div>';
   }
 
