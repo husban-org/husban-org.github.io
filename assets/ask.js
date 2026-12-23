@@ -1757,6 +1757,7 @@ qStudy = (() => {
   function route() {
     var h = askCurHash();
     var m;
+    askApplySharedPrefs();
     var need = [];
     var needAyahs = false;
     if ((m = h.match(/^#\/q\/(\d+)\/(\d+)$/))) {
@@ -1833,7 +1834,8 @@ qStudy = (() => {
   function quranAppState() {
     try { return JSON.parse(localStorage.getItem(QURAN_APP_KEY) || 'null'); } catch (e) { return null; }
   }
-  (function () {
+
+  function askApplySharedPrefs() {
     var st = quranAppState() || {}, cfg = st.settings || {}, q = st.q || {};
     readerPrefs.words = q.wbw !== false;
     readerPrefs.translation = q.tr !== false;
@@ -1842,7 +1844,7 @@ qStudy = (() => {
     if (cfg.bnSize) readerPrefs.bnSize = cfg.bnSize;
     if (cfg.arFont) readerPrefs.arFont = cfg.arFont;
     readerPrefs.pron = !!cfg.pron;
-  })();
+  }
   function askSyncQuranApp() {
     var st = quranAppState() || {};
     st.settings = st.settings || {};
@@ -1856,6 +1858,7 @@ qStudy = (() => {
     st.q.trs = (readerPrefs.translations || []).slice();
     try { localStorage.setItem(QURAN_APP_KEY, JSON.stringify(st)); } catch (e) {}
   }
+  askApplySharedPrefs();
   try {
     var savedReader = JSON.parse(localStorage.getItem(READER_KEY) || 'null');
     if (savedReader) {
@@ -1874,6 +1877,7 @@ qStudy = (() => {
       readerPrefs.pron = !!savedReader.pron;
     }
   } catch (e) {}
+  askApplySharedPrefs();
 
   /* collections + notes (local storage, same shape as the app) */
   var LS_COLS = 'husban-life-collections', LS_NOTES = 'husban-life-notes';
