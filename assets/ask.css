@@ -926,7 +926,7 @@ html:not([data-theme="light"]) #tabAsk .hero-card {
 
 #tabAsk .ref-pill {
   display: inline-flex; align-items: center; gap: 5px;
-  min-height: 40px; padding: 5px 12px;
+  min-height: 30px; padding: 2px 12px;
   border-radius: 999px;
   background: var(--surface-2); color: var(--text);
   font-size: 15px; font-weight: 400; line-height: 1.5;
