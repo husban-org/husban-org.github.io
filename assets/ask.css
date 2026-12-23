@@ -864,7 +864,7 @@ html:not([data-theme="light"]) #tabAsk .hero-card {
 #tabAsk .inline-ref {
   display: inline; font: inherit; color: var(--accent); font-weight: 600; border: 0; padding: 0;
   background: transparent; cursor: pointer; text-align: left;
-  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
+  text-decoration: none;
 }
 
 #tabAsk .inline-ref:hover { text-decoration: none; color: var(--brand); }
