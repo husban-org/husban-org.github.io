@@ -5,14 +5,31 @@
   var askVer = (document.currentScript && document.currentScript.src) ? new URL(document.currentScript.src).search : '';
   var askIndexUrl = 'assets/ask-index.json' + askVer;
   function askChunkUrl(i) { return 'assets/ask-details/' + ('0000' + i).slice(-4) + '.json' + askVer; }
+  var askPulse = { on: false };
+  function askBarFill() {
+    return document.querySelector('#askLoader .ask-loader-bar i') || document.querySelector('.ask-loader-bar i');
+  }
+  function askPulseStep(t0) {
+    if (!askPulse.on) return;
+    var fill = askBarFill();
+    if (!fill) { askPulse.on = false; return; }
+    var x = ((performance.now() - t0) % 1800) / 1800;
+    var v = 0.08 + 0.55 * (x < 0.6 ? x / 0.6 : (1 - (x - 0.6) / 0.4));
+    if (!fill.style.transform || fill.style.transform.indexOf('scaleX') !== 0 || askPulse.on) fill.style.transform = 'scaleX(' + v.toFixed(3) + ')';
+    requestAnimationFrame(function (t) { askPulseStep(t0); });
+  }
   function askProgress(frac) {
     var bar = document.querySelector('#askLoader .ask-loader-bar');
     var pct = document.getElementById('askLoaderPct');
     if (!bar) return;
     var fill = bar.querySelector('i');
-    if (frac == null) { fill.style.animation = ''; fill.style.transform = ''; if (pct) pct.textContent = ''; return; }
+    if (frac == null) {
+      if (!askPulse.on) { askPulse.on = true; askPulseStep(performance.now()); }
+      if (pct) pct.textContent = '';
+      return;
+    }
+    askPulse.on = false;
     var p = Math.max(0.02, Math.min(1, frac));
-    fill.style.animation = 'none';
     fill.style.transform = 'scaleX(' + p + ')';
     if (pct) pct.textContent = String(Math.round(p * 100)).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }) + '%';
   }
@@ -61,6 +78,7 @@
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url + ' ' + r.status);
       var total = expected || +(r.headers.get('Content-Length') || 0);
+      if (onProgress) onProgress(total ? 0.005 : null);
       if (!r.body || !r.body.getReader) return r.json();
       var reader = r.body.getReader(), chunks = [], got = 0;
       return (function read() {
@@ -1326,9 +1344,9 @@ qStudy = (() => {
         var key = bnDigitsToEn(match[2]) + ':' + bnDigitsToEn(match[3]);
         var idx = (p.refs || []).findIndex(function (ref) { return (ref.keys || []).indexOf(key) >= 0; });
         var shown = match[2] + ':' + match[3];
-        html += idx < 0 ? esc('(' + shown + ')')
-          : '(<button type="button" class="inline-ref" data-ref="' + p.id + ':' + idx +
-            '" aria-label="সূরা ' + esc(key) + ' পড়ুন">' + esc(shown) + '</button>)';
+        html += idx < 0 ? esc(shown)
+          : '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + idx +
+            '" aria-label="সূরা ' + esc(key) + ' পড়ুন">' + esc(shown) + '</button>';
       }
       cursor = pattern.lastIndex;
     }
