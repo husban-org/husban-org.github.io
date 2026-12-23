@@ -97,9 +97,21 @@ function askChunkTotal() { return Math.ceil(DATA.problems.length / ASK_CHUNK); }
 function askChunkOf(id) { return Math.floor((+id) / ASK_CHUNK); }
 function askMergeChunk(c) {
   Object.keys(c.problems || {}).forEach(function (id) { var p = askById[id]; if (!p) return; p.guidance = c.problems[id].guidance || ''; p.notes = c.problems[id].notes || ''; });
-  Object.keys(c.ayahs || {}).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) DATA.ayahs[k] = c.ayahs[k]; });
-  DATA.problems.forEach(function (p) { (p.refs || []).forEach(function (r) { if ((r.keys || []).some(function (k) { return c.ayahs && c.ayahs[k]; })) r.verses = r.keys.map(function (k) { return DATA.ayahs[k]; }); }); });
 }
+var askAyahsP = null;
+function askLoadAyahs() {
+  if (askAyahsP) return askAyahsP;
+  var url = 'assets/ask-ayahs.json' + askVer;
+  askAyahsP = askCacheGet(url).then(function (cached) {
+    if (cached && Object.keys(cached).length) return cached;
+    return askFetchJson(url, askProgress).then(function (j) { askCachePut(url, j); return j; });
+  }).then(function (all) {
+    Object.keys(all || {}).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) DATA.ayahs[k] = all[k]; });
+    DATA.problems.forEach(function (p) { (p.refs || []).forEach(function (r) { r.verses = (r.keys || []).map(function (k) { return DATA.ayahs[k]; }); }); });
+  }).catch(function () { askAyahsP = null; });
+  return askAyahsP;
+}
+var askPriority = 0;
 function askLoadChunk(i, quiet) {
   if (i < 0 || i >= askChunkTotal()) return Promise.resolve();
   if (askChunkDone[i]) return Promise.resolve();
@@ -124,6 +136,7 @@ function askSoftRefresh() {
   window.scrollTo(0, y);
 }
 function askFillAll() {
+  if (askPriority) { setTimeout(askFillAll, 120); return; }
   if (askFillI >= askChunkTotal()) return;
   askLoadChunk(askFillI, true).then(function () {
     askFillI++;
@@ -1548,20 +1561,22 @@ qStudy = (() => {
     var h = askCurHash();
     var m;
     var need = [];
+    var needAyahs = false;
     if ((m = h.match(/^#\/q\/(\d+)\/(\d+)$/))) {
       var vk = (+m[1]) + ':' + (+m[2]);
-      if (!DATA.ayahs[vk] || !DATA.ayahs[vk].ar) {
-        DATA.problems.forEach(function (p) {
-          if ((p.refs || []).some(function (r) { return (r.keys || []).indexOf(vk) >= 0; })) need.push(askChunkOf(p.id));
-        });
-      }
+      if (!DATA.ayahs[vk] || !DATA.ayahs[vk].ar) needAyahs = true;
     } else if ((m = h.match(/^#\/c\/([\w-]+)$/))) {
-      DATA.problems.filter(function (p) { return p.cat === m[1] && !p.guidance; }).slice(0, 12).forEach(function (p) { need.push(askChunkOf(p.id)); });
+      var shownCat = DATA.problems.filter(function (p) { return p.cat === m[1]; }).slice(0, 12);
+      shownCat.forEach(function (p) { if (!p.guidance) need.push(askChunkOf(p.id)); });
+      shownCat.forEach(function (p) { (p.refs || []).forEach(function (r) { (r.keys || []).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) needAyahs = true; }); }); });
     }
     var pend = need.filter(function (i) { return !askChunkDone[i]; });
-    if (pend.length) {
+    if (pend.length || needAyahs) {
       askCenterShow();
-      Promise.all(pend.map(function (i) { return askLoadChunk(i, false); })).then(function () {
+      askPriority++;
+      Promise.all([needAyahs ? askLoadAyahs() : Promise.resolve()]
+        .concat(pend.map(function (i) { return askLoadChunk(i, false); }))).then(function () {
+        askPriority--;
         askCenterHide();
         route();
       });
@@ -1796,7 +1811,7 @@ qStudy = (() => {
     var sj = (meta.s || []).indexOf(v.n) !== -1;
     var inCol = inAnyCol(key), hasNote = !!noteOf(key);
     var memRec = memGet(v.s, v.n);
-    var words = v.words.map(function (word, index) {
+    var words = (v.words || []).map(function (word, index) {
       var pr = (typeof prFor === 'function') ? prFor(word.ar, v.n) : '';
       return '<button type="button" class="ak-q-w" data-reader-word="' + key + ':' + index +
         '" aria-label="' + esc(word.ar + ' - ' + word.bn) + '"><span class="ak-q-w-ar" lang="ar" dir="rtl">' +
