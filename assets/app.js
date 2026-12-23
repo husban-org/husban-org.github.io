@@ -1270,6 +1270,7 @@
           ['শব্দের তালিকা: কুরআনের ৮০% শব্দ', 'Word lists: 80% of Quranic words', 'সংকলন ড. আব্দুল আযীয আব্দুর রহীম, understandquran.com।', 'Compiled by Dr. Abdulazeez Abdulraheem, understandquran.com.'],
           ['রুকুর বিন্যাস (৫৫৮টি)', 'Ruku divisions (558)', 'quran-database (gaitco)।', 'quran-database (gaitco).'],
           ['কুরআন ও বিজ্ঞান', 'Quran and science', 'লেখা ও ছবি miracles-of-quran.com থেকে।', 'Articles and images from miracles-of-quran.com.'],
+          ['অ্যাপের আইকন ও লোগো', 'App icon and logo', 'এমডি তায়োবুর রহমান।', 'MD TAYOBUR RAHMAN.'],
           ['আরবি হরফ', 'Arabic typeface', 'KFGQPC উসমানী হাফস, বাদশাহ ফাহদ কুরআন মুদ্রণ কমপ্লেক্স, মদীনা।', 'KFGQPC Uthmanic Hafs, King Fahd Complex for the Printing of the Holy Quran, Madinah.'],
           ['বাংলা ও ইংরেজি হরফ, আইকন', 'Bangla and English typefaces, icons', 'সোলায়মানলিপি, Outfit, আর Lucide আইকন (ISC লাইসেন্স)।', 'SolaimanLipi, Outfit, and Lucide icons (ISC licence).'],
           ['QR কোড স্ক্যান', 'QR code scanning', 'jsQR, কাউটার্স (Apache 2.0 লাইসেন্স)।', 'jsQR by Cosmo Wolfe (Apache 2.0 licence).'],
