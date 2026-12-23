@@ -1486,10 +1486,8 @@ qStudy = (() => {
         var v = DATA.ayahs[ss + ':' + n];
         if (!v || !v.ar) continue;
         out.push('<div class="ctx-ayah' + (n === aa ? ' cur' : '') + '">' +
-          '<div class="ctx-ayah-h"><span class="ak-badge">' + toBn(ss) + ':' + toBn(n) + '</span>' +
-          (n === aa ? '<span class="ctx-now">এই আয়াত</span>' : '') + '</div>' +
-          '<p class="ctx-ar ak-ar" lang="ar" dir="rtl">' + esc(v.ar) + '</p>' +
-          '<p class="ctx-bn">' + esc(v.bn) + '</p></div>');
+          (n === aa ? '<span class="ctx-now">এই আয়াত</span>' : '') +
+          readerVerseHTML(v, { goQuran: true }) + '</div>');
       }
       host.innerHTML = out.join('') || '<p class="ak-hint">প্রসঙ্গ পাওয়া যায়নি।</p>';
     });

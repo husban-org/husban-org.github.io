@@ -2952,7 +2952,7 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 @media (prefers-reduced-motion: reduce) { .ask-loader-bar i { animation: none; width: 100%; } }
 #tabAsk .ask-loader-pct { display: block; min-height: 1.2em; margin-top: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 #tabAsk .ask-center { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: var(--bg); }
-#tabAsk .modal-verses .ak-q-mark { display: none; }
+#tabAsk .modal-body .ak-q-mark { display: none; }
 #tabAsk .modal-verses .q-ayah { margin-top: 12px; }
 #tabAsk .pg-nums { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
 #tabAsk .pg-num { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13px; line-height: 1; }
