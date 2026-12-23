@@ -45,10 +45,22 @@
       db.transaction('data', 'readwrite').objectStore('data').put(val, key);
     }).catch(function () {});
   }
-  function askFetchJson(url, onProgress) {
+  var askManifestUrl = 'assets/ask-manifest.json' + askVer;
+  var askManifestP = null;
+  function askManifest() {
+    if (!askManifestP) {
+      askManifestP = askCacheGet(askManifestUrl).then(function (m) {
+        if (m) return m;
+        return fetch(askManifestUrl).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (m) { askCachePut(askManifestUrl, m); return m; });
+      }).catch(function () { return {}; });
+    }
+    return askManifestP;
+  }
+  function askFetchJson(url, onProgress, expected) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url + ' ' + r.status);
-      var total = +(r.headers.get('Content-Length') || 0);
+      var total = expected || +(r.headers.get('Content-Length') || 0);
       if (!r.body || !r.body.getReader) return r.json();
       var reader = r.body.getReader(), chunks = [], got = 0;
       return (function read() {
@@ -63,9 +75,10 @@
     });
   }
   function askLoadIndex() {
-    return askCacheGet(askIndexUrl).then(function (cached) {
+    return Promise.all([askCacheGet(askIndexUrl), askManifest()]).then(function (x) {
+      var cached = x[0], man = x[1];
       if (cached && cached.problems) return cached;
-      return askFetchJson(askIndexUrl, askProgress).then(function (j) { askCachePut(askIndexUrl, j); return j; });
+      return askFetchJson(askIndexUrl, askProgress, man.index).then(function (j) { askCachePut(askIndexUrl, j); return j; });
     });
   }
   function askSetRoute(fn) { askRouteFn = fn; }
@@ -102,9 +115,10 @@ var askAyahsP = null;
 function askLoadAyahs() {
   if (askAyahsP) return askAyahsP;
   var url = 'assets/ask-ayahs.json' + askVer;
-  askAyahsP = askCacheGet(url).then(function (cached) {
+  askAyahsP = Promise.all([askCacheGet(url), askManifest()]).then(function (x) {
+    var cached = x[0], man = x[1];
     if (cached && Object.keys(cached).length) return cached;
-    return askFetchJson(url, askProgress).then(function (j) { askCachePut(url, j); return j; });
+    return askFetchJson(url, askProgress, man.ayahs).then(function (j) { askCachePut(url, j); return j; });
   }).then(function (all) {
     Object.keys(all || {}).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) DATA.ayahs[k] = all[k]; });
     DATA.problems.forEach(function (p) { (p.refs || []).forEach(function (r) { r.verses = (r.keys || []).map(function (k) { return DATA.ayahs[k]; }); }); });
@@ -117,9 +131,10 @@ function askLoadChunk(i, quiet) {
   if (askChunkDone[i]) return Promise.resolve();
   if (askChunkP[i]) return askChunkP[i];
   var url = askChunkUrl(i);
-  askChunkP[i] = askCacheGet(url).then(function (cached) {
+  askChunkP[i] = Promise.all([askCacheGet(url), askManifest()]).then(function (x) {
+    var cached = x[0], man = x[1];
     if (cached) return cached;
-    return askFetchJson(url, quiet ? null : askProgress).then(function (c) { askCachePut(url, c); return c; });
+    return askFetchJson(url, quiet ? null : askProgress, (man.chunks || [])[i]).then(function (c) { askCachePut(url, c); return c; });
   }).then(function (c) {
     if (c) askMergeChunk(c);
     askChunkDone[i] = true;
@@ -127,13 +142,17 @@ function askLoadChunk(i, quiet) {
   }).catch(function () { delete askChunkP[i]; });
   return askChunkP[i];
 }
+var askRefreshT = 0;
 function askSoftRefresh() {
   var ae = document.activeElement;
   if (ae && /^(input|textarea|select)$/i.test(ae.tagName)) return;
   if (!/^#\/ask\/(c\/|q\/)/.test(location.hash)) return;
-  var y = window.scrollY;
-  if (askRouteFn) askRouteFn();
-  window.scrollTo(0, y);
+  clearTimeout(askRefreshT);
+  askRefreshT = setTimeout(function () {
+    var y = window.scrollY;
+    if (askRouteFn) askRouteFn();
+    window.scrollTo(0, y);
+  }, 350);
 }
 function askFillAll() {
   if (askPriority) { setTimeout(askFillAll, 120); return; }
@@ -1585,16 +1604,16 @@ qStudy = (() => {
       shownCat.forEach(function (p) { (p.refs || []).forEach(function (r) { (r.keys || []).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) needAyahs = true; }); }); });
     }
     var pend = need.filter(function (i) { return !askChunkDone[i]; });
-    if (pend.length || needAyahs) {
-      askCenterShow();
+    if (needAyahs || pend.length) {
       askPriority++;
-      Promise.all([needAyahs ? askLoadAyahs() : Promise.resolve()]
-        .concat(pend.map(function (i) { return askLoadChunk(i, false); }))).then(function () {
-        askPriority--;
-        askCenterHide();
-        route();
-      });
-      return;
+      var jobs = [needAyahs ? askLoadAyahs() : Promise.resolve()].concat(pend.map(function (i) { return askLoadChunk(i, true); }));
+      var done = Promise.all(jobs).then(function () { askPriority = Math.max(0, askPriority - 1); });
+      if (needAyahs) {
+        // the reader cannot show a partial verse: wait with the centered loader
+        askCenterShow();
+        done.then(function () { askCenterHide(); route(); });
+        return;
+      }
     }
     askCenterHide();
     if (/^#\/p\//.test(h)) {
