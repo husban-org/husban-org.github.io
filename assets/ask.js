@@ -92,13 +92,23 @@
     var s = String(h).replace(/^#\/?/, '');
     return s ? '#/ask/' + s : '#/ask';
   }
+  var askBootTimer = 0;
+  function askShowBootSoon() {
+    clearTimeout(askBootTimer);
+    askBootTimer = setTimeout(function () {
+      var sk = document.getElementById('askLoader');
+      if (sk) sk.hidden = false;
+    }, 250);
+  }
   function askHideSkeleton() {
+    clearTimeout(askBootTimer);
     var sk = document.getElementById('askLoader');
     if (sk && sk.parentNode) sk.parentNode.removeChild(sk);
   }
   async function askBoot() {
     var askRoot = document.getElementById('tabAsk');
     var qStudy;
+    askShowBootSoon();
 
 const DATA = await askLoadIndex().finally(askHideSkeleton);
 DATA.problems.forEach(function (p) { p.guidance = p.guidance || ''; p.notes = p.notes || ''; p.qrefs = p.qrefs || []; p.qprose = p.qprose || []; });
@@ -163,13 +173,18 @@ function askFillAll() {
     setTimeout(askFillAll, 60);
   });
 }
+var askCenterTimer = 0;
 function askCenterShow() {
-  var el = document.getElementById('askCenter');
-  if (!el || !el.hidden) return;
-  el.hidden = false;
-  el.innerHTML = '<div id="askLoader" class="ask-loader"><img class="ask-loader-logo" src="icons/husban-splash-logo.svg" alt=""><div class="ask-loader-bar"><i></i></div><span id="askLoaderPct" class="ask-loader-pct" aria-live="polite"></span></div>';
+  clearTimeout(askCenterTimer);
+  askCenterTimer = setTimeout(function () {
+    var el = document.getElementById('askCenter');
+    if (!el || !el.hidden) return;
+    el.hidden = false;
+    el.innerHTML = '<div id="askLoader" class="ask-loader"><img class="ask-loader-logo" src="icons/husban-splash-logo.svg" alt=""><div class="ask-loader-bar"><i></i></div><span id="askLoaderPct" class="ask-loader-pct" aria-live="polite"></span></div>';
+  }, 250);
 }
 function askCenterHide() {
+  clearTimeout(askCenterTimer);
   var el = document.getElementById('askCenter');
   if (!el) return;
   el.hidden = true;
