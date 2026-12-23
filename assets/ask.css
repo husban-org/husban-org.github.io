@@ -2962,7 +2962,8 @@ html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: va
 #tabAsk .pg-gap { color: var(--muted); font-size: 13px; padding: 0 2px; }
 #tabAsk .ctx-rows { display: flex; flex-direction: column; gap: 10px; }
 #tabAsk .ctx-ayah { background: transparent; border-radius: 0; padding: 0; }
-#tabAsk .ctx-ayah.cur { outline: 2px solid var(--primary); }
+#tabAsk .ctx-ayah.cur { outline: none; }
+#tabAsk .ctx-ayah.cur > .q-ayah { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 20px; }
 #tabAsk .ctx-ayah-h { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 #tabAsk .ctx-now { font-size: 12px; color: var(--accent); font-weight: 700; }
 #tabAsk .ctx-ar { font-family: var(--font-ar); font-size: 1.35rem; line-height: 2; text-align: right; margin: 4px 0 8px; }
