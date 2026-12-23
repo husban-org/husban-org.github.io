@@ -67,9 +67,12 @@
   function askSig(m) { return [m.index || 0, m.ayahs || 0, (m.chunks || []).length, (m.chunks || [])[0] || 0].join('-'); }
   function askManifest() {
     if (!askManifestP) {
-      askManifestP = fetch(askManifestUrl).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (m) { askCachePut('manifest', m); return m; })
-        .catch(function () { return askCacheGet('manifest').then(function (m) { return m || {}; }); });
+      askManifestP = askCacheGet('manifest').then(function (cached) {
+        var fresh = fetch(askManifestUrl).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (m) { askCachePut('manifest', m); return m; });
+        if (cached) { fresh.catch(function () {}); return cached; }
+        return fresh.catch(function () { return {}; });
+      });
     }
     return askManifestP;
   }
@@ -95,7 +98,7 @@
     askManifest().then(function (man) {
       var sig = askSig(man);
       askDb().then(function (db) {
-        var c = db.transaction('data', 'readwrite').objectStore('data').openCursor();
+        var c = db.transaction('data', 'readwrite').objectStore('data').openKeyCursor();
         c.onsuccess = function () {
           var cur = c.result;
           if (!cur) return;
