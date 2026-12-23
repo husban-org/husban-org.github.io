@@ -1273,22 +1273,36 @@ qStudy = (() => {
   }
 
   /* ---------- problem cards ---------- */
-  function guidanceHTML(p) {
+  function citeHTML(p, text) {
     var html = '', cursor = 0;
-    var pattern = /\((সূরা [^)]+)\)/g, match;
-    while ((match = pattern.exec(p.guidance))) {
-      html += esc(p.guidance.slice(cursor, match.index)) + '<span class="inline-citations">[';
-      html += match[1].split('; ').map(function (label) {
-        var index = p.refs.findIndex(function (ref) { return ref.label === label; });
-        var short = label.replace(/^সূরা\s+.+?\s+(?=[০-৯]+\s*:)/, '');
-        if (index < 0) return esc(short);
-        return '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + index +
-          '" aria-label="' + esc(label) + ' পড়ুন">' + esc(short) + '</button>';
-      }).join('; ');
-      html += ']</span>';
+    var pattern = /\((সূরা [^)]+)\)|\[([০-৯]+)\s*:\s*([০-৯]+)\]/g, match;
+    while ((match = pattern.exec(text))) {
+      html += esc(text.slice(cursor, match.index));
+      if (match[1]) {
+        html += '<span class="inline-citations">[';
+        html += match[1].split('; ').map(function (label) {
+          var index = p.refs.findIndex(function (ref) { return ref.label === label; });
+          var short = label.replace(/^সূরা\s+.+?\s+(?=[০-৯]+\s*:)/, '');
+          if (index < 0) return esc(short);
+          return '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + index +
+            '" aria-label="' + esc(label) + ' পড়ুন">' + esc(short) + '</button>';
+        }).join('; ');
+        html += ']</span>';
+      } else {
+        var key = bnDigitsToEn(match[2]) + ':' + bnDigitsToEn(match[3]);
+        var idx = (p.refs || []).findIndex(function (ref) { return (ref.keys || []).indexOf(key) >= 0; });
+        var shown = match[2] + ':' + match[3];
+        html += idx < 0 ? esc('[' + shown + ']')
+          : '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + idx +
+            '" aria-label="সূরা ' + esc(key) + ' পড়ুন">' + esc(shown) + '</button>';
+      }
       cursor = pattern.lastIndex;
     }
-    return (html + esc(p.guidance.slice(cursor))).replace(
+    return html + esc(text.slice(cursor));
+  }
+
+  function guidanceHTML(p) {
+    return citeHTML(p, p.guidance || '').replace(
       'এই নীতির ব্যবহারিক প্রয়োগ হিসেবে:',
       '<br /><span class="application-label" title="আয়াতের নীতি থেকে পরিস্থিতিভিত্তিক পরামর্শ; হুবহু আয়াতের বক্তব্য নয়">ব্যবহারিক প্রয়োগ:</span>'
     );
@@ -1306,7 +1320,7 @@ qStudy = (() => {
 
         '</div>' +
         '<div class="word-meaning" hidden></div><div class="reader-verses">' + verses.map(function (v) { return readerVerseHTML(v, { goQuran: true }); }).join('') + '</div>' +
-        (p.notes ? '<div class="p-note"><span class="ak-ms">info</span><span><strong>দ্রষ্টব্য:</strong> ' + esc(p.notes) + '</span></div>' : '') +
+        (p.notes ? '<div class="p-note"><span class="ak-ms">info</span><span><strong>দ্রষ্টব্য:</strong> ' + citeHTML(p, p.notes) + '</span></div>' : '') +
       '</div>';
     return '<article class="p-card' + (open ? ' open' : '') + '" id="problem-' + p.id + '" data-p="' + p.id + '" data-cat="' + p.cat + '">' +
       '<h3 class="p-title"><span class="ak-ms p-title-ic" aria-hidden="true">info</span><span class="p-title-txt">' + esc(p.topic) + '</span></h3>' +
