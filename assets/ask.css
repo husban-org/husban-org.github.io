@@ -2029,7 +2029,7 @@ html[data-theme="dark"] #tabAsk .bottom-nav { box-shadow: none; }
 
 #tabAsk .ayah-group { padding: 11px 12px; border-radius: 14px; }
 
-#tabAsk .step { padding: 9px 10px; font-size: 0.86rem; }
+#tabAsk .step { padding: 18px; font-size: 0.86rem; }
 
 #tabAsk .about-list li { font-size: 15px; }
 
