@@ -1356,7 +1356,7 @@ qStudy = (() => {
   /* ---------- problem cards ---------- */
   function citeHTML(p, text) {
     var html = '', cursor = 0;
-    var pattern = /\((সূরা [^)]+)\)|\[([০-৯]+)\s*:\s*([০-৯]+)\]/g, match;
+    var pattern = /\((সূরা [^)]+)\)|\[([০-৯]+)\s*:\s*([০-৯]+)(?:\s*[-–]\s*([০-৯]+))?\]/g, match;
     while ((match = pattern.exec(text))) {
       html += esc(text.slice(cursor, match.index));
       if (match[1]) {
@@ -1372,7 +1372,7 @@ qStudy = (() => {
       } else {
         var key = bnDigitsToEn(match[2]) + ':' + bnDigitsToEn(match[3]);
         var idx = (p.refs || []).findIndex(function (ref) { return (ref.keys || []).indexOf(key) >= 0; });
-        var shown = match[2] + ':' + match[3];
+        var shown = match[2] + ':' + match[3] + (match[4] ? '-' + match[4] : '');
         html += idx < 0 ? esc(shown)
           : '<button type="button" class="inline-ref" data-ref="' + p.id + ':' + idx +
             '" aria-label="সূরা ' + esc(key) + ' পড়ুন">' + esc(shown) + '</button>';
