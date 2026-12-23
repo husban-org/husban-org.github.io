@@ -1435,24 +1435,62 @@ qStudy = (() => {
     });
     return out.join('');
   }
-  var relState = { ids: [], page: 1 };
-  var REL_PER = 25;
-  function relRowHTML(id) {
-    var p = DATA.problems[id]; if (!p) return '';
-    return '<button type="button" class="rel-q-row" data-jump="' + p.id + '" data-ayah-jump><span class="rel-q-txt"><strong>' + esc(p.topic) + '</strong><small>' + esc(p.summary) + '</small></span><span class="rel-q-go-btn"><span class="ak-ms">arrow_forward</span><span class="rel-q-go-btn-txt">কুরআনমুখী সমাধান জানুন</span></span></button>';
+  var askSurahP = {};
+  function askWordPairs(flat) {
+    var out = [];
+    for (var i = 0; i + 1 < (flat || []).length; i += 2) out.push({ ar: flat[i], bn: flat[i + 1] });
+    return out;
   }
-  function renderRel() {
-    var rows = document.querySelector('[data-rel-rows]');
-    var pager = document.querySelector('[data-rel-pager]');
-    var total = Math.max(1, Math.ceil(relState.ids.length / REL_PER));
-    if (relState.page > total) relState.page = total;
-    if (rows) rows.innerHTML = relState.ids.slice((relState.page - 1) * REL_PER, relState.page * REL_PER).map(relRowHTML).join('');
-    if (pager) {
-      pager.innerHTML = pageNumsHTML(relState.page, total, 'rel-pg');
-      pager.querySelectorAll('.rel-pg').forEach(function (b) {
-        b.addEventListener('click', function () { relState.page = +b.dataset.page; renderRel(); });
-      });
+  function askEnsureSurah(n) {
+    if (!askSurahP[n]) {
+      var base = (typeof Q_ASSET_PATH === 'string' ? Q_ASSET_PATH : 'quran/');
+      askSurahP[n] = Promise.all([
+        fetch(base + n + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }),
+        fetch(base + 'if' + n + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+        fetch(base + 'az' + n + '.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+      ]).then(function (x) {
+        var d = x[0], ifS = x[1] || [], azS = x[2] || [];
+        for (var a = 1; a <= d.x.length; a++) {
+          var key = n + ':' + a;
+          if (DATA.ayahs[key] && DATA.ayahs[key].ar) continue;
+          DATA.ayahs[key] = {
+            s: n, n: a, sn: (DATA.surahNames || [])[n - 1] || '',
+            ar: d.x[a - 1] || '', bn: d.t[a - 1] || '',
+            words: askWordPairs(d.w[a - 1]),
+            translations: { mk: d.t[a - 1] || '', if: ifS[a - 1] || '', az: azS[a - 1] || '' }
+          };
+        }
+      }).catch(function () { delete askSurahP[n]; });
     }
+    return askSurahP[n];
+  }
+  function askRukuRange(ss, aa) {
+    var meta = (DATA.marks || {})[ss] || {};
+    var starts = meta.r || [], total = meta.v || 0, ri = -1;
+    for (var i = 0; i < starts.length; i++) if (starts[i] <= aa) ri = i;
+    if (ri < 0) return [aa, aa];
+    return [starts[ri], starts[ri + 1] ? starts[ri + 1] - 1 : (total || aa)];
+  }
+  function askRenderContext(ss, aa) {
+    var host0 = document.querySelector('[data-ctx-rows]');
+    if (!host0) return;
+    var range = askRukuRange(ss, aa);
+    host0.innerHTML = '<p class="ak-hint">আয়াতের প্রসঙ্গ আনা হচ্ছে…</p>';
+    askEnsureSurah(ss).then(function () {
+      var host = document.querySelector('[data-ctx-rows]');
+      if (!host) return;
+      var out = [];
+      for (var n = range[0]; n <= range[1]; n++) {
+        var v = DATA.ayahs[ss + ':' + n];
+        if (!v || !v.ar) continue;
+        out.push('<div class="ctx-ayah' + (n === aa ? ' cur' : '') + '">' +
+          '<div class="ctx-ayah-h"><span class="ak-badge">' + toBn(ss) + ':' + toBn(n) + '</span>' +
+          (n === aa ? '<span class="ctx-now">এই আয়াত</span>' : '') + '</div>' +
+          '<p class="ctx-ar ak-ar" lang="ar" dir="rtl">' + esc(v.ar) + '</p>' +
+          '<p class="ctx-bn">' + esc(v.bn) + '</p></div>');
+      }
+      host.innerHTML = out.join('') || '<p class="ak-hint">প্রসঙ্গ পাওয়া যায়নি।</p>';
+    });
   }
 
   function renderPaged(stateObj, items, gridEl, pager) {
@@ -2126,12 +2164,11 @@ qStudy = (() => {
 
   function ayahModalHTML(opts) {
     var relatedHtml;
-    relState = { ids: opts.relatedIds.slice(), page: 1 };
-    setTimeout(renderRel, 0);
-    relatedHtml = '<div class="modal-related-list">' +
-      '<div class="modal-related-head"><h3 class="modal-related-title">এই আয়াতে মোট ' + toBn(opts.relatedIds.length) + 'টি প্রশ্ন</h3></div>' +
-      '<div class="rel-q-rows" data-rel-rows></div>' +
-      '<div class="pg-nums rel-pager" data-rel-pager></div>' +
+    var ctxVerse = opts.verses[0];
+    setTimeout(function () { if (ctxVerse) askRenderContext(ctxVerse.s, ctxVerse.n); }, 0);
+    relatedHtml = '<div class="modal-related-list modal-context-list">' +
+      '<div class="modal-related-head"><h3 class="modal-related-title">আয়াতের প্রসঙ্গ</h3></div>' +
+      '<div class="ctx-rows" data-ctx-rows></div>' +
       '</div>';
     return '' +
       '<div class="reader-header"><div class="sheet-handle" aria-hidden="true"></div><div class="modal-head">' +
@@ -2552,8 +2589,6 @@ qStudy = (() => {
     if (quiz) { showToast('কুইজ এই প্রিভিউতে নেই'); return; }
     var wb = e.target.closest('[data-reader-word]');
     if (wb) { handleWord(wb); return; }
-    var relPg = e.target.closest('.rel-pg');
-    if (relPg) { relState.page = +relPg.dataset.page; renderRel(); return; }
     var card = e.target.closest('.p-card');
     if (!card) return;
     var ref = e.target.closest('.ref-pill, .inline-ref');
