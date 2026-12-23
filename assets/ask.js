@@ -1422,18 +1422,37 @@ qStudy = (() => {
     return true;
   }
 
-  function pageNumsHTML(current, total) {
-    var out = [], last = 0, pick = [];
+  function pageNumsHTML(current, total, extraClass) {
+    var out = [], last = 0, pick = [], extra = extraClass ? ' ' + extraClass : '';
     for (var i = 1; i <= total; i++) {
       if (i === 1 || i === total || (i >= current - 2 && i <= current + 2)) pick.push(i);
     }
     pick.forEach(function (n) {
       if (last && n - last > 1) out.push('<span class="pg-gap">…</span>');
-      out.push('<button type="button" class="pg-num' + (n === current ? ' active' : '') + '" data-page="' + n + '"' +
+      out.push('<button type="button" class="pg-num' + extra + (n === current ? ' active' : '') + '" data-page="' + n + '"' +
         (n === current ? ' aria-current="page"' : '') + '>' + toBn(n) + '</button>');
       last = n;
     });
     return out.join('');
+  }
+  var relState = { ids: [], page: 1 };
+  var REL_PER = 25;
+  function relRowHTML(id) {
+    var p = DATA.problems[id]; if (!p) return '';
+    return '<button type="button" class="rel-q-row" data-jump="' + p.id + '" data-ayah-jump><span class="rel-q-txt"><strong>' + esc(p.topic) + '</strong><small>' + esc(p.summary) + '</small></span><span class="rel-q-go-btn"><span class="ak-ms">arrow_forward</span><span class="rel-q-go-btn-txt">কুরআনমুখী সমাধান জানুন</span></span></button>';
+  }
+  function renderRel() {
+    var rows = document.querySelector('[data-rel-rows]');
+    var pager = document.querySelector('[data-rel-pager]');
+    var total = Math.max(1, Math.ceil(relState.ids.length / REL_PER));
+    if (relState.page > total) relState.page = total;
+    if (rows) rows.innerHTML = relState.ids.slice((relState.page - 1) * REL_PER, relState.page * REL_PER).map(relRowHTML).join('');
+    if (pager) {
+      pager.innerHTML = pageNumsHTML(relState.page, total, 'rel-pg');
+      pager.querySelectorAll('.rel-pg').forEach(function (b) {
+        b.addEventListener('click', function () { relState.page = +b.dataset.page; renderRel(); });
+      });
+    }
   }
 
   function renderPaged(stateObj, items, gridEl, pager) {
@@ -2107,13 +2126,13 @@ qStudy = (() => {
 
   function ayahModalHTML(opts) {
     var relatedHtml;
+    relState = { ids: opts.relatedIds.slice(), page: 1 };
+    setTimeout(renderRel, 0);
     relatedHtml = '<div class="modal-related-list">' +
       '<div class="modal-related-head"><h3 class="modal-related-title">এই আয়াতে মোট ' + toBn(opts.relatedIds.length) + 'টি প্রশ্ন</h3></div>' +
-      opts.relatedIds.map(function (id) {
-        var p = DATA.problems[id]; if (!p) return '';
-        var c = catMap[p.cat];
-        return '<button type="button" class="rel-q-row" data-jump="' + p.id + '" data-ayah-jump><span class="rel-q-txt"><strong>' + esc(p.topic) + '</strong><small>' + esc(p.summary) + '</small></span><span class="rel-q-go-btn"><span class="ak-ms">arrow_forward</span><span class="rel-q-go-btn-txt">কুরআনমুখী সমাধান জানুন</span></span></button>';
-      }).join('') + '</div>';
+      '<div class="rel-q-rows" data-rel-rows></div>' +
+      '<div class="pg-nums rel-pager" data-rel-pager></div>' +
+      '</div>';
     return '' +
       '<div class="reader-header"><div class="sheet-handle" aria-hidden="true"></div><div class="modal-head">' +
         '<div class="modal-title-wrap">' +
@@ -2533,6 +2552,8 @@ qStudy = (() => {
     if (quiz) { showToast('কুইজ এই প্রিভিউতে নেই'); return; }
     var wb = e.target.closest('[data-reader-word]');
     if (wb) { handleWord(wb); return; }
+    var relPg = e.target.closest('.rel-pg');
+    if (relPg) { relState.page = +relPg.dataset.page; renderRel(); return; }
     var card = e.target.closest('.p-card');
     if (!card) return;
     var ref = e.target.closest('.ref-pill, .inline-ref');
