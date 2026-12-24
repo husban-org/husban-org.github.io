@@ -412,7 +412,7 @@
     // ==================== LANGUAGE (বাংলা / English) ====================
     const EN_UI = {
       'হুসবান': 'Husban', 'নির্মাতা সম্পর্কে': 'About the builder', 'চলছে': 'Now', 'একটি খোলা চিঠি': 'An open letter', 'মনের অবস্থা': 'Your mood', 'এখন কেমন লাগছে?': 'How do you feel right now?', 'স্ক্রল স্টপার': 'Scroll stopper', 'আয়াত নিয়ে একটু ভাবুন': 'Reflect on a verse', 'রাতের ভাগ': 'Parts of the night', 'সূরা ৭৩:২০ ও ৫১:১৮': 'Surah 73:20 and 51:18', 'সময় ১': 'Time 1', 'সময় ২': 'Time 2', 'চাঁদের আলো': 'Moonlight', 'অ্যাপটি সম্পর্কে': 'About this app', 'অভ্যাসের টাইমলাইন': 'Habit timeline', '"এক মিনিট" এর টাইমলাইন': '"One minute" timeline', 'ইনবক্স': 'Inbox', 'তাদাব্বুর কার্ড': 'Tadabbur cards', 'উপরে সোয়াইপ করে একটা একটা আয়াত': 'Swipe up, one verse at a time', 'এখন কেমন অনুভব করছেন?': 'How do you feel right now?', 'মনের অবস্থা অনুযায়ী আয়াত': 'Verses for your state of mind', 'সোশ্যাল মিডিয়ার বদলে এখানে': 'Here instead of social media', 'স্ক্রল না করে এলে চাপ দিন': 'Tap when you came here instead of scrolling', 'উপরে সোয়াইপ করলে পরের কার্ড': 'Swipe up for the next card', 'এক মিনিট': 'One minute', 'একটা আয়াত, একটা ভাবনা। তারপর ফোন রেখে দিন।': 'One verse, one thought. Then put the phone down.', 'সাপ্তাহিক চিঠি এসেছে': 'Your weekly letter is here', 'সাপ্তাহিক চিঠি': 'Weekly letter', 'সাপ্তাহিক চিঠি দেখুন': 'Open weekly letter', 'ঠিক আছে, রাখছি': 'All right, putting it down', 'আরও ১০ মিনিট': '10 more minutes', '১৯ মিনিট পর ফোন রাখার সংকেত': 'Put-the-phone-down nudge after 19 minutes', 'বার': 'Bar', '২৪ ঘণ্টার টাইমলাইন': '24-hour timeline', 'কিবলা কম্পাস': 'Qibla compass', 'পর্ব-ভিত্তিক নিয়মিততা (এই মাস)': 'Regularity by period (this month)', 'কম্পাস চালু থাকলে লাল ত্রিভুজটা ফোনের উপরের দিক, আর সায়ান তীর কিবলা। তীরটা লাল ত্রিভুজের সাথে মিললে আপনি কিবলামুখী। কোণের হিসাব নির্বাচিত বিভাগীয় শহর ধরে করা।': 'With the compass on, the red triangle is the top of your phone and the cyan arrow is the qibla. When the arrow meets the triangle you are facing the qibla. The bearing is worked out for the selected divisional city.', 'সালাতের অগ্রগতি (গত ৭ দিন)': 'Salat progress (last 7 days)', 'প্রতিটি দিনে পাঁচটি ঘর, নিচ থেকে উপরে: ভোর, দুপুর, শেষ বিকেল, সন্ধ্যা ও রাত। যে সালাতে টিক দেবেন সেই ঘর ভরে যাবে।': 'Five cells per day, bottom to top: dawn, noon, late afternoon, evening and night. A cell fills when you tick that salat.', 'স্লাইডার টেনে আগের বা পরের দিনের চাঁদ দেখুন': 'Drag the slider to see the moon on earlier or later days', "দু'আ": 'Dua', "কুরআনের দু'আ সংকলন": 'Duas from the Quran', "সমস্ত দু'আ কুরআন কারীম থেকে সংগৃহীত। আয়াত নম্বর বন্ধনীতে উল্লেখ করা আছে।": 'Every dua here is taken from the Noble Quran. Verse numbers are given in brackets.', "দু'আ বা বিষয় খুঁজুন": 'Search duas, topics or surah number...', 'শেয়ার করুন': 'Share', 'শেয়ার খোলা যায়নি, তাই লেখাটি কপি হয়েছে': 'Sharing is not available here, so the text was copied', 'ধাপ': 'Stage', 'বর্তমান ধাপ': 'Current stage', 'আলো': 'Light', 'চাঁদের ২৮টি ধাপ ও আলোর পরিমাণ': 'The 28 stages of the moon and their light', 'মহান আল্লাহর করুণায় এআই প্রযুক্তি ব্যবহার করে এই অ্যাপটি নির্মাণ করেছেন': 'By the mercy of Allah the Most High, built using AI technology by', 'রকিবুর রহমান': 'Rokibur Rahman', 'একজন আত্মসমর্পণকারী ও কুরআনের ছাত্র': 'one who submits, and a student of the Quran', 'আরবি কপি করুন': 'Copy Arabic', 'অনুবাদ ও রেফারেন্স কপি করুন': 'Copy translation and reference', 'কপি হয়েছে': 'Copied', 'কপি করা যায়নি': 'Could not copy', 'একজন আত্মসমর্পণকারী কুরআনের ছাত্র': 'a submitting student of the Quran', 'সেটিংস': 'Settings', 'ভাষা': 'Language', 'বিভাগ': 'Division', 'সৌর-কোণ': 'Solar angle', 'আরবি লেখা': 'Arabic text', 'ব্যাকআপ': 'Backup', 'থিম বদলান': 'Switch theme', 'বাংলাদেশ সময়': 'Bangladesh time', 'বাংলাদেশ': 'Bangladesh',
-      'বিভাগ নির্বাচন': 'Choose division', 'সৌর-কোণ নির্বাচন': 'Choose solar angle',
+      'আপনার জিজ্ঞাসা ও কুরআন': 'Your questions and the Quran', 'বিভাগ নির্বাচন': 'Choose division', 'সৌর-কোণ নির্বাচন': 'Choose solar angle',
       'সময় ১ (−১৮° / ২× ছায়া)': 'Time 1 (−18° / 2× shadow)', 'সময় ২ (−১৫° / ১× ছায়া)': 'Time 2 (−15° / 1× shadow)',
       'সময় ১ ও ২ ব্যাখ্যা': 'About Time 1 and 2', 'অ্যালার্ম সেটিংস': 'Alarm settings', 'অ্যালার্ম': 'Alarm', 'সময় মোড': 'Time mode', 'ওয়াক্ত অনুযায়ী': 'By prayer time', 'দিনের ভাগ অনুযায়ী': 'By part of day', 'ফজর': 'Fajr', 'যোহর': 'Zuhr', 'আসর': 'Asr', 'মাগরিব': 'Maghrib', 'ইশা': 'Isha', 'তাহাজ্জুদ': 'Tahajjud', 'দুহা': 'Duha', 'ফজর, যোহর, আসর, মাগরিব, ইশা ও তাহাজ্জুদ (ইসলামিক ফাউন্ডেশন অনুসারে)': 'Fajr, Zuhr, Asr, Maghrib, Isha and Tahajjud (Islamic Foundation)', 'ভোর-সকাল, সকাল, দুপুর, বিকাল, সন্ধ্যা ও রাত': 'Dawn-morning, morning, noon, afternoon, evening and night',
       'আরবি দেখান বা লুকান': 'Show or hide Arabic', 'আরবিসহ': 'Arabic + translation', 'শুধু অনুবাদ': 'Translation only', 'ডার্ক/লাইট মোড': 'Dark / light mode',
@@ -1014,7 +1014,7 @@
     }
 
 
-    function syncQuickHeight() { const o = document.querySelector('.om-btn:not(.q-home)'); if (o && o.offsetHeight) document.documentElement.style.setProperty('--om-h', o.offsetHeight + 'px'); }
+    function syncQuickHeight() { const o = document.querySelector('#tab-timeline > .om-btn:not(.q-home)'); if (o && o.offsetHeight) document.documentElement.style.setProperty('--om-h', o.offsetHeight + 'px'); }
 
 
     function switchTab(name) {
@@ -1286,8 +1286,8 @@
         G('home', 'হোম (কাহাফ)', 'Home (Kahf)', [
           ['সবার উপরে কুরআনের কার্ড। চাপ দিলে কুরআন পড়ার পাতা খোলে।', 'The Quran card is on top. Tap it to open the reader.'],
           ['তার নিচে "এখন চলছে" কার্ড। দিনের কোন পর্ব চলছে, কতক্ষণ বাকি, আর এই পর্বের আমলগুলো দেখায়। আমল শেষ হলে গোল ঘরে টিক দিন।', 'Below it, the "Now" card shows the current part of the day, the time left and its deeds. Tick the circle when a deed is done.'],
-          ['তারপর "এক মিনিট"। মন অস্থির হলে এখানে চাপ দিন। একটা আয়াত আর ছোট একটা কাজ পাবেন।', 'Then "One minute". Tap it when your mind is restless. You get a verse and one small thing to do.'],
-          ['তারপর চরিত্র সংশোধন, আজকের সংকল্প, স্ক্রল স্টপার, আমালুস সালিহা, তাফাক্কুর আর আল্লাহকে চিনুন।', 'Then character mission, today’s intentions, scroll stopper, good deeds, tafakkur and Know Allah.'],
+          ['"একটু থামুন" থেকে এক মিনিট বা স্ক্রল স্টপার খুলুন।', 'Use "Pause for a moment" to open One minute or Scroll stopper.'],
+          ['"নিজেকে গড়ুন"-এ আজকের সংকল্প ও চরিত্র সংশোধন; "জানুন ও ভাবুন"-এ আল্লাহকে চিনুন ও তাফাক্কুর পাবেন।', 'Find intentions and character missions under "Grow yourself", and Know Allah and Tafakkur under "Learn and reflect".'],
           ['উপরের চাঁদ আইকনে চাপলে হালকা বা গাঢ় থিম বদলায়। পাশের গিয়ার আইকনে সেটিংস, আর ইনবক্স আইকনে বার্তা।', 'The moon icon switches light and dark theme. The gear opens settings, and the inbox icon opens messages.']
         ]) +
         G('menu_book', 'কুরআন পড়া', 'Reading the Quran', [
@@ -1367,10 +1367,16 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.112', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৩ ডিসেম্বর ২০২৬', '23 December 2026'];
+    const HUSBAN_VERSION = '1.63.113', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৪ ডিসেম্বর ২০২৬', '24 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-24', v: '1.63.113', items: [
+        ['change', 'হোমের ছয়টি কাজ এখন একটু থামুন, নিজেকে গড়ুন এবং জানুন ও ভাবুন—এই তিনটি কার্ডে সাজানো; প্রতিটি কাজ সরাসরি খোলা যায়।', 'Six home actions are now grouped into Pause for a moment, Grow yourself and Learn and reflect, with direct access to each action.'],
+        ['change', 'কার্ডে রঙিন অ্যানিমেটেড আইকন, ছোট বোতামে আইকন এবং চন্দ্র ও সূর্যের আইকনে ল্যাভেন্ডার রং যোগ হয়েছে।', 'The cards have colorful animated icons, action buttons have icons, and the Moon and Sun icon now uses lavender.'],
+        ['change', 'হোমে জিজ্ঞাসার কার্ডের নাম এখন “আপনার জিজ্ঞাসা ও কুরআন”; ফুটার শুধু মূল হোমে দেখা যায়।', 'The Ask home card is now titled “Your questions and the Quran”; the footer appears only on the main home page.'],
+        ['fix', 'জিজ্ঞাসার বিষয়-পথে হোম ও মূল বিভাগের নাম ক্লিক করে ফিরে যাওয়া যায়।', 'The Ask category breadcrumb links back to home and its parent section.']
+      ] },
       { d: '2026-12-23', v: '1.63.112', items: [
         ['change', 'জিজ্ঞাসার আয়াত-কার্ড এখন কুরআন রিডারের সেটিংসই ব্যবহার করে: কোন অনুবাদ দেখাবে, শব্দে শব্দে, আরবি-বাংলার আকার, ফন্ট ও উচ্চারণ।', 'Verse cards in Ask now use the Quran reader settings: translation choice, word-by-word, Arabic and Bangla size, font and pronunciation.'],
         ['change', 'মুখস্থ/জানা শব্দের তালিকাও কুরআন অ্যাপের সঙ্গে একই স্টোরে থাকে।', 'Memorized/known words are shared with the Quran app in the same store.']
@@ -3857,15 +3863,41 @@
     // ---------- home pieces and the week comparison ----------
     let xHomeHtml = '', xAmalHtml = '';
 
+    const homeGroups = [
+      { key: 'pause', icon: 'hourglass_top', bn: 'একটু থামুন', en: 'Pause for a moment', desc: ['এক মিনিট নিজের জন্য সময় নিন', 'Take a moment for yourself'], actions: [
+        ['openOneMinute()', 'এক মিনিট', 'One minute', 'hourglass_top'], ['logUrge()', 'স্ক্রল স্টপার', 'Scroll stopper', 'phonelink_erase']
+      ] },
+      { key: 'grow', icon: 'task_alt', bn: 'নিজেকে গড়ুন', en: 'Grow yourself', desc: ['ছোট সংকল্প থেকে নিয়মিত সৎকর্ম', 'Small intentions, regular good deeds'], actions: [
+        ['xOpenAmal()', 'আজকের সংকল্প', 'Today’s intentions', 'task_alt'], ['xOpenMis()', 'চরিত্র সংশোধন', 'Character mission', 'flag']
+      ] },
+      { key: 'reflect', icon: 'landscape', bn: 'জানুন ও ভাবুন', en: 'Learn and reflect', desc: ['আল্লাহকে জানুন, সৃষ্টি নিয়ে ভাবুন', 'Know Allah and reflect on creation'], actions: [
+        ['xOpenAsma()', 'আল্লাহকে চিনুন', 'Know Allah', 'allahu'], ['xOpenTf()', 'সৃষ্টি নিয়ে ভাবুন', 'Reflect on creation', 'cloud-rain-wind']
+      ] }
+    ];
+
+    function xOpenHomeGroup(key) {
+      const group = homeGroups.find(g => g.key === key); if (!group) return;
+      xOpen(group.icon, L(group.bn, group.en), `<p class="x-lead">${L(group.desc[0], group.desc[1])}</p><div class="home-group-options">${group.actions.map(a =>
+        `<button type="button" class="home-group-option" onclick="xClose(); ${a[0]}"><span>${L(a[1], a[2])}</span><span class="ms ms-sm" aria-hidden="true">arrow_forward</span></button>`
+      ).join('')}</div>`);
+    }
+
     function xRenderHome(force) {
       const el = document.getElementById('xHome'); if (!el) return;
-      const c = xDeed(), p = xPeriod(), night = ['evening', 'night', 'late_night'].includes(p), muh = !!xS().muh[xToday()], shk = !!xS().shukr[xToday()], am = xAmalCount(), amd = xS().amal[xToday()], s = xSignToday(), tf = xS().tf[xToday()];
-      const tile = (fn, ic, t, sub) => `<button type="button" class="quick-tile" onclick="${fn}">${ic === 'allahu' ? '<span class="home-orb-icon"><span class="ms ic-allahu"></span></span>' : `<span class="ms">${ic}</span>`}<span><strong>${t}</strong><small>${sub}</small></span></button>`;
+      const p = xPeriod(), muh = !!xS().muh[xToday()], shk = !!xS().shukr[xToday()], am = xAmalCount(), amd = xS().amal[xToday()];
       const un = (state.urge || {})[xToday()] || 0;
-      const h = xMisHome(), th = `<div class="quick-row">${tile('logUrge()', 'phonelink_erase', L('স্ক্রল স্টপার', 'Scroll stopper'), `<span id="urgeSub">${un ? L(`আজ ${toBn(un)} বার`, `${un} today`) : L('স্ক্রল না করে এলে চাপ দিন', 'Tap when you chose this over scrolling')}</span>`)}${tile('xOpenTf()', 'landscape', L('তাফাক্কুর', 'Tafakkur'), tf ? L('আজকের উপলব্ধি জমা আছে', 'Saved for today') : L(`আজ: ${s[1]}`, 'A sign for today'))}${tile('xOpenAsma()', 'allahu', L('আল্লাহকে চিনুন', 'Know Allah'), L('তাঁর নামে তাঁর পরিচয়', 'Who He is, through His names'))}</div>
-`;
-      if (force || h !== xHomeHtml) { xHomeHtml = h; el.innerHTML = h; }
-      const tl = document.getElementById('xTiles'); if (tl && (force || th !== tl.dataset.h)) { tl.dataset.h = th; tl.innerHTML = th; const tr = tl.querySelector('.quick-row'); if (tr && window.xMoonBtn) tr.appendChild(window.xMoonBtn); }
+      const missions = xMisCounter();
+      const h = homeGroups.map(g => `<section class="home-group" aria-label="${L(g.bn, g.en)}">
+        <button type="button" class="home-group-head" onclick="xOpenHomeGroup('${g.key}')"><span class="home-group-icon${g.key === 'reflect' ? '' : ' ms'}" aria-hidden="true">${g.key === 'reflect' ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.005 15.108a5.041 6.52 28.25 0 0-8.008-6.217 5.041 6.52 28.25 0 0 8.008 6.217A11.884 7.288-60.76 0 1 4.029 7.001"/><path d="M17 21h.01"/><path d="M7 3h.01"/><path d="M7.997 8.891a11.885 7.288-60.756 0 1 11.977 8.107"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>' : g.icon}</span><span><strong>${L(g.bn, g.en)}</strong><small>${L(g.desc[0], g.desc[1])}</small></span></button>
+        <div class="home-group-actions">${g.actions.map((a, i) => `<button type="button" class="home-group-action" data-home-action="${g.key}-${i}" onclick="${a[0]}"><span class="home-action-icon${a[3] === 'cloud-rain-wind' ? '' : ' ms'}${a[3] === 'allahu' ? ' ic-allahu' : ''}" aria-hidden="true">${a[3] === 'cloud-rain-wind' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m9.2 22 3-7"/><path d="m9 13-3 7"/><path d="m17 13-3 7"/></svg>' : a[3] === 'allahu' ? '' : a[3]}</span>${L(a[1], a[2])}${g.key === 'grow' && i === 1 && missions ? ` <small>${qNum(missions)}</small>` : ''}${g.key === 'pause' && i === 1 && un ? ` <small>${qNum(un)}</small>` : ''}</button>`).join('')}</div>
+        ${g.key === 'grow' ? '<div id="xAmalHome" data-notr></div>' : ''}
+      </section>`).join('');
+      if (force || h !== xHomeHtml) { xHomeHtml = h; xAmalHtml = ''; el.innerHTML = h; }
+      const tl = document.getElementById('xTiles');
+      if (tl && window.xMoonBtn && !tl.contains(window.xMoonBtn)) {
+        tl.innerHTML = '<div class="quick-row"></div>';
+        tl.firstElementChild.appendChild(window.xMoonBtn);
+      }
       xStatRings();
       const qs = document.getElementById('xQStat');
       if (qs) {
@@ -3882,7 +3914,7 @@
       const ah = document.getElementById('xAmalHome');
       if (ah) {
         const a2 = amd && amd.items.length ? `<div class="x-amal-home"><div class="x-amal-hd"><span><span class="ms ms-sm">task_alt</span>${L('আজকের সংকল্প', 'Today\u2019s intentions')}<small>${qNum(am.d)}/${qNum(am.n)}</small></span><button type="button" class="mini-btn" onclick="xOpenAmal()">${L('বদলান', 'Edit')}</button></div>${amd.items.map((it, i) => `<button type="button" class="x-sh ${amd.done[it] ? 'on' : ''}" onclick="xAmalDone(${i})"><span class="ms">${amd.done[it] ? 'check_circle' : 'radio_button_unchecked'}</span><span>${qEsc(xAmalTxt(it))}</span></button>`).join('')}</div>`
-          : `<button type="button" class="x-amal-home x-amal-empty" onclick="xOpenAmal()"><span class="ms">task_alt</span><span><strong>${L('আজকের সংকল্প', 'Today\u2019s intentions')}</strong><small>${L('আজ কোন সৎকর্ম করব, ঠিক করে নিন', 'Decide which good deeds you will do today')}</small></span><span class="ms om-go">arrow_forward</span></button>`;
+          : '';
         if (force || a2 !== xAmalHtml) { xAmalHtml = a2; ah.innerHTML = a2; }
       }
       xSetPaint();
@@ -4136,12 +4168,6 @@
     }
 
     const xMisCounter = () => xMisTidy().act.length;
-
-    // home: one card with a small counter at the top right
-    function xMisHome() {
-      const n = xMisCounter();
-      return `<button type="button" class="x-amal-home x-amal-empty x-mis-card0" onclick="xOpenMis()"><span class="ms">flag</span><span><strong>${L('চরিত্র সংশোধন', 'Character mission')}</strong><small>${n ? L(`${toBn(n)}টি মিশন চলছে`, `${n} running`) : L(`${toBn(MIS_DAYS)} দিনের মিশন`, `${MIS_DAYS} day missions`)}</small></span>${n ? `<span class="x-mis-badge" aria-label="${L(`${toBn(n)}টি চলমান মিশন`, `${n} running`)}">${toBn(n)}</span>` : ''}<span class="ms om-go">arrow_forward</span></button>`;
-    }
 
     function xMisRefresh() { saveState(); try { xRenderHome(true); } catch (e) {} if (document.getElementById('xMisBox')) xMisPaint(); }
 
@@ -9074,12 +9100,12 @@ const qStudy = (() => {
       { s: '.tabs', t: ['চারটা ভাগ', 'Four sections'], d: ['কাহাফ, জিকর, ট্র্যাকার, আর চন্দ্র ও সূর্য। কাহাফ মানে গুহা, দুনিয়ার কোলাহল থেকে আপনার আশ্রয়।', 'Kahf, Dhikr, Tracker, and Sun and Moon. Kahf means the cave, your shelter from the noise of the world.'] },
       { s: '.q-home', t: ['কুরআন', 'Quran'], d: ['পুরো কুরআন, শব্দে শব্দে অর্থ আর অনুবাদসহ। খোঁজা, নোট, সংগ্রহ আর অধ্যয়নের লক্ষ্য এখানেই।', 'The whole Quran with word by word meaning and translation. Search, notes, collections and your study goal live here.'] },
       { s: '#nowCard', t: ['এখন কোন সময় চলছে', 'What time it is now'], d: ['চলমান পর্ব, কত সময় বাকি, আর এই সময়ের আমল এক নজরে। এখান থেকেই টিক দেওয়া যায়।', 'The current period, the time left and its practices at a glance. You can tick them right here.'] },
-      { s: '.om-btn:not(.q-home)', t: ['এক মিনিট', 'One minute'], d: ['এখন কেমন লাগছে, বেছে নিন: অস্থির, ক্লান্ত, একাকী, রাগ, হিংসা, কৃতজ্ঞ, যা-ই হোক। এক মিনিট শ্বাস নিন, সেই অবস্থার একটা আয়াত নিয়ে ভাবুন। চাইলে আরও আয়াত দেখুন। তারপর ফোনটা রেখে দিন।', 'Pick how you feel: restless, tired, lonely, angry, envious, grateful, anything. Breathe for a minute and reflect on a verse for that state. See more verses if you like. Then put the phone down.'] },
-      { s: '#xHome .x-mis-card', t: ['চরিত্র সংশোধন', 'Character mission'], d: ['আল্লাহ যা নিষেধ করেছেন, এমন একটা অভ্যাস বেছে নিয়ে ৪০ দিনের মিশন শুরু করুন। প্রতিদিন জানান মিশনে আছেন কি না। না পারলে কারণটা লিখে রাখুন, নিজেকে চিনতে কাজে দেবে।', 'Pick a habit Allah has forbidden and start a 40 day mission. Each day say whether you kept to it. If you slipped, note why; it helps you know yourself.'] },
-      { s: '#xAmalHome', t: ['আজকের সংকল্প', 'Today\u2019s intentions'], d: ['আজ যে সৎকর্মগুলো করবেন বলে ঠিক করেছেন, সেগুলো এখানে থাকে। কাজ হয়ে গেলে এখান থেকেই টিক দিন।', 'The good deeds you resolved to do today stay here. Tick them right here as you do them.'] },
-      { s: '#xTiles .quick-tile:nth-child(1)', t: ['স্ক্রল স্টপার', 'Scroll stopper'], d: ['ফেসবুক বা রিলসে ঢুকতে ইচ্ছে হলে আগে এখানে চাপ দিন। সময়, মৃত্যু আর অনর্থক কাজ থেকে দূরে থাকা নিয়ে একটি আয়াত আসবে। কতবার নিজেকে থামালেন, তার হিসাবও থাকে।', 'When you feel like opening Facebook or reels, tap here first. One verse appears, on time, death and leaving idle things. It also counts how often you stopped yourself.'] },
-      { s: '#xTiles .quick-tile:nth-child(2)', t: ['তাফাক্কুর', 'Tafakkur'], d: ['প্রতিদিন আল্লাহর একটা নিদর্শন। আগে ফোন থেকে চোখ সরিয়ে দেখুন, তারপর আয়াত পড়ুন, শেষে এক মিনিট নীরবে ভেবে নিজের উপলব্ধি লিখে রাখুন।', 'One sign of Allah each day. First look away from the phone, then read the verses, then think in silence for a minute and write what you realised.'] },
-      { s: '#xTiles .quick-tile:nth-child(3)', t: ['আল্লাহকে চিনুন', 'Know Allah'], d: ['কুরআনে আসা আল্লাহর প্রতিটা নাম তাঁর একটা পরিচয়। নামের অর্থ, আমার জীবনে সেই পরিচয় কোথায় দেখা যায়, একটা আয়াত আর একটা প্রশ্ন। চাইলে নিজে নিজে চলতে থাকে।', 'Each name of Allah in the Quran tells who He is. Its meaning, where it shows in my own life, a verse and a question. It can play by itself.'] },
+      { s: '[data-home-action="pause-0"]', t: ['এক মিনিট', 'One minute'], d: ['এখন কেমন লাগছে, বেছে নিন: অস্থির, ক্লান্ত, একাকী, রাগ, হিংসা, কৃতজ্ঞ, যা-ই হোক। এক মিনিট শ্বাস নিন, সেই অবস্থার একটা আয়াত নিয়ে ভাবুন। চাইলে আরও আয়াত দেখুন। তারপর ফোনটা রেখে দিন।', 'Pick how you feel: restless, tired, lonely, angry, envious, grateful, anything. Breathe for a minute and reflect on a verse for that state. See more verses if you like. Then put the phone down.'] },
+      { s: '[data-home-action="grow-1"]', t: ['চরিত্র সংশোধন', 'Character mission'], d: ['আল্লাহ যা নিষেধ করেছেন, এমন একটা অভ্যাস বেছে নিয়ে ৪০ দিনের মিশন শুরু করুন। প্রতিদিন জানান মিশনে আছেন কি না। না পারলে কারণটা লিখে রাখুন, নিজেকে চিনতে কাজে দেবে।', 'Pick a habit Allah has forbidden and start a 40 day mission. Each day say whether you kept to it. If you slipped, note why; it helps you know yourself.'] },
+      { s: '[data-home-action="grow-0"]', t: ['আজকের সংকল্প', 'Today\u2019s intentions'], d: ['আজ যে সৎকর্মগুলো করবেন বলে ঠিক করেছেন, সেগুলো এখানে থাকে। কাজ হয়ে গেলে এখান থেকেই টিক দিন।', 'The good deeds you resolved to do today stay here. Tick them right here as you do them.'] },
+      { s: '[data-home-action="pause-1"]', t: ['স্ক্রল স্টপার', 'Scroll stopper'], d: ['ফেসবুক বা রিলসে ঢুকতে ইচ্ছে হলে আগে এখানে চাপ দিন। সময়, মৃত্যু আর অনর্থক কাজ থেকে দূরে থাকা নিয়ে একটি আয়াত আসবে। কতবার নিজেকে থামালেন, তার হিসাবও থাকে।', 'When you feel like opening Facebook or reels, tap here first. One verse appears, on time, death and leaving idle things. It also counts how often you stopped yourself.'] },
+      { s: '[data-home-action="reflect-1"]', t: ['তাফাক্কুর', 'Tafakkur'], d: ['প্রতিদিন আল্লাহর একটা নিদর্শন। আগে ফোন থেকে চোখ সরিয়ে দেখুন, তারপর আয়াত পড়ুন, শেষে এক মিনিট নীরবে ভেবে নিজের উপলব্ধি লিখে রাখুন।', 'One sign of Allah each day. First look away from the phone, then read the verses, then think in silence for a minute and write what you realised.'] },
+      { s: '[data-home-action="reflect-0"]', t: ['আল্লাহকে চিনুন', 'Know Allah'], d: ['কুরআনে আসা আল্লাহর প্রতিটা নাম তাঁর একটা পরিচয়। নামের অর্থ, আমার জীবনে সেই পরিচয় কোথায় দেখা যায়, একটা আয়াত আর একটা প্রশ্ন। চাইলে নিজে নিজে চলতে থাকে।', 'Each name of Allah in the Quran tells who He is. Its meaning, where it shows in my own life, a verse and a question. It can play by itself.'] },
       { s: '#dayViewSeg', up: '.card', t: ['পুরো দিনের ছবি', 'The whole day'], d: ['বারে দিনের আটটা পর্ব দেখুন। ২৪ ঘণ্টার টাইমলাইনে দেখুন কখন কী করেছেন।', 'See the eight periods on the bar. The 24 hour timeline shows what you did and when.'] },
       { s: '#periodsContainer .period-card', t: ['পর্বের কার্ড', 'Period cards'], d: ['শিরোনামে চাপলে কার্ড খোলে। আমল শেষ হলে টিক দিন। ঘণ্টার আইকনে চাপলে সেই সময়ের অ্যালার্ম চালু হয়, আইকনের রং বদলে যায়।', 'Tap the header to open a card. Tick a practice when it is done. Tap the bell to set an alarm for that time.'] },
       { s: '#sciHome', up: '.card', t: ['পড়ার জন্য লেখা', 'Things to read'], d: ['কুরআন ও বিজ্ঞান নিয়ে দুই শতাধিক লেখা। নিচে আছে কুরআনভিত্তিক আরও কিছু লেখা। পড়া শেষে সেভ বা শেয়ার করা যায়।', 'Over two hundred articles on the Quran and science, with more Quran based writings further down. You can save or share them.'] },
@@ -12869,12 +12895,13 @@ function pushInit() {
 
     (function xLayout() {
       const hg = document.querySelector('#tab-timeline .hero-grid'), now = document.getElementById('nowCard'), om = document.querySelector('#tab-timeline .om-btn:not(.q-home)'), xh = document.getElementById('xHome');
-      if (!hg || !now || !om || !xh || document.getElementById('xAmalHome')) return;
-      xh.before(hg); xh.before(om);
+      if (!hg || !now || !om || !xh) return;
+      xh.before(hg);
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
-      const ah = document.createElement('div'); ah.id = 'xAmalHome'; ah.setAttribute('data-notr', ''); xh.after(ah); const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); ah.after(xt);
       om.classList.add('x-om');
       window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home)');
+      om.remove();
+      const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); xh.after(xt);
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
       const sp = document.querySelector('.card.x-go .stat-pair'); if (sp) { const qs = document.createElement('div'); qs.id = 'xQStat'; qs.className = 'stat-q'; qs.setAttribute('data-notr', ''); qs.setAttribute('role', 'button'); qs.tabIndex = 0; qs.onclick = e => { e.stopPropagation(); openQuran(0); }; sp.after(qs); }
       /* v1.63.43: the Quran-and-science card now lives on the Ilm tab, so it is no longer moved onto Home */

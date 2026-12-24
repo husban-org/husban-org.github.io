@@ -806,6 +806,7 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .footer-art { filter: brightness(0.82) saturate(1.05); -webkit-mask-image: radial-gradient(ellipse 46% 34% at 50% 64%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 46% 34% at 50% 64%, #000 30%, transparent 100%); } }
     @media (max-width: 720px) { .footer-art { width: calc(100% + 36px); max-width: none; margin-left: -18px; margin-right: -18px; height: 230px; object-fit: cover; object-position: 50% 78%; } }
     footer { position: relative; padding-bottom: 0; }
+    body:not(.home-page) > .container > footer { display: none; }
     .footer-text { position: relative; z-index: 1; }
     .footer-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 8px; }
     .footer-row .credit { margin: 0; }
@@ -3162,7 +3163,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 .life-home-icon svg { position:relative; z-index:1; color:#fff; }
 .life-home-copy { flex:1; min-width:0; }
 .life-home-copy strong { display:block; font-size:var(--t-body); font-weight:700; line-height:var(--lh-ui); }
-.life-home-copy small { display:block; font-size:var(--t-body); font-weight:400; line-height:var(--lh-sec); color:var(--text); }
+.life-home-copy small { display:block; font-size:var(--t-body); font-weight:400; line-height:var(--lh-sec); color:var(--muted); }
 .life-home-action { display:inline-flex; align-items:center; gap:var(--sp-2); min-height:40px; margin-top:var(--sp-2); padding:6px 12px; border-radius:999px; background:var(--surface-2); color:var(--text); font-size:var(--t-body); font-weight:400; line-height:var(--lh-ui); }
 :root[data-theme="dark"] .life-home-action { background:#262a2f; }
 @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) .life-home-action { background:#262a2f; } }
@@ -3184,13 +3185,19 @@ body.secondary-page .topbar-page-title { display: flex; }
 #xTiles .quick-tile:nth-child(2) { --flow-a:rgba(255,187,90,.6); --flow-b:rgba(245,113,132,.55); }
 #xTiles .quick-tile:nth-child(3) { --flow-a:rgba(60,219,204,.6); --flow-b:rgba(36,155,211,.55); }
 #xTiles .quick-tile:nth-child(4) { --flow-a:rgba(174,129,249,.6); --flow-b:rgba(106,110,225,.55); }
+#xTiles .om-btn { --home-orb:url("../images/gradient-orbs/02-lavender-cobalt.svg"); --flow-a:rgba(193,157,255,.6); --flow-b:rgba(77,128,239,.55); }
+#xHome .home-group:nth-child(1) { --home-orb:url("../images/gradient-orbs/01-emerald-lime.svg"); --flow-a:rgba(164,245,69,.65); --flow-b:rgba(25,205,190,.6); }
+#xHome .home-group:nth-child(2) { --home-orb:url("../images/gradient-orbs/04-deep-ocean.svg"); --flow-a:rgba(40,157,235,.6); --flow-b:rgba(71,92,216,.55); }
+#xHome .home-group:nth-child(3) { --home-orb:url("../images/gradient-orbs/05-amber-coral.svg"); --flow-a:rgba(255,187,90,.6); --flow-b:rgba(245,113,132,.55); }
 #xTiles .quick-tile:hover { background:var(--surface); }
 #tab-timeline > .om-btn > .ms:first-child,
 #xHome .x-mis-card0 > .ms:first-child,
 #xAmalHome .x-amal-empty > .ms:first-child,
 #xAmalHome .x-amal-hd > span > .ms:first-child,
+#xTiles .om-btn > .ms:first-child,
 #xTiles .quick-tile > .ms:first-child,
-#xTiles .quick-tile > .home-orb-icon {
+#xTiles .quick-tile > .home-orb-icon,
+#xHome .home-group-icon {
   width:52px; height:52px; flex:0 0 52px; box-sizing:border-box;
   display:inline-flex; align-items:center; justify-content:center;
   border-radius:50%; color:#fff;
@@ -3213,8 +3220,10 @@ body.secondary-page .topbar-page-title { display: flex; }
   #xHome .x-mis-card0 > .ms:first-child,
   #xAmalHome .x-amal-empty > .ms:first-child,
   #xAmalHome .x-amal-hd > span > .ms:first-child,
+  #xTiles .om-btn > .ms:first-child,
   #xTiles .quick-tile > .ms:first-child,
-  #xTiles .quick-tile > .home-orb-icon { animation:none; }
+  #xTiles .quick-tile > .home-orb-icon,
+  #xHome .home-group-icon { animation:none; }
 }
 /* Secondary pages: inbox and settings are off; the close button goes home (Ask included). */
     #homeCloseBtn { display: none !important; }
@@ -3351,3 +3360,19 @@ body.home-page #darkBtn { display: inline-grid !important; }
 
 /* moon tile icon: white, like the one-minute icon */
 #xTiles .om-btn > .ms:first-child { color: #fff; }
+
+#xHome .home-group { padding: 20px; border-radius: 22px; background: var(--surface); }
+#xHome .home-group-head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+#xHome .home-group-head > span:nth-child(2) { flex: 1; min-width: 0; }
+#xHome .home-group-head strong, #xHome .home-group-head small { display: block; }
+#xHome .home-group-head small { margin-top: 2px; color: var(--muted); font-size: 16px; line-height: var(--lh-sec); }
+#xHome .home-group-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#xHome .home-group-action { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
+#xHome .home-group-action > .home-action-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px; font-size: 18px; }
+#xHome .home-group-action:hover, .home-group-option:hover { background: var(--surface-3); }
+#xHome .home-group-action small { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; min-height: 22px; margin-inline-start: 4px; padding: 0 5px; border-radius: 999px; background: var(--surface-3); color: var(--text); }
+#xHome .home-group #xAmalHome:not(:empty) { margin-top: 14px; }
+#xHome .home-group #xAmalHome .x-amal-home { padding: 12px; background: var(--surface-2); }
+.home-group-options { display: grid; gap: 8px; }
+.home-group-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px; border: 0; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+#xTiles:empty { display: none; }

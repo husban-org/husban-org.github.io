@@ -355,7 +355,6 @@ const PR_CONS = {
       return prWord(w);
     }
 
-    
 
 const L = (bn, en) => bn;
 function qNum(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }); }
@@ -1338,7 +1337,7 @@ qStudy = (() => {
         var n = DATA.problems.filter(function (p) { return p.cat === c.key; }).length;
         return '<button type="button" class="topic-chip" data-href="#/c/' + c.key + '"><span class="topic-chip-lbl">' + esc(c.bn) + '</span><span class="topic-chip-n">' + toBn(n) + '</span></button>';
       }).join('');
-      return '<div class="topic-card">' +
+      return '<div class="topic-card" data-parent="' + esc(parent.key) + '">' +
         '<div class="topic-card-h">' +
           '<span class="topic-card-title"><strong>' + esc(parent.bn) + '</strong><small>' + esc(desc) + '</small></span>' +
         '</div>' +
@@ -1619,8 +1618,8 @@ qStudy = (() => {
     var c = catMap[catState.key];
     if (!c) return;
     var parent = parentMap[c.parent];
-    $('#catCrumb').innerHTML = '<a href="#/">হোম</a><span class="breadcrumb-sep">/</span>' +
-      '<span>' + esc(parent.bn) + '</span><span class="breadcrumb-sep">/</span><span>' + esc(c.bn) + '</span>';
+    $('#catCrumb').innerHTML = '<a href="#/ask">হোম</a><span class="breadcrumb-sep">/</span>' +
+      '<a href="#/ask/p/' + esc(parent.key) + '">' + esc(parent.bn) + '</a><span class="breadcrumb-sep">/</span><span aria-current="page">' + esc(c.bn) + '</span>';
     $('#catIcon').textContent = c.icon;
     $('#catTitle').textContent = c.bn;
     var all = catItems();
@@ -1781,6 +1780,13 @@ qStudy = (() => {
       }
     }
     askCenterHide();
+    if ((m = h.match(/^#\/p\/([\w-]+)$/)) && parentMap[m[1]]) {
+      showView('home');
+      setHomeTab('categories');
+      var parentCard = parentList.querySelector('[data-parent="' + m[1] + '"]');
+      if (parentCard) requestAnimationFrame(function () { parentCard.scrollIntoView({ block: 'start' }); });
+      return;
+    }
     if (/^#\/p\//.test(h)) {
       history.replaceState(null, '', askHash('#/'));
       showView('home');
@@ -2990,4 +2996,3 @@ qStudy = (() => {
     if (askReady) askReady.then(function () { if (askRouteFn) askRouteFn(); });
   };
 })();
-    
