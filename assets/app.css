@@ -3376,3 +3376,120 @@ body.home-page #darkBtn { display: inline-grid !important; }
 .home-group-options { display: grid; gap: 8px; }
 .home-group-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px; border: 0; border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 #xTiles:empty { display: none; }
+
+/* ---- topic browser (preview build only; scripts/patch_preview.py appends this to assets/app.css) ---- */
+#qHomeSearchT { font-size: 15px; }
+/* no top margin of its own: the topbar margin above it is the spacing; the container is a flex column for the footer rule below, so a margin here would add to that one instead of collapsing into it */
+.q-tb-tabs { margin-top: 0; }
+/* inside a group or subgroup the top-level tabs are not drawn (owner comment, tab 57), so the first block under the topbar sets the gap:
+   its own top margin goes, and the topbar margin is the only spacing on every level */
+#topicsCatalog > :first-child { margin-top: 0; }
+.q-tb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (min-width: 720px) { .q-tb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .q-tb-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.q-tb-letter { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); font: inherit; text-align: start; cursor: pointer; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.q-tb-letter:hover { background: var(--surface-3); }
+.q-tb-letter small { color: var(--muted); font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.q-tb-letter .q-tb-ch { font-size: 30px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; }
+.q-tb-head { display: flex; align-items: center; gap: 8px; justify-content: flex-start; margin: 8px 0 2px; }
+/* letter and subject pages: the search box sits in the sort row, just left of the sort (user comment, tab 57) */
+.q-tb-head > .q-topic-search { flex: 0 1 320px; min-width: 0; margin: 0; }
+.q-tb-head > .q-sel { flex: none; }
+/* the close link (#homeCloseBtn) shows only its close icon, no underline (user comment, tab 57); the browser underlines every <a> by default */
+#homeCloseBtn { text-decoration: none; }
+/* the footer ends the screen on every page (user comment, tab 57): on a short page it is pushed down to the bottom, on a long page it stays at the end of the content as before. Not sticky while scrolling (the live app reverted that in 1.63.46). */
+.container { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.container > footer { margin-top: auto; }
+.q-tb-head .q-sel select { max-width: 200px; padding-left: 38px; }
+.q-tb-head .q-sel .q-tb-sort-ic { position: absolute; left: 12px; right: auto; width: 1em; pointer-events: none; color: var(--muted); }
+/* count pills hug their number (user comment, tab 57): no minimum width, so a one-digit count is not a wide oval */
+.q-tp-n, .sci-chips .chip span.n { min-width: 0; }
+/* Light category chips are white, with a #f2f5f9 count (owner comment, tab 57). */
+.q-cats > .q-cat { --topic-chip-bg: var(--surface-2); }
+.q-cat-topic .q-tp-n { background: var(--surface); padding: 1px 7px; line-height: 1.3; margin-left: 2px; }
+/* dark theme: the count pill is the guide's raised grey, --surface-3 (#363b42 in dark; owner comment, tab 57). The dark chip is #262a2f (owner comment on tab 57, see below), so the pill stands out from it */
+:root[data-theme="dark"] .q-cat-topic .q-tp-n { background: var(--surface-3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-cat-topic .q-tp-n { background: var(--surface-3); } }
+/* Dark chip uses the guide's #262a2f; setting the variable preserves hover. */
+:root[data-theme="dark"] .q-cat { --topic-chip-bg: #262a2f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-cat { --topic-chip-bg: #262a2f; } }
+/* category-card icons are removed (user comment, tab 57); the topic-page header icon (.q-tp-cath) stays */
+.q-cats .q-cat-h .q-cat-ic { display: none; }
+/* the count in the card header is hidden (owner comment, tab 57: div.q-cats > div.q-cat > button.q-cat-h > span.q-cat-n). The card footer still shows the totals */
+.q-cats > .q-cat > .q-cat-h > .q-cat-n { display: none; }
+/* the Dhikr verse card 24:35 (div#dhqa24_35, on #/dhikr/hamd) has no padding (owner comment, tab 57: remove padding around). Its own 14px padding comes from .q-ayah; the ID selector beats it. The inner blocks keep their own padding */
+#dhqa24_35 { padding: 0; }
+/* Owner comments, tab 57: light backgrounds on the named 2:280 elements. */
+:root[data-theme="light"] :is(#dhqa2_280 > .q-words > .q-w, #dhqa2_280 > .q-ayah-top > .q-acts > button.x-btn:first-child, #dhqa2_280 > .q-ayah-top > .badge, #dhqtdb2_280) { background: #f2f5f9; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) :is(#dhqa2_280 > .q-words > .q-w, #dhqa2_280 > .q-ayah-top > .q-acts > button.x-btn:first-child, #dhqa2_280 > .q-ayah-top > .badge, #dhqtdb2_280) { background: #f2f5f9; }
+}
+/* !important: the live app sets .q-td-btn to 14px sides with !important (app.css), which would otherwise win */
+#dhqtdb2_280 { padding-left: 4px !important; padding-right: 4px !important; }
+/* Lighten the named 7:48 elements to match the requested 2:280 grey. */
+:root[data-theme="light"] :is(#dhqa7_48 > .q-words > .q-w, #dhqa7_48 > .q-ayah-top > .q-acts > button.x-btn:first-child, #dhqa7_48 > .q-ayah-top > .badge) { background: #f2f5f9; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) :is(#dhqa7_48 > .q-words > .q-w, #dhqa7_48 > .q-ayah-top > .q-acts > button.x-btn:first-child, #dhqa7_48 > .q-ayah-top > .badge) { background: #f2f5f9; } }
+/* Use the same light background across verse controls in shared dialogs. */
+:root[data-theme="light"] #xModal .q-ayah :is(.q-w, .q-ayah-top .badge, .q-ayah-top .q-acts .x-btn:not(.on), .q-td-btn) { background: #f2f5f9; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #xModal .q-ayah :is(.q-w, .q-ayah-top .badge, .q-ayah-top .q-acts .x-btn:not(.on), .q-td-btn) { background: #f2f5f9; } }
+/* Hide the shared dialog icon only on the topics page. */
+body.topics-page #xIcon { display: none; }
+body.topics-page #xModal .card-title { flex-wrap: nowrap; }
+body.topics-page #xModal .title-left { flex: 1; min-width: 0; }
+body.topics-page #xTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 0; }
+body.topics-page #xModal .card-title > button { flex: none; }
+/* letter page (user mockup, matched to the design guide; see decisions/own_decisions.tsv). The mockup's star background and glow are not in the guide, so they are left out. The letter is 84px, on the owner's comment (tab 57); the mockup's letter is about 90px. */
+/* the letter column: 720px and centred on a desktop (guide: do not stretch cards across a desktop); a phone is narrower than that, so it has no effect there */
+/* the blocks have no gap; the search row carries 16px above and below (owner comment, tab 57); the tab bar sits directly under the sentence (owner comment: remove margin above) */
+.q-tb-lpage { display: flex; flex-direction: column; gap: 0; max-width: 720px; margin: 0 auto; }
+.q-tb-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; margin-bottom: 0; } /* owner comment, tab 57 (p.q-tb-stats): the gap between the sentence and the tabs is 18px. The hero's margin is 0, so the sentence's own 18px margin is the only gap */
+/* The owner requested a bold letter on tab 57; the size stays 84px. */
+.q-tb-hch { display: block; font-size: 84px; font-weight: 700; line-height: 1.1; color: var(--text); }
+:root[lang="en"] body.topics-page .q-tb-hch { font-weight: 700 !important; }
+/* 18px under the sentence (owner comment, tab 57); the hero has no margin, so the tab bar sits 18px below the sentence */
+.q-tb-stats { margin: 0 0 18px; font-size: var(--t-small); line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+/* the tab bar is 56px tall (owner comment, tab 57: reduce height a little bit): 4px padding, 48px buttons, 4px padding; 48px is the usual Android tap target (was 52px in a 60px bar) */
+.q-tb-ltabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); }
+.q-tb-ltabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 48px; padding: 4px 6px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: var(--t-small); font-weight: 400; line-height: 1.25; cursor: pointer; } /* 1.25 (was 1.5): an English label that needs two lines at 320 and 330 px (Main topics at 16px) still fits the 48px tab, so the bar stays 56px */
+.q-tb-ltabs button.active, .q-tb-ltabs button:active { background: var(--cyan); color: var(--navy); }
+/* the active tab label is bold (owner comment, tab 57); 700 is one of the guide's weights; the size is 16px (owner comment, tab 57), colour stays; in English the app's English rule shows Outfit Medium (500), which the type guide allows (English stays Medium) */
+.q-tb-ltabs button.active > span { font-weight: 700; font-size: 16px; }
+/* owner comment, tab 57: the second and third tab labels are 16px (the first is the active one, already 16px) */
+div.q-tb-lpage > div.q-tb-ltabs > button:nth-of-type(2) > span, div.q-tb-lpage > div.q-tb-ltabs > button:nth-of-type(3) > span { font-size: 16px; }
+.q-tb-ltabs button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (hover: hover) {
+  .q-tb-ltabs button:not(.active):hover { background: var(--surface-3); }
+  :root[data-theme="dark"] .q-tb-ltabs button:not(.active):hover { background: var(--cyan); color: var(--navy); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q-tb-ltabs button:not(.active):hover { background: var(--cyan); color: var(--navy); } }
+}
+.q-tb-vlist { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.q-tb-vrow { display: flex; flex-direction: column; gap: 6px; }
+.q-tb-vrow .q-res { margin: 0; }
+.q-tb-lbl { margin: 4px 4px 0; font-size: var(--t-body); font-weight: 400; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.q-tb-wait { padding: 18px 0; }
+.q-tb-sheet-search { margin: 0 0 8px; }
+.q-tb-crumb-in { display: flex; align-items: center; gap: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin: 4px 0 2px; font-size: 14px; }
+.q-tb-crumb-in::-webkit-scrollbar { display: none; }
+.q-tb-crumb button { flex: none; max-width: 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; background: transparent; color: var(--muted); font: inherit; padding: 6px 3px; min-height: 34px; cursor: pointer; }
+.q-tb-crumb button:hover { color: var(--text); }
+.q-tb-crumb .sep { flex: none; color: var(--muted); padding: 0 1px; }
+.q-tb-crumb .cur { flex: none; color: var(--text); font-weight: 700; padding: 6px 3px; }
+/* global search topic chips: a long sub-topic label wraps inside its chip instead of running past the screen edge */
+.sci-chips.q-topics .chip { max-width: 100%; white-space: normal; text-align: start; line-height: 1.4; padding-top: 8px; padding-bottom: 8px; border-radius: 18px; }
+/* letter page: the search field fills the row, the sort box sits at its right end (8px gap, same height) */
+/* the search field needs about 233px for the full placeholder (16px); below that the sort box wraps to its own line at the right */
+.q-tb-head-l { margin: 16px 0; flex-wrap: wrap; }
+.q-tb-head-l > .q-topic-search { flex: 1 1 233px; min-width: 0; margin: 0; }
+.q-tb-head-l > .q-sel { margin-left: auto; }
+.q-tb-head-l .q-srch-f { height: 40px; }
+/* the letter page search text is 15px (owner comment, tab 57): outside the guide's size scale, so the owner's number is the approval; the guide sets search text at 16px */
+.q-tb-head-l .q-srch-f input { font-size: 15px; }
+.q-tb-head-l .q-srch-f input::placeholder { color: var(--muted); }
+.q-tb-head-l .q-sel select { height: 40px; min-height: 40px; font-size: var(--t-small); }
+/* the letter page's sort select is 15px (owner comment, tab 57: div.q-tb-lpage > div.q-tb-head.q-tb-head-l > label.q-sel > select). Only the letter page: the subject page's sort box has no head-l class and keeps its size */
+.q-tb-lpage > .q-tb-head-l > label.q-sel > select { font-size: 15px; }
+/* section heading of the letter's list (mockup: bold, section size) and the row type of the browser lists (guide: rows 16px 400, meta 13px, counts 400) */
+.q-tb-list > .q-tb-sec { margin: 0 2px 16px; font-size: var(--t-body); font-weight: 700; line-height: 1.4; color: var(--text); }
+.q-tb-list .q-tp-rt strong { font-size: var(--t-body); font-weight: 400; line-height: 1.5; }
+.q-tb-list .q-tp-rt small { font-size: 13px; }
+.q-tb-list .q-tp-n { font-weight: 400; }

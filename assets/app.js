@@ -1058,7 +1058,7 @@
         return;
       }
       if (!document.body.classList.contains('topics-page')) return;
-      qTopicHomeCat(null);
+      qTbHome();
       document.getElementById('qTopicSearch')?.focus();
     });
 
@@ -1367,7 +1367,7 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.113', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৪ ডিসেম্বর ২০২৬', '24 December 2026'];
+    const HUSBAN_VERSION = '1.63.105', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৪ ডিসেম্বর ২০২৬', '24 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
@@ -5912,7 +5912,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const Q_ASSET_V = { qtopics: '?v=9', qtreqs: '?v=6' };
+        const Q_ASSET_V = { qtopics: '?v=10', qtreqs: '?v=7' };
         const once = () => fetch(Q_ASSET_PATH + key + '.json' + (Q_ASSET_V[key] || ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
@@ -7113,34 +7113,392 @@ async function oaSync() {
     const qTp = () => qData('qtopics'), qTq = () => qData('qtreqs');
     const qTopicCatName = c => LANG === 'en' ? c.en : c.bn;
     const qTopicCatDesc = c => LANG === 'en' ? c.de : c.db;
-    const qTopicLabel = t => LANG === 'en' ? t.k : t.bn;
+    const qTopicLabel = t => { const s = LANG === 'en' ? t.k : t.bn, i = s.indexOf(' \u2014 '); return i >= 0 && s.slice(i + 3) ? s.slice(i + 3) : s; };
 
     function topicsTabVisible() { return document.getElementById('tab-topics').classList.contains('active') && !document.getElementById('qPage').classList.contains('open'); }
-    function topbarPageBack() {
-      if (document.body.classList.contains('ask-page') && typeof window.askBack === 'function') { window.askBack(); return; }
-      if (!topicsTabVisible() || !qv.tcat) { goHome(); return; }
-      const tp = qTp(), topic = tp && qv.ttopic != null ? tp.topics[qv.ttopic] : null;
-      if (topic && topic.p >= 0) qTopicHomePick(topic.p);
-      else if (topic) qTopicHomeBack();
-      else qTopicHomeCat(null);
+    // ---------- topic browser (preview build): tab 1 by letter, tab 2 by topic ----------
+    // Inserted by scripts/patch_preview.py in place of topbarPageBack .. qTopicKids (the old topic home).
+    // Data: qtopics (topics and sub-topics) and qtreqs (accepted verse links only; pending links are not shown).
+    // Search (qRunSearch), topic detail and the Quran-page topic search keep their own helpers.
+    const QTB_LETTERS = ['অ', 'আ', 'ই', 'ঈ', 'উ', 'ঊ', 'ঋ', 'এ', 'ঐ', 'ও', 'ঔ', 'ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ', 'ট', 'ঠ', 'ড', 'ঢ', 'ণ', 'ত', 'থ', 'দ', 'ধ', 'ন', 'প', 'ফ', 'ব', 'ভ', 'ম', 'য', 'র', 'ল', 'শ', 'ষ', 'স', 'হ'];
+    const QTB_PAGE = 40, QTB_SHEET = 10;
+    // box = the element the browser is drawn in (topic tab or Quran list); lists and controls are looked up inside it
+    const qTbS = () => qv.tb || (qv.tb = { ctx: 'tab', tab: 'az', az: { li: null, root: null }, tp: { cat: null, root: null }, k: {}, sort: 'az', sheetSub: null, tok: 0, box: null, lt: 'main' });
+    const qTbK = key => { const s = qTbS(); return s.k[key] || (s.k[key] = { q: '', lim: QTB_PAGE }); };
+    const qTbSortKey = s => String(s).replace(/^[^\u0980-\u09FF]+/, '');
+    const qTbCmp = (a, b) => qTbSortKey(a).localeCompare(qTbSortKey(b), 'bn');
+
+    // one pass over the topics: letter buckets, sub-topic lists and the card numbers of each letter
+    function qTbIdx(tp) {
+      if (tp._tb) return tp._tb;
+      const ts = tp.topics, tq = qTq(), kids = {}, letterOf = new Array(ts.length).fill(-1), byLetter = QTB_LETTERS.map(() => []);
+      for (let i = 0; i < ts.length; i++) if (ts[i].p >= 0) (kids[ts[i].p] || (kids[ts[i].p] = [])).push(i);
+      for (let i = 0; i < ts.length; i++) {
+        if (ts[i].p >= 0) continue;
+        const li = QTB_LETTERS.indexOf(qTbSortKey(ts[i].bn).charAt(0));
+        letterOf[i] = li; if (li >= 0) byLetter[li].push(i);
+      }
+      const stat = byLetter.map(list => {
+        const seen = new Set(); let subs = 0;
+        for (const r of list) { subs += ts[r].sc; for (const [n, a] of tq[r].direct) seen.add(n * 1000 + a); }
+        return { subjects: list.length, subs, verses: seen.size };
+      });
+      return (tp._tb = { kids, letterOf, byLetter, stat, lab: {} });
     }
-    function qTopicHeader() {
-      const title = document.getElementById('topbarPageTitle'), tp = qTp();
-      if (!title || !topicsTabVisible()) return;
-      const topic = tp && qv.ttopic != null ? tp.topics[qv.ttopic] : null;
-      const cat = tp && tp.cats.find(c => c.id === qv.tcat);
-      title.textContent = topic && topic.p >= 0 ? qTopicLabel(tp.topics[topic.p])
-        : topic ? (cat ? qTopicCatName(cat) : L('সব ক্যাটাগরি', 'All categories'))
-        : qv.tcat ? L('সব ক্যাটাগরি', 'All categories') : L('বিষয়', 'Topics');
+
+    // sub-topic labels of one main topic, per verse: Map(n * 1000 + a -> [sub index, ...])
+    function qTbLabels(tp, root) {
+      const ix = qTbIdx(tp);
+      if (ix.lab[root]) return ix.lab[root];
+      const tq = qTq(), m = new Map();
+      for (const k of ix.kids[root] || []) for (const [n, a] of tq[k].direct) {
+        const key = n * 1000 + a;
+        if (!m.has(key)) m.set(key, []);
+        m.get(key).push(k);
+      }
+      return (ix.lab[root] = m);
     }
-    function renderTopicsTab() {
-      const box = document.getElementById('topicsCatalog'); if (!box) return;
-      qTopicHeader();
-      if (!qTp()) { box.innerHTML = qDeferredMarkup(['qtopics'], () => { if (topicsTabVisible()) renderTopicsTab(); return ''; }); return; }
-      qTopicHomeView(box);
+
+    function qTbSorted(list, text) {
+      const dir = qTbS().sort === 'za' ? -1 : 1;
+      return list.slice().sort((x, y) => dir * qTbCmp(text(x), text(y)));
     }
+
+    // page search on a visible label: plain text, Bangla or English digits, and spelling variants (নামায = সালাত)
+    function qTbHit(text, raw) {
+      const q = toEnDigits(raw).trim().toLowerCase(); if (!q) return true;
+      const t = toEnDigits(text).toLowerCase(), w = qTopicWords(q);
+      return t.includes(q) || (!!w && qTopicWords(t).includes(w));
+    }
+
+    // verse hit: reference (2:255), sub-topic label (labels = true), then the Bangla meaning or Arabic from the search index
+    function qTbVerseHit(x, raw, labels) {
+      const q = toEnDigits(raw).trim().toLowerCase(); if (!q) return true;
+      if (/^\d+:\d*$/.test(q.replace(/\s+/g, ''))) return `${x.n}:${x.a}`.startsWith(q.replace(/\s+/g, ''));
+      if (labels && (x.labels || []).some(t => toEnDigits(t).toLowerCase().includes(q))) return true;
+      const idx = qData('search'), row = idx && idx[x.n - 1]; if (!row) return false;
+      if (/[؀-ۿ]/.test(raw)) return String(row.x[x.a - 1] || '').includes(qNorm(raw).replace(/\s+/g, ' '));
+      return toEnDigits(row.t[x.a - 1] || '').toLowerCase().includes(q);
+    }
+
+    function qTbNeedSearch(box, again) {
+      box.innerHTML = `<div class="q-tb-wait" role="status">${qLoadLabel()}</div>`;
+      qLoad('search').then(again, () => {
+        if (box.isConnected) box.innerHTML = `<div class="sci-empty">${L('আয়াতগুলো আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Could not load the verses. Check your connection and try again.')}</div>`;
+      });
+    }
+
+    // verse cards in pages of `lim`; the surah files (and translations when opt.full) load before the cards show
+    function qTbVerses(box, items, lim, rowFn, opt) {
+      const tok = qv.tb.tok = (qv.tb.tok || 0) + 1, shown = items.slice(0, lim);
+      const put = () => {
+        if (tok !== qv.tb.tok || !box.isConnected) return;
+        const rows = shown.map(rowFn).join('');
+        box.innerHTML = (opt.head || '') + (shown.length
+          ? (opt.wrap ? `<div class="x-vcard">${rows}</div>` : `<div class="q-tb-vlist">${rows}</div>`)
+          : `<div class="sci-empty">${opt.empty}</div>`) +
+          (items.length > shown.length ? `<button type="button" class="q-more" onclick="${opt.more}">${L('আরও দেখুন', 'Show more')}</button>` : '');
+      };
+      const ns = [...new Set(shown.map(x => x.n))], keys = opt.full ? qVerseKeys(ns) : ns;
+      if (keys.every(k => qData(k))) return put();
+      box.innerHTML = (opt.head || '') + `<div class="q-tb-wait" role="status">${qLoadLabel()}</div>`;
+      Promise.all(keys.filter(k => !qData(k)).map(k => qLoad(k).catch(() => null))).then(put);
+    }
+
+    function qTbLevel() {
+      const s = qTbS();
+      if (s.tab === 'az') return s.az.root != null ? 'root' : s.az.li != null ? 'letter' : 'home';
+      return s.tp.root != null ? 'topic' : s.tp.cat ? 'cat' : 'home';
+    }
+    function qTbKeyOf(lv) {
+      const s = qTbS();
+      return lv === 'home' ? 'h:' + s.tab : lv === 'letter' ? 'l:' + s.az.li + ':' + s.lt : lv === 'root' ? 'r:' + s.az.root : lv === 'cat' ? 'c:' + s.tp.cat : 't:' + s.tp.root;
+    }
+    function qTbPh(lv) {
+      return lv === 'letter' ? (qTbS().lt === 'sub' ? L('এই বর্ণের উপ-বিষয় খুঁজুন', 'Search sub-topics in this letter') : qTbS().lt === 'ayah' ? L('এই বর্ণের আয়াত খুঁজুন', 'Search verses in this letter') : L('এই বর্ণের মূল বিষয় খুঁজুন', 'Search main topics in this letter'))
+        : lv === 'root' ? L('এই মূল বিষয়ের উপ-বিষয় খুঁজুন', 'Search sub-topics in this topic')
+        : lv === 'cat' ? L('এই ক্যাটাগরির বিষয় খুঁজুন', 'Search topics in this category')
+        : lv === 'topic' ? L('এই বিষয়ের আয়াত খুঁজুন', 'Search verses in this topic')
+        : L('বিষয় খুঁজুন', 'Search topics');
+    }
+
+    // breadcrumb path, drawn only in the Quran-list topic view (nav.q-tb-crumb-in); the top bar shows the page name only
+    function qTbCrumbHtml(tp) {
+      const s = qTbS(), items = [{ t: L('বিষয়', 'Topics'), go: 'qTbHome()' }];
+      if (s.tab === 'az') {
+        if (s.az.li != null) items.push({ t: QTB_LETTERS[s.az.li], go: `qTbLetter(${s.az.li})` });
+        if (s.az.root != null) items.push({ t: qTopicLabel(tp.topics[s.az.root]), go: `qTbRoot(${s.az.root})` });
+      } else {
+        if (s.tp.cat) { const c = tp.cats.find(x => x.id === s.tp.cat); items.push({ t: c ? qTopicCatName(c) : s.tp.cat, go: `qTbCat('${s.tp.cat}')` }); }
+        if (s.tp.root != null) items.push({ t: qTopicLabel(tp.topics[s.tp.root]), go: `qTbTopic(${s.tp.root})` });
+      }
+      items[items.length - 1].go = '';
+      return items.map((x, i) => (i ? '<span class="sep" aria-hidden="true">›</span>' : '') +
+        (x.go ? `<button type="button" onclick="${x.go}">${qEsc(x.t)}</button>` : `<span class="cur" aria-current="page">${qEsc(x.t)}</span>`)).join('');
+    }
+    // the top bar shows the page name only (user comment on tab 57: no breadcrumb needed); its back button goes up one level
+    function qTbTopbar() {
+      const t = document.getElementById('topbarPageTitle'); if (!t) return;
+      t.classList.remove('q-tb-crumb'); t.textContent = L('বিষয়', 'Topics');
+    }
+
+    // ids only on the topic tab (the Quran list draws a second copy, and getElementById must find the visible one)
+    function qTbSearchHtml(lv, q) {
+      const ph = qEsc(qTbPh(lv)), tab = qTbS().ctx === 'tab';
+      return `<div class="q-topic-search"><div class="q-srch-f"><span class="ms ms-sm q-srch-ic" aria-hidden="true">search</span><input type="search"${tab ? ' id="qTopicSearch"' : ''} value="${qEsc(q)}" autocomplete="off" enterkeyhint="search" placeholder="${ph}" aria-label="${ph}" oninput="qTbType(this)" onkeydown="if (event.key === 'Enter') this.blur()" /><button type="button" class="q-srch-mic q-mic"${tab ? ' id="qTopicMic"' : ''} onclick="qTbVoice()" aria-label="${qEsc(L('ভয়েসে খুঁজুন', 'Search by voice'))}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><button type="button" class="q-srch-x"${tab ? ' id="qTopicSearchClear"' : ''} onclick="qTbClear()" aria-label="${qEsc(L('মুছুন', 'Clear'))}"${q ? '' : ' hidden'}><span class="ms ms-sm">close</span></button></div>`;
+    }
+    function qTbTabsHtml() {
+      const s = qTbS();
+      return `<div class="tr-seg q-tb-tabs" role="tablist">` +
+        `<button type="button" role="tab" class="${s.tab === 'az' ? 'active' : ''}" aria-selected="${s.tab === 'az'}" onclick="qTbTab('az')">${qEsc(L('বর্ণানুসারে', 'By letter'))}</button>` +
+        `<button type="button" role="tab" class="${s.tab === 'topic' ? 'active' : ''}" aria-selected="${s.tab === 'topic'}" onclick="qTbTab('topic')">${qEsc(L('বিষয়ভিত্তিক', 'By topic'))}</button></div>`;
+    }
+    function qTbSortHtml(before, cls) {
+      const v = qTbS().sort;
+      return `<div class="q-tb-head${cls ? ' ' + cls : ''}">${before || ''}<label class="q-sel"><span class="ms ms-sm q-tb-sort-ic" aria-hidden="true">sort</span><select aria-label="${qEsc(L('সাজানোর ক্রম', 'Sort order'))}" onchange="qTbSort(this.value)">` +
+        `<option value="az"${v === 'az' ? ' selected' : ''}>${qEsc(L('অ - হ', 'A - Z'))}</option>` +
+        `<option value="za"${v === 'za' ? ' selected' : ''}>${qEsc(L('হ - অ', 'Z - A'))}</option></select><span class="ms ms-sm">expand_more</span></label></div>`;
+    }
+    function qTbHeadHtml(tp, lv) {
+      const s = qTbS();
+      if (lv === 'root' || lv === 'topic') {
+        const r = tp.topics[lv === 'root' ? s.az.root : s.tp.root];
+        return `<div class="q-tp-head"><strong>${qEsc(qTopicLabel(r))}</strong><small>${qEsc(L(`${toBn(r.sc)}টি উপ-বিষয় · ${toBn(r.c)}টি আয়াত`, `${r.sc} sub-topics · ${r.c} verses`))}</small></div>`;
+      }
+      if (lv === 'cat') {
+        const c = tp.cats.find(x => x.id === s.tp.cat);
+        return c ? `<div class="q-tp-cath"><span class="q-cat-ic">${qTopicIcon(c)}</span><div><strong>${qEsc(qTopicCatName(c))}</strong><small>${qEsc(qTopicCatDesc(c))}</small></div></div>` : '';
+      }
+      return '';
+    }
+    // the top-level tabs (বর্ণানুসারে, বিষয়ভিত্তিক) are drawn at the top only, on the letter grid and the category cards;
+    // inside a group or subgroup (letter page, subject page, category page, topic page) they are not drawn (owner comment, tab 57)
+    function qTbFrame(tp, lv) {
+      if (lv === 'letter') return qTbLetterFrame(tp, qTbS().az.li);
+      const st = qTbK(qTbKeyOf(lv)), sortable = lv === 'root', tabs = lv === 'home' ? qTbTabsHtml() : '';
+      // subject page: the search box sits in the sort row, just left of the sort (user comment, tab 57)
+      if (sortable) return tabs + qTbHeadHtml(tp, lv) + qTbSortHtml(qTbSearchHtml(lv, st.q)) + '<div class="q-tb-list"></div>';
+      return tabs + qTbSearchHtml(lv, st.q) + qTbHeadHtml(tp, lv) + '<div class="q-tb-list"></div>';
+    }
+
+    // letter page (user mockup, matched to the design guide): the letter, one line on what the lists hold, three tabs with their counts, the search and sort row, then the list.
+    // The top-level tabs are not drawn here (the mockup has none); the back button goes up to the grid, where they are.
+    // Owner comments (tab 57): no pill; the letter is 84px (CSS); this line replaces the counts, which are on the tabs.
+    function qTbLetterHero(li) {
+      const ch = QTB_LETTERS[li];
+      return `<div class="q-tb-hero"><strong class="q-tb-hch">${ch}</strong>` +
+        `<p class="q-tb-stats">${qEsc(L(`'${ch}' দিয়ে শুরু হয়ে এমন বিষয় বা আয়াতগুলো এখানে সাজানো হয়েছে।`, `Topics or verses that begin with '${ch}' are arranged here.`))}</p></div>`;
+    }
+    // the tabs show their labels only (owner comments, tab 57): the heading under the tabs gives the count, and during a search the number of matches
+    function qTbLetterTabsHtml() {
+      const lt = qTbS().lt;
+      const tabs = [['main', L('মূল বিষয়', 'Main topics')], ['sub', L('উপ-বিষয়', 'Sub-topics')], ['ayah', L('আয়াত', 'Verses')]];
+      return `<div class="q-tb-ltabs" role="tablist" aria-label="${qEsc(L('বিষয়ের ধরন', 'Kind of item'))}">` + tabs.map(([k, label]) =>
+        `<button type="button" role="tab" class="${lt === k ? 'active' : ''}" aria-selected="${lt === k}" onclick="qTbLetterTab('${k}')"><span>${qEsc(label)}</span></button>`).join('') + `</div>`;
+    }
+    function qTbLetterFrame(tp, li) {
+      const lt = qTbS().lt, search = qTbSearchHtml('letter', qTbK(qTbKeyOf('letter')).q);
+      return `<div class="q-tb-lpage">` + qTbLetterHero(li) + qTbLetterTabsHtml() +
+        (lt === 'ayah' ? `<div class="q-tb-head q-tb-head-l">${search}</div>` : qTbSortHtml(search, 'q-tb-head-l')) + `<div class="q-tb-list"></div></div>`;
+    }
+
+    // the first tab: one card per letter that has a main topic (39 of the 43 letters; ঊ ঙ ঞ ণ have none, so they get no card; DECISIONS 43)
+    function qTbLetterGrid(tp) {
+      const st = qTbIdx(tp).stat;
+      return `<div class="q-tb-grid">` + QTB_LETTERS.map((ch, li) => {
+        const x = st[li];
+        if (!x.subjects) return '';
+        return `<button type="button" class="q-tb-letter" onclick="qTbLetter(${li})"><span class="q-tb-ch">${ch}</span>` +
+          `<small>${qEsc(L(`${toBn(x.subjects)}টি মূল বিষয়`, `${x.subjects} main topics`))}</small>` +
+          `<small>${qEsc(L(`${toBn(x.subs)}টি উপ-বিষয়`, `${x.subs} sub-topics`))}</small>` +
+          `<small>${qEsc(L(`${toBn(x.verses)}টি আয়াত`, `${x.verses} verses`))}</small></button>`;
+      }).join('') + `</div>`;
+    }
+    // the second tab: categories with their first main topics (same layout as before)
+    function qTbCatCards(tp) {
+      return `<div class="q-cats">` + tp.cats.map(c => {
+        const roots = qTopicRoots(tp, c.id);
+        return `<div class="q-cat"><button type="button" class="q-cat-h" onclick="qTbCat('${c.id}')"><span class="q-cat-ic">${qTopicIcon(c)}</span><span class="q-cat-title"><strong>${qEsc(qTopicCatName(c))}</strong><small>${qEsc(qTopicCatDesc(c))}</small></span><span class="q-cat-n">${L(`${toBn(c.tc)}টি`, `${c.tc}`)}</span></button>` +
+          `<div class="q-cat-topics">` + roots.slice(0, 6).map(i => `<button type="button" class="q-cat-topic" onclick="qTbTopic(${i})">${qEsc(qTopicLabel(tp.topics[i]))} <span class="q-tp-n">${qNum(tp.topics[i].c)}</span></button>`).join('') + `</div>` +
+          `<div class="q-cat-foot"><small>${L(`${toBn(roots.length)}টি মূল বিষয় · মোট ${toBn(c.tc)}টি বিষয়`, `${roots.length} main topics · ${c.tc} topics total`)}</small><button type="button" class="q-cat-open" onclick="qTbCat('${c.id}')">${L('সব দেখুন', 'See all')}<span class="ms" aria-hidden="true">chevron_right</span></button></div></div>`;
+      }).join('') + `</div>`;
+    }
+    function qTbRootRow(tp, i, go) {
+      const t = tp.topics[i];
+      return `<button type="button" class="q-tp-row" onclick="${go}(${i})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong><small>${qEsc(L(`${toBn(t.sc)}টি উপ-বিষয়`, `${t.sc} sub-topics`))}</small></span><span class="q-tp-n">${qNum(t.c)}</span></button>`;
+    }
+    function qTbSubRow(tp, i) {
+      const t = tp.topics[i];
+      return `<button type="button" class="q-tp-row" onclick="qTbSheet(${i})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong></span><span class="q-tp-n">${qNum(t.c)}</span></button>`;
+    }
+    // letter page, sub-topic tab: one row per sub-topic of the letter's main topics; the small line is the main topic
+    function qTbLetSubRow(tp, k) {
+      const t = tp.topics[k], par = t.p >= 0 ? tp.topics[t.p] : null;
+      return `<button type="button" class="q-tp-row" onclick="qTbSheet(${k})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong>${par ? `<small>${qEsc(qTopicLabel(par))}</small>` : ''}</span><span class="q-tp-n">${qNum(t.c)}</span></button>`;
+    }
+    function qTbFindRow(tp, i) {
+      const t = tp.topics[i], par = t.p >= 0 ? tp.topics[t.p] : null, cat = tp.cats.find(c => c.id === t.cat);
+      const small = [par ? qTopicLabel(par) : '', cat ? qTopicCatName(cat) : ''].filter(Boolean).join(' · ');
+      return `<button type="button" class="q-tp-row" onclick="qTbFindGo(${i})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong><small>${qEsc(small)}</small></span><span class="q-tp-n">${qNum(t.c)}</span></button>`;
+    }
+    // one verse on the topic page: its sub-topic label(s) above the reader card (Quran order)
+    function qTbVerseRow(x) {
+      return `<div class="q-tb-vrow">${(x.labels || []).map(t => `<p class="q-tb-lbl">${qEsc(t)}</p>`).join('')}${qResult(x.n, x.a)}</div>`;
+    }
+    function qTbMoreBtn(total, lim, label) {
+      return total > lim ? `<button type="button" class="q-more" onclick="qTbMore()">${qEsc(label)}</button>` : '';
+    }
+
+    function qTbList() {
+      const tp = qTp(), tq = qTq(), box = qTbS().box?.querySelector('.q-tb-list'); if (!tp || !tq || !box) return;
+      const s = qTbS(), lv = qTbLevel(), ts = tp.topics, st = qTbK(qTbKeyOf(lv)), raw = st.q.trim();
+      if (lv === 'home') {
+        if (!raw) { box.innerHTML = s.tab === 'az' ? qTbLetterGrid(tp) : qTbCatCards(tp); return; }
+        const ms = qTopicFind(tp, raw, toEnDigits(qFixQ(raw)).toLowerCase(), null), shown = ms.slice(0, st.lim);
+        box.innerHTML = `<div class="sci-count" role="status">${L(`${toBn(ms.length)}টি বিষয় মিলেছে`, `${ms.length} topics found`)}</div>` +
+          (shown.length ? `<div class="q-tp-list">${shown.map(i => qTbFindRow(tp, i)).join('')}</div>` : `<div class="sci-empty">${L('কোনো বিষয় মেলেনি। অন্য শব্দে খুঁজুন।', 'No topics found. Try another search.')}</div>`) +
+          qTbMoreBtn(ms.length, st.lim, L('আরও বিষয় দেখুন', 'Show more topics'));
+        return;
+      }
+      if (lv === 'letter') {
+        const li = s.az.li, ix = qTbIdx(tp);
+        if (s.lt === 'ayah') return qTbLetterVerses(box, tp, li, raw, st);
+        const sub = s.lt === 'sub', pool = sub ? ix.byLetter[li].flatMap(r => ix.kids[r] || []) : ix.byLetter[li];
+        const list = qTbSorted(pool.filter(i => qTbHit(qTopicLabel(ts[i]), raw)), i => qTopicLabel(ts[i])), shown = list.slice(0, st.lim);
+        box.innerHTML = `<div class="sci-count q-tb-sec">${sub ? L(`${toBn(list.length)}টি উপ-বিষয়`, `${list.length} sub-topics`) : L(`${toBn(list.length)}টি মূল বিষয়`, `${list.length} main topics`)}</div>` +
+          (shown.length ? `<div class="q-tp-list">${shown.map(i => sub ? qTbLetSubRow(tp, i) : qTbRootRow(tp, i, 'qTbRoot')).join('')}</div>`
+            : `<div class="sci-empty">${sub ? L('এই খোঁজে কোনো উপ-বিষয় মেলেনি।', 'No sub-topic matches this search.') : L('এই খোঁজে কোনো মূল বিষয় মেলেনি।', 'No main topic matches this search.')}</div>`) +
+          qTbMoreBtn(list.length, st.lim, sub ? L('আরও উপ-বিষয় দেখুন', 'Show more sub-topics') : L('আরও মূল বিষয় দেখুন', 'Show more main topics'));
+        return;
+      }
+      if (lv === 'root') {
+        const list = qTbSorted((qTbIdx(tp).kids[s.az.root] || []).filter(i => qTbHit(qTopicLabel(ts[i]), raw)), i => qTopicLabel(ts[i])), shown = list.slice(0, st.lim);
+        box.innerHTML = `<div class="sci-count">${L(`${toBn(list.length)}টি উপ-বিষয়`, `${list.length} sub-topics`)}</div>` +
+          (shown.length ? `<div class="q-tp-list">${shown.map(i => qTbSubRow(tp, i)).join('')}</div>` : `<div class="sci-empty">${L('এই খোঁজে কোনো উপ-বিষয় মেলেনি।', 'No sub-topic matches this search.')}</div>`) +
+          qTbMoreBtn(list.length, st.lim, L('আরও উপ-বিষয় দেখুন', 'Show more sub-topics'));
+        return;
+      }
+      if (lv === 'cat') {
+        const all = qTopicRoots(tp, s.tp.cat).filter(i => qTbHit(qTopicLabel(ts[i]), raw)), shown = all.slice(0, st.lim);
+        box.innerHTML = `<div class="sci-count">${L(`${toBn(all.length)}টি মূল বিষয়`, `${all.length} main topics`)}</div>` +
+          (shown.length ? `<div class="q-tp-list">${shown.map(i => qTbRootRow(tp, i, 'qTbTopic')).join('')}</div>` : `<div class="sci-empty">${L('এই খোঁজে কোনো মূল বিষয় মেলেনি।', 'No main topic matches this search.')}</div>`) +
+          qTbMoreBtn(all.length, st.lim, L('আরও মূল বিষয় দেখুন', 'Show more main topics'));
+        return;
+      }
+      // topic page: every accepted verse in Quran order, each with its sub-topic label(s)
+      const root = s.tp.root;
+      if (raw && !qData('search')) return qTbNeedSearch(box, () => qTbList());
+      const lab = qTbLabels(tp, root);
+      const items = qTq()[root].direct.map(([n, a]) => ({ n, a, labels: (lab.get(n * 1000 + a) || []).map(k => qTopicLabel(ts[k])) })).filter(x => qTbVerseHit(x, raw, true));
+      qTbVerses(box, items, st.lim, qTbVerseRow, {
+        head: `<div class="sci-count">${L(`${toBn(items.length)}টি আয়াত`, `${items.length} verses`)}</div>`,
+        more: 'qTbMore()', full: false, wrap: false,
+        empty: raw ? L('এই খোঁজে কোনো আয়াত মেলেনি।', 'No verse matches this search.') : L('এই বিষয়ে কোনো আয়াত নেই।', 'No verses in this topic.')
+      });
+    }
+
+    // letter page, verse tab: each verse of the letter's main topics once, in Quran order, with the main topic label(s) above it
+    function qTbLetterVerses(box, tp, li, raw, st) {
+      const tq = qTq(), ts = tp.topics, ix = qTbIdx(tp), seen = new Map();
+      for (const r of ix.byLetter[li]) for (const [n, a] of tq[r].direct) {
+        const key = n * 1000 + a;
+        if (!seen.has(key)) seen.set(key, { n, a, labels: [] });
+        seen.get(key).labels.push(qTopicLabel(ts[r]));
+      }
+      if (raw && !qData('search')) return qTbNeedSearch(box, () => qTbList());
+      const items = [...seen.values()].sort((x, y) => x.n - y.n || x.a - y.a).filter(x => qTbVerseHit(x, raw, true));
+      qTbVerses(box, items, st.lim, qTbVerseRow, {
+        head: `<div class="sci-count q-tb-sec">${L(`${toBn(items.length)}টি আয়াত`, `${items.length} verses`)}</div>`,
+        more: 'qTbMore()', full: false, wrap: false,
+        empty: raw ? L('এই খোঁজে কোনো আয়াত মেলেনি।', 'No verse matches this search.') : L('এই বর্ণে কোনো আয়াত নেই।', 'No verses under this letter.')
+      });
+    }
+
+    // sub-topic sheet: reader-style verse cards (word by word on by default), 10 per page
+    function qTbSheet(i) {
+      const tp = qTp(), tq = qTq(); if (!tp || !tq) return;
+      const s = qTbS(); s.sheetSub = i;
+      const st = qTbK('s:' + i); st.q = ''; st.lim = QTB_SHEET;
+      const ph = qEsc(L('এই উপ-বিষয়ের আয়াত খুঁজুন', 'Search these verses'));
+      const search = tq[i].direct.length >= 2
+        ? `<div class="q-topic-search q-tb-sheet-search"><div class="q-srch-f"><span class="ms ms-sm q-srch-ic" aria-hidden="true">search</span><input type="search" id="qTbSheetQ" autocomplete="off" enterkeyhint="search" placeholder="${ph}" aria-label="${ph}" oninput="qTbSheetType(this)" onkeydown="if (event.key === 'Enter') this.blur()" /></div></div>`
+        : '';
+      xOpen('menu_book', qTopicLabel(tp.topics[i]), search + `<div id="qTbSheetList"></div>`);
+      qTbSheetList();
+    }
+    function qTbSheetList() {
+      const tp = qTp(), tq = qTq(), i = qTbS().sheetSub, box = document.getElementById('qTbSheetList');
+      if (!tp || !tq || i == null || !box) return;
+      const st = qTbK('s:' + i), raw = st.q.trim();
+      if (raw && !qData('search')) return qTbNeedSearch(box, () => qTbSheetList());
+      const items = tq[i].direct.map(([n, a]) => ({ n, a })).filter(x => qTbVerseHit(x, raw, false));
+      qTbVerses(box, items, st.lim, x => qVerseCard(x.n, x.a, qData(x.n), false, {}), {
+        head: `<div class="sci-count">${L(`${toBn(items.length)}টি আয়াত`, `${items.length} verses`)}</div>`,
+        more: 'qTbSheetMore()', full: true, wrap: true,
+        empty: L('এই খোঁজে কোনো আয়াত মেলেনি।', 'No verse matches this search.')
+      });
+    }
+
+    // where the topic browser draws: the topic tab, or the topic chip in the Quran list
+    function qTbBox() {
+      if (qTbS().ctx === 'tab') return topicsTabVisible() ? document.getElementById('topicsCatalog') : null;
+      return qv.tab === 'topic' && document.getElementById('qPage')?.classList.contains('open') ? document.getElementById('qList') : null;
+    }
+    function qTbRender(box) {
+      const s = qTbS(); box = box || qTbBox(); if (!box) return;
+      if (s.ctx === 'tab' && !topicsTabVisible()) return;
+      const tp = qTp(), tq = qTq();
+      if (!tp || !tq) { box.innerHTML = qDeferredMarkup(['qtopics', 'qtreqs'], () => { qTbRender(); return ''; }); return; }
+      s.box = box;
+      box.innerHTML = (s.ctx === 'list' ? `<nav class="q-tb-crumb q-tb-crumb-in" aria-label="${qEsc(L('পথ', 'Path'))}">${qTbCrumbHtml(tp)}</nav>` : '') + qTbFrame(tp, qTbLevel());
+      if (s.ctx === 'tab') qTbTopbar();
+      qTbList();
+    }
+    function qTbGo() {
+      qTbRender();
+      if (qTbS().ctx === 'list') document.getElementById('qList')?.scrollIntoView({ block: 'start' });
+      else window.scrollTo({ top: 0 });
+    }
+
+    function renderTopicsTab() { qTbS().ctx = 'tab'; qTbRender(document.getElementById('topicsCatalog')); }
     function qTopicsRefresh() { if (topicsTabVisible()) renderTopicsTab(); else if (document.getElementById('qStBody')) qRunSearch(); else qList(); }
 
+    function topbarPageBack() {
+      if (document.body.classList.contains('ask-page') && typeof window.askBack === 'function') { window.askBack(); return; }
+      if (!topicsTabVisible()) { goHome(); return; }
+      const s = qTbS();
+      if (s.tab === 'az') { if (s.az.root != null) qTbLetter(s.az.li); else if (s.az.li != null) qTbHome(); else goHome(); }
+      else { if (s.tp.root != null) qTbCat(s.tp.cat); else if (s.tp.cat) qTbHome(); else goHome(); }
+    }
+    function qTbHome() { const s = qTbS(); if (s.tab === 'az') s.az = { li: null, root: null }; else s.tp = { cat: null, root: null }; qTbGo(); }
+    function qTbTab(t) { qTbS().tab = t === 'topic' ? 'topic' : 'az'; qTbGo(); }
+    function qTbLetter(li) { const s = qTbS(); if (s.az.li !== li) s.lt = 'main'; s.tab = 'az'; s.az = { li, root: null }; qTbGo(); }
+    function qTbLetterTab(k) { const s = qTbS(); s.lt = k === 'sub' || k === 'ayah' ? k : 'main'; qTbGo(); }
+    function qTbRoot(i) { const s = qTbS(), li = qTbIdx(qTp()).letterOf[i]; if (s.az.li !== li) s.lt = 'main'; s.tab = 'az'; s.az = { li, root: i }; qTbGo(); }
+    function qTbCat(id) { const s = qTbS(); s.tab = 'topic'; s.tp = { cat: id, root: null }; qTbGo(); }
+    function qTbTopic(i) { const s = qTbS(); s.tab = 'topic'; s.tp = { cat: qTp().topics[i].cat, root: i }; qTbGo(); }
+    function qTbSort(v) { qTbS().sort = v === 'za' ? 'za' : 'az'; qTbList(); }
+    function qTbMore() { const st = qTbK(qTbKeyOf(qTbLevel())); st.lim += QTB_PAGE; qTbList(); }
+    function qTbSheetMore() { const i = qTbS().sheetSub; if (i == null) return; const st = qTbK('s:' + i); st.lim += QTB_SHEET; qTbSheetList(); }
+    function qTbType(el) {
+      const st = qTbK(qTbKeyOf(qTbLevel())); st.q = el.value; st.lim = QTB_PAGE;
+      const x = qTbS().box?.querySelector('.q-srch-x'); if (x) x.hidden = !el.value;
+      qTbList();
+    }
+    function qTbSheetType(el) { const i = qTbS().sheetSub; if (i == null) return; const st = qTbK('s:' + i); st.q = el.value; st.lim = QTB_SHEET; qTbSheetList(); }
+    function qTbClear() { const el = qTbS().box?.querySelector('.q-topic-search input'); if (!el) return; el.value = ''; qTbType(el); el.focus(); }
+    function qTbVoice() {
+      const box = qTbS().box, el = box?.querySelector('.q-topic-search input'); if (!el) return;
+      const update = text => { if (!el.isConnected) return; el.value = text; qTbType(el); };
+      qListen(box.querySelector('.q-mic'), update, update);
+    }
+    // a hit on the first tab's root search: a main topic opens its page; a sub-topic opens its sheet (letters) or filters its topic page (topic tab)
+    function qTbFindGo(i) {
+      const tp = qTp(), s = qTbS(), t = tp.topics[i]; qTbK('h:' + s.tab).q = '';
+      if (s.tab === 'az') { if (t.p < 0) return qTbRoot(i); qTbRoot(t.p); return qTbSheet(i); }
+      if (t.p < 0) return qTbTopic(i);
+      qTbTopic(t.p); qTbK('t:' + t.p).q = qTopicLabel(t); qTbRender();
+    }
     function qTopicKids(tp, tid) {
       if (!tp._kids) {
         const m = {};
@@ -7214,24 +7572,15 @@ async function oaSync() {
     function qTopicBack(onclick, label) {
       return `<button type="button" class="q-tp-back" onclick="${onclick}"><span class="ms ms-sm">arrow_back</span>${qEsc(label)}</button>`;
     }
-    function qTopicCatCards(tp) {
-      return `<div class="q-cats">` + tp.cats.map(c => {
-        const roots = qTopicRoots(tp, c.id);
-        return `<div class="q-cat"><button type="button" class="q-cat-h" onclick="qTopicHomeCat('${c.id}')"><span class="q-cat-title"><strong>${qEsc(qTopicCatName(c))}</strong><small>${qEsc(qTopicCatDesc(c))}</small></span><span class="q-cat-n">${L(`${toBn(c.tc)}টি`, `${c.tc}`)}</span></button>` +
-          `<div class="q-cat-topics">` + roots.slice(0, 6).map(i => `<button type="button" class="q-cat-topic" onclick="qTopicHomeCatPick('${c.id}', ${i})">${qEsc(qTopicLabel(tp.topics[i]))} <span class="q-cat-topic-n">${qNum(tp.topics[i].c)}</span></button>`).join('') + `</div>` +
-          `<div class="q-cat-foot"><small>${L(`${toBn(roots.length)}টি মূল বিষয় · মোট ${toBn(c.tc)}টি বিষয়`, `${roots.length} main topics · ${c.tc} topics total`)}</small><button type="button" class="q-cat-open" onclick="qTopicHomeCat('${c.id}')">${L('সব দেখুন', 'See all')}<span class="ms" aria-hidden="true">chevron_right</span></button></div></div>`;
-      }).join('') + `</div>`;
-    }
     function qTopicCatChips(tp, active) {
       return `<div class="sci-chips q-tp-cats" role="tablist"><button type="button" role="tab" class="chip${active ? '' : ' active'}" onclick="qTopicSearchCat(null)">${L('সব ক্যাটাগরি', 'All categories')}</button>` +
         tp.cats.map(c => `<button type="button" role="tab" class="chip${active === c.id ? ' active' : ''}" onclick="qTopicSearchCat('${c.id}')">${qEsc(LANG === 'en' ? c.se : c.sb)}</button>`).join('') + `</div>`;
     }
     function qTopicDetail(tp, tid, mode) {
       const t = tp.topics[tid]; if (!t) return '';
-      const pick = mode === 'search' ? 'qTopicSearchPick' : 'qTopicHomePick';
+      const pick = 'qTopicSearchPick';
       let html = '';
       if (t.p >= 0) html += qTopicBack(`${pick}(${t.p})`, qTopicLabel(tp.topics[t.p]));
-      else if (mode === 'home') { const c = tp.cats.find(x => x.id === t.cat); html += qTopicBack('qTopicHomeBack()', c ? qTopicCatName(c) : L('সব ক্যাটাগরি', 'All categories')); }
       html += `<div class="q-tp-head"><strong>${qEsc(qTopicLabel(t))}</strong>${t.sc ? `<small>${L(`${toBn(t.sc)}টি উপ-বিষয়`, `${t.sc} sub-topics`)}</small>` : ''}</div>`;
       if (t.sc) {
         const kids = qTopicKids(tp, tid);
@@ -7264,76 +7613,9 @@ async function oaSync() {
       qDrawHits(box, refs, lim || 40);
     }
 
-    function qTopicHomeRender(scroll) {
-      if (topicsTabVisible()) {
-        renderTopicsTab();
-        if (scroll) window.scrollTo({ top: 0 });
-        return;
-      }
-      qList();
-      if (scroll) requestAnimationFrame(() => {
-        const l = document.getElementById('qList'), page = document.getElementById('qPage'); if (!l || !page) return;
-        const top = l.getBoundingClientRect().top - page.getBoundingClientRect().top;
-        page.scrollTop = Math.max(0, page.scrollTop + top - 64);
-      });
-    }
-    function qTopicHomeCat(id) { qv.tcat = id || null; qv.ttopic = null; qv.tlim = 40; qv.tcatLim = 40; qTopicHomeRender(true); }
-    function qTopicHomeCatPick(id, i) { qv.tcat = id; qv.ttopic = i; qv.tlim = 40; qv.tcatLim = 40; qTopicHomeRender(true); }
-    function qTopicHomeBack() { qv.ttopic = null; qv.tlim = 40; qTopicHomeRender(true); }
-    function qTopicHomePick(i) { qv.ttopic = i; qv.tlim = 40; qTopicHomeRender(true); }
-    function qTopicMoreTopics() { qv.tcatLim = (qv.tcatLim || 40) + 40; qTopicHomeRender(false); }
-
-    function qTopicSearchInput(el) {
-      qv.topicQuery = el.value;
-      const clear = document.getElementById('qTopicSearchClear'); if (clear) clear.hidden = !el.value;
-      const box = document.getElementById('qTopicSearchResults'), tp = qTp(); if (!box || !tp) return;
-      const raw = el.value.trim().normalize('NFC');
-      if (!raw) { box.innerHTML = qTopicCatCards(tp); return; }
-      const matches = qTopicFind(tp, raw, toEnDigits(qFixQ(raw)).toLowerCase(), null);
-      const rows = matches.slice(0, qv.topicSearchLimit || 60).map(i => {
-        const t = tp.topics[i], cat = tp.cats.find(c => c.id === t.cat);
-        return `<button type="button" class="q-tp-row" onclick="qTopicHomeCatPick('${t.cat}', ${i})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong><small>${cat ? qEsc(qTopicCatName(cat)) : ''}</small></span><span class="q-tp-n">${qNum(t.c)}</span></button>`;
-      }).join('');
-      box.innerHTML = `<div class="sci-count" role="status">${L(`${toBn(matches.length)}টি বিষয় মিলেছে`, `${matches.length} topics found`)}</div>` +
-        (rows ? `<div class="q-tp-list">${rows}</div>` : `<div class="sci-empty">${L('কোনো বিষয় মেলেনি। অন্য শব্দে খুঁজুন।', 'No topics found. Try another search.')}</div>`) +
-        (matches.length > (qv.topicSearchLimit || 60) ? `<button type="button" class="q-more" onclick="qTopicSearchMore()">${L('আরও বিষয় দেখুন', 'Show more topics')}</button>` : '');
-    }
-    function qTopicSearchMore() { qv.topicSearchLimit = (qv.topicSearchLimit || 60) + 60; const el = document.getElementById('qTopicSearch'); if (el) qTopicSearchInput(el); }
-    function qTopicSearchClear() { const el = document.getElementById('qTopicSearch'); if (!el) return; el.value = ''; qv.topicSearchLimit = 60; qTopicSearchInput(el); el.focus(); }
-    function qTopicVoice() {
-      const el = document.getElementById('qTopicSearch'); if (!el) return;
-      const update = text => { if (!el.isConnected) return; el.value = text; qv.topicSearchLimit = 60; qTopicSearchInput(el); };
-      qListen(document.getElementById('qTopicMic'), update, update);
-    }
-
-    function qTopicHomeView(box) {
-      const tp = qTp();
-      if (!tp) { box.innerHTML = qDeferredMarkup(['qtopics'], () => { qTopicsRefresh(); return ''; }); return; }
-      if (!qv.tcat) {
-        box.innerHTML = `<div class="sci-count">${L('ক্যাটাগরি বেছে বিষয়ভিত্তিক আয়াত দেখুন', 'Choose a category to browse verses by topic')}</div>` +
-          `<div class="q-topic-search"><div class="q-srch-f"><span class="ms ms-sm q-srch-ic" aria-hidden="true">search</span><input type="search" id="qTopicSearch" value="${qEsc(qv.topicQuery || '')}" autocomplete="off" enterkeyhint="search" placeholder="${L('বিষয় খুঁজুন', 'Search topics')}" aria-label="${L('বিষয় খুঁজুন', 'Search topics')}" oninput="qv.topicSearchLimit = 60; qTopicSearchInput(this)" onkeydown="if (event.key === 'Enter') this.blur()" /><button type="button" class="q-srch-mic q-mic" id="qTopicMic" onclick="qTopicVoice()" aria-label="${L('ভয়েসে বিষয় খুঁজুন', 'Search topics by voice')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><button type="button" class="q-srch-x" id="qTopicSearchClear" onclick="qTopicSearchClear()" aria-label="${L('মুছুন', 'Clear')}"${qv.topicQuery ? '' : ' hidden'}><span class="ms ms-sm">close</span></button></div><div id="qTopicSearchResults"></div>`;
-        qTopicSearchInput(document.getElementById('qTopicSearch'));
-        return;
-      }
-      const cat = tp.cats.find(c => c.id === qv.tcat);
-      if (!cat) { qv.tcat = null; qv.ttopic = null; qTopicHomeView(box); return; }
-      if (qv.ttopic == null) {
-        const all = qTopicRoots(tp, cat.id), lim = Math.min(all.length, qv.tcatLim || 40);
-        box.innerHTML = qTopicBack('qTopicHomeCat(null)', L('সব ক্যাটাগরি', 'All categories')) +
-          `<div class="q-tp-cath"><span class="q-cat-ic">${qTopicIcon(cat)}</span><div><strong>${qEsc(qTopicCatName(cat))}</strong><small>${qEsc(qTopicCatDesc(cat))}</small></div></div>` +
-          `<div class="sci-count">${L(`${toBn(all.length)}টি মূল বিষয়`, `${all.length} main topics`)}</div>` +
-          `<div class="q-tp-list">` + all.slice(0, lim).map(i => {
-            const t = tp.topics[i];
-            return `<button type="button" class="q-tp-row" onclick="qTopicHomePick(${i})"><span class="q-tp-rt"><strong>${qEsc(qTopicLabel(t))}</strong>${t.sc ? `<small>${L(`${toBn(t.sc)}টি উপ-বিষয়`, `${t.sc} sub-topics`)}</small>` : ''}</span><span class="q-tp-n">${toBn(t.c)}</span></button>`;
-          }).join('') + `</div>` +
-          (all.length > lim ? `<button type="button" class="q-more" onclick="qTopicMoreTopics()">${L('আরও বিষয় দেখুন', 'Show more topics')}</button>` : '');
-        return;
-      }
-      if (!tp.topics[qv.ttopic]) { qv.ttopic = null; qTopicHomeView(box); return; }
-      box.innerHTML = qTopicDetail(tp, qv.ttopic, 'home');
-      qTopicPaintVerses(qv.ttopic, qv.tlim || 40);
-    }
-
+    // the old names the Quran list (qList) and qTopicMore still call; both now draw the new browser
+    function qTopicHomeRender() { if (topicsTabVisible()) renderTopicsTab(); else qList(); }
+    function qTopicHomeView(box) { qTbS().ctx = 'list'; qTbRender(box); }
     function qTopicSearchCat(id) {
       id = id || null; qv.scat = (id && qv.scat === id) ? null : id;
       qv.stopic = null; qv.sqKey = ''; qv.stlim = 40; qv.schipLim = 60;
