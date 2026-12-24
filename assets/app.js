@@ -1367,7 +1367,7 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.105', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৪ ডিসেম্বর ২০২৬', '24 December 2026'];
+    const HUSBAN_VERSION = '1.63.106', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [

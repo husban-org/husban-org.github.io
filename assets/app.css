@@ -3481,15 +3481,28 @@ div.q-tb-lpage > div.q-tb-ltabs > button:nth-of-type(2) > span, div.q-tb-lpage >
 .q-tb-head-l { margin: 16px 0; flex-wrap: wrap; }
 .q-tb-head-l > .q-topic-search { flex: 1 1 233px; min-width: 0; margin: 0; }
 .q-tb-head-l > .q-sel { margin-left: auto; }
-.q-tb-head-l .q-srch-f { height: 40px; }
+/* owner comment, tab 57: increase the height of this row (div.q-tb-head-l); no amount named, so 40px to 48px, search and sort together */
+.q-tb-head-l .q-srch-f { height: var(--search-h, 48px); }
 /* the letter page search text is 15px (owner comment, tab 57): outside the guide's size scale, so the owner's number is the approval; the guide sets search text at 16px */
-.q-tb-head-l .q-srch-f input { font-size: 15px; }
+.q-tb-head-l .q-srch-f input { font-size: 15px; height: 100%; }
 .q-tb-head-l .q-srch-f input::placeholder { color: var(--muted); }
-.q-tb-head-l .q-sel select { height: 40px; min-height: 40px; font-size: var(--t-small); }
+/* the sort select is as tall as the search bar (owner comment, tab 21): the app's --search-h (52px live; 48px in the preview, which has no such token) */
+.q-tb-head-l .q-sel select { height: var(--search-h, 48px); min-height: var(--search-h, 48px); font-size: var(--t-small); }
+/* owner comments, tab 21: the voice button's margin-right is 1px (owner's latest value) */
+#qTopicMic { margin-right: 1px; }
+/* owner comment, tab 57: apply the 48px style to every search bar in the topic tab (home, letter, subject, category and topic pages; the bottom sheet and the Quran-list copy are outside #topicsCatalog and keep their own height). !important so the live app's global 52px search height is matched inside this tab too */
+#topicsCatalog .q-srch-f { height: 48px !important; }
+#topicsCatalog .q-srch-f input { height: 100%; }
+#topicsCatalog .q-sel select { height: 48px !important; min-height: 48px !important; }
 /* the letter page's sort select is 15px (owner comment, tab 57: div.q-tb-lpage > div.q-tb-head.q-tb-head-l > label.q-sel > select). Only the letter page: the subject page's sort box has no head-l class and keeps its size */
 .q-tb-lpage > .q-tb-head-l > label.q-sel > select { font-size: 15px; }
 /* section heading of the letter's list (mockup: bold, section size) and the row type of the browser lists (guide: rows 16px 400, meta 13px, counts 400) */
 .q-tb-list > .q-tb-sec { margin: 0 2px 16px; font-size: var(--t-body); font-weight: 700; line-height: 1.4; color: var(--text); }
+/* category list heading: the sort button at the far left, the count at the far right (owner comment, tab 21) */
+.q-tb-sec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 16px; }
+.q-tb-sec-row > .q-tb-sec { margin: 0; }
+.q-tb-sortbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 15px; font-weight: 400; cursor: pointer; }
+.q-tb-sortbtn .ms { font-size: 20px; }
 .q-tb-list .q-tp-rt strong { font-size: var(--t-body); font-weight: 400; line-height: 1.5; }
 .q-tb-list .q-tp-rt small { font-size: 13px; }
 .q-tb-list .q-tp-n { font-weight: 400; }
