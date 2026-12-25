@@ -165,7 +165,11 @@ function askChunkOf(id) { return Math.floor((+id) / ASK_CHUNK); }
 function askMergeChunk(c) {
   Object.keys(c.problems || {}).forEach(function (id) { var p = askById[id]; if (!p) return; p.guidance = c.problems[id].guidance || ''; p.notes = c.problems[id].notes || ''; });
 }
-var askAyahsP = null;
+var askAyahsP = null, askAyahsFailed = false;
+function ayahsReady() {
+  var ks = Object.keys(DATA.ayahs);
+  return ks.length > 0 && !!DATA.ayahs[ks[0]].ar;
+}
 function askLoadAyahs() {
   if (askAyahsP) return askAyahsP;
   var url = 'assets/ask-ayahs.json' + askVer;
@@ -178,7 +182,7 @@ function askLoadAyahs() {
   }).then(function (all) {
     Object.keys(all || {}).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) DATA.ayahs[k] = all[k]; });
     DATA.problems.forEach(function (p) { (p.refs || []).forEach(function (r) { r.verses = (r.keys || []).map(function (k) { return DATA.ayahs[k]; }); }); });
-  }).catch(function () { askAyahsP = null; });
+  }).catch(function () { askAyahsP = null; askAyahsFailed = true; });
   return askAyahsP;
 }
 var askPriority = 0;
@@ -1053,19 +1057,27 @@ qStudy = (() => {
       return { p: p, s: s2 };
     }).filter(Boolean).sort(function (a, b) { return (b.s - a.s) || (a.p.id - b.p.id); }).map(function (x) { return x.p; });
   }
-  var verseDf = {}, verseN = 0;
-  Object.keys(DATA.ayahs).forEach(function (k) {
-    var v = DATA.ayahs[k];
-    verseN++;
-    var tf = {};
-    [v.bn, (v.translations || {}).if, (v.translations || {}).az, v.sn, String(v.s) + ':' + String(v.n)].forEach(function (t) {
-      contentTokens(t).forEach(function (x) { tf[x] = (tf[x] || 0) + 1; });
+  /* The verse index needs the verse text, which arrives with ask-ayahs.json. Rebuild it once that data is in,
+     because loading replaces the light ayah objects (and their _tf) the first time. */
+  var verseDf = {}, verseN = 0, verseIdxKey = '';
+  function ensureVerseIndex() {
+    var key = ayahsReady() ? 'full' : 'light';
+    if (key === verseIdxKey) return;
+    verseIdxKey = key; verseDf = {}; verseN = 0;
+    Object.keys(DATA.ayahs).forEach(function (k) {
+      var v = DATA.ayahs[k];
+      verseN++;
+      var tf = {};
+      [v.bn, (v.translations || {}).if, (v.translations || {}).az, v.sn, String(v.s) + ':' + String(v.n)].forEach(function (t) {
+        contentTokens(t).forEach(function (x) { tf[x] = (tf[x] || 0) + 1; });
+      });
+      v._tf = tf;
+      Object.keys(tf).forEach(function (t) { verseDf[t] = (verseDf[t] || 0) + 1; });
     });
-    v._tf = tf;
-    Object.keys(tf).forEach(function (t) { verseDf[t] = (verseDf[t] || 0) + 1; });
-  });
+  }
   function verseIdf(t) { return Math.log(1 + verseN / (1 + (verseDf[t] || 0))); }
   function semanticVerses(q) {
+    ensureVerseIndex();
     var qtoks = Array.from(new Set(contentTokens(q)));
     if (!qtoks.length) return [];
     var out = [];
@@ -1766,6 +1778,9 @@ qStudy = (() => {
       var shownCat = DATA.problems.filter(function (p) { return p.cat === m[1]; }).slice(0, 12);
       shownCat.forEach(function (p) { if (!p.guidance) need.push(askChunkOf(p.id)); });
       shownCat.forEach(function (p) { (p.refs || []).forEach(function (r) { (r.keys || []).forEach(function (k) { if (!DATA.ayahs[k] || !DATA.ayahs[k].ar) needAyahs = true; }); }); });
+    } else if (h === '#/search' || /^#\/s\//.test(h)) {
+      /* search cards render verse text and translations, which only come with ask-ayahs.json */
+      if (!ayahsReady() && !askAyahsFailed) needAyahs = true;
     }
     var pend = need.filter(function (i) { return !askChunkDone[i]; });
     if (needAyahs || pend.length) {
@@ -2069,7 +2084,7 @@ qStudy = (() => {
       '<div class="ak-q-words" dir="rtl">' + words + '<span class="ak-q-end" lang="ar">' + number + '</span></div>' +
       '<p class="ak-q-plain" dir="rtl" lang="ar">' + esc(v.ar) + ' <span class="ak-q-end">' + number + '</span></p>' +
       '<div class="ak-q-trs">' + READER_TRS.filter(function (tr) { return readerPrefs.translations.indexOf(tr.key) !== -1; }).map(function (tr) {
-        return '<div class="ak-q-tr1" data-tr="' + tr.key + '"><p class="ak-q-tr">' + esc(v.translations[tr.key]) +
+        return '<div class="ak-q-tr1" data-tr="' + tr.key + '"><p class="ak-q-tr">' + esc((v.translations || {})[tr.key]) +
           '</p><small class="ak-q-trn">' + esc(tr.label) + '</small></div>';
       }).join('') + '</div>' + bottomActs +
       '<div class="ak-q-note">' + (hasNote ? noteBoxHTML(key) : '') + '</div></article>';
@@ -2080,7 +2095,7 @@ qStudy = (() => {
     var s = readerPrefs;
     function chips(arr, cur, key) {
       return '<div class="ak-fp-chips">' + arr.map(function (v) {
-        return '<button type="button" class="fp-chip' + (v === ak-cur ? ' on' : '') + '" data-fp-set="' + key + ':' + v + '" aria-pressed="' + (v === cur) + '">' + toBn(v) + '</button>';
+        return '<button type="button" class="fp-chip' + (v === cur ? ' on' : '') + '" data-fp-set="' + key + ':' + v + '" aria-pressed="' + (v === cur) + '">' + toBn(v) + '</button>';
       }).join('') + '</div>';
     }
     var fontRows = FP_FONTS.map(function (f) {
