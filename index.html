@@ -39,7 +39,7 @@
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', darkBoot ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="assets/app.css?v=6184cfb6de">
+  <link rel="stylesheet" href="assets/app.css?v=c7d9f34e36">
   <link rel="stylesheet" href="assets/ask.css?v=b1c21c9271">
 </head>
 <body>
@@ -174,6 +174,17 @@
       </div>
 
       <button type="button" class="om-btn" onclick="openMoon()"><span class="ms">nightlight</span><span><strong>চন্দ্র ও সূর্য</strong><span class="om-sub">চাঁদ, সূর্য ও দিনের সময়</span></span><span class="ms om-go">arrow_forward</span></button>
+      <button type="button" class="om-btn" onclick="openAmr()"><span class="ms">menu_book</span><span><strong>আদেশ-নিষেধ ও উপদেশ</strong><span class="om-sub">কুরআনের আদেশ, নিষেধ ও উপদেশের সূচি</span></span><span class="ms om-go">arrow_forward</span></button>
+    </section>
+
+    <section id="tab-amr" class="sci-page" aria-label="আদেশ-নিষেধ ও উপদেশ">
+      <div class="sci-wrap">
+        <div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="closeAmr()" aria-label="পেছনে"><span class="ms ms-sm">arrow_back</span></button><div class="sci-bar-t">আদেশ-নিষেধ ও উপদেশ</div></div>
+        <p class="amr-intro">কুরআনের আয়াত থেকে আদেশ, নিষেধ ও উপদেশের সূচি। আয়াতের নম্বরে বা বাংলা শব্দে খুঁজুন।</p>
+        <div class="amr-cats" id="amrTabs" role="group" aria-label="ধরন"></div>
+        <label class="search-box amr-search"><span class="ms ms-sm">search</span><input type="search" id="amrSearch" placeholder="২:২৫৫ বা বাংলা শব্দ" aria-label="খুঁজুন" oninput="renderAmr()" /><button type="button" class="amr-mic" id="amrMic" onclick="amrVoice(event)" aria-label="ভয়েস দিয়ে খুঁজুন" title="ভয়েস দিয়ে খুঁজুন"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg></button></label>
+        <div id="amrBody" class="amr-list"></div>
+      </div>
     </section>
 
     <section id="tab-topics" class="tab-panel"><div id="topicsCatalog"></div></section>
@@ -1030,7 +1041,7 @@
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script src="assets/app.js?v=25fed07d7c"></script>
+  <script src="assets/app.js?v=e36f2f2143"></script>
 
 
 </body>

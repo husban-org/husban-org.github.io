@@ -1367,10 +1367,15 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.114', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
+    const HUSBAN_VERSION = '1.63.116', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-25', v: '1.63.116', items: [
+        ['new', 'হোমে চন্দ্র ও সূর্যের নিচে নতুন "আদেশ-নিষেধ ও উপদেশ" সূচি: আদেশ, নিষেধ ও উপদেশের আয়াত আরবি ও বাংলাসহ। তালিকাগুলো এখনো যাচাইয়ের অপেক্ষায়।', 'New "Commands, prohibitions and advice" index on the home page, under Moon and Sun: verses with Arabic and Bangla. The lists are awaiting review.'],
+        ['new', 'সূচিতে আয়াত নম্বর (যেমন 2:255) লিখে খোঁজা যায়, এবং প্রতিটি আয়াত কুরআন রিডারে খোলা যায়', 'The index can be searched by verse reference (for example 2:255), and each verse opens in the Quran reader'],
+        ['new', 'সূচিতে ভয়েস দিয়ে খোঁজা যায় (মাইক বোতাম)। ভয়েস শুধু নিরাপদ সংযোগে (https) কাজ করে', 'The index can be searched by voice (mic button). Voice works only on a secure (https) connection'],
+      ] },
       { d: '2026-12-25', v: '1.63.114', items: [
         ['add', 'কুরআন পাঠের ফন্ট তালিকায় quranbn.com-এর ১০টি নতুন আরবি ফন্ট যোগ হয়েছে; ডিফল্ট কলকাতা ক্লাসিক ফন্ট।', 'The reading font list has 10 new Arabic fonts from quranbn.com; Kolkata Classic is the default.'],
         ['add', 'সেটিংসে "সম্পূর্ণ বাংলা উচ্চারণ" চালু করলে প্রতি আয়াতের নিচে পুরো আয়াতের বাংলা উচ্চারণ দেখায়; কোনো সতর্কবার্তা আসে না।', 'Full Bangla pronunciation under each verse can be turned on in settings, with no warning dialog.'],
@@ -12755,6 +12760,101 @@ function pushInit() {
       document.getElementById('tab-moon').classList.remove('open', 'active');
       if (!document.querySelector('.sci-page.open')) document.body.classList.remove('sci-lock');
     }
+    // ---------- আদেশ-নিষেধ ও উপদেশ সূচি (home card, page #tab-amr, route #/amr) ----------
+    const AMR_CATS = [['আদেশ', 'Command'], ['নিষেধ', 'Prohibition'], ['উপদেশ', 'Advice']];
+    const AMR_CAT_UI = {
+      'আদেশ': ['flag', 'সরাসরি নির্দেশ', 'Direct command'],
+      'নিষেধ': ['block', 'সরাসরি নিষেধ', 'Direct prohibition'],
+      'উপদেশ': ['lightbulb', 'প্রজ্ঞাপূর্ণ পরামর্শ', 'Advice']
+    };
+    const AMR_NOTE = {
+      'আদেশ': ['সরাসরি আদেশের আরবি ক্রিয়া। যাচাই এখনো বাকি।', 'Direct commands in Arabic verb forms. Review pending.'],
+      'নিষেধ': ['সরাসরি নিষেধের আরবি রূপ (لا + জুসম)। যাচাই এখনো বাকি।', 'Direct prohibitions (لا + jussive). Review pending.'],
+      'উপদেশ': ['প্রজ্ঞাপূর্ণ পরামর্শ। লুকমান হাকিমের পুত্রকে উপদেশ (৩১:১৩–১৯)।', 'Wise counsel. Luqman’s advice to his son (31:13–19).']
+    };
+    let amrCat = 'আদেশ', amrData = null, amrLoading = null, amrMap = {}, amrOpen = new Set();
+    function loadAmr() {
+      if (amrData) return Promise.resolve(amrData);
+      if (!amrLoading) amrLoading = fetch('assets/amr-nahi.json', { cache: 'no-cache' })
+        .then(r => { if (!r.ok) throw new Error('amr'); return r.json(); })
+        .then(j => { amrData = j; amrMap = {}; j.verses.forEach(v => { amrMap[v.s + ':' + v.n] = v; }); amrLoading = null; return j; })
+        .catch(() => { amrLoading = null; return null; });
+      return amrLoading;
+    }
+    function amrPick(k) { amrCat = k; renderAmr(); }
+    function renderAmr() {
+      const tabs = document.getElementById('amrTabs'), body = document.getElementById('amrBody'), search = document.getElementById('amrSearch');
+      if (!tabs || !body || !search) return;
+      const counts = (amrData && amrData.counts) || {};
+      tabs.innerHTML = AMR_CATS.map(([k, en]) => {
+        const [icon, desc, descEn] = AMR_CAT_UI[k];
+        const n = counts[k] || 0;
+        return `<button type="button" class="amr-cat${k === amrCat ? ' on' : ''}" aria-pressed="${k === amrCat}" onclick="amrPick('${k}')"><span class="ms">${icon}</span><strong>${L(k, en)}</strong><small>${L(desc, descEn)}</small><em>${n ? qNum(n) : L('শীঘ্রই', 'Soon')}</em></button>`;
+      }).join('');
+      if (!amrData) { body.innerHTML = `<p class="amr-empty">${L('লোড হচ্ছে...', 'Loading...')}</p>`; return; }
+      const note = AMR_NOTE[amrCat];
+      const q = search.value.trim(), ref = q.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/^(\d+)\s*[:/]\s*(\d+)$/);
+      const keep = v => ref ? (v.s === +ref[1] && v.n === +ref[2]) : (!q || v.bn.includes(q));
+      // one block per topic heading; verses come from the category's groups, searched within each block
+      const blocks = (amrData.groups[amrCat] || []).map(g => ({ t: g.t, vs: g.v.map(k => amrMap[k]).filter(v => v && keep(v)) })).filter(b => b.vs.length);
+      const head = `<p class="amr-note">${L(note[0], note[1])}</p>`;
+      if (!blocks.length) { body.innerHTML = head + `<p class="amr-empty">${L(q ? 'এই খোঁজে কোনো আয়াত নেই।' : 'এই ধরনের আয়াত এখনো তালিকাভুক্ত হয়নি।', q ? 'No verse matches this search.' : 'No verses are listed in this group yet.')}</p>`; return; }
+      const card = v => {
+        const tagHtml = Object.keys(v.tags).filter(t => t !== amrCat).map(t => `<span class="amr-tag">${qEsc(t)}</span>`).join('');
+        return `<article class="amr-verse"><div class="amr-head"><a class="amr-ref" href="#/quran/${v.s}/${v.n}">${qNum(v.s)}:${qNum(v.n)}</a>${tagHtml}</div><p class="amr-ar" lang="ar" dir="rtl">${qEsc(v.ar)}</p><p class="amr-bn">${qEsc(v.bn)}</p></article>`;
+      };
+      // every group starts collapsed; amrOpen holds the keys the user expanded
+      body.innerHTML = head + blocks.map((b, i) => {
+        const key = amrCat + '|' + i, open = amrOpen.has(key);
+        return `<section class="amr-group${open ? ' open' : ''}"><button type="button" class="amr-group-h" aria-expanded="${open}" onclick="amrToggle('${key}')"><span class="amr-group-t">${b.t ? qEsc(b.t) : L('অন্যান্য', 'Other')}</span><small>${qNum(b.vs.length)}</small><span class="ms amr-chev" aria-hidden="true">expand_more</span></button>${open ? `<div class="amr-list">${b.vs.map(card).join('')}</div>` : ''}</section>`;
+      }).join('');
+    }
+    function amrToggle(key) {
+      if (amrOpen.has(key)) amrOpen.delete(key); else amrOpen.add(key);
+      renderAmr();
+    }
+    function showAmrPage() {
+      const page = document.getElementById('tab-amr');
+      page.classList.add('open', 'active'); document.body.classList.add('sci-lock');
+      page.scrollTop = 0; renderAmr();
+      loadAmr().then(() => { if (document.getElementById('tab-amr').classList.contains('open')) renderAmr(); });
+    }
+    // voice search: Web Speech API, same engine the app uses elsewhere; text goes into #amrSearch
+    let amrRec = null;
+    function amrVoice(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById('amrMic'), input = document.getElementById('amrSearch');
+      if (!btn || !input) return;
+      if (amrRec) { amrRec.stop(); return; }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(L('এই ব্রাউজারে ভয়েস সার্চ নেই', 'Voice search is not supported in this browser')); return; }
+      const rec = new SR();
+      amrRec = rec;
+      rec.lang = LANG === 'en' ? 'en-US' : 'bn-BD';
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      rec.onstart = () => btn.classList.add('listening');
+      rec.onresult = ev => {
+        let finals = '', interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const r = ev.results[i];
+          if (r.isFinal) finals += r[0].transcript; else interim += r[0].transcript;
+        }
+        input.value = (finals + interim).trim();
+        if (finals.trim()) renderAmr();
+      };
+      rec.onerror = () => showToast(L('ভয়েস শোনা যায়নি, আবার চেষ্টা করুন', 'Could not hear you, please try again'));
+      rec.onend = () => { btn.classList.remove('listening'); amrRec = null; renderAmr(); };
+      try { rec.start(); } catch (err) { amrRec = null; btn.classList.remove('listening'); }
+    }
+    function hideAmrPage() {
+      if (amrRec) { try { amrRec.abort(); } catch (err) {} }
+      document.getElementById('tab-amr').classList.remove('open', 'active');
+      if (!document.querySelector('.sci-page.open')) document.body.classList.remove('sci-lock');
+    }
+    function openAmr() { location.hash = '#/amr'; }
+    function closeAmr() { location.hash = '#/'; }
+
     function showProgressPage() {
       const page = document.getElementById('tab-tracker');
       page.classList.add('open'); document.body.classList.add('sci-lock');
@@ -13497,7 +13597,7 @@ try { pushInit(); } catch (e) {}
   var backPending = false, deadKeys = new Set(), forwardKeys = new Set(), closingKeys = new Set(), adoptKey = {};
 
   function isLayerEl(el) {
-    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage):not(#tab-tracker):not(#tab-moon)')));
+    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage):not(#tab-tracker):not(#tab-moon):not(#tab-amr)')));
   }
   function isOpen(el) { return el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'); }
   function findKey(key) {
@@ -13678,7 +13778,7 @@ try { pushInit(); } catch (e) {}
     return result;
   };
   function validRoute(hash) {
-    return /^#\/(?:|moon|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
+    return /^#\/(?:|moon|amr|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
   }
   function renderRoute(hash, state) {
     if (!validRoute(hash)) hash = '#/';
@@ -13687,6 +13787,7 @@ try { pushInit(); } catch (e) {}
       var q = document.getElementById('qPage');
       if (name !== 'tracker') hideProgressPage();
       if (name !== 'moon') hideMoonPage();
+      if (name !== 'amr') hideAmrPage();
       if (name !== 'quran' && q.classList.contains('open')) original.closeQuran();
       if (name === 'quran') {
         if (parts[1] === 'search') { if (q.classList.contains('open') && (qv.q || qv.qRef || qv.srch)) original.qSearchView(); else original.openQuranSearch(); }
@@ -13712,6 +13813,8 @@ try { pushInit(); } catch (e) {}
         }
       } else if (name === 'moon') {
         showMoonPage();
+      } else if (name === 'amr') {
+        showAmrPage();
       } else if (name === 'topics') {
         original.switchTab('topics');
       } else if (name === 'ask') {
