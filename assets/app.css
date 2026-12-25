@@ -3578,3 +3578,9 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 #tab-amr .amr-tag { border-radius: 999px; padding: 2px 10px; font-size: 13px; background: var(--surface-3, var(--surface-2)); color: var(--muted); }
 #tab-amr .amr-ar { font-family: var(--font-ar); font-size: 26px; line-height: 2.1; direction: rtl; text-align: right; margin: 6px 0; color: var(--text); }
 #tab-amr .amr-bn { font-size: 16px; line-height: 1.7; color: var(--text); margin: 0; }
+/* moon and Ilm-index tiles are stacked, one per row, in the home tile grid */
+#xTiles .quick-row.xq-pair { grid-template-columns: 1fr; }
+#xTiles .quick-row.xq-pair .om-btn { flex-direction: row; align-items: center; justify-content: flex-start; text-align: start; }
+/* আদেশ-নিষেধ ও উপদেশ tile: blue dynamic orb, same animated gradient as the other home icons */
+#xTiles .om-btn.amr-home-btn { --home-orb:url("../images/gradient-orbs/04-deep-ocean.svg"); --flow-a:rgba(40,157,235,.6); --flow-b:rgba(71,92,216,.55); }
+#xTiles .om-btn.amr-home-btn > .ms:first-child { filter: brightness(1.22) saturate(0.85); }

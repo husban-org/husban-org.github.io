@@ -1367,10 +1367,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.116', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
+    const HUSBAN_VERSION = '1.63.117', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-25', v: '1.63.117', items: [
+        ['change', 'হোমে "চন্দ্র ও সূর্য" আর "আদেশ-নিষেধ ও উপদেশ" এখন পাশাপাশি নয়, আলাদা সারিতে; নতুন কার্ডের আইকনে নীল, চলমান রং।', 'On home, Moon and Sun and Commands, prohibitions and advice are now stacked, one per row; the new card icon has a blue, moving gradient.'],
+      ] },
       { d: '2026-12-25', v: '1.63.116', items: [
         ['new', 'হোমে চন্দ্র ও সূর্যের নিচে নতুন "আদেশ-নিষেধ ও উপদেশ" সূচি: আদেশ, নিষেধ ও উপদেশের আয়াত আরবি ও বাংলাসহ। তালিকাগুলো এখনো যাচাইয়ের অপেক্ষায়।', 'New "Commands, prohibitions and advice" index on the home page, under Moon and Sun: verses with Arabic and Bangla. The lists are awaiting review.'],
         ['new', 'সূচিতে আয়াত নম্বর (যেমন 2:255) লিখে খোঁজা যায়, এবং প্রতিটি আয়াত কুরআন রিডারে খোলা যায়', 'The index can be searched by verse reference (for example 2:255), and each verse opens in the Quran reader'],
@@ -3907,8 +3910,8 @@
       if (force || h !== xHomeHtml) { xHomeHtml = h; xAmalHtml = ''; el.innerHTML = h; }
       const tl = document.getElementById('xTiles');
       if (tl && window.xMoonBtn && !tl.contains(window.xMoonBtn)) {
-        tl.innerHTML = '<div class="quick-row"></div>';
-        tl.firstElementChild.appendChild(window.xMoonBtn);
+        tl.innerHTML = '<div class="quick-row xq-pair"></div>';
+        tl.firstElementChild.append(window.xMoonBtn, ...(window.xAmrBtn ? [window.xAmrBtn] : []));
       }
       xStatRings();
       const qs = document.getElementById('xQStat');
@@ -13319,7 +13322,8 @@ function pushInit() {
       xh.before(hg);
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
       om.classList.add('x-om');
-      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home)');
+      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home):not(.amr-home-btn)');
+      window.xAmrBtn = document.querySelector('#tab-timeline > button.amr-home-btn');
       om.remove();
       const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); xh.after(xt);
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
