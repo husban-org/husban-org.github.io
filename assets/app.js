@@ -1367,10 +1367,17 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.106', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
+    const HUSBAN_VERSION = '1.63.114', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-25', v: '1.63.114', items: [
+        ['add', 'কুরআন পাঠের ফন্ট তালিকায় quranbn.com-এর ১০টি নতুন আরবি ফন্ট যোগ হয়েছে; ডিফল্ট কলকাতা ক্লাসিক ফন্ট।', 'The reading font list has 10 new Arabic fonts from quranbn.com; Kolkata Classic is the default.'],
+        ['add', 'সেটিংসে "সম্পূর্ণ বাংলা উচ্চারণ" চালু করলে প্রতি আয়াতের নিচে পুরো আয়াতের বাংলা উচ্চারণ দেখায়; কোনো সতর্কবার্তা আসে না।', 'Full Bangla pronunciation under each verse can be turned on in settings, with no warning dialog.'],
+        ['change', 'কলকাতা ক্লাসিক ফন্টে আরবি লেখার উপরে অপ্রয়োজনীয় চিহ্ন আর দেখায় না।', 'With the Kolkata Classic font, stray signs no longer show above Arabic words.'],
+        ['change', 'সেটিংস প্যানেল: উচ্চারণের বিভাগ আরবি ফন্টের আগে; নির্বাচিত বিকল্প লাইম রঙে; শিরোনাম "সেটিংস" ১৮px।', 'Settings panel: pronunciation sections come before the Arabic font list; selected options are lime; the title reads Settings at 18px.'],
+        ['change', 'অনুবাদ নির্বাচনের প্রতিটি বিকল্পে উপর-নিচে ৪px প্যাডিং, কোনো মার্জিন নেই।', 'Each translation option has 4px top and bottom padding and no margin.']
+      ] },
       { d: '2026-12-24', v: '1.63.113', items: [
         ['change', 'হোমের ছয়টি কাজ এখন একটু থামুন, নিজেকে গড়ুন এবং জানুন ও ভাবুন—এই তিনটি কার্ডে সাজানো; প্রতিটি কাজ সরাসরি খোলা যায়।', 'Six home actions are now grouped into Pause for a moment, Grow yourself and Learn and reflect, with direct access to each action.'],
         ['change', 'কার্ডে রঙিন অ্যানিমেটেড আইকন, ছোট বোতামে আইকন এবং চন্দ্র ও সূর্যের আইকনে ল্যাভেন্ডার রং যোগ হয়েছে।', 'The cards have colorful animated icons, action buttons have icons, and the Moon and Sun icon now uses lavender.'],
@@ -5912,7 +5919,7 @@ async function oaSync() {
     function qLoad(key) {
       if (qData(key)) return Promise.resolve(qData(key));
       if (!qPending.has(key)) {
-        const Q_ASSET_V = { qtopics: '?v=10', qtreqs: '?v=7' };
+        const Q_ASSET_V = { qtopics: '?v=10', qtreqs: '?v=7', translitbn: '?v=1' };
         const once = () => fetch(Q_ASSET_PATH + key + '.json' + (Q_ASSET_V[key] || ''))
           .then(response => {
             if (!response.ok) throw new Error('Quran data unavailable');
@@ -6056,7 +6063,9 @@ async function oaSync() {
 
     const qFull = (n, a) => `${L('সূরা', 'Surah')} ${qName(Q_META[n - 1])} (${qRef(n, a)})`;
 
-    const qArabic = (d, a) => d.w[a - 1].filter((x, i) => i % 2 === 0).join(' ');
+    // Kolkata Classic (owner comment, tab 70): its font shows the Uthmani-only Quranic marks as stray signs above the words, so with that font only the marks are dropped and the sukun and wasla are written in standard form
+    const qFontAr = s => (typeof fpGet === 'function' && fpGet().arFont === 'kolkata') ? s.replace(/[\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED]/g, '').replace(/\u06E1/g, '\u0652').replace(/\u0671/g, '\u0627') : s;
+    const qArabic = (d, a) => qFontAr(d.w[a - 1].filter((x, i) => i % 2 === 0).join(' '));
     const qWordBn = (d, a, i) => {
       const value = d?.w?.[a - 1]?.[i * 2 + 1];
       return String(value ?? '').trim() || L('অর্থ পাওয়া যায়নি', 'Meaning unavailable');
@@ -6599,7 +6608,7 @@ async function oaSync() {
       const rk = m.r.map((v, i) => `<option value="${v}">${L(`রুকু ${toBn(i + 1)} (আয়াত ${toBn(v)})`, `Ruku ${i + 1} (verse ${v})`)}</option>`).join('');
       let av = ''; for (let i = 1; i <= m.v; i++) av += `<option value="${i}">${qNum(i)}</option>`;
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
-      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qSearchReader()" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><button type="button" class="mini-btn x-btn" onclick="qGoReaderHome()" aria-label="${L('কুরআন হোম', 'Quran home')}" title="${L('কুরআন হোম', 'Quran home')}"><span class="ms ms-sm">close</span></button>`, true) +
+      document.getElementById('qBody').innerHTML = qBar(qJumpT(n, m), `<button type="button" class="mini-btn x-btn" onclick="qSearchReader()" aria-label="${L('খুঁজুন', 'Search')}"><span class="ms ms-sm">search</span></button><button type="button" class="mini-btn x-btn" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}" title="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span></button><button type="button" class="mini-btn x-btn q-menu-b" onclick="qMenuToggle(this)" aria-haspopup="menu" aria-expanded="false" aria-label="${L('মেনু', 'Menu')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>`, true) +
         `<div class="q-head"><div class="q-head-ar" role="img" aria-label="${m.ar}">${String.fromCharCode(0xE000 + m.n)}</div><h2>${L('সূরা', 'Surah')} ${qName(m)}</h2><p>${qMetaLine(m)} · ${L(`পারা ${toBn(m.j0)}`, `Juz ${m.j0}`)}</p></div>` +
         `<div class="q-toolbar"><div class="q-tools q-tools2">` +
         sel('qAyahSel', L('আয়াতে যান', 'Go to verse'), av) + sel('qRukuSel', L('রুকুতে যান', 'Go to ruku'), rk) +
@@ -6630,7 +6639,7 @@ async function oaSync() {
 
     function qVerse(n, a, m, d, opts = {}) {
       const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a), mem = qMemGet(n, a);
-       let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = opts.coreAr ? qHamdWordClass(n, a, wi, opts.coreAr, opts.coreOn) : (typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''); words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${w[i]}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
+       let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = opts.coreAr ? qHamdWordClass(n, a, wi, opts.coreAr, opts.coreOn) : (typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''); words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${qFontAr(w[i])}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
        const tdBtn = opts.hideStudy ? '' : qStudy.button(n, a);
        const goBtn = opts.goQuran ? `<button type="button" class="q-td-btn q-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}"><span class="ms ms-sm">menu_book</span></button>` : '';
@@ -6638,7 +6647,7 @@ async function oaSync() {
          (ri >= 0 && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
         `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>` +
         qActs(n, a, on) + `</div>` +
-          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTrHtml(n, a, d, opts)}${tdBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
+          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
     }
 
@@ -6752,7 +6761,7 @@ async function oaSync() {
       m.style.cssText = `top:${Math.round(rk.bottom + 8)}px;left:${Math.round(rk.right - w)}px;width:${w}px`;
       m.innerHTML = it('note', L('নোট', 'Notes'), ms('edit_note')) + it('col', L('সংগ্রহ', 'Collections'), ms('collections_bookmark')) +
         it('mem', L('মুখস্থ', 'Memorized'), ms('check_circle')) +
-        it('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + it('plan', L('প্ল্যানার', 'Planner'), ms('event_available')) + it('set', L('সেটিংস', 'Settings'), ms('settings'));
+        it('voc', L('শব্দ ভাণ্ডার', 'Vocabulary'), book) + it('plan', L('প্ল্যানার', 'Planner'), ms('event_available'));
       document.body.appendChild(m); btn.setAttribute('aria-expanded', 'true');
     }
     document.addEventListener('pointerdown', e => { const m = document.getElementById('qMenu'); if (m && !m.contains(e.target) && !e.target.closest('.q-menu-b')) qMenuClose(); }, true);
@@ -7478,6 +7487,16 @@ async function oaSync() {
     function qTbCat(id) { const s = qTbS(); s.tab = 'topic'; s.tp = { cat: id, root: null }; qTbGo(); }
     function qTbTopic(i) { const s = qTbS(); s.tab = 'topic'; s.tp = { cat: qTp().topics[i].cat, root: i }; qTbGo(); }
     function qTbSort(v) { qTbS().sort = v === 'za' ? 'za' : 'az'; qTbList(); }
+    // full-ayah Bangla pronunciation in the reader (owner comments, tabs 59 and 69): separate data file translitbn.json,
+    // shown under the Arabic line when the reading setting is on (body.has-tbn); first enable asks with a disclaimer modal
+    function qTbTranslitFill() { const d = qData('translitbn'); if (!d) return; document.querySelectorAll('.q-tbnline').forEach(el => { const t = d[el.dataset.n + ':' + el.dataset.a]; if (t) el.textContent = t; }); }
+    function qTbTranslitHtml(n, a) {
+      const d = qData('translitbn');
+      if (!d && typeof fpGet === 'function' && fpGet().tbn && !qv.tlPend) { qv.tlPend = true; qLoad('translitbn').then(() => qTbTranslitFill()).catch(() => {}); }
+      return `<p class="q-tbnline" data-n="${n}" data-a="${a}">${d && d[n + ':' + a] ? qEsc(d[n + ':' + a]) : ''}</p>`;
+    }
+    function qTbTranslitOn() { fpSet('tbn', true); if (qData('translitbn')) qTbTranslitFill(); else qLoad('translitbn').then(() => qTbTranslitFill()).catch(() => {}); }
+    function qTbTranslitAsk() { if (!fpGet().tbn) qTbTranslitOn(); }
     function qTbMore() { const st = qTbK(qTbKeyOf(qTbLevel())); st.lim += QTB_PAGE; qTbList(); }
     function qTbSheetMore() { const i = qTbS().sheetSub; if (i == null) return; const st = qTbK('s:' + i); st.lim += QTB_SHEET; qTbSheetList(); }
     function qTbType(el) {
@@ -12946,9 +12965,19 @@ function pushInit() {
     const FP_FONTS = [
       { id: 'hafs', css: "'KFGQPC Hafs'", style: ['উসমানী', 'Uthmani'], name: 'KFGQPC Hafs' },
       { id: 'mequran', css: "'Me Quran'", style: ['উসমানী', 'Uthmani'], name: 'Me-Quran' },
-      { id: 'noorehuda', css: "'Noorehuda'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'Noorehuda' }
+      { id: 'noorehuda', css: "'Noorehuda'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'Noorehuda' },
+      { id: 'uthmani_digital', css: "'QBN Uthmanic Digital'", style: ['উসমানী', 'Uthmani'], name: 'উসমানী ডিজিটাল (মদীনা)' },
+      { id: 'uthmani_bold', css: "'QBN Uthmanic Digital Bold'", style: ['উসমানী', 'Uthmani'], name: 'উসমানী ডিজিটাল বোল্ড' },
+      { id: 'bangla_qalam', css: "'QBN Bangla Qalam'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'বাংলা ক্বালাম ডিজিটাল' },
+      { id: 'madinah_qalam', css: "'QBN Madinah Qalam'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'ইন্দোপাক ক্বালাম ডিজিটাল' },
+      { id: 'uthman_taha', css: "'QBN Uthman Taha'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'উসমান তাহা নাস্তালিক' },
+      { id: 'uthman_taha_bold', css: "'QBN Uthman Taha Bold'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'উসমান তাহা নাস্তালিক বোল্ড' },
+      { id: 'majidi', css: "'QBN Majidi Nastaleeq'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'মাজিদী নাস্তালিক ডিজিটাল' },
+      { id: 'misbah', css: "'QBN Indonesian Misbah'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'ইন্দোনেশিয়ান মিসবাহ ডিজিটাল' },
+      { id: 'kolkata', css: "'QBN Kolkata Classic'", style: ['ইন্দোপাক', 'Indo-Pak'], name: 'কলকাতা ক্লাসিক ফন্ট' },
+      { id: 'sign_language', css: "'QBN Arabic Sign Language'", style: ['অ্যাক্সেসিবিলিটি', 'Accessibility'], name: 'আরবি ইশারা ভাষা (Sign Language)' }
     ];
-    Object.assign(EN_UI, { 'পাঠে যা দেখাবে': 'Show in reading', 'পাঠের সেটিংস': 'Reading settings', 'সেটিংস': 'Settings', 'অক্ষর ও ফন্ট': 'Text size and font', 'অক্ষরের মাপ ও ফন্ট': 'Text size and font', 'বাংলা অনুবাদের মাপ': 'Bangla translation size', 'আরবি লেখার মাপ': 'Arabic text size', 'আরবি ফন্ট': 'Arabic font', 'নমুনা': 'Preview', 'বাংলায় আরবি উচ্চারণ': 'Arabic pronunciation in Bangla', 'উসমানী: মাদানী মুসহাফের লেখাশৈলী।': 'Uthmani: the Madinah mushaf style.', 'ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।': 'Indo-Pak: the style common in the subcontinent.', 'সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।': 'All praise is for Allah, Lord of all the worlds.' });
+    Object.assign(EN_UI, { 'পাঠে যা দেখাবে': 'Show in reading', 'পাঠের সেটিংস': 'Reading settings', 'সেটিংস': 'Settings', 'অক্ষর ও ফন্ট': 'Text size and font', 'অক্ষরের মাপ ও ফন্ট': 'Text size and font', 'বাংলা অনুবাদের ফন্টের মাপ': 'Bangla translation font size', 'আরবি ফন্টের মাপ': 'Arabic font size', 'আরবি ফন্ট': 'Arabic font', 'নমুনা': 'Preview', 'বাংলায় শব্দে শব্দে আরবি উচ্চারণ': 'Word-by-word Arabic pronunciation in Bangla', 'উসমানী: মাদানী মুসহাফের লেখাশৈলী।': 'Uthmani: the Madinah mushaf style.', 'ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।': 'Indo-Pak: the style common in the subcontinent.', 'সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।': 'All praise is for Allah, Lord of all the worlds.' });
     const fpNum = n => LANG === 'en' ? String(n) : toBn(n);
 
     function fpGet() {
@@ -12957,35 +12986,44 @@ function pushInit() {
       if (!FP_AR.includes(s.arSize)) {
         s.arSize = 24;
       }
-      if (!FP_FONTS.some(f => f.id === s.arFont)) s.arFont = 'hafs';
+      if (!FP_FONTS.some(f => f.id === s.arFont)) s.arFont = 'kolkata';
       return s;
     }
 
     function applyFontPrefs() {
       const s = fpGet(), f = FP_FONTS.find(x => x.id === s.arFont), r = document.documentElement.style;
       r.setProperty('--t-ar', s.arSize + 'px');
-      r.setProperty('--t-body-bn', s.bnSize + 'px');
+      r.setProperty('--t-body-bn', s.bnSize + 'px'); r.setProperty('--t-wbw', (s.wbwSize || 15) + 'px');
       r.setProperty('--font-ar', `${f.css}, 'KFGQPC Hafs', 'Traditional Arabic', serif`);
       const p = document.getElementById('qPage'); if (p) { p.style.removeProperty('--qfs'); }
-      document.body.classList.toggle('has-pron', !!s.pron);
+      document.body.classList.toggle('has-pron', !!s.pron); document.body.classList.toggle('has-tbn', !!s.tbn);
       const lb = document.getElementById('fontRowLabel'); if (lb) lb.textContent = `${fpNum(s.bnSize)} · ${fpNum(s.arSize)}`;
     }
 
-    function fpSet(k, v) { if (k === 'pron') v = !!v; const s = fpGet(); s[k] = v; saveState(); applyFontPrefs(); renderFontPanel(); }
+    function fpSet(k, v) { if (k === 'pron') v = !!v; const s = fpGet(); s[k] = v; saveState(); applyFontPrefs(); renderFontPanel(); if (k === 'arFont' && typeof qRerender === 'function' && qv.n) qRerender(); }
 
     function renderFontPanel() {
       const s = fpGet(), box = document.getElementById('fontBody'); if (!box) return;
       const chips = (arr, cur, key) => `<div class="fp-chips">${arr.map(v => `<button type="button" class="fp-chip${v === cur ? ' on' : ''}" onclick="fpSet('${key}', ${v})" aria-pressed="${v === cur}">${fpNum(v)}</button>`).join('')}</div>`;
-      const rows = FP_FONTS.map(f => `<button type="button" class="fp-font${f.id === s.arFont ? ' on' : ''}" onclick="fpSet('arFont', '${f.id}')" role="radio" aria-checked="${f.id === s.arFont}"><span class="fp-radio"><i></i></span><span class="fp-fn"><b>${L(f.style[0], f.style[1])}</b> <small data-notr>(${f.name})</small></span><span class="fp-fa" dir="rtl" lang="ar" style="font-family:${f.css}, 'KFGQPC Hafs', serif">بِسْمِ ٱللَّهِ</span></button>`).join('');
+      const FP_GROUP_ORDER = ['ইন্দোপাক', 'উসমানী', 'অ্যাক্সেসিবিলিটি']; const FP_GROUP_NOTE = { 'উসমানী': ['মাদানী মুসহাফের লেখাশৈলী।', 'Madani Mushaf style.'], 'ইন্দোপাক': ['উপমহাদেশে প্রচলিত লেখাশৈলী।', 'Style common in the Indian subcontinent.'] }; const rows = FP_FONTS.slice().sort((a, b) => FP_GROUP_ORDER.indexOf(a.style[0]) - FP_GROUP_ORDER.indexOf(b.style[0]) || (b.id === 'kolkata') - (a.id === 'kolkata')).map((f, i, arr) => (i === 0 || arr[i - 1].style[0] !== f.style[0] ? `<div class="fp-h">${L(f.style[0], f.style[1])}</div>${FP_GROUP_NOTE[f.style[0]] ? `<p class="fp-note">${L(FP_GROUP_NOTE[f.style[0]][0], FP_GROUP_NOTE[f.style[0]][1])}</p>` : ''}` : '')  + `<button type="button" class="fp-font${f.id === s.arFont ? ' on' : ''}" onclick="fpSet('arFont', '${f.id}')" role="radio" aria-checked="${f.id === s.arFont}"><span class="fp-radio"><i></i></span><span class="fp-fn"><b>${L(f.style[0], f.style[1])}</b> <small data-notr>(${f.name})</small></span><span class="fp-fa" dir="rtl" lang="ar" style="font-family:${f.css}, 'KFGQPC Hafs', serif">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</span></button>`).join('');
       const q = qSt(), tgl = (k, label) => `<button type="button" class="fp-chip wide${q[k] ? ' on' : ''}" onclick="fpTgl('${k}')" aria-pressed="${!!q[k]}">${label}</button>`;
       box.innerHTML =
         `<div class="fp-h">${L('পাঠে যা দেখাবে', 'Show in reading')}</div><div class="fp-chips">${tgl('wbw', L('শব্দে শব্দে', 'Word by word'))}${tgl('tr', L('অনুবাদ', 'Translation'))}</div>` +
         `<div class="fp-h">${L('অনুবাদ নির্বাচন', 'Choose translations')}</div><p class="fp-note">${L('এক বা একাধিক অনুবাদ বেছে নিন। অন্তত একটা চালু থাকবে।', 'Pick one or more. At least one stays on.')}</p><div id="qTrBox"></div>` +
-        `<div class="fp-h">${L('বাংলা অনুবাদের মাপ', 'Bangla translation size')}</div>${chips(FP_BN, s.bnSize, 'bnSize')}` +
-        `<div class="fp-h">${L('আরবি লেখার মাপ', 'Arabic text size')}</div>${chips(FP_AR, s.arSize, 'arSize')}` +
-        `<div class="fp-prev"><small>${L('নমুনা', 'Preview')}</small><div class="fp-pa" dir="rtl" lang="ar" style="font-size:${s.arSize}px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><div class="fp-pb" style="font-size:${s.bnSize}px">${L('সকল প্রশংসা আল্লাহর, যিনি জগতসমূহের প্রতিপালক।', 'All praise is for Allah, Lord of all the worlds.')}</div></div>` +
+        `<div class="fp-h">${L('বাংলা অনুবাদের ফন্টের মাপ', 'Bangla translation font size')}</div>${chips(FP_BN, s.bnSize, 'bnSize')}` +
+        `<div class="fp-h">${L('শব্দে শব্দে অর্থের ফন্টের মাপ', 'Word-by-word meaning font size')}</div>${chips(FP_BN, s.wbwSize || 15, 'wbwSize')}` +
+        `<div class="fp-h">${L('আরবি ফন্টের মাপ', 'Arabic font size')}</div>${chips(FP_AR, s.arSize, 'arSize')}` +
+        `` +
         `<div class="fp-h">${L('আরবি ফন্ট', 'Arabic font')}</div><p class="fp-note">${L('উসমানী: মাদানী মুসহাফের লেখাশৈলী।', 'Uthmani: the Madinah mushaf style.')}<br>${L('ইন্দোপাক: উপমহাদেশে প্রচলিত লেখাশৈলী।', 'Indo-Pak: the style common in the subcontinent.')}</p><div class="fp-fonts" role="radiogroup">${rows}</div>` +
-        `<div class="fp-h">${L('বাংলায় আরবি উচ্চারণ', 'Arabic pronunciation in Bangla')}</div><p class="fp-note">${L('কুরআন পাঠে প্রতিটি শব্দের নিচে বাংলা হরফে উচ্চারণ দেখায়। এটি নিয়ম মেনে তৈরি, তাই কঠিন শব্দে শিক্ষকের কাছে মিলিয়ে নিন।', 'Shows each word with its sound in Bangla letters. It is built by rules, so check hard words with a teacher.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.pron ? ' on' : ''}" onclick="fpSet('pron', true)" aria-pressed="${!!s.pron}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.pron ? '' : ' on'}" onclick="fpSet('pron', false)" aria-pressed="${!s.pron}">${L('বন্ধ', 'Off')}</button></div>`;
+        `<div class="fp-h">${L('বাংলায় শব্দে শব্দে আরবি উচ্চারণ', 'Word-by-word Arabic pronunciation in Bangla')}</div><p class="fp-note">${L('কুরআন পাঠে প্রতিটি শব্দের নিচে বাংলা হরফে উচ্চারণ দেখায়। এটি নিয়ম মেনে তৈরি, তাই কঠিন শব্দে শিক্ষকের কাছে মিলিয়ে নিন।', 'Shows each word with its sound in Bangla letters. It is built by rules, so check hard words with a teacher.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.pron ? ' on' : ''}" onclick="fpSet('pron', true)" aria-pressed="${!!s.pron}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.pron ? '' : ' on'}" onclick="fpSet('pron', false)" aria-pressed="${!s.pron}">${L('বন্ধ', 'Off')}</button></div>` +
+        `<div class="fp-h">${L('সম্পূর্ণ বাংলা উচ্চারণ', 'Full Bangla pronunciation')}</div><p class="fp-note">${L('প্রতি আয়াতের নিচে পুরো আয়াতের বাংলা উচ্চারণ দেখায়। বাংলা অক্ষরে আরবির সঠিক মাখরাজ ও উচ্চারণ পুরোপুরি প্রকাশ সম্ভব নয়। তাই আপনার উচিত হবে বিশুদ্ধ তেলাওয়াত শিখে নিয়ে আরবি দেখে পড়ার অভ্যাস গড়ে তোলা।', 'Shows the full pronunciation of each verse in Bangla under the verse. Bangla letters cannot fully convey the exact Arabic makhraj and pronunciation, so learn proper recitation and build the habit of reading from the Arabic text.')}</p><div class="fp-chips fp-two"><button type="button" class="fp-chip wide${s.tbn ? ' on' : ''}" onclick="qTbTranslitAsk()" aria-pressed="${!!s.tbn}">${L('চালু', 'On')}</button><button type="button" class="fp-chip wide${s.tbn ? '' : ' on'}" onclick="fpSet('tbn', false)" aria-pressed="${!s.tbn}">${L('বন্ধ', 'Off')}</button></div>`;
+      (function () {
+        const ph = [...box.querySelectorAll('.fp-h')].find(e => e.textContent.includes('বাংলায় শব্দে শব্দে আরবি উচ্চারণ'));
+        const fonts = box.querySelector('.fp-fonts');
+        const head = fonts && fonts.previousElementSibling && fonts.previousElementSibling.previousElementSibling;
+        if (!ph || !head) return;
+        for (let el = ph; el; ) { const next = el.nextElementSibling; head.parentNode.insertBefore(el, head); el = next; }
+      })();
       qTrPaint();
     }
 

@@ -3506,3 +3506,42 @@ div.q-tb-lpage > div.q-tb-ltabs > button:nth-of-type(2) > span, div.q-tb-lpage >
 .q-tb-list .q-tp-rt strong { font-size: var(--t-body); font-weight: 400; line-height: 1.5; }
 .q-tb-list .q-tp-rt small { font-size: 13px; }
 .q-tb-list .q-tp-n { font-weight: 400; }
+/* full-ayah Bangla pronunciation line under the Arabic (owner comments, tabs 59 and 69): hidden until body.has-tbn (reading setting on) */
+.q-tbnline { display: none; }
+body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t-small); line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+/* word-by-word Bangla meaning size (owner comment, tab 69): --t-wbw set by the reading settings, 15px default as before */
+.q-w-bn { font-size: var(--t-wbw, 15px); }
+
+/* quranbn.com Arabic fonts (owner comment, tab 59): all non-QCF fonts from the quranbn font panel; files in assets/fonts/qbn-*.woff2 */
+@font-face { font-family: 'QBN Uthmanic Digital'; src: url(fonts/qbn-uthmanic-digital.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Uthmanic Digital Bold'; src: url(fonts/qbn-uthmanic-digital-bold.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Bangla Qalam'; src: url(fonts/qbn-bangla-qalam.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Madinah Qalam'; src: url(fonts/qbn-madinah-qalam.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Uthman Taha'; src: url(fonts/qbn-uthman-taha.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Uthman Taha Bold'; src: url(fonts/qbn-uthman-taha-bold.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Majidi Nastaleeq'; src: url(fonts/qbn-majidi.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Indonesian Misbah'; src: url(fonts/qbn-misbah.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Kolkata Classic'; src: url(fonts/qbn-kolkata.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'QBN Arabic Sign Language'; src: url(fonts/qbn-sign-language.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+/* font panel sample, selected font only (owner comment, tab 69): +30% of the 24px row sample */
+.fp-font.on .fp-fa { font-size: 31.2px; }
+/* font panel rows (owner comment, tab 70): the Arabic sample sits below the font name instead of beside it */
+.fp-font { flex-wrap: wrap; }
+.fp-font .fp-fn { flex: 1 1 0; min-width: 0; }
+/* gap from above the sample: the row gap is 12px and there is no extra top margin (owner comment, tab 70: max 12px) */
+.fp-font .fp-fa { flex: 0 0 calc(100% - 34px); order: 3; text-align: left; margin: 0 0 0 34px; }
+/* font groups (owner comment, tab 70): the space under a group heading and its subtext is the 8px row gap (max 12px); later groups keep 12px above */
+.fp-fonts > .fp-h { margin: 0; }
+.fp-fonts > .fp-h:not(:first-child) { margin-top: 12px; }
+.fp-fonts > .fp-note { margin: 0; }
+/* translation selection chips (owner comments, tab 70): no top or bottom margin; 4px top and bottom padding */
+/* higher specificity than the base "#qTrBox .q-trsel + .q-trsel { margin-top: 2px }" rule */
+#qTrBox > button.q-trsel.q-trsel { margin-top: 0; margin-bottom: 0; padding-top: 4px; padding-bottom: 4px; }
+
+/* font panel title (owner comment, tab 70): 18px for the "সেটিংস" text */
+#fontModal .card-title .title-left > span:nth-of-type(2) { font-size: 18px; }
+/* settings panel (owner comment, tab 70): selected settings are lime: selected chips and the selected font's radio */
+#fontModal .fp-chip.on { background: var(--lime, #afe910); color: #000f2f; }
+#fontModal .fp-font.on .fp-radio { background: var(--lime, #afe910); border-color: var(--lime, #afe910); }
+/* settings panel (owner comment, tab 70): a divider under the title */
+#fontModal .modal-box > .card-title { border-bottom: 1px solid var(--surface-3); padding-bottom: 12px; margin-bottom: 12px; }
