@@ -12190,7 +12190,13 @@ function stLoad() {
   return stCfg;
 }
 function stSave() { try { localStorage.setItem(ST_KEY, JSON.stringify(stCfg)); } catch (e) {} }
-const stOn = () => !!(stCfg && stCfg.use && /^https?:$/.test(location.protocol));
+// Automated or AI-driven browsers (Playwright, Puppeteer, Selenium, headless Chrome, scrapers) are not real visitors.
+// navigator.webdriver is true for them by default, and their user agents usually say so.
+const stAutomated = () => { try { return navigator.webdriver === true || /headless|bot|crawl|spider|slurp|playwright|puppeteer|selenium|phantom|lighthouse|python|curl|wget|go-http|node-fetch|axios|okhttp|libwww|scrapy/i.test(navigator.userAgent || ''); } catch (e) { return false; } };
+// The owner's own browser can be switched off with ?stats=off (and back on with ?stats=on). Stored only on this device.
+const stOwnerOff = () => { try { return localStorage.getItem('husban_stats_owner') === 'off'; } catch (e) { return false; } };
+// Only the live https site counts. localhost and 127.0.0.1 (local dev and test runs) never send anything.
+const stOn = () => !!(stCfg && stCfg.use && location.protocol === 'https:' && !stAutomated() && !stOwnerOff());
 function stFeat(k, n) { if (!stOn() || !/^[a-z0-9_:]{1,32}$/.test(k)) return; stPend[k] = (stPend[k] || 0) + (n || 1); }
 function stDevice() {
   const ua = navigator.userAgent || '';
@@ -12291,8 +12297,8 @@ async function stDoDelete() {
   } catch (e) { ok = false; }
   if (!ok) { b.disabled = false; stDelCheck(); showToast(L('মোছা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'Could not delete. Check the internet and try again.'), 'error'); return; }
   try { pushDisable(); } catch (e) {} stLiveStop(); stPend = {}; stSecs = 0; stNew = 1;
-  const nb = new Uint8Array(8); try { crypto.getRandomValues(nb); } catch (e) { for (let k = 0; k < 8; k++) nb[k] = Math.random() * 256; }
-  stCfg = { u: Array.from(nb).map(x => x.toString(16).padStart(2, '0')).join(''), use: 0, act: 0 }; stSave();
+  // Keep the same device ID. A new ID here would count this device a second time when stats are turned on again.
+  stCfg = { u: stCfg.u, use: 0, act: 0 }; stSave();
   document.getElementById('stDelModal').classList.remove('open'); stPaint();
   showToast(L('আপনার সব ডেটা মুছে ফেলা হয়েছে। শেয়ার করাও বন্ধ আছে।', 'All your data is deleted. Sharing is off too.'));
 }
@@ -12315,6 +12321,11 @@ function stWrap() {
   }, true);
 }
 function stInit() {
+  try {
+    const q = new URLSearchParams(location.search).get('stats');
+    if (q === 'off') localStorage.setItem('husban_stats_owner', 'off');
+    if (q === 'on') localStorage.removeItem('husban_stats_owner');
+  } catch (e) {}
   stLoad(); stPaint(); if (!stOn()) return;
   try { stWrap(); } catch (e) {}
   stLast = Date.now(); stLive(); stFlush();
