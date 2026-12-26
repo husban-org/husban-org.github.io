@@ -1373,6 +1373,7 @@
     const HUSBAN_LOG = [
       { d: '2026-12-26', v: '1.63.119', items: [
         ['fix', 'হোমের তিনটি কার্ডগুলোর মধ্যে ফাঁক এখন সব আকারে দেখা যায়; ডেস্কটপে আগে কার্ডগুলো একসাথে লেগে থাকত', 'The three home cards now have a visible gap at every width; on desktop they used to touch'],
+        ['fix', 'জানুন ও ভাবুন কার্ডের নিচে আর "চন্দ্র ও সূর্য" কার্ডের উপরে এখন ফাঁক আছে; ডেস্কটপে আগে কোনো ফাঁক ছিল না', 'There is now a gap between the "Know and reflect" cards and the "Moon and Sun" cards below them; on desktop there was none before'],
       ] },
       { d: '2026-12-26', v: '1.63.118', items: [
         ['fix', 'প্রশ্নোত্তর পেজে বিষয়ভিত্তিক ও প্রশ্নের তালিকা এখন মূল কন্টেইনারের পূর্ণ প্রস্থে; আগে ৮৮০ পিক্সেলে সীমাবদ্ধ ছিল', 'On the Ask pages, the topic and question lists now use the full width of the main container; before, they were capped at 880px'],

@@ -3364,6 +3364,8 @@ body.home-page #darkBtn { display: inline-grid !important; }
 #xHome .home-group { padding: 20px; border-radius: 22px; background: var(--surface); }
 /* the home groups need a visible gap on every width (phones already get 12px from the max-width 720px rule above, and its margin-top: 0 !important keeps this from doubling there) */
 #xHome > * + * { margin-top: 12px; }
+/* the home groups end and the quick tiles (#xTiles) start with no gap on a desktop; this gives the same 12px (on phones the 720px rule sets margin-bottom to 0 here, and the last group's own 12px margin collapses through instead) */
+#tab-timeline > #xHome { margin-bottom: 12px; }
 #xHome .home-group-head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 #xHome .home-group-head > span:nth-child(2) { flex: 1; min-width: 0; }
 #xHome .home-group-head strong, #xHome .home-group-head small { display: block; }
