@@ -737,7 +737,7 @@ html:not([data-theme="light"]) #tabAsk .hero-card {
 
 #tabAsk .article-list {
   display: flex; flex-direction: column; gap: 12px;
-  max-width: 880px; margin: 0 auto; width: 100%;
+  max-width: none; margin: 0 auto; width: 100%;
 }
 
 #tabAsk .art-card { background: var(--surface-2); border-radius: 16px; padding: 16px; }
@@ -1478,7 +1478,7 @@ html[data-theme="dark"] #tabAsk .hero-meta p { color: var(--muted); }
 
 #tabAsk .cat-list {
   display: flex; flex-direction: column; gap: 12px;
-  max-width: 880px; margin: 0 auto; width: 100%;
+  max-width: none; margin: 0 auto; width: 100%;
 }
 
 #tabAsk .cat-list .p-card.ak-open { grid-column: auto; }
