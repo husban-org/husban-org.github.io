@@ -1367,10 +1367,16 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.119', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৬ ডিসেম্বর ২০২৬', '26 December 2026'];
+    const HUSBAN_VERSION = '1.63.120', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৬ ডিসেম্বর ২০২৬', '26 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-26', v: '1.63.120', items: [
+        ['new', 'কুরআন অধ্যয়নের পড়ার পেজে "আরো একটি আয়াত পড়ুন" বাটন: এক চাপে পরের আয়াত লোড হয় ও পড়া হিসেবে গণনা হয়, পরের দিনের পড়া পরের আয়াত থেকে শুরু হয়; সুরার শেষ আয়াত হয়ে গেলে বাটনটি লুকিয়ে যায়', 'On the Quran study reading page, a "Read one more verse" button: one tap loads the next verse and counts it as read, and the next day continues from the verse after it; the button hides once the surah\'s last verse is loaded'],
+        ['new', 'বাটনের পাশের তথ্য আইকনে ব্যাখ্যা: নতুন আয়াত পড়লে অগ্রগতি ও অধ্যয়ন যাত্রায় কী হবে', 'An info icon next to the button explains what reading another verse does to progress and the study journey'],
+        ['change', 'পড়ার অগ্রগতি এখন "টি আয়াত পড়েছেন" দেখায় এবং শেষ করার নির্দেশনা আরও স্পষ্ট', 'Reading progress now says "verses read" and the finishing instruction is clearer'],
+        ['fix', 'তথ্য বাক্সের কোণ এখন সাধারণ কার্ডের মতো ১৬px (আগে পুরো গোল ছিল) এবং তথ্য শিটের শিরোনাম ১৮px', 'Info boxes now have normal card corners of 16px (they were fully rounded before), and the info sheet title is 18px'],
+      ] },
       { d: '2026-12-26', v: '1.63.119', items: [
         ['fix', 'হোমের তিনটি কার্ডগুলোর মধ্যে ফাঁক এখন সব আকারে দেখা যায়; ডেস্কটপে আগে কার্ডগুলো একসাথে লেগে থাকত', 'The three home cards now have a visible gap at every width; on desktop they used to touch'],
         ['fix', 'জানুন ও ভাবুন কার্ডের নিচে আর "চন্দ্র ও সূর্য" কার্ডের উপরে এখন ফাঁক আছে; ডেস্কটপে আগে কোনো ফাঁক ছিল না', 'There is now a gap between the "Know and reflect" cards and the "Moon and Sun" cards below them; on desktop there was none before'],
@@ -5540,7 +5546,7 @@ async function oaSync() {
       for (let i = d.f; i < d.f + d.n; i++) { const [n, a] = qpAt(i), m = Q_META[n - 1]; if (a === 1 || i === d.f) h += `<div class="qp-sur"><strong>${L('সূরা', 'Surah')} ${qName(m)}</strong><span lang="ar">${m.ar}</span></div>` + (a === 1 && n !== 1 && n !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : ''); h += qVerse(n, a, m, qData(n)); }
       const tg = (k, label) => `<button type="button" class="chip q-tg${s[k] ? ' active' : ''}" onclick="qToggle('${k}')">${label}</button>`;
       document.getElementById('qBody').innerHTML = qBar(L('আজকের অধ্যয়ন', "Today's study")) +
-        `<div class="q-head"><h2>${d.n ? qpRange(d) : L('পুরো কুরআন শেষ হয়েছে', 'The whole Quran is complete')}</h2><p>${L(`${toBn(d.n)}টি আয়াত`, `${d.n} verses`)} · ${qNum(st.pct)}% ${L('শেষ', 'complete')} · ${L(`টানা ${toBn(st.streak)} দিন`, `${st.streak} day streak`)}</p></div>` +
+        qpHeadHtml(d) +
         `<div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip" onclick="qpReadMain()"><span class="ms ms-sm">auto_stories</span><span>${L('মূল অ্যাপ থেকে পড়ুন', 'Read in the main reader')}</span></button></div>` +
         `<p class="qp-p qp-tip">${L('সকালে পড়ুন, রাতে আবার এই আয়াতগুলোই ফিরে দেখুন। নোট বাটনে চেপে যা বুঝলেন লিখে রাখুন।', 'Read in the morning, then return to these same verses at night. Tap the note button to write down what you understood.')}</p>` +
         `<div id="qVerses">${h}</div><div class="sci-foot" id="qpFoot">${qpFoot()}</div>`;
@@ -5553,10 +5559,18 @@ async function oaSync() {
       qv.study = false; qv.back = []; qOpen(n, a > 1 ? a : undefined, false);
     }
 
+    // no "one more verse" once the last loaded verse is the surah's last verse
+    function qpCanMore(d) {
+      if (!d || !d.n || d.f + d.n >= QP_TOTAL) return false;
+      const [n, a] = qpAt(d.f + d.n - 1);
+      return a < Q_META[n - 1].v;
+    }
+
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
       if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qpGoHome()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button>`;
-      return `<div class="qp-prog"><div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত দেখেছেন`, `${seen} of ${d.n} verses viewed`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('এতক্ষণ পড়ার সময় নিয়ে অধ্যয়ন করুন। শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'Take time to read and reflect. When finished, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div></div>`;
+      const more = qpCanMore(d) ? `<div class="qp-more-row"><button type="button" class="qp-more" onclick="qpAddVerse()"><span class="ms ms-sm">add</span><span>${L('আরো একটি আয়াত পড়ুন', 'Read one more verse')}</span></button><button type="button" class="info-btn solo" onclick="qpMoreInfo()" title="${L('তথ্য', 'Info')}" aria-label="${L('তথ্য', 'Info')}"><span class="ms">info</span></button></div>` : '';
+      return `<div class="qp-prog">${more}<div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়েছেন`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('সত্যিই আয়াতগুলো পড়া শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'When you have truly finished reading the verses, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div></div>`;
     }
 
     // one tap on "finished": today is counted and we land on the app home, not the Quran index
@@ -5674,6 +5688,45 @@ async function oaSync() {
       const d = qpToday(); if (!d || !d.n) return; const seen = qpSeen(), n = Math.min(seen.length, d.n), f = document.getElementById('qpFoot');
       if (f) f.innerHTML = qpFoot();
       if (!quiet) saveState();
+    }
+
+    // info icon beside "read one more verse": what loading another verse does to progress and the journey
+    function qpMoreInfo() {
+      document.getElementById('refModalTitle').textContent = L('নতুন আরেকটি আয়াত পড়লে কি হবে?', 'What happens if you read another verse?');
+      document.getElementById('refModalLabel').style.display = 'none';
+      document.getElementById('refModalBody').innerHTML = `<div class="info-note" style="margin:0; font-size:16px; line-height:1.75">${L('সেই নতুন আয়াতটিও আপনার অগ্রগতিতে যুক্ত হবে এবং আপনার কুরআন অধ্যয়ন যাত্রা কিছুটা হলেও ছোট হয়ে আসতে পারে।', 'That new verse will also count toward your progress, and your Quran study journey may become a little shorter.')}</div>`;
+      document.getElementById('refModal').classList.add('open');
+    }
+
+    // the page heading: the verse range, the count, the whole-Quran percentage and the streak
+    function qpHeadHtml(d) {
+      const st = qpStats();
+      return `<div class="q-head"><h2>${d.n ? qpRange(d) : L('পুরো কুরআন শেষ হয়েছে', 'The whole Quran is complete')}</h2><p>${L(`${toBn(d.n)}টি আয়াত`, `${d.n} verses`)} · ${qNum(st.pct)}% ${L('শেষ', 'complete')} · ${L(`টানা ${toBn(st.streak)} দিন`, `${st.streak} day streak`)}</p></div>`;
+    }
+
+    // "one more verse": a verse loaded this way counts as read. It is added to today's part and moves the
+    // position, so tomorrow's count starts from the verse after the last one read today.
+    function qpAddVerse() {
+      if (qv.qpBusy) return;
+      const p = qpSt(), d = qpToday(); if (!d || !d.n || d.d) return;
+      if (!qpCanMore(d)) { if (d.f + d.n >= QP_TOTAL) showToast(L('পুরো কুরআন এখানেই শেষ', 'This is the end of the Quran'), 'info'); return; }
+      const [nextSurah] = qpAt(d.f + d.n);
+      const need = qVerseKeys([nextSurah]).filter(k => !qData(k));
+      if (need.length) { qWaitForPage(need, () => qpAddVerse()); return; }
+      const i = d.n, [vn, va] = qpAt(d.f + i), m = Q_META[vn - 1];
+      d.n += 1;
+      const seen = qpSeen(); if (!seen.includes(i)) seen.push(i);
+      p.pos = Math.max(p.pos, d.f + d.n);
+      saveState();
+      const box = document.getElementById('qVerses');
+      if (box) {
+        const head = (va === 1 || i === 0) ? `<div class="qp-sur"><strong>${L('সূরা', 'Surah')} ${qName(m)}</strong><span lang="ar">${m.ar}</span></div>` + (va === 1 && vn !== 1 && vn !== 9 ? `<div class="q-bsm" dir="rtl" lang="ar">${Q_BSM}</div>` : '') : '';
+        box.insertAdjacentHTML('beforeend', head + qVerse(vn, va, m, qData(vn)));
+      }
+      const hd = document.querySelector('#qBody .q-head'); if (hd) hd.outerHTML = qpHeadHtml(d);
+      qpWatch();   // observe the new verse too; the seen list keeps what is already counted
+      qpRefreshCard();
+      if (typeof updateAllViews === 'function') updateAllViews();
     }
 
     function qpComplete() {

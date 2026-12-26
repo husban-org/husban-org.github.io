@@ -310,7 +310,7 @@
     .info-btn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 0 11px 0 8px; min-height: 36px; font-weight: 500; font-variant-numeric: tabular-nums; }
     .info-btn:hover { background: var(--brand); color: var(--navy); }
     .ref-panel { display: block; }
-    #refModalTitle { font-size:20px; }
+    #refModalTitle { font-size:18px; }
     #refModalLabel { font-size:16px; font-weight:700; color: var(--text); margin-bottom:12px; gap:10px; }
     .ref-info-btn { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:var(--brand); color:var(--navy); cursor:pointer; flex:none; }
     .ref-info-btn .ms { font-size:18px; }
@@ -1532,6 +1532,11 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .qp-prog.done { color: var(--text); background: var(--primary-soft); border-radius: 999px; padding: 10px 16px; justify-content: center; } .qp-prog.done .ms { color: #6a9a06; }
 .qp-prog-bar { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; } .qp-prog-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #00ccff 0%, #44d4e0 20%, #65dbc0 40%, #80e19b 60%, #98e56e 80%, #afe910 100%); transition: width 0.3s; }
 .qp-prog small { color: var(--muted); font-size:14px; }
+.qp-more-row { align-self: flex-start; display: flex; align-items: center; gap: 8px; }
+.qp-more { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
+.qp-more:hover { background: var(--surface-3); }
+.qp-more .ms { color: var(--cyan); }
+.qp-more-row + .qp-prog-t { margin-top: 14px; } /* 8px flex gap + 14px = 22px, the same as the foot's top margin above the button */
 /* v117: character mission */
 .x-mis-home { background: var(--surface); border-radius: 20px; padding: 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
 .x-mis-row, .x-mis-card { background: var(--surface-2); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -2934,7 +2939,6 @@ body.secondary-page .topbar-page-title { display: flex; }
 .chip { min-height: 40px; padding: 6px 16px; font-size: var(--t-small); font-weight: 400; border-radius: 999px; border: 0; }
 .hero-act-pill { min-height: 40px; font-size: var(--t-small); font-weight: 400; border-radius: 16px; border: 0; }
 .quick-tile, .hero-act-pill { border-radius: 16px; }
-.info-note { border-radius: 999px; }
 #ringingModal .ring-anim { width: 53.2px; height: 53.2px; margin-top: 0; }
 #ringingModal .ring-anim .ms { font-size:24px; }
 /* global ayat card standard: the reader .q-ayah chrome + type, forced on every ayat card */
