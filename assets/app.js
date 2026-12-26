@@ -1367,10 +1367,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.117', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৫ ডিসেম্বর ২০২৬', '25 December 2026'];
+    const HUSBAN_VERSION = '1.63.118', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৬ ডিসেম্বর ২০২৬', '26 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-26', v: '1.63.118', items: [
+        ['fix', 'টপিক ব্রাউজারের অক্ষর-পেজ, কুরআন পরিকল্পনার খতম-সেকশন ও বিজ্ঞান/ইলম পেজ এখন মূল কন্টেইনারের পূর্ণ প্রস্থে; ডেস্কটপে ছোট হয়ে যেত না', 'The topic browser letter page, the Quran plan completion section and the Science/Ilm pages now use the full width of the main container; on desktop they no longer shrink'],
+      ] },
       { d: '2026-12-25', v: '1.63.117', items: [
         ['change', 'হোমে "চন্দ্র ও সূর্য" আর "আদেশ-নিষেধ ও উপদেশ" এখন পাশাপাশি নয়, আলাদা সারিতে; নতুন কার্ডের আইকনে নীল, চলমান রং।', 'On home, Moon and Sun and Commands, prohibitions and advice are now stacked, one per row; the new card icon has a blue, moving gradient.'],
       ] },
