@@ -2897,7 +2897,7 @@ html:not([data-theme="light"]) #tabAsk .ak-qp-study-toggle { background: #363b42
     padding: 6px;
   }
 
-html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: var(--bg); }
+html:not([data-theme="dark"]) #tabAsk #viewHome #homeSearchForm { background: var(--surface); }
 
 
 #tabAsk #viewHome .ayah-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

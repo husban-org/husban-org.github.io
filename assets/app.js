@@ -1269,7 +1269,7 @@
           ['কুরআনের আরও দুটি বাংলা অনুবাদ', 'Two more Bangla translations of the Quran', 'ইসলামিক ফাউন্ডেশন বাংলাদেশের কুরআনুল কারীম (চলিত), আর কুরআনান আজাবান।', 'Al-Quranul Karim (plain Bangla) by Islamic Foundation Bangladesh, and Quranan Ajaban.'],
           ['শব্দে শব্দে বাংলা অর্থ', 'Word by word Bangla meaning', 'গ্রিনটেক অ্যাপস ফাউন্ডেশন (GTAF) এর Quranic Words Bangla।', 'Quranic Words Bangla by Greentech Apps Foundation (GTAF).'],
           ['শব্দের ব্যাকরণ, ধাতু ও মূল শব্দ', 'Word grammar, roots and lemmas', 'কুরআনিক অ্যারাবিক করপাস (corpus.quran.com), কাইস দুকস ও লিডস বিশ্ববিদ্যালয়। ব্যবহার করা হয়েছে quran-morphology (mustafa0x) সংস্করণ।', 'The Quranic Arabic Corpus (corpus.quran.com), Kais Dukes and the University of Leeds, through the quran-morphology edition (mustafa0x).'],
-          ['আরবি ব্যাকরণের বই: মীযানুস সরফ ও মুনশায়িব', 'Arabic grammar book: Mizan as-Sarf and Munshaib', 'বাংলা সংস্করণ। প্রণেতা মাওলানা মোহাম্মদ আবুল কাছেম, প্রকাশনায় ইসলামিয়া কুতুবখানা, বাংলাবাজার, ঢাকা।', 'Bangla edition, by Mawlana Mohammad Abul Kasem, published by Islamia Kutubkhana, Banglabazar, Dhaka.'],
+          ['আরবি ব্যাকরণের বই: মীযানুস সরফ ও মুনশায়িব', 'Arabic grammar book: Mizan as-Sarf and Munshaib', 'বাংলা সংস্করণ। প্রণেতা মোহাম্মদ আবুল কাছেম, প্রকাশনায় ইসলামিয়া কুতুবখানা, বাংলাবাজার, ঢাকা।', 'Bangla edition, by Mohammad Abul Kasem, published by Islamia Kutubkhana, Banglabazar, Dhaka.'],
           ['শব্দের তালিকা: কুরআনের ৮০% শব্দ', 'Word lists: 80% of Quranic words', 'সংকলন ড. আব্দুল আযীয আব্দুর রহীম, understandquran.com।', 'Compiled by Dr. Abdulazeez Abdulraheem, understandquran.com.'],
           ['রুকুর বিন্যাস (৫৫৮টি)', 'Ruku divisions (558)', 'quran-database (gaitco)।', 'quran-database (gaitco).'],
           ['কুরআন ও বিজ্ঞান', 'Quran and science', 'লেখা ও ছবি miracles-of-quran.com থেকে।', 'Articles and images from miracles-of-quran.com.'],
@@ -1370,10 +1370,18 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.126', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.127', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.127', items: [
+        ['change', 'আয়াত অনুবাদ নির্বাচনের বাক্সে ১৬px প্যাডিং ও অপশনের মাঝে ৮px ফাঁক', 'Translation picker has 16px padding and 8px between options'],
+        ['change', 'অধ্যয়নের পাতায় আয়াতের আগে সূরার আলোচ্য বিষয়ের লাইন দেখায়, মূল রিডারের মতো', 'The study page shows the surah topic line before each verse, as in the main reader'],
+        ['change', 'আজকের পাঠের পিল টিক দেওয়া থাকলেও ক্লিক করলে আয়াত বা মহিমা ঘোষণা খোলে; সময় না হলে "শেষ করলাম" বোতাম দেখায় না', 'A ticked study or glorification pill still opens its verses on click; the finish buttons only show during the time period'],
+        ['change', 'সময়ের কার্ডের শিরোনাম ১৬px, বাঁ কিনারায়', 'The period card title is 16px, at the far left'],
+        ['change', 'ইনবক্সের আইকন ৪০px, ভেতরের চিহ্ন ১৮px', 'Inbox icons are 40px with an 18px glyph'],
+        ['change', 'ছোট স্ক্রিনে হোমের সব গ্রুপ-কার্ড ও আদেশ/সূরা/চন্দ্র কার্ড পুরো সারি জুড়ে; কার্ডের ফাঁক ১২px', 'On small screens all home group cards and the Commands/Surahs/Moon tiles fill the row; gaps are 12px']
+      ] },
       { d: '2026-12-27', v: '1.63.126', items: [
         ['change', 'হোমের গ্রুপ-কার্ড ও তার নিচের কার্ডগুলো স্ক্রিন অনুযায়ী ২ বা ৩ কলামে সাজানো: ৯০০ পিক্সেল পর্যন্ত ২ কলাম, তার বেশি ৩ কলাম', 'Home group cards and the cards below them are in two columns on screens up to 900px, three columns above'],
       ] },
@@ -2997,6 +3005,15 @@
       if (el && pOpenSel === id) { const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
 
+    // a done pill still opens its content: the Quran study for a Quran action, the glorification verses for a tasbih action
+    function openPeriodAct(actId, periodId) {
+      const per = TIMELINE_PERIODS.find(p => p.id === periodId);
+      const a = per && (per.actions || []).find(x => x.id === actId);
+      closeModal('xModal');
+      if (a && a.cat === 'quran') qpOpen(actId);
+      else if (a && a.cat === 'tasbih') openGlorificationPage(periodId);
+    }
+
     function openHomePeriod(id) {
       const p = TIMELINE_PERIODS.find(x => x.id === id);
       if (!p) return;
@@ -3006,7 +3023,9 @@
       const checks = getEntryChecks(activeEntryDate);
       const actions = p.actions.map(a => {
         const done = !!checks[a.id];
-        return `<label class="hero-act-pill ${done ? 'done' : ''}"><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${activeEntryDate}'); if (document.getElementById('qPage') && document.getElementById('qPage').classList.contains('open')) { closeModal('xModal'); } else { openHomePeriod('${id}'); }"><span>${catIcon(a.cat, 'sm')}</span><span>${a.title}</span></label>`;
+        // a done Quran or glorification pill still opens its verses; the tick box itself still unticks
+        const opens = done && (a.cat === 'quran' || a.cat === 'tasbih');
+        return `<label class="hero-act-pill ${done ? 'done' : ''}"${opens ? ` onclick="if (event.target.tagName !== 'INPUT') { event.preventDefault(); openPeriodAct('${a.id}', '${id}'); }"` : ''}><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCoreAction('${a.id}', '${activeEntryDate}'); if (document.getElementById('qPage') && document.getElementById('qPage').classList.contains('open')) { closeModal('xModal'); } else { openHomePeriod('${id}'); }"><span>${catIcon(a.cat, 'sm')}</span><span>${a.title}</span></label>`;
       }).join('');
       xOpen('period', p.name, `<div class="x-lead">${fmtRange(r[0], r[1])}</div><div class="period-sheet-actions">${actions}</div>`);
       const modal = document.getElementById('xModal');
@@ -3791,7 +3810,7 @@
     // ----- v89: Arabic grammar books -----
     const SF_BOOKS = [
       { t: ['মীযানুস সরফ ও মুনশায়িব', 'Mizan as-Sarf and Munshaib'], ar: 'مِيْزَانُ الصَّرْفِ', sub: ['বাংলা সংস্করণ', 'Bangla edition'],
-        by: ['প্রণেতা: মাওলানা মোহাম্মদ আবুল কাছেম। প্রকাশনায়: ইসলামিয়া কুতুবখানা, বাংলাবাজার, ঢাকা।', 'By Mawlana Mohammad Abul Kasem. Published by Islamia Kutubkhana, Banglabazar, Dhaka.'],
+        by: ['প্রণেতা: মোহাম্মদ আবুল কাছেম। প্রকাশনায়: ইসলামিয়া কুতুবখানা, বাংলাবাজার, ঢাকা।', 'By Mohammad Abul Kasem. Published by Islamia Kutubkhana, Banglabazar, Dhaka.'],
         lead: ['আরবি শব্দের রূপ কীভাবে বদলায়, সেটা শেখার প্রাথমিক বই। কুরআন অ্যাপে কোনো শব্দে চাপ দিলে যে পরিভাষাগুলো আসে (মাযী, মুযারে, আমর, ইসমে ফায়েল, বাব), সেগুলোর নিয়ম এখানে ধাপে ধাপে আছে।', 'A first book on how Arabic words change form. The terms you see when you tap a word in the Quran app (perfect, imperfect, imperative, active participle, verb form) are explained here step by step.'],
         groups: [['প্রথম অধ্যায়: মীযানুস সরফ', 'Part one: Mizan as-Sarf', 'ক্রিয়া আর বিশেষ্যের রূপ কীভাবে বদলায়: মাযী, মুযারে, আমর, নাহী, ইসমে ফায়েল ও অন্যান্য।', 'How verbs and nouns change form: past, present, command, prohibition, participles and more.'],
           ['দ্বিতীয় অধ্যায়: মুনশায়িব', 'Part two: Munshaib', 'আরবি ক্রিয়ার বাবগুলো, প্রতিটার রূপান্তর আর মাসদারসহ।', 'The verb patterns (abwab) of Arabic, each with its conjugation and verbal nouns.']] },
@@ -3872,7 +3891,7 @@
           (s.read[m.id] ? `<span class="ms sci-done">check_circle</span>` : `<span class="ms sci-go">chevron_right</span>`) + `</button>`; };
       document.getElementById('sfBody').innerHTML = sfHead(L('আরবি ব্যাকরণ', 'Arabic grammar')) +
         `<div class="x-seg sf-books">${SF_BOOKS.map((b, bi) => `<button type="button" class="${bi === sf.book ? 'on' : ''}" onclick="sf.book = ${bi}; sfList(); document.getElementById('sfPage').scrollTop = 0">${L(b.t[0], b.t[1])}</button>`).join('')}</div>` +
-        `<div class="sf-book">${B.ar ? `<div class="sf-book-ar" lang="ar" dir="rtl">${B.ar}</div>` : `<div class="sf-book-big">${B.big}</div>`}<h2>${L(B.t[0], B.t[1])}</h2><p class="sf-book-sub">${L(B.sub[0], B.sub[1])}</p>` +
+        `<div class="sf-book">${B.ar ? `<div class="sf-book-ar" lang="ar" dir="rtl">${B.ar}</div>` : ''}<h2>${L(B.t[0], B.t[1])}</h2><p class="sf-book-sub">${L(B.sub[0], B.sub[1])}</p>` +
         `<p class="sf-book-by">${L(B.by[0], B.by[1])}</p>` +
         `<div class="qp-bar"><i style="width:${Math.max(done ? 2 : 0, Math.round(done / N * 100))}%"></i></div><p class="sf-book-n">${L(`${toBn(N)}টি পাঠের মধ্যে ${toBn(done)}টি পড়া হয়েছে`, `${done} of ${N} lessons read`)}</p></div>` +
         `<p class="sci-lead">${L(B.lead[0], B.lead[1])}${LANG === 'en' ? ' The text is in Bangla.' : ''}</p>` +
@@ -5575,7 +5594,7 @@ async function oaSync() {
         `<div class="q-tools"><button type="button" class="chip q-aa" onclick="openFontPanel()" aria-label="${L('পাঠের সেটিংস', 'Reading settings')}"><span class="ms ms-sm">settings</span><span class="q-fs-t">${L('সেটিংস', 'Settings')}</span></button><button type="button" class="chip" onclick="qpReadMain()"><span class="ms ms-sm">auto_stories</span><span>${L('মূল অ্যাপ থেকে পড়ুন', 'Read in the main reader')}</span></button></div>` +
         `<p class="qp-p qp-tip">${L('সকালে পড়ুন, রাতে আবার এই আয়াতগুলোই ফিরে দেখুন। নোট বাটনে চেপে যা বুঝলেন লিখে রাখুন।', 'Read in the morning, then return to these same verses at night. Tap the note button to write down what you understood.')}</p>` +
         `<div id="qVerses">${h}</div><div class="sci-foot" id="qpFoot">${qpFoot()}</div>`;
-      page.scrollTop = 0; setTimeout(() => { try { qpWatch(); } catch (e) {} }, 300);
+      page.scrollTop = 0; qSuraMark(); setTimeout(() => { try { qpWatch(); } catch (e) {} }, 300);
     }
 
     // jump from today's study into the normal surah reader, at the first verse of today's part
@@ -5591,11 +5610,20 @@ async function oaSync() {
       return a < Q_META[n - 1].v;
     }
 
+    // the study's finish buttons only show while the action's time period is on; outside it the verses still open and can be read
+    function qpIsNow(actId) {
+      const per = actId ? TIMELINE_PERIODS.find(p => (p.actions || []).some(a => a.id === actId)) : null;
+      if (!per || !latestSolarToday) return true;
+      const now = getBDNow(), act = getActivePeriod(latestSolarToday, now.getHours() * 60 + now.getMinutes());
+      return !act.gap && act.id === per.id;
+    }
+
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
-      if (ok) return `<button type="button" class="qp-prog done qp-donebtn" onclick="qpGoHome()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button>`;
+      const timeNow = qpIsNow(act);
+      if (ok) return !timeNow ? '' : `<button type="button" class="qp-prog done qp-donebtn" onclick="qpGoHome()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button>`;
       const more = qpCanMore(d) ? `<div class="qp-more-row"><button type="button" class="qp-more" onclick="qpAddVerse()"><span class="ms ms-sm">add</span><span>${L('আরো একটি আয়াত পড়ুন', 'Read one more verse')}</span></button><button type="button" class="info-btn solo" onclick="qpMoreInfo()" title="${L('তথ্য', 'Info')}" aria-label="${L('তথ্য', 'Info')}"><span class="ms">info</span></button></div>` : '';
-      return `<div class="qp-prog">${more}<div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়েছেন`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('সত্যিই আয়াতগুলো পড়া শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'When you have truly finished reading the verses, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div></div>`;
+      return `<div class="qp-prog">${more}<div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়েছেন`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div>${timeNow ? `<small>${L('সত্যিই আয়াতগুলো পড়া শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'When you have truly finished reading the verses, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div>` : ''}</div>`;
     }
 
     // one tap on "finished": today is counted and we land on the app home, not the Quran index
@@ -13062,16 +13090,21 @@ function pushInit() {
     }
     // Quran reader: a topic line above the first verse of each topic range, e.g. "১-৪ প্রসঙ্গ: ..."; only the range number gets a background
     function qSuraMark() {
-      const vb = document.getElementById('qVerses'), n = qv.n;
-      if (!vb || !n || qv.study) return;
+      const vb = document.getElementById('qVerses');
+      if (!vb) return;
+      // the normal reader shows one surah; today's study can span several, so each verse's surah is read from its id (qa<surah>_<verse>)
+      const ns = qv.study ? [...new Set([...vb.querySelectorAll('[id^="qa"]')].map(el => +el.id.slice(2).split('_')[0]))] : (qv.n ? [qv.n] : []);
+      if (!ns.length) return;
       if (!suraData) { loadSura().then(j => { if (j) qSuraMark(); }); return; }
-      const s = suraData.suras.find(x => x.n === n); if (!s) return;
-      for (const [a, , label, title, desc] of s.t) {
-        const ay = document.getElementById('qa' + n + '_' + a);
-        if (!ay || !vb.contains(ay)) continue;
-        const key = n + ':' + a + ':' + label;
-        if (vb.querySelector('.q-sura-topic[data-key="' + key + '"]')) continue;
-        ay.insertAdjacentHTML('beforebegin', `<div class="q-sura-topic" data-key="${key}"><div class="q-sura-topic-head"><button type="button" class="q-sura-topic-ref" aria-expanded="false" aria-label="${L('আলোচ্য বিষয় খুলুন', 'Open the topic')}" onclick="qSuraTopicToggle(this)"><span>${qEsc(label).replace(/\d+/g, x => qNum(+x))}</span><span class="ms ms-sm" aria-hidden="true">expand_more</span></button><strong class="q-sura-topic-t">${qEsc(title)}</strong></div><p class="q-sura-topic-desc" hidden>${qEsc(desc)}</p></div>`);
+      for (const n of ns) {
+        const s = suraData.suras.find(x => x.n === n); if (!s) continue;
+        for (const [a, , label, title, desc] of s.t) {
+          const ay = document.getElementById('qa' + n + '_' + a);
+          if (!ay || !vb.contains(ay)) continue;
+          const key = n + ':' + a + ':' + label;
+          if (vb.querySelector('.q-sura-topic[data-key="' + key + '"]')) continue;
+          ay.insertAdjacentHTML('beforebegin', `<div class="q-sura-topic" data-key="${key}"><div class="q-sura-topic-head"><button type="button" class="q-sura-topic-ref" aria-expanded="false" aria-label="${L('আলোচ্য বিষয় খুলুন', 'Open the topic')}" onclick="qSuraTopicToggle(this)"><span>${qEsc(label).replace(/\d+/g, x => qNum(+x))}</span><span class="ms ms-sm" aria-hidden="true">expand_more</span></button><strong class="q-sura-topic-t">${qEsc(title)}</strong></div><p class="q-sura-topic-desc" hidden>${qEsc(desc)}</p></div>`);
+        }
       }
     }
     function qSuraTopicToggle(btn) {

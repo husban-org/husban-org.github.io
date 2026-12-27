@@ -2701,6 +2701,8 @@ body.secondary-page .topbar-page-title { display: flex; }
 /* v1.63.01: inbox rows can be swiped away */
 #inboxBody .ib-row { touch-action: pan-y; will-change: transform; }
 #inboxBody .ib-item { margin-bottom: 6px; } #inboxBody .ib-item .ib-row { margin-bottom: 0; }
+#inboxBody .ib-row .p-ico { width: 40px; height: 40px; }
+#inboxBody .ib-row .p-ico .ms { font-size: 18px; }
 .ib-arr { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--surface-3); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
 .ib-more { display: flex; justify-content: flex-end; padding: 8px 0 2px; }
 .ib-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
@@ -2731,7 +2733,7 @@ body.secondary-page .topbar-page-title { display: flex; }
 #qMenu svg { width: 18px; height: 18px; flex: none; }
 
 /* translation choices share one surface; the preview sits right under the size chips */
-#qTrBox { gap: 0; padding: 6px; border-radius: 16px; background: var(--surface); }
+#qTrBox { gap: 8px; padding: 16px; border-radius: 16px; background: var(--surface); }
 #qTrBox .q-trsel { margin-top: 0; background: none; border-radius: 12px; padding: 12px 10px; }
 #qTrBox .q-trsel + .q-trsel { margin-top: 2px; }
 .fp-prev { margin-top: 14px; margin-bottom: 4px; }
@@ -2789,6 +2791,9 @@ body.secondary-page .topbar-page-title { display: flex; }
 .home-period-sheet .modal-box { max-width: 560px; }
 .home-period-sheet .period-sheet-actions { display: flex; flex-direction: column; gap: 8px; }
 .home-period-sheet .hero-act-pill { width: 100%; min-height: 52px; border-radius: 16px; }
+/* the period title sits at the far left at 16px; the icon slot is empty for this sheet, so it is hidden */
+.home-period-sheet #xIcon { display: none; }
+.home-period-sheet #xTitle { font-size: 16px; }
 
 #nowPeriodName { flex: 0 1 auto; min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; align-items: center; gap: 8px; }
 #nowPeriodName .hero-period-name { display: inline-flex; align-items: center; gap: 8px; } #nowPeriodName .hero-period-name > span { font-size: var(--t-num, 20px); }
@@ -3373,6 +3378,8 @@ body.home-page #darkBtn, body:has(#tab-timeline.active) #darkBtn { display: inli
 /* the home group cards sit in a grid: two columns on phones and small screens, three from 901px (the 12px gap replaces the margin above) */
 #xHome { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 901px) { #xHome { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* on small screens every home group card fills the whole row */
+@media (max-width: 900px) { #xHome .home-group { grid-column: 1 / -1; } #xHome { gap: 0; } }
 /* the home groups are a grid with a 12px gap (see #xHome above), so they take no margin of their own */
 #xHome > * + * { margin-top: 0; }
 /* the home groups end and the quick tiles (#xTiles) start with no gap on a desktop; this gives the same 12px (on phones the 720px rule sets margin-bottom to 0 here, and the last group's own 12px margin collapses through instead) */
@@ -3395,7 +3402,7 @@ body.home-page #darkBtn, body:has(#tab-timeline.active) #darkBtn { display: inli
 /* ---- topic browser (preview build only; scripts/patch_preview.py appends this to assets/app.css) ---- */
 #qHomeSearchT { font-size: 15px; }
 /* no top margin of its own: the topbar margin above it is the spacing; the container is a flex column for the footer rule below, so a margin here would add to that one instead of collapsing into it */
-.q-tb-tabs { margin-top: 0; }
+.q-tb-tabs { margin-top: 0; width: max-content; max-width: 100%; margin-right: auto; align-self: flex-start; }
 /* inside a group or subgroup the top-level tabs are not drawn (owner comment, tab 57), so the first block under the topbar sets the gap:
    its own top margin goes, and the topbar margin is the only spacing on every level */
 #topicsCatalog > :first-child { margin-top: 0; }
@@ -3616,6 +3623,8 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 /* the tiles under the home groups (আদেশ-নিষেধ, সূরা, চন্দ্র ও সূর্য): two columns on phones and small screens, three from 901px */
 #xTiles .quick-row.xq-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 901px) { #xTiles .quick-row.xq-pair { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* on small screens each tile of the আদেশ/সূরা/চন্দ্র row fills the whole row, like the home group cards */
+@media (max-width: 900px) { #xTiles .quick-row.xq-pair { grid-template-columns: minmax(0, 1fr); } }
 #xTiles .quick-row.xq-pair .om-btn { flex-direction: row; align-items: center; justify-content: flex-start; text-align: start; }
 /* আদেশ-নিষেধ ও উপদেশ tile: blue dynamic orb, same animated gradient as the other home icons */
 /* আদেশ-নিষেধ tile: a card holding the title button and the আদেশ / নিষেধ buttons */
