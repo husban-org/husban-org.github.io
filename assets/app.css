@@ -3671,8 +3671,8 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 #qVerses .q-sura-topic-ref .ms { font-size: 18px; transition: transform .2s ease; }
 #qVerses .q-sura-topic-ref[aria-expanded="true"] .ms { transform: rotate(180deg); }
 #qVerses .q-sura-topic-t { min-width: 0; font-size: 16px; line-height: 1.5; font-weight: 700; }
-#qVerses .q-sura-topic-desc { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: #f3fbd2; font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--lime) 25%, #000); }
-:root[data-theme="dark"] #qVerses .q-sura-topic-desc { background: color-mix(in srgb, var(--lime) 15%, var(--surface)); color: var(--lime); }
+#qVerses .q-sura-topic-desc { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: #f3fbd2; font-size: 15px; line-height: 1.7; color: var(--text); }
+:root[data-theme="dark"] #qVerses .q-sura-topic-desc { background: color-mix(in srgb, var(--lime) 15%, var(--surface)); color: var(--text); }
 #qVerses .q-sura-topic-desc[hidden] { display: none; }
 .sura-scope .sura-text { display: grid; gap: 4px; min-width: 0; }
 .sura-scope .sura-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }

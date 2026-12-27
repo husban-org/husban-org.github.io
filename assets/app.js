@@ -1370,10 +1370,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.128', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.129', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.129', items: [
+        ['fix', 'সূরার আলোচ্য বিষয়ের বর্ণনার লেখা এখন স্বাভাবিক রঙে, লাইম রঙে নয়; পড়া সহজ', 'Surah topic descriptions use the normal text colour instead of lime, so they are easier to read'],
+      ] },
       { d: '2026-12-27', v: '1.63.128', items: [
         ['change', 'পুরো অ্যাপে "কোরআন" এক বানানে লেখা হয়েছে (কোরান, কুর\'আন ও কোরআন বদলানো হয়েছে)', 'The spelling "Quran" is now the same everywhere in the app (Koran and Qur\'an variants changed to Quran)'],
       ] },
