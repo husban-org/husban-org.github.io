@@ -1370,10 +1370,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.127', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.128', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.128', items: [
+        ['change', 'পুরো অ্যাপে "কোরআন" এক বানানে লেখা হয়েছে (কোরান, কুর\'আন ও কোরআন বদলানো হয়েছে)', 'The spelling "Quran" is now the same everywhere in the app (Koran and Qur\'an variants changed to Quran)'],
+      ] },
       { d: '2026-12-27', v: '1.63.127', items: [
         ['change', 'আয়াত অনুবাদ নির্বাচনের বাক্সে ১৬px প্যাডিং ও অপশনের মাঝে ৮px ফাঁক', 'Translation picker has 16px padding and 8px between options'],
         ['change', 'অধ্যয়নের পাতায় আয়াতের আগে সূরার আলোচ্য বিষয়ের লাইন দেখায়, মূল রিডারের মতো', 'The study page shows the surah topic line before each verse, as in the main reader'],
