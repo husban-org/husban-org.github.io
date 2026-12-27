@@ -1370,10 +1370,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.124', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.125', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.125', items: [
+        ['change', 'জিজ্ঞাসার প্রবন্ধ ও বিষয়ের তালিকা এখন পুরো প্রস্থ জুড়ে দেখায়', 'Ask article and topic lists now use the full width'],
+      ] },
       { d: '2026-12-27', v: '1.63.124', items: [
         ['new', 'একনজরে সকল সূরার আলোচ্য বিষয়: ১১৪ সূরার প্রতিটির আয়াতের রেঞ্জ ও বিষয়। হোম পেজে, কুরআন সূচির "সূরার বিষয়" ট্যাবে, আর কুরআন পড়ার পেজে বিষয়ের লাইন (খুললে বর্ণনা)', 'Topics of all 114 surahs by verse range: on the home page, in the Quran index tab "সূরার বিষয়", and as topic lines in the Quran reader (tap to open the description)'],
         ['change', 'চন্দ্র ও সূর্য টাইল এখন হোমের টাইলের একেবারে নিচে', 'The moon and sun tile is now at the very bottom of the home tiles'],
