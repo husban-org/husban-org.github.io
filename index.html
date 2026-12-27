@@ -39,8 +39,8 @@
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', darkBoot ? 'dark' : 'light');
   </script>
-  <link rel="stylesheet" href="assets/app.css?v=37b42475b7">
-  <link rel="stylesheet" href="assets/ask.css?v=65d0ac8680">
+  <link rel="stylesheet" href="assets/app.css?v=752b836d1d">
+  <link rel="stylesheet" href="assets/ask.css?v=b1c21c9271">
 </head>
 <body>
   <div class="container">
@@ -178,6 +178,7 @@
         <button type="button" class="om-btn amr-main" onclick="openAmr()"><span class="ms">menu_book</span><span><strong>কুরআনে বর্ণিত আদেশ ও নিষেধ</strong><span class="om-sub">আদেশ, নিষেধ, উপদেশ</span></span><span class="ms om-go">arrow_forward</span></button>
         <div class="amr-quick"><button type="button" onclick="openAmrCat('আদেশ')"><span class="ms" aria-hidden="true">record_voice_over</span>আদেশ</button><button type="button" onclick="openAmrCat('নিষেধ')"><span class="ms" aria-hidden="true">block</span>নিষেধ</button></div>
       </div>
+      <button type="button" class="om-btn sura-home-btn" onclick="openSura()"><span class="ms">notes</span><span><strong>একনজরে সকল সূরার আলোচ্য বিষয়</strong><span class="om-sub">প্রতি সূরার মূল বিষয়গুলো</span></span><span class="ms om-go">arrow_forward</span></button>
     </section>
 
     <section id="tab-amr" class="sci-page" aria-label="আদেশ-নিষেধ ও উপদেশ">
@@ -187,6 +188,15 @@
         <div class="amr-cats" id="amrTabs" role="group" aria-label="ধরন"></div>
         <label class="search-box amr-search"><span class="ms ms-sm">search</span><input type="search" id="amrSearch" placeholder="আয়াত (১৭:২৩) বা শব্দ (ইবাদত, সুদ)" aria-label="খুঁজুন" oninput="renderAmr()" /><button type="button" class="amr-mic" id="amrMic" onclick="amrVoice(event)" aria-label="ভয়েস দিয়ে খুঁজুন" title="ভয়েস দিয়ে খুঁজুন"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg></button></label>
         <div id="amrBody" class="amr-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-sura" class="sci-page" aria-label="একনজরে সকল সূরার আলোচ্য বিষয়">
+      <div class="sci-wrap">
+        <div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="closeSura()" aria-label="পেছনে"><span class="ms ms-sm">arrow_back</span></button><div class="sci-bar-t">একনজরে সকল সূরার আলোচ্য বিষয়</div></div>
+        <p class="amr-intro">কুরআনের প্রতিটি সূরার আলোচ্য বিষয় এক নজরে। সূরার নামে চাপ দিলে সেই সূরার বিষয়গুলো দেখা যাবে।</p>
+        <label class="search-box sura-search"><span class="ms ms-sm">search</span><input type="search" id="suraSearch" placeholder="সূরার নাম, নম্বর বা বিষয়" aria-label="খুঁজুন" oninput="renderSura()" /></label>
+        <div id="suraBody" class="sura-list"></div>
       </div>
     </section>
 
@@ -1044,7 +1054,7 @@
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script src="assets/app.js?v=bd3dd8f716"></script>
+  <script src="assets/app.js?v=c7bffdbc69"></script>
 
 
 </body>

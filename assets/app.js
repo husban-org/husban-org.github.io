@@ -1370,10 +1370,14 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.123', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.124', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.124', items: [
+        ['new', 'একনজরে সকল সূরার আলোচ্য বিষয়: ১১৪ সূরার প্রতিটির আয়াতের রেঞ্জ ও বিষয়। হোম পেজে, কুরআন সূচির "সূরার বিষয়" ট্যাবে, আর কুরআন পড়ার পেজে বিষয়ের লাইন (খুললে বর্ণনা)', 'Topics of all 114 surahs by verse range: on the home page, in the Quran index tab "সূরার বিষয়", and as topic lines in the Quran reader (tap to open the description)'],
+        ['change', 'চন্দ্র ও সূর্য টাইল এখন হোমের টাইলের একেবারে নিচে', 'The moon and sun tile is now at the very bottom of the home tiles'],
+      ] },
       { d: '2026-12-27', v: '1.63.123', items: [
         ['fix', 'আদেশ-নিষেধ থেকে আয়াত খুললে কুরআনের পেছনের বাটন আবার আদেশ-নিষেধ পেজে ফেরায়', 'Opening a verse from আদেশ-নিষেধ: the Quran back button returns to that page'],
       ] },
@@ -3939,7 +3943,8 @@
       const tl = document.getElementById('xTiles');
       if (tl && window.xMoonBtn && !tl.contains(window.xMoonBtn)) {
         tl.innerHTML = '<div class="quick-row xq-pair"></div>';
-        tl.firstElementChild.append(window.xMoonBtn, ...(window.xAmrBtn ? [window.xAmrBtn] : []));
+        // the moon/sun tile goes last, so it sits at the very bottom of the home tiles
+        tl.firstElementChild.append(...(window.xAmrBtn ? [window.xAmrBtn] : []), ...(window.xSuraBtn ? [window.xSuraBtn] : []), window.xMoonBtn);
       }
       xStatRings();
       const qs = document.getElementById('xQStat');
@@ -6404,7 +6409,7 @@ async function oaSync() {
       const page = document.getElementById('qPage');
       const restoreIndexScroll = page && qv.n == null && qv.pageScroll != null;
       if (!restoreIndexScroll) qv.pageScroll = page ? page.scrollTop : qv.pageScroll;
-      const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['topic', L('বিষয়', 'Topics'), '12'], ['fav', L('প্রিয়', 'Favourites'), String(qFav().length)], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['mem', L('মুখস্থ', 'Memorized'), String(qMem().v.length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
+      const tabs = [['surah', L('সূরা', 'Surahs'), '114'], ['stopic', L('সূরার বিষয়', 'Surah topics'), '114'], ['topic', L('বিষয়ভিত্তিক', 'By topic'), '12'], ['fav', L('প্রিয়', 'Favourites'), String(qFav().length)], ['juz', L('পারা', 'Juz'), '30'], ['col', L('সংগ্রহ', 'Collections'), String(nb)], ['note', L('নোট', 'Notes'), String(Object.keys(qNotes()).length)], ['mem', L('মুখস্থ', 'Memorized'), String(qMem().v.length)], ['voc', L('শব্দভাণ্ডার', 'Vocabulary'), String(Object.keys(qVoc().k).length + Object.keys(qVoc().l).length)]];
       document.getElementById('qBody').innerHTML = qBar('', `<button type="button" class="mini-btn x-btn" onclick="qTrOpen()" aria-label="${L('অনুবাদ নির্বাচন', 'Choose translations')}" title="${L('অনুবাদ নির্বাচন', 'Choose translations')}"><span class="ms ms-sm">translate</span></button>`, false, true) +
         `<div class="q-hero"><svg class="q-logo" viewBox="0 0 388.111 386.522" role="img" aria-label="${L('আল কুরআনুল কারীম', 'The Noble Quran')}"><use href="#qLogo" fill="url(#qLogoGrad)"/></svg><h2 class="q-hero-t">${L('আল কুরআনুল কারীম', 'The Noble Quran')}</h2><p>${L('আরবি, শব্দার্থে বাংলা অনুবাদ', 'Arabic, with word meanings and Bangla translation')}</p></div>` +
         `<div class="q-micwrap"><button type="button" class="search-box sci-search q-hero-s q-hero-sb" onclick="qSearchView()"><span class="ms ms-sm">search</span><span>${L('বাংলা, আরবি বা ২:২৫৫ লিখে খুঁজুন', 'Search in Bangla, Arabic or type 2:255')}</span></button><button type="button" class="q-dir-btn${qv.vDir==='ar'?' ar':''}" data-qvdir onclick="event.preventDefault();event.stopPropagation();qVoiceDirToggle()" aria-label="${qv.vDir==='ar'?L('আরবি মোড চালু','Arabic mode on'):L('বাংলা মোড চালু','Bangla mode on')}" title="${qv.vDir==='ar'?L('আরবি মোড','Arabic mode'):L('বাংলা মোড','Bangla mode')}">${qVoiceDirLabel()}</button><button type="button" class="q-mic q-mic-in" onclick="qVoiceHome()" aria-label="${L('ভয়েসে খুঁজুন', 'Search by voice')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>` +
@@ -6446,6 +6451,7 @@ async function oaSync() {
       else if (qv.tab === 'note') qNoteList();
       else if (qv.tab === 'mem') qMemList();
       else if (qv.tab === 'voc') qVocList();
+      else if (qv.tab === 'stopic') qSuraTopics(box);
       else if (qv.tab === 'topic') qTopicHomeView(box);
       else qColList();
     }
@@ -6767,7 +6773,7 @@ async function oaSync() {
     function qMore(until) {
       if (!qv.n) return; const m = Q_META[qv.n - 1], d = qData(qv.n), to = Math.min(m.v, Math.max(until || 0, qv.done + 12)); if (qv.done >= m.v) return;
       let h = ''; for (let a = qv.done + 1; a <= to; a++) h += qVerse(qv.n, a, m, d);
-      const vb = document.getElementById('qVerses'); if (!vb) return; vb.insertAdjacentHTML('beforeend', h); qv.done = to; qWatchRead();
+      const vb = document.getElementById('qVerses'); if (!vb) return; vb.insertAdjacentHTML('beforeend', h); qv.done = to; qWatchRead(); qSuraMark();
       if (qv.done >= m.v) document.getElementById('qNav').hidden = false;
     }
 
@@ -12991,6 +12997,94 @@ function pushInit() {
     }
     function closeAmr() { location.hash = '#/'; }
 
+    // ---------- একনজরে সকল সূরার আলোচ্য বিষয় (home tile, page #tab-sura, route #/sura) ----------
+    let suraData = null, suraLoading = null, suraOpen = new Set();
+    function loadSura() {
+      if (suraData) return Promise.resolve(suraData);
+      if (!suraLoading) suraLoading = fetch('assets/sura-topics.json', { cache: 'no-cache' })
+        .then(r => { if (!r.ok) throw new Error('sura'); return r.json(); })
+        .then(j => { suraData = j && j.v === 2 ? { suras: Object.keys(j.suras).map(k => ({ n: +k, t: j.suras[k] })) } : null; suraLoading = null; return suraData; })
+        .catch(() => { suraLoading = null; return null; });
+      return suraLoading;
+    }
+    function suraToggle(n) {
+      if (suraOpen.has(n)) suraOpen.delete(n); else suraOpen.add(n);
+      const inQuranTab = document.getElementById('qPage')?.classList.contains('open') && qv.tab === 'stopic' && !qv.q.trim();
+      if (inQuranTab) qList(); else renderSura();
+    }
+    function renderSura() {
+      const body = document.getElementById('suraBody'), search = document.getElementById('suraSearch');
+      if (!body || !search) return;
+      if (!suraData) { body.innerHTML = `<div class="sura-scope"><p class="amr-empty">${L('লোড হচ্ছে...', 'Loading...')}</p></div>`; return; }
+      const raw = search.value.trim(), q = raw.toLowerCase(), num = raw.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+      const keep = s => {
+        if (!q) return true;
+        if (/^\d+$/.test(num)) return s.n === +num;
+        const m = Q_META[s.n - 1];
+        return qName(m).includes(raw) || m.en.toLowerCase().includes(q) || s.t.some(r => r[2].includes(raw));
+      };
+      const head = `<p class="amr-note">${L('প্রতিটি সূরার আলোচ্য বিষয় আয়াতের রেঞ্জ অনুযায়ী সাজানো। রেঞ্জের নম্বরে চাপ দিলে আয়াতটি কুরআনে খুলবে।', 'Topics of each surah, grouped by verse range. Tap a range number to open that verse in the Quran.')}</p>`;
+      const items = suraData.suras.filter(keep);
+      // the .sura-scope wrapper carries the page's styles (same markup as the Quran tab's copy)
+      body.innerHTML = `<div class="sura-scope">${head}${suraListHtml(items, false, L('এই খোঁজে কোনো সূরা নেই।', 'No surah matches this search.'))}</div>`;
+    }
+    // one surah card. A verse number opens the verse: a route link on the home page, qOpen inside the Quran index.
+    function suraCard(s, inQuran) {
+      const m = Q_META[s.n - 1], open = suraOpen.has(s.n);
+      const rows = s.t.map(([a, , label, title, desc]) => {
+        const txt = qEsc(label).replace(/\d+/g, x => qNum(+x));
+        const ref = inQuran ? `<button type="button" class="sura-ref" onclick="qOpen(${s.n}, ${a})">${txt}</button>` : `<a class="sura-ref" href="#/quran/${s.n}/${a}">${txt}</a>`;
+        return `<li class="sura-row">${ref}<div class="sura-text"><strong class="sura-title">${qEsc(title)}</strong><p class="sura-topic">${qEsc(desc)}</p></div></li>`;
+      }).join('');
+      return `<article class="sura-card${open ? ' open' : ''}"><button type="button" class="sura-head" aria-expanded="${open}" onclick="suraToggle(${s.n})"><span class="sura-num">${qNum(s.n)}</span><span class="sura-name"><strong>${qName(m)}</strong><small>${qSurMean(m)} · ${L(`${toBn(m.v)} আয়াত`, `${m.v} verses`)} · ${m.m ? L('মাক্কী', 'Meccan') : L('মাদানী', 'Medinan')}</small></span><span class="ms sura-chev" aria-hidden="true">expand_more</span></button>${open ? `<ol class="sura-rows">${rows || `<li class="sura-row"><p class="sura-topic">${L('এই সূরার বিষয় এখনো তালিকাভুক্ত হয়নি।', 'Topics for this surah are not listed yet.')}</p></li>`}</ol>` : ''}</article>`;
+    }
+    function suraListHtml(items, inQuran, emptyText) {
+      return items.length ? `<div class="sura-list">${items.map(s => suraCard(s, inQuran)).join('')}</div>` : `<p class="amr-empty">${emptyText}</p>`;
+    }
+    // the same list as the "সূরার বিষয়" tab in the Quran index (the Quran search already covers it, so no search box here)
+    function qSuraTopics(box) {
+      if (!suraData) {
+        box.innerHTML = `<p class="amr-empty">${L('লোড হচ্ছে...', 'Loading...')}</p>`;
+        loadSura().then(j => {
+          const live = document.getElementById('qList');
+          if (!live || qv.tab !== 'stopic' || qv.q.trim()) return;
+          if (j) qList(); else live.innerHTML = `<p class="amr-empty">${L('আলোচ্য বিষয় এখন লোড করা যাচ্ছে না।', 'Topics cannot be loaded right now.')}</p>`;
+        });
+        return;
+      }
+      box.innerHTML = `<div class="sura-scope"><p class="amr-note">${L('প্রতিটি সূরার আলোচ্য বিষয় আয়াতের রেঞ্জ অনুযায়ী সাজানো। রেঞ্জের নম্বরে চাপ দিলে আয়াতটি খুলবে।', 'Topics of each surah, grouped by verse range. Tap a range number to open that verse.')}</p>${suraListHtml(suraData.suras, true, '')}</div>`;
+    }
+    // Quran reader: a topic line above the first verse of each topic range, e.g. "১-৪ প্রসঙ্গ: ..."; only the range number gets a background
+    function qSuraMark() {
+      const vb = document.getElementById('qVerses'), n = qv.n;
+      if (!vb || !n || qv.study) return;
+      if (!suraData) { loadSura().then(j => { if (j) qSuraMark(); }); return; }
+      const s = suraData.suras.find(x => x.n === n); if (!s) return;
+      for (const [a, , label, title, desc] of s.t) {
+        const ay = document.getElementById('qa' + n + '_' + a);
+        if (!ay || !vb.contains(ay)) continue;
+        const key = n + ':' + a + ':' + label;
+        if (vb.querySelector('.q-sura-topic[data-key="' + key + '"]')) continue;
+        ay.insertAdjacentHTML('beforebegin', `<div class="q-sura-topic" data-key="${key}"><div class="q-sura-topic-head"><button type="button" class="q-sura-topic-ref" aria-expanded="false" aria-label="${L('আলোচ্য বিষয় খুলুন', 'Open the topic')}" onclick="qSuraTopicToggle(this)"><span>${qEsc(label).replace(/\d+/g, x => qNum(+x))}</span><span class="ms ms-sm" aria-hidden="true">expand_more</span></button><strong class="q-sura-topic-t">${qEsc(title)}</strong></div><p class="q-sura-topic-desc" hidden>${qEsc(desc)}</p></div>`);
+      }
+    }
+    function qSuraTopicToggle(btn) {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      const d = btn.closest('.q-sura-topic').querySelector('.q-sura-topic-desc'); if (d) d.hidden = !open;
+    }
+    function showSuraPage() {
+      const page = document.getElementById('tab-sura');
+      page.classList.add('open', 'active'); document.body.classList.add('sci-lock');
+      page.scrollTop = 0; renderSura();
+      loadSura().then(() => { if (document.getElementById('tab-sura').classList.contains('open')) renderSura(); });
+    }
+    function hideSuraPage() {
+      document.getElementById('tab-sura').classList.remove('open', 'active');
+      if (!document.querySelector('.sci-page.open')) document.body.classList.remove('sci-lock');
+    }
+    function openSura() { location.hash = '#/sura'; }
+    function closeSura() { location.hash = '#/'; }
 
     function showProgressPage() {
       const page = document.getElementById('tab-tracker');
@@ -13456,8 +13550,9 @@ function pushInit() {
       xh.before(hg);
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
       om.classList.add('x-om');
-      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home):not(.amr-home-btn)');
+      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home):not(.amr-home-btn):not(.sura-home-btn)');
       window.xAmrBtn = document.querySelector('#tab-timeline > .amr-home-btn');
+      window.xSuraBtn = document.querySelector('#tab-timeline > button.sura-home-btn');
       om.remove();
       const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); xh.after(xt);
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
@@ -13735,7 +13830,7 @@ try { pushInit(); } catch (e) {}
   var backPending = false, deadKeys = new Set(), forwardKeys = new Set(), closingKeys = new Set(), adoptKey = {};
 
   function isLayerEl(el) {
-    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage):not(#tab-tracker):not(#tab-moon):not(#tab-amr)')));
+    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage):not(#tab-tracker):not(#tab-moon):not(#tab-amr):not(#tab-sura)')));
   }
   function isOpen(el) { return el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'); }
   function findKey(key) {
@@ -13916,7 +14011,7 @@ try { pushInit(); } catch (e) {}
     return result;
   };
   function validRoute(hash) {
-    return /^#\/(?:|moon|amr|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
+    return /^#\/(?:|moon|amr|sura|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
   }
   function renderRoute(hash, state) {
     if (!validRoute(hash)) hash = '#/';
@@ -13926,6 +14021,7 @@ try { pushInit(); } catch (e) {}
       if (name !== 'tracker') hideProgressPage();
       if (name !== 'moon') hideMoonPage();
       if (name !== 'amr') hideAmrPage();
+      if (name !== 'sura') hideSuraPage();
       if (name !== 'quran' && q.classList.contains('open')) original.closeQuran();
       if (name === 'quran') {
         if (parts[1] === 'search') { if (q.classList.contains('open') && (qv.q || qv.qRef || qv.srch)) original.qSearchView(); else original.openQuranSearch(); }
@@ -13953,6 +14049,8 @@ try { pushInit(); } catch (e) {}
         showMoonPage();
       } else if (name === 'amr') {
         showAmrPage();
+      } else if (name === 'sura') {
+        showSuraPage();
       } else if (name === 'topics') {
         original.switchTab('topics');
       } else if (name === 'ask') {

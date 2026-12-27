@@ -3627,5 +3627,39 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 #xTiles .amr-quick button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
 #xTiles .amr-quick button > .ms { flex: 0 0 18px; width: 18px; height: 18px; font-size: 18px; }
 #xTiles .amr-quick button:hover { background: var(--surface-3); }
+/* একনজরে সকল সূরার আলোচ্য বিষয় tile: aqua orb, under the আদেশ-নিষেধ tile */
+#xTiles .om-btn.sura-home-btn { --home-orb:url("../images/gradient-orbs/08-rose-berry.svg"); --flow-a:rgba(244,114,182,.6); --flow-b:rgba(190,80,140,.55); }
+#xTiles .om-btn.sura-home-btn > .ms:first-child { filter: brightness(1.22) saturate(0.85); }
+/* একনজরে সকল সূরার আলোচ্য বিষয় (#tab-sura) */
+.sura-scope .amr-intro { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 4px 0 14px; }
+.sura-scope .sura-search { display: flex; margin-bottom: 14px; padding-right: 4px; }
+.sura-scope .amr-note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
+.sura-scope .amr-empty { color: var(--muted); font-size: 15px; padding: 16px 0; }
+.sura-scope .sura-list { display: grid; gap: 10px; }
+.sura-scope .sura-card { background: var(--surface); border-radius: 18px; overflow: hidden; }
+.sura-scope .sura-head { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; margin: 0; padding: 14px 16px; border: 0; background: transparent; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.sura-scope .sura-num { flex: none; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-3, var(--surface-2)); font-size: 14px; font-weight: 700; }
+.sura-scope .sura-name { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sura-scope .sura-name strong { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.sura-scope .sura-name small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.sura-scope .sura-chev { flex: none; font-size: 16px; transition: transform .2s ease; }
+.sura-scope .sura-card.open .sura-chev { transform: rotate(180deg); }
+.sura-scope .sura-rows { list-style: none; margin: 0; padding: 0 16px 14px; display: grid; gap: 10px; }
+.sura-scope .sura-row { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; border-top: 1px solid var(--surface-3, var(--surface-2)); padding-top: 10px; }
+.sura-scope .sura-ref { color: var(--text); font-weight: 700; font-size: 14px; line-height: 1.6; text-decoration: none; white-space: nowrap; background: var(--surface-3, var(--surface-2)); border-radius: 999px; padding: 2px 10px; }
+.sura-scope .sura-ref:hover { text-decoration: underline; }
+.sura-scope .sura-topic { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); }
+.sura-scope button.sura-ref { border: 0; font-family: inherit; cursor: pointer; }
 /* topic line above a verse in the Quran reader; only the range number has a background */
+#qVerses .q-sura-topic { margin: 14px 0 10px; color: var(--text); }
+#qVerses .q-sura-topic-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 /* the range pill is the toggle: the arrow sits inside it */
+#qVerses .q-sura-topic-ref { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 6px 2px 12px; border: 0; border-radius: 999px; background: var(--surface-3, var(--surface-2)); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+#qVerses .q-sura-topic-ref .ms { font-size: 18px; transition: transform .2s ease; }
+#qVerses .q-sura-topic-ref[aria-expanded="true"] .ms { transform: rotate(180deg); }
+#qVerses .q-sura-topic-t { min-width: 0; font-size: 16px; line-height: 1.5; font-weight: 700; }
+#qVerses .q-sura-topic-desc { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: #f3fbd2; font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--lime) 25%, #000); }
+:root[data-theme="dark"] #qVerses .q-sura-topic-desc { background: color-mix(in srgb, var(--lime) 15%, var(--surface)); color: var(--lime); }
+#qVerses .q-sura-topic-desc[hidden] { display: none; }
+.sura-scope .sura-text { display: grid; gap: 4px; min-width: 0; }
+.sura-scope .sura-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
