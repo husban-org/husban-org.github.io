@@ -1204,7 +1204,7 @@
     function xVTools(ref, td) {
       const rs = xRefList(ref); if (!rs.length) return '';
       const go = (n, a) => `<button type="button" class="mini-btn x-btn x-vt-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran')}" title="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran')}"><span class="ms ms-sm">menu_book</span></button>`;
-      return `<div class="x-vtools${td ? '' : ' no-td'}" data-notr>${rs.map(([n, a]) => `<div class="x-verse x-vt" data-n="${n}" data-a="${a}"><div class="x-vt-row">${rs.length > 1 ? `<span class="x-vt-l">${L('আয়াত', 'Verse')} ${qRef(n, a)}</span>` : ''}${td ? qStudy.button(n, a) + go(n, a) : ''}<span class="x-vt-acts">${td ? '' : go(n, a)}${qActs(n, a, qInAny(n + ':' + a))}</span></div><div class="q-note">${qNotes()[n + ':' + a] ? qNoteBox(n, a) : ''}</div></div>`).join('')}</div>`;
+      return `<div class="x-vtools${td ? '' : ' no-td'}" data-notr>${rs.map(([n, a]) => `<div class="x-verse x-vt" data-n="${n}" data-a="${a}"><div class="x-vt-row">${rs.length > 1 ? `<span class="x-vt-l">${L('আয়াত', 'Verse')} ${qRef(n, a)}</span>` : ''}${td ? qStudy.button(n, a) + qFullAnalysis.slot(n, a) + go(n, a) : ''}<span class="x-vt-acts">${td ? '' : go(n, a)}${qActs(n, a, qInAny(n + ':' + a))}</span></div><div class="q-note">${qNotes()[n + ':' + a] ? qNoteBox(n, a) : ''}</div></div>`).join('')}</div>`;
     }
 
 
@@ -6776,12 +6776,13 @@ async function oaSync() {
        let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = opts.coreAr ? qHamdWordClass(n, a, wi, opts.coreAr, opts.coreOn) : (typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''); words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${qFontAr(w[i])}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
        const tdBtn = opts.hideStudy ? '' : qStudy.button(n, a);
+       const faBtn = opts.hideStudy ? '' : qFullAnalysis.slot(n, a);
        const goBtn = opts.goQuran ? `<button type="button" class="q-td-btn q-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}"><span class="ms ms-sm">menu_book</span></button>` : '';
       return (jz && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
          (ri >= 0 && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
         `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>` +
         qActs(n, a, on) + `</div>` +
-          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
+          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || faBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${faBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
     }
 
@@ -8611,6 +8612,452 @@ const qStudy = (() => {
     if(r.key && sheet.classList.contains('is-menu')) openFeature(r.key,r.id||undefined);
   };
   return {button,open,lessonFiles,reopen};
+})();
+
+// ---------- পূর্ণ বিশ্লেষণ: আয়াতের M01–M08 পেজ (route #/analysis/{সূরা}/{আয়াত}) ----------
+// Published data is read from tadabbur/, which tools/build_tadabbur_preview.py generates from the verse-analysis data repo.
+// Only ayahs listed in tadabbur/index.json (the ready set) get a button. Other verses show nothing.
+// Canonical Arabic and translation come from the Quran reader (qArabic / qTrHtml), not from the dataset.
+const qFullAnalysis = (() => {
+  const enabled = true;  // on every host; the ready set in tadabbur/index.json decides which verses show
+  const BASE = 'tadabbur/';  // outside assets/: the service worker caches assets/ first, which would keep stale analysis
+  const cache = new Map();
+  const getJSON = path => {
+    if (!cache.has(path)) cache.set(path, fetch(BASE + path, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('not found: ' + path); return r.json(); })
+      .catch(e => { cache.delete(path); throw e; }));
+    return cache.get(path);
+  };
+  const pad = n => String(n).padStart(3, '0');
+  const toAscii = s => String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  const valid = (s, a) => s >= 1 && s <= Q_META.length && a >= 1 && a <= Q_META[s - 1].v;
+  const msg = text => { const p = document.createElement('p'); p.className = 'fa-msg'; p.textContent = text; return p; };
+
+  let ready = null;       // Set of "s:a" refs that have a preview analysis; null until index.json loads
+  let current = null;     // { n, a } of the open page
+  const indexLoaded = enabled
+    ? getJSON('index.json')
+        .then(j => { ready = new Set(Object.keys(j.ready || {})); fillSlots(); })
+        .catch(() => { ready = new Set(); })
+    : Promise.resolve();
+
+  const btnHtml = (n, a) => `<div class="q-td q-fa-td"><button type="button" class="q-td-btn q-fa-btn" onclick="qFullAnalysis.open(${n}, ${a})"><span>${L('পূর্ণ বিশ্লেষণ', 'Full analysis')}</span></button></div>`;
+
+  // Called while the reader renders a verse. Returns a placeholder until index.json has loaded, then fillSlots() replaces it.
+  function slot(n, a) {
+    if (!enabled) return '';
+    if (ready === null) return `<span class="q-fa-slot" data-fa="${n}_${a}"></span>`;
+    return ready.has(n + ':' + a) ? btnHtml(n, a) : '';
+  }
+  function fillSlots() {
+    document.querySelectorAll('.q-fa-slot').forEach(el => {
+      const [n, a] = el.dataset.fa.split('_').map(Number);
+      const tpl = document.createElement('template');
+      tpl.innerHTML = ready.has(n + ':' + a) ? btnHtml(n, a) : '';
+      el.replaceWith(tpl.content);
+    });
+  }
+
+  function open(n, a) { location.hash = '#/analysis/' + n + '/' + a; }
+  function back() { location.hash = current ? '#/quran/' + current.n + '/' + current.a : '#/quran'; }
+
+  function hide() {
+    const page = document.getElementById('tab-analysis');
+    if (!page) return;
+    const sheet = document.getElementById('faSheet');
+    if (sheet && sheet.open) sheet.close();
+    page.classList.remove('open', 'active');
+    if (!document.querySelector('.sci-page.open')) document.body.classList.remove('sci-lock');
+  }
+
+  // One dialog, created on first use: a bottom sheet with a grip, a close button and a body.
+  function ensureSheet() {
+    let dlg = document.getElementById('faSheet');
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog');
+    dlg.id = 'faSheet';
+    dlg.className = 'fa-sheet';
+    const grip = document.createElement('div');
+    grip.className = 'fa-sheet-grip';
+    grip.setAttribute('aria-hidden', 'true');
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'fa-sheet-x';
+    x.setAttribute('aria-label', L('বন্ধ করুন', 'Close'));
+    const xi = document.createElement('span');
+    xi.className = 'ms ms-sm';
+    xi.setAttribute('aria-hidden', 'true');
+    xi.textContent = 'close';
+    x.append(xi);
+    x.addEventListener('click', () => dlg.close());
+    const body = document.createElement('div');
+    body.className = 'fa-sheet-body';
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });  // click on the backdrop closes
+    const head = document.createElement('div');  // fixed strip above the scrolling body, so the close button never sits over text
+    head.className = 'fa-sheet-head';
+    head.append(grip, x);
+    dlg.append(head, body);
+    document.body.append(dlg);
+    return dlg;
+  }
+
+  // Bottom sheet: the referenced verse with the two verses before and after it (same surah).
+  // Arabic and translation come from the reader, so the Universal Settings apply here too.
+  async function openSheet(n, a) {
+    if (!valid(n, a)) return;
+    const dlg = ensureSheet();
+    const body = dlg.querySelector('.fa-sheet-body');
+    body.replaceChildren(msg(L('লোড হচ্ছে…', 'Loading…')));
+    if (!dlg.open) dlg.showModal();
+    let d;
+    try { d = await qLoad(n); }
+    catch (e) { body.replaceChildren(msg(L('আয়াত লোড করা যায়নি।', 'Could not load the verses.'))); return; }
+    if (!dlg.open) return;
+    const total = Q_META[n - 1].v;
+    const from = Math.max(1, a - 2), to = Math.min(total, a + 2);
+    const title = document.createElement('h3');
+    title.className = 'fa-sheet-title';
+    title.textContent = L('সংশ্লিষ্ট আয়াত', 'Related verses') + ' · ' + qRef(n, a);
+    const list = document.createElement('div');
+    list.className = 'fa-ctx-list';
+    let target = null;
+    for (let i = from; i <= to; i++) {
+      const card = document.createElement('div');
+      card.className = 'fa-ctx' + (i === a ? ' is-target' : '');
+      const ref = document.createElement('div');
+      ref.className = 'fa-ctx-ref';
+      ref.textContent = qRef(n, i);
+      const ar = document.createElement('p');
+      ar.className = 'fa-ar';
+      ar.lang = 'ar';
+      ar.dir = 'rtl';
+      ar.textContent = qArabic(d, i);
+      const tr = document.createElement('div');
+      tr.className = 'fa-tr';
+      const tpl = document.createElement('template');
+      tpl.innerHTML = qTrHtml(n, i, d, {});
+      tr.append(tpl.content);
+      card.append(ref, ar, tr);
+      list.append(card);
+      if (i === a) target = card;
+    }
+    const open = document.createElement('a');
+    open.className = 'fa-sheet-open';
+    open.href = '#/quran/' + n + '/' + a;
+    open.textContent = L('কুরআন রিডারে খুলুন', 'Open in the Quran reader');
+    open.addEventListener('click', () => dlg.close());
+    body.replaceChildren(title, list, open);
+    if (target) target.scrollIntoView({ block: 'center' });
+  }
+
+  // Arabic runs inside Bangla text (titles, paragraphs, questions) get the Universal Settings Arabic font and size (.fa-ar-in).
+  // Arabic tokens in analysis text. A root is 2 to 4 letters written with spaces ("ر ح م"); a word is a run of Arabic characters.
+  const AR_MARKS = '[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*';
+  const AR_LETTER = '[\\u0621-\\u064A\\u0671]' + AR_MARKS;
+  const AR_TOKEN = new RegExp(
+    AR_LETTER + '(?:\\s+' + AR_LETTER + '){1,3}(?![\\u0621-\\u064A\\u0671])' +
+    '|[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+', 'g');
+  const arNorm = s => String(s).replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+    .replace(/\s+/g, ' ').trim();
+  const almaany = lemma => 'https://www.almaany.com/en/dict/ar-en/' + encodeURIComponent(lemma) + '/';  // English interface
+  let faCtx = null;  // { n, d } of the verse on screen; set by render()
+
+  // Arabic word -> first place it occurs in this surah, built once per surah data object.
+  const faWordIdx = new WeakMap();
+  function wordIndex(d) {
+    if (faWordIdx.has(d)) return faWordIdx.get(d);
+    const idx = new Map();
+    for (let a = 1; a <= d.w.length; a++) {
+      const w = d.w[a - 1] || [];
+      for (let i = 0; i < w.length; i += 2) {
+        const k = arNorm(w[i]);
+        if (!idx.has(k)) idx.set(k, [a, i / 2]);
+      }
+    }
+    faWordIdx.set(d, idx);
+    return idx;
+  }
+
+  // External link to Almaany, with an arrow so it is clear the page leaves this site.
+  function almaanyLink(lemma, text, cls) {
+    const a = document.createElement('a');
+    a.className = cls;
+    a.lang = 'ar';
+    a.href = almaany(lemma);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.title = L('Almaany-তে খুলুন (নতুন ট্যাব)', 'Open in Almaany (new tab)');
+    a.textContent = text;
+    const ext = document.createElement('span');
+    ext.className = 'ms fa-ext';
+    ext.setAttribute('aria-hidden', 'true');
+    ext.textContent = 'open_in_new';
+    a.append(ext);
+    return a;
+  }
+
+  // A word outside the verse's surah: find its first place in the Quran (surahs load in batches, cached by the reader),
+  // then open the reader's word model there. Not found in the Quran: Almaany's word page.
+  const arFound = new Map();  // normalized word -> [surah, verse, word]
+  async function faFindWord(want) {
+    for (let from = 1; from <= 114; from += 6) {
+      const batch = [];
+      for (let k = from; k < from + 6 && k <= 114; k++) batch.push(k);
+      const got = await Promise.allSettled(batch.map(k => qLoad(k)));
+      for (let j = 0; j < batch.length; j++) {
+        const d = got[j].status === 'fulfilled' ? got[j].value : null;
+        if (!d || !d.w || !d.g) continue;
+        const hit = wordIndex(d).get(want);
+        if (hit) return [batch[j], hit[0], hit[1]];
+      }
+    }
+    return null;
+  }
+  async function arFind(token) {
+    const want = arNorm(token);
+    let hit = arFound.get(want);
+    if (!hit) {
+      showToast(L('শব্দটি কুরআনে খোঁজা হচ্ছে…', 'Searching the Quran for this word…'), 'search');
+      hit = await faFindWord(want);
+      if (!hit) { window.open(almaany(want), '_blank', 'noopener'); return; }
+      arFound.set(want, hit);
+    }
+    qWord(hit[0], hit[1], hit[2]);
+  }
+
+  function arPiece(token) {
+    const text = qFontAr(token);
+    if (/\s/.test(token)) return almaanyLink(arNorm(token).replace(/\s+/g, ''), text, 'fa-ar-in fa-ar-link');  // spaced letters: a root
+    const hit = faCtx ? wordIndex(faCtx.d).get(arNorm(token)) : null;
+    const here = hit ? { n: faCtx.n, a: hit[0], wi: hit[1] } : null;
+    const s = document.createElement('span');
+    s.className = 'fa-ar-in fa-ar-click';
+    s.lang = 'ar';
+    s.setAttribute('role', 'button');
+    s.tabIndex = 0;
+    s.textContent = text;
+    const open = here ? () => qWord(here.n, here.a, here.wi) : () => arFind(token);  // this surah: at once; else search the Quran
+    s.addEventListener('click', open);
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    return s;
+  }
+
+  function pushText(node, text) {
+    const s = String(text);
+    // split into Bangla text and Arabic tokens
+    const parts = [];
+    let last = 0;
+    for (const m of s.matchAll(AR_TOKEN)) {
+      if (m.index > last) parts.push({ t: s.slice(last, m.index), ar: false });
+      parts.push({ t: m[0], ar: true });
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) parts.push({ t: s.slice(last), ar: false });
+    // Arabic tokens separated only by spaces form one right-to-left phrase; otherwise the words would run left to right
+    for (let i = 0; i < parts.length;) {
+      if (!parts[i].ar) { node.append(document.createTextNode(parts[i].t)); i++; continue; }
+      let end = i;
+      while (end + 2 < parts.length && !parts[end + 1].ar && /^\s+$/.test(parts[end + 1].t) && parts[end + 2].ar) end += 2;
+      if (end === i) node.append(arPiece(parts[i].t));
+      else {
+        const phrase = document.createElement('span');
+        phrase.className = 'fa-ar-phrase';
+        phrase.lang = 'ar';
+        phrase.dir = 'rtl';
+        for (let k = i; k <= end; k++) phrase.append(parts[k].ar ? arPiece(parts[k].t) : document.createTextNode(parts[k].t));
+        node.append(phrase);
+      }
+      i = end + 1;
+    }
+    return node;
+  }
+
+  // Links "১:২" or "১:৬–৭" (and their ASCII forms) open the bottom sheet; the href keeps the reader route as fallback.
+  const REF = /[0-9০-৯]{1,3}:[0-9০-৯]{1,3}(?:[–-][0-9০-৯]{1,3})?/g;
+  function linkify(node, text) {
+    let last = 0;
+    for (const m of text.matchAll(REF)) {
+      const [ref] = m;
+      const s = +toAscii(ref.split(':')[0]), a = +toAscii(ref.split(':')[1].split(/[–-]/)[0]);
+      if (!valid(s, a)) continue;
+      pushText(node, text.slice(last, m.index));
+      const link = document.createElement('a');
+      link.href = '#/quran/' + s + '/' + a;
+      link.textContent = ref;
+      link.addEventListener('click', e => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openSheet(s, a);
+      });
+      node.append(link);
+      last = m.index + ref.length;
+    }
+    pushText(node, text.slice(last));
+    return node;
+  }
+  const paragraphs = (parent, text) => {
+    String(text || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).forEach(par => parent.append(linkify(document.createElement('p'), par)));
+    return parent;
+  };
+
+  function block(b) {
+    const el = document.createElement('article');
+    el.className = 'fa-block';
+    if (b.title_bn) { const h = document.createElement('h3'); pushText(h, b.title_bn); el.append(h); }
+    return paragraphs(el, b.body_bn);
+  }
+
+  function researchList(ids, index) {
+    const box = document.createElement('div');
+    box.className = 'fa-research';
+    ids.forEach(id => {
+      const det = document.createElement('details');
+      det.className = 'fa-rs';
+      const sum = document.createElement('summary');
+      const q = document.createElement('span');
+      q.className = 'fa-rs-q';
+      pushText(q, (index[id] && index[id].question_bn) || id);
+      const ic = document.createElement('span');
+      ic.className = 'fa-rs-ic';
+      ic.setAttribute('aria-hidden', 'true');
+      const arrow = document.createElement('span');
+      arrow.className = 'ms ms-sm';
+      arrow.textContent = 'expand_more';
+      ic.append(arrow);
+      sum.append(q, ic);
+      det.append(sum);
+      let loaded = false;
+      det.addEventListener('toggle', () => {
+        if (!det.open || loaded) return;
+        loaded = true;
+        getJSON('research/' + id + '.json').then(r => {
+          (r.sections || []).forEach(s => {
+            const sec = document.createElement('section');
+            sec.className = 'fa-rsec';
+            const h = document.createElement('h4');
+            pushText(h, s.title_bn || '');
+            sec.append(h, ...paragraphs(document.createElement('div'), s.body_bn).children);
+            det.append(sec);
+          });
+        }).catch(() => { loaded = false; det.append(msg(L('এই উত্তর এখন লোড করা যায়নি।', 'This answer could not be loaded now.'))); });
+      });
+      box.append(det);
+    });
+    return box;
+  }
+
+  function render(n, a, d, ayah, index) {
+    faCtx = { n, d };
+    const wrap = document.createElement('div');
+    wrap.className = 'fa-wrap';
+    // word by word, the same markup as the Quran reader (.q-words); the one-line Arabic (.q-plain) shows only when word view is off
+    const wArr = d.w[a - 1] || [];
+    let wordsHtml = '';
+    for (let i = 0; i < wArr.length; i += 2) {
+      const wi = i / 2, wa = qWordAttr(d, a, wi);
+      wordsHtml += `<span class="q-w${wa[1]}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${qFontAr(wArr[i])}</span><span class="q-w-pr" data-notr>${prFor(wArr[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`;
+    }
+    const words = document.createElement('div');
+    words.className = 'q-words';
+    words.dir = 'rtl';
+    words.innerHTML = wordsHtml;
+    const ar = document.createElement('p');
+    ar.className = 'q-plain fa-ar';
+    ar.lang = 'ar';
+    ar.dir = 'rtl';
+    ar.textContent = qArabic(d, a);
+    const tr = document.createElement('div');
+    tr.className = 'fa-tr';
+    const tpl = document.createElement('template');
+    tpl.innerHTML = qTrHtml(n, a, d, {});
+    tr.append(tpl.content);
+    const verse = document.createElement('div');  // the verse, its translation and the translator's line share one box
+    verse.className = 'fa-verse';
+    verse.append(words, ar, tr);
+    wrap.append(verse);
+
+    (ayah.modules || []).forEach(m => {
+      const sec = document.createElement('section');
+      sec.className = 'fa-mod';
+      const head = document.createElement('div');
+      head.className = 'fa-head';
+      const h = document.createElement('h2');
+      pushText(h, m.title_bn || m.id);
+      const body = document.createElement('div');
+      body.className = 'fa-mod-body';
+      body.id = 'fa-body-' + n + '-' + a + '-' + m.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fa-toggle';
+      btn.setAttribute('aria-controls', body.id);
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', L('বিভাগ খুলুন বা বন্ধ করুন', 'Expand or collapse this section'));
+      const icon = document.createElement('span');
+      icon.className = 'ms ms-sm';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = 'expand_less';
+      btn.append(icon);
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        body.hidden = !open;
+        icon.textContent = open ? 'expand_less' : 'expand_more';
+      });
+      head.append(h, btn);
+      const blocks = m.blocks || [];
+      if (blocks.length) blocks.forEach(b => body.append(block(b)));
+      else body.append(msg(L('এই অংশটি এখনো প্রস্তুত নয়।', 'This part is not ready yet.')));
+      if (m.id === 'M08') body.append(researchList(ayah.research_ids || [], index));
+      sec.append(head, body);
+      wrap.append(sec);
+    });
+    return wrap;
+  }
+
+  // Share: the link to this verse's analysis page (the native share sheet, or copy when the browser has none).
+  function shareLink() {
+    if (!current) return;
+    const url = location.origin + location.pathname + '#/analysis/' + current.n + '/' + current.a;
+    const title = L('পূর্ণ বিশ্লেষণ', 'Full analysis') + ' · ' + qRef(current.n, current.a);
+    if (navigator.share) { navigator.share({ title, url }).catch(() => {}); return; }
+    const copied = () => showToast(L('লিংক কপি হয়েছে', 'Link copied'));
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(copied, () => showToast(url, 'info'));
+    else showToast(url, 'info');
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#faShare')) shareLink(); });
+
+  function show(n, a) {
+    const page = document.getElementById('tab-analysis');
+    if (!page) return;
+    current = { n, a };
+    page.classList.add('open', 'active');
+    document.body.classList.add('sci-lock');
+    page.scrollTop = 0;
+    page.querySelector('.sci-bar-t').textContent = L('পূর্ণ বিশ্লেষণ', 'Full analysis') + ' · ' + qRef(n, a);
+    const share = document.getElementById('faShare');
+    if (share) share.hidden = true;  // shown only once the verse is confirmed ready
+    const body = page.querySelector('.fa-body');
+    body.replaceChildren(msg(L('লোড হচ্ছে…', 'Loading…')));
+    if (!enabled || !valid(n, a)) { body.replaceChildren(msg(L('এই আয়াতের পূর্ণ বিশ্লেষণ এখনো প্রস্তুত নয়।', 'The full analysis for this verse is not ready yet.'))); return; }
+    // Check the ready set first: a verse with no published data must say "not ready", not "could not load" (its surah file may not exist).
+    indexLoaded.then(() => {
+      if (!ready || !ready.has(n + ':' + a)) return null;
+      return Promise.all([qLoad(n), getJSON('surahs/' + pad(n) + '.json'), getJSON('index.json')]);
+    })
+      .then(res => {
+        if (!current || current.n !== n || current.a !== a) return; // the reader moved on
+        if (!res) { body.replaceChildren(msg(L('এই আয়াতের পূর্ণ বিশ্লেষণ এখনো প্রস্তুত নয়।', 'The full analysis for this verse is not ready yet.'))); return; }
+        const [d, s, idx] = res;
+        const ayah = (s.ayahs || []).find(x => x.id === n + ':' + a);
+        if (!ayah) { body.replaceChildren(msg(L('এই আয়াতের পূর্ণ বিশ্লেষণ এখনো প্রস্তুত নয়।', 'The full analysis for this verse is not ready yet.'))); return; }
+        if (share) share.hidden = false;
+        body.replaceChildren(render(n, a, d, ayah, idx.research || {}));
+      })
+      .catch(() => { if (current && current.n === n && current.a === a) body.replaceChildren(msg(L('বিশ্লেষণ লোড করা যায়নি।', 'Could not load the analysis.'))); });
+  }
+
+  return { enabled, slot, open, back, show, hide };
 })();
 
 
@@ -14059,7 +14506,7 @@ try { pushInit(); } catch (e) {}
     return result;
   };
   function validRoute(hash) {
-    return /^#\/(?:|moon|amr|sura|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
+    return /^#\/(?:|moon|amr|sura|analysis(?:\/[1-9]\d{0,2}\/[1-9]\d{0,2})?|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
   }
   function renderRoute(hash, state) {
     if (!validRoute(hash)) hash = '#/';
@@ -14069,6 +14516,7 @@ try { pushInit(); } catch (e) {}
       if (name !== 'tracker') hideProgressPage();
       if (name !== 'moon') hideMoonPage();
       if (name !== 'amr') hideAmrPage();
+      if (name !== 'analysis') qFullAnalysis.hide();
       if (name !== 'sura') hideSuraPage();
       if (name !== 'quran' && q.classList.contains('open')) original.closeQuran();
       if (name === 'quran') {
@@ -14095,6 +14543,8 @@ try { pushInit(); } catch (e) {}
         }
       } else if (name === 'moon') {
         showMoonPage();
+      } else if (name === 'analysis') {
+        qFullAnalysis.show(+parts[1], +parts[2]);
       } else if (name === 'amr') {
         showAmrPage();
       } else if (name === 'sura') {
