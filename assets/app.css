@@ -2289,8 +2289,12 @@ body.q-nodot .q-w.q-kw::after, body.q-nodot .q-w.q-lw::after { display: none; }
 .tr-h1 { font-size:14px; font-weight: 700; line-height: 1.4; }
 .tr-h2 { font-size:14px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
 .tr-seg { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--surface); height: 44px; box-sizing: border-box; margin-bottom: 14px; }
-.tr-seg button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size:15px; cursor: pointer; }
+.tr-seg button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size:15px; cursor: pointer; }
 .tr-seg button .ms { font-size:18px; }
+/* the bars are sized to their labels (#dhSubs, #ilmSeg, .q-tb-tabs): the padding keeps the active pill round the label;
+   on a narrow phone the bar scrolls sideways instead of spilling out of the screen */
+.tr-seg { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.tr-seg::-webkit-scrollbar { display: none; }
 .tr-seg button.active { background: #00ccff; color: #000f2f; font-weight: 700; }
 #tab-tracker .axis-bar { border-radius: 8px; }
 
