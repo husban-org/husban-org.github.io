@@ -3680,3 +3680,77 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 #qVerses .q-sura-topic-desc[hidden] { display: none; }
 .sura-scope .sura-text { display: grid; gap: 4px; min-width: 0; }
 .sura-scope .sura-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
+/* পূর্ণ বিশ্লেষণ (#tab-analysis, route #/analysis/{সূরা}/{আয়াত}), preview */
+.q-td-row .q-fa-td { margin-top: 0; }
+#tab-analysis .fa-body { padding: 4px 0 60px; }
+#tab-analysis .fa-ar { font-family: var(--font-ar); font-size: var(--t-ar, 24px); line-height: 2.1; text-align: right; margin: 10px 0 14px; color: var(--text); }
+#tab-analysis .fa-tr p { font-size: 16px; line-height: 1.8; color: var(--text); margin: 0 0 8px; }
+#tab-analysis .fa-tr .q-trn { font-size: 15px; margin-bottom: 16px; }
+#tab-analysis .fa-verse { display: flow-root; background: var(--surface); border-radius: 16px; padding: 14px 18px 0; margin: 0 0 14px; }
+#tab-analysis .fa-verse .fa-ar { margin: 0 0 10px; }
+#tab-analysis .fa-mod { padding: 6px 18px 20px; margin: 0 0 14px; border-radius: 16px; background: var(--surface); }
+#tab-analysis .fa-mod:last-child { margin-bottom: 0; }
+#tab-analysis .fa-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 6px; padding: 0; }
+#tab-analysis .fa-head > h2 { display: inline-block; font-size: 18px; font-weight: 700; line-height: 1.45; margin: 0; padding: 0; color: var(--text); }
+#tab-analysis .fa-toggle { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+#tab-analysis .fa-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+#tab-analysis .fa-mod-body[hidden] { display: none; }
+#tab-analysis .fa-block h3 { font-size: 16px; line-height: 1.45; margin: 16px 0 6px; color: var(--text); }
+#tab-analysis .fa-block p, #tab-analysis .fa-rsec p { font-size: 16px; line-height: 1.8; color: var(--text); margin: 0 0 10px; }
+#tab-analysis .fa-msg { color: var(--muted); font-size: 15px; }
+#tab-analysis .fa-research { background: var(--bg); border-radius: 18px; padding: 4px 18px; margin-top: 8px; }
+#tab-analysis .fa-rs { padding: 12px 0; border-bottom: 1px solid var(--surface-3) !important; }  /* overrides the global "details { border: 0 !important }" */
+#tab-analysis .fa-rs:last-child { border-bottom: 0 !important; }
+#tab-analysis .fa-rs > summary { cursor: pointer; font-weight: 600; color: var(--text); line-height: 1.5; display: flex; align-items: center; gap: 12px; list-style: none; }
+#tab-analysis .fa-rs > summary::-webkit-details-marker { display: none; }
+#tab-analysis .fa-rs-q { flex: 1; min-width: 0; }
+#tab-analysis .fa-rs-ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); color: var(--text); display: grid; place-items: center; transition: transform .2s; }
+#tab-analysis .fa-rs[open] > summary > .fa-rs-ic { transform: rotate(180deg); }
+#tab-analysis .fa-rs > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+#tab-analysis .fa-rsec h4 { font-size: 15px; line-height: 1.45; margin: 12px 0 4px; color: var(--text); }
+/* link colour: a darker blue on light backgrounds (cyan is too pale there); the dark theme keeps cyan */
+:root { --fa-link: #007a99; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fa-link: var(--cyan); } }
+:root[data-theme="dark"] { --fa-link: var(--cyan); }
+#tab-analysis a { color: var(--fa-link); text-decoration: none; }
+#tab-analysis a:hover { opacity: .8; }
+#tab-analysis a:focus-visible { outline: 2px solid var(--fa-link); outline-offset: 3px; border-radius: 4px; }
+/* Arabic inside Bangla text: same font and size as the Universal Settings Arabic (the reader's .fa-ar) */
+#tab-analysis .fa-ar-in { font-family: var(--font-ar); font-size: var(--t-ar, 24px); line-height: 1.6; unicode-bidi: isolate; }
+#tab-analysis .fa-share[hidden] { display: none; }
+#tab-analysis .fa-pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
+#tab-analysis .fa-page-numbers { display: flex; gap: 6px; overflow-x: auto; min-width: 0; }
+#tab-analysis .fa-pagination button { flex: none; min-width: 40px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+#tab-analysis .fa-pagination button[aria-current="page"] { background: var(--lime); color: #000; font-weight: 700; }
+#tab-analysis .fa-pagination button:disabled { opacity: .45; cursor: default; }
+#tab-analysis .fa-pagination > button .ms { font-size: 20px; }
+#tab-analysis .fa-pagination button:focus-visible { outline: 2px solid var(--fa-link); outline-offset: -2px; }
+#tab-analysis .sci-bar > button.mini-btn { width: 36px; height: 36px; min-width: 36px; min-height: 36px; flex: 0 0 36px; }
+#tab-analysis .sci-bar > button.mini-btn .ms { font-size: 18px; }
+#tab-analysis .sci-bar > .sci-bar-t { margin-left: 2px; }
+#tab-analysis .fa-ar-click { cursor: pointer; color: var(--fa-link); border-radius: 4px; }
+#tab-analysis .fa-ar-click:hover { opacity: .8; }
+#tab-analysis .fa-ar-click:focus-visible { outline: 2px solid var(--fa-link); outline-offset: 3px; }
+#tab-analysis .fa-ar-phrase { unicode-bidi: isolate; }
+#tab-analysis .fa-ext { font-size: 14px; line-height: 1; vertical-align: -2px; margin-inline-start: 3px; color: var(--fa-link); }
+/* ayah reference bottom sheet (#faSheet, created by ensureSheet in app.js) */
+#faSheet.fa-sheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: 640px; max-height: 84vh; max-height: 84dvh; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: var(--bg); color: var(--text); box-shadow: 0 -12px 40px rgba(0, 15, 47, 0.22); overflow: hidden; }
+#faSheet.fa-sheet::backdrop { background: rgba(0, 15, 47, 0.45); }
+#faSheet.fa-sheet[open] { display: flex; flex-direction: column; animation: faSheetUp .28s ease-out; }
+@keyframes faSheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #faSheet.fa-sheet[open] { animation: none; } }
+#faSheet .fa-sheet-head { position: relative; flex: none; height: 44px; }
+#faSheet .fa-sheet-grip { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 40px; height: 5px; border-radius: 10px; background: var(--surface-3); }
+#faSheet .fa-sheet-x { position: absolute; top: 4px; right: 12px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+#faSheet .fa-sheet-x:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+#faSheet .fa-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 22px calc(24px + env(safe-area-inset-bottom)); }
+#faSheet .fa-sheet-title { font-size: 17px; line-height: 1.45; margin: 6px 44px 10px 0; color: var(--text); }
+#faSheet .fa-msg { color: var(--muted); font-size: 15px; }
+#faSheet .fa-ctx-list > .fa-ctx { padding: 14px 0; border-bottom: 1px solid var(--surface-3); }
+#faSheet .fa-ctx-list > .fa-ctx:last-child { border-bottom: 0; }
+#faSheet .fa-ctx.is-target { background: var(--surface); border-radius: 16px; padding: 14px 16px; margin: 6px -16px; border-bottom-color: transparent; }
+#faSheet .fa-ctx-ref { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 2px; }
+#faSheet .fa-ar { font-family: var(--font-ar); font-size: var(--t-ar, 24px); line-height: 2.1; text-align: right; direction: rtl; margin: 6px 0 8px; color: var(--text); }
+#faSheet .fa-tr { font-size: 16px; line-height: 1.75; color: var(--text); }
+#faSheet .fa-sheet-open { display: inline-block; margin-top: 16px; color: var(--fa-link); font-weight: 600; }
+#faSheet .fa-sheet-open:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
