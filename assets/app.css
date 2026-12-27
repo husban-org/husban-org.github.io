@@ -3650,6 +3650,9 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 /* একনজরে সকল সূরার আলোচ্য বিষয় (#tab-sura) */
 .sura-scope .amr-intro { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 4px 0 14px; }
 .sura-scope .sura-search { display: flex; margin-bottom: 14px; padding-right: 4px; }
+/* the static intro and search box at the top of this page sit outside .sura-scope: 12px below each */
+#tab-sura > .sci-wrap > .amr-intro { margin-bottom: 12px; }
+#tab-sura > .sci-wrap > .sura-search { margin-bottom: 12px; }
 .sura-scope .amr-note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
 .sura-scope .amr-empty { color: var(--muted); font-size: 15px; padding: 16px 0; }
 .sura-scope .sura-list { display: grid; gap: 10px; }
