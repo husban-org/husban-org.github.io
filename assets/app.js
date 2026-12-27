@@ -1367,10 +1367,15 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.120', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৬ ডিসেম্বর ২০২৬', '26 December 2026'];
+    const HUSBAN_VERSION = '1.63.121', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.121', items: [
+        ['new', 'আদেশ-নিষেধ সূচি নতুন করে সাজানো: ৯০টি বিষয় ১২টি শিরোনামের ভেতরে; প্রতিটি আয়াতের নিচে নিয়মের শিরোনাম', 'The আদেশ-নিষেধ index is rebuilt: 90 topics under 12 headings, with a rule title under each verse'],
+        ['change', 'আদেশ ট্যাবে শুধু আল্লাহর আদেশের ভাষা আছে এমন আয়াত; নিষেধের আয়াত নিষেধ ট্যাবে', 'The আদেশ tab now holds only verses with a command in their wording; prohibitions are under নিষেধ'],
+        ['fix', 'পরিসংখ্যান সংযোগ: সার্ভার সংযোগ না দিলে ৭ দিন পর্যন্ত বারবার চেষ্টা বন্ধ থাকে', 'Stats connection: after a refused connection, the app stops retrying for 7 days'],
+      ] },
       { d: '2026-12-26', v: '1.63.120', items: [
         ['new', 'কুরআন অধ্যয়নের পড়ার পেজে "আরো একটি আয়াত পড়ুন" বাটন: এক চাপে পরের আয়াত লোড হয় ও পড়া হিসেবে গণনা হয়, পরের দিনের পড়া পরের আয়াত থেকে শুরু হয়; সুরার শেষ আয়াত হয়ে গেলে বাটনটি লুকিয়ে যায়', 'On the Quran study reading page, a "Read one more verse" button: one tap loads the next verse and counts it as read, and the next day continues from the verse after it; the button hides once the surah\'s last verse is loaded'],
         ['new', 'বাটনের পাশের তথ্য আইকনে ব্যাখ্যা: নতুন আয়াত পড়লে অগ্রগতি ও অধ্যয়ন যাত্রায় কী হবে', 'An info icon next to the button explains what reading another verse does to progress and the study journey'],
@@ -12288,11 +12293,19 @@ function stFlush(keep) {
 function stLive() {
   if (!stOn() || document.hidden) return;
   if (stWs && stWs.readyState <= 1) return;
+  // The server refused this device's live socket (403) on an earlier visit: wait 7 days before trying again.
+  try { const t = +localStorage.getItem('husban_stats_live_refused') || 0; if (t && Date.now() - t < 7 * 864e5) return; } catch (e) {}
   try {
     const d = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'p' : 'c';
     stWs = new WebSocket(ST_URL.replace(/^http/, 'ws') + '/live?u=' + stCfg.u + '&d=' + d);
-    stWs.onopen = () => { clearInterval(stPing); stPing = setInterval(() => { try { if (stWs && stWs.readyState === 1) stWs.send('ping'); } catch (e) {} }, 25000); };
-    stWs.onclose = () => { clearInterval(stPing); const w = stWs; stWs = null; if (w && stOn() && !document.hidden) setTimeout(stLive, 8000); };
+    let opened = false;
+    stWs.onopen = () => { opened = true; clearInterval(stPing); stPing = setInterval(() => { try { if (stWs && stWs.readyState === 1) stWs.send('ping'); } catch (e) {} }, 25000); };
+    stWs.onclose = () => {
+      clearInterval(stPing); const w = stWs; stWs = null;
+      // never opened: the handshake was refused, so do not retry on every page change
+      if (!opened) { try { localStorage.setItem('husban_stats_live_refused', String(Date.now())); } catch (e) {} return; }
+      if (w && stOn() && !document.hidden) setTimeout(stLive, 8000);
+    };
     stWs.onerror = () => { try { stWs.close(); } catch (e) {} };
   } catch (e) { stWs = null; }
 }
@@ -12836,16 +12849,10 @@ function pushInit() {
       if (!document.querySelector('.sci-page.open')) document.body.classList.remove('sci-lock');
     }
     // ---------- আদেশ-নিষেধ ও উপদেশ সূচি (home card, page #tab-amr, route #/amr) ----------
-    const AMR_CATS = [['আদেশ', 'Command'], ['নিষেধ', 'Prohibition'], ['উপদেশ', 'Advice']];
+    const AMR_CATS = [['আদেশ', 'Command'], ['নিষেধ', 'Prohibition']];   // উপদেশ is a tag inside these two
     const AMR_CAT_UI = {
       'আদেশ': ['flag', 'সরাসরি নির্দেশ', 'Direct command'],
-      'নিষেধ': ['block', 'সরাসরি নিষেধ', 'Direct prohibition'],
-      'উপদেশ': ['lightbulb', 'প্রজ্ঞাপূর্ণ পরামর্শ', 'Advice']
-    };
-    const AMR_NOTE = {
-      'আদেশ': ['সরাসরি আদেশের আরবি ক্রিয়া। যাচাই এখনো বাকি।', 'Direct commands in Arabic verb forms. Review pending.'],
-      'নিষেধ': ['সরাসরি নিষেধের আরবি রূপ (لا + জুসম)। যাচাই এখনো বাকি।', 'Direct prohibitions (لا + jussive). Review pending.'],
-      'উপদেশ': ['প্রজ্ঞাপূর্ণ পরামর্শ। লুকমান হাকিমের পুত্রকে উপদেশ (৩১:১৩–১৯)।', 'Wise counsel. Luqman’s advice to his son (31:13–19).']
+      'নিষেধ': ['block', 'সরাসরি নিষেধ', 'Direct prohibition']
     };
     let amrCat = 'আদেশ', amrData = null, amrLoading = null, amrMap = {}, amrOpen = new Set();
     function loadAmr() {
@@ -12864,24 +12871,31 @@ function pushInit() {
       tabs.innerHTML = AMR_CATS.map(([k, en]) => {
         const [icon, desc, descEn] = AMR_CAT_UI[k];
         const n = counts[k] || 0;
-        return `<button type="button" class="amr-cat${k === amrCat ? ' on' : ''}" aria-pressed="${k === amrCat}" onclick="amrPick('${k}')"><span class="ms">${icon}</span><strong>${L(k, en)}</strong><small>${L(desc, descEn)}</small><em>${n ? qNum(n) : L('শীঘ্রই', 'Soon')}</em></button>`;
+        return `<button type="button" class="amr-cat${k === amrCat ? ' on' : ''}" aria-pressed="${k === amrCat}" onclick="amrPick('${k}')"><span class="ms">${icon}</span><strong>${L(k, en)}</strong><em>${n ? L(`${qNum(n)}টি আয়াত`, `${n} verses`) : L('শীঘ্রই', 'Soon')}</em></button>`;
       }).join('');
       if (!amrData) { body.innerHTML = `<p class="amr-empty">${L('লোড হচ্ছে...', 'Loading...')}</p>`; return; }
-      const note = AMR_NOTE[amrCat];
       const q = search.value.trim(), ref = q.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).match(/^(\d+)\s*[:/]\s*(\d+)$/);
-      const keep = v => ref ? (v.s === +ref[1] && v.n === +ref[2]) : (!q || v.bn.includes(q));
+      // a verse matches by its reference, its Bangla text, its rule titles, or the topic heading it sits under
+      const keep = (v, topic) => ref ? (v.s === +ref[1] && v.n === +ref[2]) : (!q || v.bn.includes(q) || Object.values(v.r || {}).some(l => l.some(t => t.includes(q))) || (topic || '').includes(q));
       // one block per topic heading; verses come from the category's groups, searched within each block
-      const blocks = (amrData.groups[amrCat] || []).map(g => ({ t: g.t, vs: g.v.map(k => amrMap[k]).filter(v => v && keep(v)) })).filter(b => b.vs.length);
-      const head = `<p class="amr-note">${L(note[0], note[1])}</p>`;
-      if (!blocks.length) { body.innerHTML = head + `<p class="amr-empty">${L(q ? 'এই খোঁজে কোনো আয়াত নেই।' : 'এই ধরনের আয়াত এখনো তালিকাভুক্ত হয়নি।', q ? 'No verse matches this search.' : 'No verses are listed in this group yet.')}</p>`; return; }
+      // two levels: heading -> topic subgroup -> verses; a heading with no matching verse is dropped
+      const blocks = (amrData.groups[amrCat] || []).map(h => ({ t: h.t, subs: h.s.map(sb => ({ t: sb.t, vs: sb.v.map(k => amrMap[k]).filter(v => v && keep(v, sb.t) || v && keep(v, h.t)) })).filter(sb => sb.vs.length) })).filter(h => h.subs.length);
+      if (!blocks.length) { body.innerHTML = `<p class="amr-empty">${L(q ? 'এই খোঁজে কোনো আয়াত নেই।' : 'এই ধরনের আয়াত এখনো তালিকাভুক্ত হয়নি।', q ? 'No verse matches this search.' : 'No verses are listed in this group yet.')}</p>`; return; }
       const card = v => {
-        const tagHtml = Object.keys(v.tags).filter(t => t !== amrCat).map(t => `<span class="amr-tag">${qEsc(t)}</span>`).join('');
-        return `<article class="amr-verse"><div class="amr-head"><a class="amr-ref" href="#/quran/${v.s}/${v.n}">${qNum(v.s)}:${qNum(v.n)}</a>${tagHtml}</div><p class="amr-ar" lang="ar" dir="rtl">${qEsc(v.ar)}</p><p class="amr-bn">${qEsc(v.bn)}</p></article>`;
+        // every label that applies to this verse (a verse can carry several); all direct, for now
+        const tr = Q_TRS.find(t => t[0] === 'if');   // the amr bn text is the app's own Quran translation (d.t)
+        return `<article class="amr-verse"><div class="amr-head"><a class="amr-ref" href="#/quran/${v.s}/${v.n}">${qNum(v.s)}:${qNum(v.n)}</a><button type="button" class="amr-go" onclick="xGoVerse(${v.s}, ${v.n})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}" title="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}"><span class="ms">menu_book</span></button></div>${(v.r && v.r[amrCat] && v.r[amrCat].length) ? `<ul class="amr-rules">${v.r[amrCat].map(t => `<li>${qEsc(t)}</li>`).join('')}</ul>` : ''}<p class="amr-ar" lang="ar" dir="rtl">${qEsc(v.ar)}</p><p class="amr-bn">${qEsc(v.bn)}</p><small class="q-trn">${L(tr[1], tr[2])}</small></article>`;
       };
-      // every group starts collapsed; amrOpen holds the keys the user expanded
-      body.innerHTML = head + blocks.map((b, i) => {
-        const key = amrCat + '|' + i, open = amrOpen.has(key);
-        return `<section class="amr-group${open ? ' open' : ''}"><button type="button" class="amr-group-h" aria-expanded="${open}" onclick="amrToggle('${key}')"><span class="amr-group-t">${b.t ? qEsc(b.t) : L('অন্যান্য', 'Other')}</span><small>${qNum(b.vs.length)}</small><span class="ms amr-chev" aria-hidden="true">expand_more</span></button>${open ? `<div class="amr-list">${b.vs.map(card).join('')}</div>` : ''}</section>`;
+      // every heading and every subgroup starts collapsed; amrOpen holds the keys the user expanded
+      const sec = (key, title, count, open, inner) => `<section class="amr-group${open ? ' open' : ''}"><button type="button" class="amr-group-h" aria-expanded="${open}" onclick="amrToggle('${key}')"><span class="amr-group-t">${qEsc(title)}</span><small>${qNum(count)}</small><span class="ms amr-chev" aria-hidden="true">expand_more</span></button>${open ? inner : ''}</section>`;
+      body.innerHTML = blocks.map((h, i) => {
+        const hk = amrCat + '|' + i, hOpen = amrOpen.has(hk);
+        const total = h.subs.reduce((a, sb) => a + sb.vs.length, 0);
+        const subs = h.subs.map((sb, j) => {
+          const sk = hk + '|' + j, sOpen = amrOpen.has(sk);
+          return sec(sk, sb.t, sb.vs.length, sOpen, sOpen ? `<div class="amr-list">${sb.vs.map(card).join('')}</div>` : '').replace('class="amr-group', 'class="amr-group amr-sub');
+        }).join('');
+        return sec(hk, h.t, total, hOpen, hOpen ? `<div class="amr-subs">${subs}</div>` : '');
       }).join('');
     }
     function amrToggle(key) {
@@ -12928,7 +12942,14 @@ function pushInit() {
       if (!document.querySelector('.sci-page.open')) document.body.classList.remove('sci-lock');
     }
     function openAmr() { location.hash = '#/amr'; }
+    // the tile's আদেশ / নিষেধ buttons: open the page with that category selected
+    function openAmrCat(k) {
+      amrCat = k;
+      const s = document.getElementById('amrSearch'); if (s) s.value = '';
+      if (location.hash === '#/amr') showAmrPage(); else location.hash = '#/amr';
+    }
     function closeAmr() { location.hash = '#/'; }
+
 
     function showProgressPage() {
       const page = document.getElementById('tab-tracker');
@@ -13395,7 +13416,7 @@ function pushInit() {
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
       om.classList.add('x-om');
       window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home):not(.amr-home-btn)');
-      window.xAmrBtn = document.querySelector('#tab-timeline > button.amr-home-btn');
+      window.xAmrBtn = document.querySelector('#tab-timeline > .amr-home-btn');
       om.remove();
       const xt = document.createElement('div'); xt.id = 'xTiles'; xt.setAttribute('data-notr', ''); xh.after(xt);
       const oq = document.querySelector('#tab-timeline > .quick-row:not(.qr2)'); if (oq) oq.remove();
