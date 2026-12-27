@@ -1370,10 +1370,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.125', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.126', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.126', items: [
+        ['change', 'হোমের গ্রুপ-কার্ড ও তার নিচের কার্ডগুলো স্ক্রিন অনুযায়ী ২ বা ৩ কলামে সাজানো: ৯০০ পিক্সেল পর্যন্ত ২ কলাম, তার বেশি ৩ কলাম', 'Home group cards and the cards below them are in two columns on screens up to 900px, three columns above'],
+      ] },
       { d: '2026-12-27', v: '1.63.125', items: [
         ['change', 'জিজ্ঞাসার প্রবন্ধ ও বিষয়ের তালিকা এখন পুরো প্রস্থ জুড়ে দেখায়', 'Ask article and topic lists now use the full width'],
       ] },
