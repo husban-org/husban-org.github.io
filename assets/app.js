@@ -8622,8 +8622,9 @@ const qFullAnalysis = (() => {
   const enabled = true;  // on every host; the ready set in tadabbur/index.json decides which verses show
   const BASE = 'tadabbur/';  // outside assets/: the service worker caches assets/ first, which would keep stale analysis
   const cache = new Map();
+  const dataVersion = Date.now();
   const getJSON = path => {
-    if (!cache.has(path)) cache.set(path, fetch(BASE + path, { cache: 'no-cache' })
+    if (!cache.has(path)) cache.set(path, fetch(BASE + path + '?v=' + dataVersion, { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error('not found: ' + path); return r.json(); })
       .catch(e => { cache.delete(path); throw e; }));
     return cache.get(path);
