@@ -1367,10 +1367,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.121', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.122', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.122', items: [
+        ['fix', 'কুরআনের বিষয়/সূরা/পারা ট্যাবের সারি এখন মাউস ধরে টেনে পাশে সরানো যায় (PC)', 'On PC, the tab rows can be dragged sideways with the mouse'],
+      ] },
       { d: '2026-12-27', v: '1.63.121', items: [
         ['new', 'আদেশ-নিষেধ সূচি নতুন করে সাজানো: ৯০টি বিষয় ১২টি শিরোনামের ভেতরে; প্রতিটি আয়াতের নিচে নিয়মের শিরোনাম', 'The আদেশ-নিষেধ index is rebuilt: 90 topics under 12 headings, with a rule title under each verse'],
         ['change', 'আদেশ ট্যাবে শুধু আল্লাহর আদেশের ভাষা আছে এমন আয়াত; নিষেধের আয়াত নিষেধ ট্যাবে', 'The আদেশ tab now holds only verses with a command in their wording; prohibitions are under নিষেধ'],
@@ -6840,6 +6843,36 @@ async function oaSync() {
     }
     document.addEventListener('pointerdown', e => { const m = document.getElementById('qMenu'); if (m && !m.contains(e.target) && !e.target.closest('.q-menu-b')) qMenuClose(); }, true);
     document.addEventListener('scroll', e => { if (e.target && e.target.id === 'qPage') qMenuClose(); }, true);
+    // PC: a chip row (.sci-chips, e.g. #qTabs) scrolls sideways when dragged with the mouse; touch already scrolls.
+    // A drag is not a tab click: the click that follows a moved drag is swallowed.
+    (function chipRowDrag() {
+      let row = null, startX = 0, startLeft = 0, moved = false, swallowClick = false;
+      document.addEventListener('pointerdown', e => {
+        swallowClick = false;
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        const r = e.target.closest && e.target.closest('.sci-chips');
+        if (!r || r.scrollWidth <= r.clientWidth) return;
+        row = r; startX = e.clientX; startLeft = r.scrollLeft; moved = false;
+      }, true);
+      document.addEventListener('pointermove', e => {
+        if (!row) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) < 5) return;
+        if (!moved) { moved = true; row.classList.add('chips-dragging'); }
+        row.scrollLeft = startLeft - dx;
+      });
+      const end = () => {
+        if (!row) return;
+        if (moved) swallowClick = true;
+        row.classList.remove('chips-dragging'); row = null;
+      };
+      document.addEventListener('pointerup', end, true);
+      document.addEventListener('pointercancel', end, true);
+      document.addEventListener('click', e => {
+        if (!swallowClick) return;
+        swallowClick = false; e.stopPropagation(); e.preventDefault();
+      }, true);
+    })();
 
     function qDockGo(k) {
       qMenuClose();
