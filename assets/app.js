@@ -1144,7 +1144,10 @@
       if (typeof qv !== 'undefined') qv.returnModalScroll = b ? b.scrollTop : 0;
       closeModal('xModal'); closeModal('aboutModal'); closeModal('weeklyModal'); closeModal('refModal');
       if (typeof smrStop === 'function') smrStop(); document.getElementById('qPage')?.classList.remove('smr-open');
-      const sp = document.getElementById('xSplash'); if (sp) sp.remove(); openQuran(n, a);
+      const sp = document.getElementById('xSplash'); if (sp) sp.remove();
+      // opened from the আদেশ-নিষেধ page: close that page, and let the reader's back button return to it
+      if (document.getElementById('tab-amr')?.classList.contains('open')) { hideAmrPage(); window.__amrReturn = '#/quran/' + n + '/' + a; }
+      openQuran(n, a);
     }
 
     let xTick = null, xAsmaTimer = null;
@@ -1367,10 +1370,13 @@
 
 
     // ----- version and update timeline (add a new entry at the top every release) -----
-    const HUSBAN_VERSION = '1.63.122', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
+    const HUSBAN_VERSION = '1.63.123', HUSBAN_BETA = () => L(' (বেটা)', ' (Beta)'), HUSBAN_DATE = ['২৭ ডিসেম্বর ২০২৬', '27 December 2026'];
 
     // each day: date key, version given that day (only from 1.20, when numbering began), and what came [type, bn, en]
     const HUSBAN_LOG = [
+      { d: '2026-12-27', v: '1.63.123', items: [
+        ['fix', 'আদেশ-নিষেধ থেকে আয়াত খুললে কুরআনের পেছনের বাটন আবার আদেশ-নিষেধ পেজে ফেরায়', 'Opening a verse from আদেশ-নিষেধ: the Quran back button returns to that page'],
+      ] },
       { d: '2026-12-27', v: '1.63.122', items: [
         ['fix', 'কুরআনের বিষয়/সূরা/পারা ট্যাবের সারি এখন মাউস ধরে টেনে পাশে সরানো যায় (PC)', 'On PC, the tab rows can be dragged sideways with the mouse'],
       ] },
@@ -6367,7 +6373,9 @@ async function oaSync() {
         qBackToSearch();
         return;
       }
+      const amrBack = !!window.__amrReturn && location.hash === window.__amrReturn; window.__amrReturn = null;
       closeQuran();
+      if (amrBack) location.replace('#/amr');
     }
 
     function qBackToSearch() {
