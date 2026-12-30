@@ -2146,6 +2146,28 @@ html[data-theme="dark"] #tabAsk .bottom-nav { box-shadow: none; }
 
 #tabAsk .ak-note-mic { border: 0; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--muted); width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
+#tabAsk .ak-note-tools { display: inline-flex; align-items: center; gap: 6px; }
+
+#tabAsk #akNoteSheet { box-sizing: border-box; width: min(100%, 560px); max-width: none; height: min(88dvh, 720px); max-height: none; margin: auto auto 0; padding: 0; background: var(--surface); color: var(--text); border: 0; border-radius: 24px 24px 0 0; overscroll-behavior: contain; flex-direction: column; }
+
+#tabAsk #akNoteSheet[open] { display: flex; animation: askNoteSheetIn .23s ease-out; }
+
+#tabAsk #akNoteSheet::backdrop { background: #0009; }
+
+@keyframes askNoteSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+#tabAsk .ak-ns-head { padding: 8px 16px 10px; border-bottom: 1px solid var(--border); }
+
+#tabAsk .ak-ns-handle { display: block; margin: 0 auto 10px; width: 36px; height: 4px; border-radius: 99px; background: var(--surface-3); }
+
+#tabAsk .ak-ns-row { display: flex; align-items: center; gap: 8px; }
+
+#tabAsk .ak-ns-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; }
+
+#tabAsk #akNoteSheet textarea { flex: 1; width: 100%; box-sizing: border-box; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; line-height: 1.7; resize: none; outline: none; padding: 14px 16px max(18px, env(safe-area-inset-bottom)); height: auto !important; }
+
+@media (prefers-reduced-motion: reduce) { #tabAsk #akNoteSheet[open] { animation: none; } }
+
 #tabAsk .ak-note-mic.on { background: var(--cyan); color: #000f2f; }
 
 #tabAsk .ak-q-note textarea { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.98rem; line-height: 1.6; resize: none; outline: none; min-height: 52px; display: block; box-sizing: border-box; }

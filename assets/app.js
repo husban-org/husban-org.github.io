@@ -5191,7 +5191,7 @@ async function oaSync() {
     // ---------- notes on verses ----------
     function qNotes() { const s = qSt(); if (!s.notes) s.notes = {}; return s.notes; }
 
-    function qNoteBox(n, a) { const v = (qNotes()[n + ':' + a] || {}).t || ''; return `<div class="q-note-h"><label class="q-note-l"><span class="ms ms-sm">edit_note</span>${L('আমার নোট', 'My note')}</label><button type="button" class="q-note-mic" onclick="qNoteVoice(${n}, ${a}, this)" aria-label="${L('ভয়েসে লিখুন', 'Dictate')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><textarea rows="2" maxlength="2000" placeholder="${L('এই আয়াত নিয়ে আপনার ভাবনা লিখুন', 'Write your thoughts on this verse')}" oninput="qNoteSave(${n}, ${a}, this)">${qEsc(v)}</textarea>`; }
+    function qNoteBox(n, a) { const v = (qNotes()[n + ':' + a] || {}).t || ''; return `<div class="q-note-h"><label class="q-note-l"><span class="ms ms-sm">edit_note</span>${L('আমার নোট', 'My note')}</label><span class="q-note-tools"><button type="button" class="q-note-mic" onclick="qNoteExpand(${n}, ${a})" aria-label="${L('বড় করে লিখুন', 'Expand note')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button type="button" class="q-note-mic" onclick="qNoteVoice(${n}, ${a}, this)" aria-label="${L('ভয়েসে লিখুন', 'Dictate')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></span></div><textarea rows="2" maxlength="2000" placeholder="${L('এই আয়াত নিয়ে আপনার ভাবনা লিখুন', 'Write your thoughts on this verse')}" oninput="qNoteSave(${n}, ${a}, this)">${qEsc(v)}</textarea>`; }
 
     function qNoteToggle(n, a, btn) { const host = btn && btn.closest('.q-ayah, .x-verse'), box = host ? host.querySelector('.q-note') : document.getElementById('qnt' + n + '_' + a); if (!box) return; if (box.innerHTML && !qNotes()[n + ':' + a]) { if (qv.nrec) { try { qv.nrec.stop(); } catch (e) { } } box.innerHTML = ''; return; } if (!box.innerHTML) box.innerHTML = qNoteBox(n, a); const t = box.querySelector('textarea'); qNoteFit(t); t.focus(); }
 
@@ -5202,6 +5202,24 @@ async function oaSync() {
       document.querySelectorAll('[data-n="' + n + '"][data-a="' + a + '"] .q-note textarea').forEach(t => { t.value = N[k].t; qNoteFit(t); });
       saveState();
     }
+
+    // the note in a bottom sheet: a roomy place to write or dictate
+    function qNoteExpand(n, a) {
+      const old = document.getElementById('q-note-sheet'); if (old) old.remove();
+      const d = document.createElement('dialog'); d.id = 'q-note-sheet';
+      const v = (qNotes()[n + ':' + a] || {}).t || '';
+      d.innerHTML = `<div class="qns-head"><span class="qns-handle"></span><div class="qns-row"><strong class="qns-title"><span class="ms">edit_note</span>${L('আমার নোট', 'My note')} · ${qRef(n, a)}</strong><button type="button" class="q-note-mic" onclick="qNoteVoice(${n}, ${a}, this)" aria-label="${L('ভয়েসে লিখুন', 'Dictate')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="q-note-mic" onclick="qNoteSheetClose()" aria-label="${L('বন্ধ', 'Close')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><textarea maxlength="2000" placeholder="${L('এই আয়াত নিয়ে আপনার ভাবনা লিখুন', 'Write your thoughts on this verse')}" oninput="qNoteSave(${n}, ${a}, this)">${qEsc(v)}</textarea>`;
+      d.addEventListener('click', e => { if (e.target === d) d.close(); });
+      d.addEventListener('close', () => {
+        if (qv.nrec) { try { qv.nrec.stop(); } catch (e) { } }
+        const val = (qNotes()[n + ':' + a] || {}).t || '';
+        document.querySelectorAll('[data-n="' + n + '"][data-a="' + a + '"] .q-note textarea').forEach(t => { t.value = val; qNoteFit(t); });
+        d.remove();
+      });
+      document.body.appendChild(d); d.showModal();
+      const t = d.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+    }
+    function qNoteSheetClose() { const d = document.getElementById('q-note-sheet'); if (d) d.close(); }
 
     function qNoteMicSet(btn, on) {
       btn.classList.toggle('on', on);
@@ -5214,7 +5232,7 @@ async function oaSync() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { showToast(L('এই ব্রাউজারে ভয়েস লেখা চলে না। কিবোর্ডের মাইক ব্যবহার করুন।', 'Voice typing is not supported in this browser. Use the keyboard microphone.'), 'info'); return; }
       if (qv.nrec) { try { qv.nrec.stop(); } catch (e) { } return; }
-      const box = btn.closest('.q-note'), t = box && box.querySelector('textarea'); if (!t) return;
+      const box = btn.closest('.q-note, #q-note-sheet'), t = box && box.querySelector('textarea'); if (!t) return;
       if (qv.rec) { try { qv.rec.stop(); } catch (e) { } }
       const base = t.value, sep = base && !/\s$/.test(base) ? ' ' : '';
       const r = qv.nrec = new SR(); r.lang = LANG === 'en' ? 'en-US' : 'bn-BD'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
@@ -5650,20 +5668,12 @@ async function oaSync() {
       return a < Q_META[n - 1].v;
     }
 
-    // the study's finish buttons only show while the action's time period is on; outside it the verses still open and can be read
-    function qpIsNow(actId) {
-      const per = actId ? TIMELINE_PERIODS.find(p => (p.actions || []).some(a => a.id === actId)) : null;
-      if (!per || !latestSolarToday) return true;
-      const now = getBDNow(), act = getActivePeriod(latestSolarToday, now.getHours() * 60 + now.getMinutes());
-      return !act.gap && act.id === per.id;
-    }
-
     function qpFoot() {
       const d = qpToday(); if (!d || !d.n) return ''; const k = dateKey(getBDNow()), act = qv.qpAct, seen = Math.min((typeof qpSeen === 'function' ? qpSeen() : []).length, d.n), ok = act ? !!(state.checks[k] || {})[act] : !!d.d;
-      const timeNow = qpIsNow(act);
-      if (ok) return !timeNow ? '' : `<button type="button" class="qp-prog done qp-donebtn" onclick="qpGoHome()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button>`;
+      // the finish buttons stay even after the action's time has passed; once an action is taken they are gone
+      if (ok) return '';
       const more = qpCanMore(d) ? `<div class="qp-more-row"><button type="button" class="qp-more" onclick="qpAddVerse()"><span class="ms ms-sm">add</span><span>${L('আরো একটি আয়াত পড়ুন', 'Read one more verse')}</span></button><button type="button" class="info-btn solo" onclick="qpMoreInfo()" title="${L('তথ্য', 'Info')}" aria-label="${L('তথ্য', 'Info')}"><span class="ms">info</span></button></div>` : '';
-      return `<div class="qp-prog">${more}<div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়েছেন`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div>${timeNow ? `<small>${L('সত্যিই আয়াতগুলো পড়া শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'When you have truly finished reading the verses, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div>` : ''}</div>`;
+      return `<div class="qp-prog">${more}<div class="qp-prog-t"><span class="ms ms-sm">auto_stories</span><span>${L(`${toBn(seen)}/${toBn(d.n)}টি আয়াত পড়েছেন`, `${seen} of ${d.n} verses read`)}</span></div><div class="qp-prog-bar"><i style="width:${seen / d.n * 100}%"></i></div><small>${L('সত্যিই আয়াতগুলো পড়া শেষ হলে নিচের আলহামদুলিল্লাহ বাটনে চাপ দিন।', 'When you have truly finished reading the verses, tap the Alhamdulillah button below.')}</small><div class="qp-foot-btns"><button type="button" class="qp-prog done qp-donebtn" onclick="qpDone()"><span class="ms ms-sm">check_circle</span><span>${L('আলহামদুলিল্লাহ্‌, শেষ করলাম', 'Alhamdulillah, finished')}</span></button><button type="button" class="qp-prog qp-repbtn" onclick="qpRepeat()"><span class="ms ms-sm">replay</span><span>${L('আগামীকালও এই আয়াতগুলো পড়তে চাই', 'I want to read these verses again tomorrow')}</span></button></div></div>`;
     }
 
     // one tap on "finished": today is counted and we land on the app home, not the Quran index

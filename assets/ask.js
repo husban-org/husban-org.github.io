@@ -2045,7 +2045,7 @@ qStudy = (() => {
     return out;
   }
   function noteBoxHTML(key) {
-    return '<div class="ak-q-note-h"><label class="ak-q-note-l"><span class="ak-ms ak-ms-sm">edit_note</span>আমার নোট</label><button type="button" class="ak-note-mic" data-note-mic aria-label="ভয়েসে লিখুন"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><textarea rows="2" maxlength="2000" placeholder="এই আয়াত নিয়ে আপনার ভাবনা লিখুন">' + esc(noteOf(key)) + '</textarea>';
+    return '<div class="ak-q-note-h"><label class="ak-q-note-l"><span class="ak-ms ak-ms-sm">edit_note</span>আমার নোট</label><span class="ak-note-tools"><button type="button" class="ak-note-mic" data-note-expand aria-label="বড় করে লিখুন"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button type="button" class="ak-note-mic" data-note-mic aria-label="ভয়েসে লিখুন"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></span></div><textarea rows="2" maxlength="2000" placeholder="এই আয়াত নিয়ে আপনার ভাবনা লিখুন">' + esc(noteOf(key)) + '</textarea>';
   }
   function appendNote(key, text) {
     var cur = noteOf(key);
@@ -2056,6 +2056,25 @@ qStudy = (() => {
     syncVerseBtns(key);
   }
   var noteRec = null;
+  // the note in a bottom sheet: a roomy place to write or dictate
+  function openNoteSheet(key) {
+    var old = document.getElementById('akNoteSheet'); if (old) old.remove();
+    var d = document.createElement('dialog'); d.id = 'akNoteSheet'; d.dataset.verse = key;
+    var v = DATA.ayahs[key];
+    d.innerHTML = '<div class="ak-ns-head"><span class="ak-ns-handle"></span><div class="ak-ns-row"><strong class="ak-ns-title"><span class="ak-ms">edit_note</span>আমার নোট · ' + esc(v ? verseLabel(v) : key) + '</strong>' +
+      '<button type="button" class="ak-note-mic" data-note-mic aria-label="ভয়েসে লিখুন"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' +
+      '<button type="button" class="ak-note-mic" data-note-sheet-close aria-label="বন্ধ"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
+      '<textarea maxlength="2000" placeholder="এই আয়াত নিয়ে আপনার ভাবনা লিখুন">' + esc(noteOf(key)) + '</textarea>';
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-note-sheet-close]')) d.close(); });
+    d.addEventListener('close', function () {
+      if (noteRec) { try { noteRec.stop(); } catch (e) {} }
+      var val = noteOf(key);
+      $$('.ak-q-ayah[data-verse="' + key + '"] .ak-q-note textarea').forEach(function (t) { t.value = val; noteFit(t); });
+      d.remove();
+    });
+    askRoot.appendChild(d); d.showModal();
+    var t = d.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  }
   function setNoteMic(btn, on) {
     btn.classList.toggle('on', on);
     btn.innerHTML = (on ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>') + '';
@@ -2066,7 +2085,7 @@ qStudy = (() => {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { showToast('এই ব্রাউজারে ভয়েস লেখা চলে না। কিবোর্ডের মাইক ব্যবহার করুন।'); return; }
     if (noteRec) { try { noteRec.stop(); } catch (e) {} return; }
-    var box = btn.closest('.ak-q-note'), t = box && box.querySelector('textarea'); if (!t) return;
+    var box = btn.closest('.ak-q-note, #akNoteSheet'), t = box && box.querySelector('textarea'); if (!t) return;
     var base = t.value, sep = base && !/\s$/.test(base) ? ' ' : '';
     var r = noteRec = new SR(); r.lang = 'bn-BD'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
     r.onstart = function () { setNoteMic(btn, true); };
@@ -2691,6 +2710,8 @@ qStudy = (() => {
       }
       return;
     }
+    var nExp = e.target.closest('[data-note-expand]');
+    if (nExp) { var nh = nExp.closest('.ak-q-ayah'); if (nh && nh.dataset.verse) openNoteSheet(nh.dataset.verse); return; }
     var nMic = e.target.closest('[data-note-mic]');
     if (nMic) { noteVoice(nMic); return; }
     var msFull = e.target.closest('[data-memsel-full]');
@@ -2758,8 +2779,8 @@ qStudy = (() => {
 
   document.addEventListener('input', function (e) {
     var t = e.target;
-    if (!t.matches || !t.matches('.ak-q-note textarea')) return;
-    var host = t.closest('.ak-q-ayah');
+    if (!t.matches || !t.matches('.ak-q-note textarea, #akNoteSheet textarea')) return;
+    var host = t.closest('.ak-q-ayah, #akNoteSheet');
     var key = host && host.dataset.verse;
     if (!key) return;
     var val = t.value.slice(0, 2000);

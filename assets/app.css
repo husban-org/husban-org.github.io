@@ -1060,6 +1060,16 @@
     .q-note-l { display: flex; align-items: center; gap: 5px; font-size:14px; color: var(--muted); margin-bottom: 4px; }
     .q-note-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; } .q-note-h .q-note-l { margin-bottom: 0; font-weight: 700; font-size: 16px; }
     .q-note-mic { border: 0; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--muted); width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .q-note-tools { display: inline-flex; align-items: center; gap: 6px; }
+    #q-note-sheet { box-sizing: border-box; width: min(100%, 560px); max-width: none; height: min(88dvh, 720px); max-height: none; margin: auto auto 0; padding: 0; background: var(--surface); color: var(--text); border: 0; border-radius: 24px 24px 0 0; overscroll-behavior: contain; flex-direction: column; }
+    #q-note-sheet[open] { display: flex; animation: demo-slide .23s ease-out; }
+    #q-note-sheet::backdrop { background: #0009; }
+    #q-note-sheet .qns-head { padding: 8px 16px 10px; border-bottom: 1px solid var(--border); }
+    #q-note-sheet .qns-handle { display: block; margin: 0 auto 10px; width: 36px; height: 4px; border-radius: 99px; background: var(--surface-3); }
+    #q-note-sheet .qns-row { display: flex; align-items: center; gap: 8px; }
+    #q-note-sheet .qns-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; }
+    #q-note-sheet textarea { flex: 1; width: 100%; box-sizing: border-box; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; line-height: 1.7; resize: none; outline: none; padding: 14px 16px max(18px, env(safe-area-inset-bottom)); height: auto !important; }
+    @media (prefers-reduced-motion: reduce) { #q-note-sheet[open] { animation: none; } }
     .q-note-mic.on { background: var(--cyan); color: #000f2f; }
     .q-note textarea { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size:16px; line-height: 1.6; resize: none; outline: none; min-height: 52px; display: block; }
     /* memorised tracking: a whole verse or just a chosen part of it */
