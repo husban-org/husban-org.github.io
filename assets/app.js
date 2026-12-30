@@ -6799,7 +6799,7 @@ async function oaSync() {
     // the same verse card the reader uses, without ruku marks or quiz, for other pages (ids get a prefix so the reader's own stay unique)
     function qVerseCard(n, a, d, hideStudy, opts) {
       const m = Object.assign({}, Q_META[n - 1], { r: [], j: [], v: 0 });
-      return qVerse(n, a, m, d, Object.assign({ hideStudy: !!hideStudy, goQuran: true }, opts)).replace(/ id="(qa|qbm|qnb|qnt|qtdb)(\d+_\d+)"/g, ' id="dh$1$2"');
+      return qVerse(n, a, m, d, Object.assign({ hideStudy: !!hideStudy, goQuran: true, plain: true }, opts)).replace(/ id="(qa|qbm|qnb|qnt|qtdb)(\d+_\d+)"/g, ' id="dh$1$2"');
     }
     // every verse in the app comes from here: same card, same translations, same font size as the reader
     const qVerseKeys = ns => ns.flatMap(n => [n, ...qTrOn().filter(k => k !== 'mk').map(k => k + n)]);
@@ -6814,22 +6814,22 @@ async function oaSync() {
 
     function qVerse(n, a, m, d, opts = {}) {
       const s = qSt(), w = d.w[a - 1], ri = m.r.indexOf(a), jz = (m.j || []).find(x => x[0] === a), sj = (m.s || []).includes(a), on = qInAny(n + ':' + a), mem = qMemGet(n, a);
-       let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = opts.coreAr ? qHamdWordClass(n, a, wi, opts.coreAr, opts.coreOn) : (typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''); words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${qFontAr(w[i])}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
+       let words = ''; for (let i = 0; i < w.length; i += 2) { const wi = i / 2, wa = qWordAttr(d, a, wi), hc = opts.coreAr ? qHamdWordClass(n, a, wi, opts.coreAr, opts.coreOn) : (!opts.plain && typeof qHamdWordClass === 'function' ? qHamdWordClass(n, a, wi) : ''); words += `<span class="q-w${wa[1]}${hc}${qMemIn(mem, wi) ? ' q-memw' : ''}" data-li="${wa[0]}" role="button" tabindex="0" onclick="qWord(${n}, ${a}, ${wi})"><span class="q-w-ar" lang="ar">${qFontAr(w[i])}</span><span class="q-w-pr" data-notr>${prFor(w[i], a)}</span><span class="q-w-bn">${qEsc(qWordBn(d, a, wi))}</span></span>`; }
       const end = `<span class="q-end" lang="ar">${qArNum(a)}</span>`;
        const tdBtn = opts.hideStudy ? '' : qStudy.button(n, a);
-       const faBtn = opts.hideStudy ? '' : qFullAnalysis.slot(n, a);
+       const faBtn = opts.hideStudy || opts.hideFa ? '' : qFullAnalysis.slot(n, a);
        const goBtn = opts.goQuran ? `<button type="button" class="q-td-btn q-go" onclick="xGoVerse(${n}, ${a})" aria-label="${L('কুরআন অ্যাপে এই আয়াত খুলুন', 'Open this verse in the Quran app')}"><span class="ms ms-sm">menu_book</span></button>` : '';
       return (jz && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark q-juz"><span class="ms ms-sm">menu_book</span>${L(`পারা ${toBn(jz[1])}`, `Juz ${jz[1]}`)}</div>` : '') +
          (ri >= 0 && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
         `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>` +
         qActs(n, a, on) + `</div>` +
-          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || faBtn || goBtn || sj ? `<div class="q-td-row">${tdBtn}${faBtn}${goBtn}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
+          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || faBtn || goBtn || sj ? `<div class="q-td-row">${tdBtn}${faBtn}${goBtn}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage && !opts.plain ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
     }
 
     function qTrHtml(n, a, d, opts) {
       if (opts && opts.coreOn && opts.coreBn) return `<div class="q-trs"><div class="q-tr1"><p class="q-tr">${qEsc(opts.coreBn)}</p><small class="q-trn">${opts.coreLabel || L('মূল অংশের অনুবাদ', 'Core part translation')}</small></div></div>`;
-      if (qv.hamdPage && qHamdOnly && typeof qHamdTranslationHtml === 'function') return qHamdTranslationHtml();
+      if (qv.hamdPage && qHamdOnly && !(opts && opts.plain) && typeof qHamdTranslationHtml === 'function') return qHamdTranslationHtml();
       const tag = k => { const t = Q_TRS.find(x => x[0] === k); return `<small class="q-trn">${L(t[1], t[2])}</small>`; };
       let on = qTrOn().filter(k => k === 'mk' || k === 'if' || qv.cache[k + n]);
       on = on.filter(k => String(qTrText(n, a, k, d) || '').trim());
@@ -8246,31 +8246,40 @@ const qStudy = (() => {
     sheet.classList.remove('is-detail');
     sheet.classList.add('is-menu');
     sheetTitle.textContent=L('গভীরে যান','Go deeper');
-    titleIcon.hidden=true; backBtn.hidden=true;
+    titleIcon.hidden=true; backBtn.hidden=!stack.length;
     profileSubtitle.hidden=true;
     menu.hidden=false;
     details.hidden=true;
     details.replaceChildren();
     sheet.scrollTop=0;
   }
+  let stack=[]; // views left behind when "গভীরে যান" is pressed on a verse inside the sheet
   function open(n,a,element) {
     if(!init()) return;
-    if(sheet.open) return;
-    if (typeof hPushView === 'function') hPushView('q-study', 'q-study-sheet', sheet.scrollTop);
-    selectedRef=n+':'+a;
-    const features=available(selectedRef);
+    const nested=sheet.open;
+    const features=available(n+':'+a);
     if(!features.length) return;
-    trigger=element;
-    trigger.setAttribute('aria-expanded','true');
+    if(nested && n+':'+a===selectedRef){ showMenu(); sheetBody.scrollTop=0; menu.querySelector('button').focus({preventScroll:true}); return; } // the verse the sheet is already about: back to its menu
+    if(nested) stack.push({ref:selectedRef,active,activeId,trail:trail.slice(),detail:sheet.classList.contains('is-detail')});
+    else {
+      if (typeof hPushView === 'function') hPushView('q-study', 'q-study-sheet', sheet.scrollTop);
+      trigger=element;
+      trigger.setAttribute('aria-expanded','true');
+    }
+    selectedRef=n+':'+a;
+    buildMenu(features);
+    showMenu();
+    if(nested){ sheetBody.scrollTop=0; menu.querySelector('button').focus({preventScroll:true}); return; }
+    sheet.showModal();
+    menu.querySelector('button').focus({preventScroll:true});
+  }
+  function buildMenu(features) {
     menu.innerHTML=features.map(key=>{
       const [title,english,icon]=cards[key];
       return '<button type="button" class="study-feature-card" data-feature="'+key+'"><span class="ms ms-sm" aria-hidden="true">'+icon+
         '</span><strong>'+title+'</strong><span class="study-english" lang="en">'+english+'</span><small class="study-count">'+
         bn(hits(selectedRef,key))+'টি ফল</small></button>';
     }).join('');
-    showMenu();
-    sheet.showModal();
-    menu.querySelector('button').focus({preventScroll:true});
   }
   const asciiDigits = v => String(v).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
   // every verse a lesson points to: its own related list plus the verses named in its source line
@@ -8350,6 +8359,11 @@ const qStudy = (() => {
   const goBack=()=>{
     const prev=trail.pop();
     if(prev){openFeature(prev[0],prev[1]);return;}
+    if(sheet.classList.contains('is-menu') && stack.length){
+      const s=stack.pop(); selectedRef=s.ref; buildMenu(available(s.ref));
+      if(s.detail){ trail=s.trail; openFeature(s.active,s.activeId); } else showMenu();
+      return;
+    }
     showMenu();
     (menu.querySelector('[data-feature="'+active+'"]') || close).focus({preventScroll:true});
   };
@@ -8363,7 +8377,7 @@ const qStudy = (() => {
     if(event.clientY<bounds.top || event.clientX<bounds.left || event.clientX>bounds.right) sheet.close();
   });
   sheet.addEventListener('close',()=>{
-    trigger?.setAttribute('aria-expanded','false');
+    stack=[]; trigger?.setAttribute('aria-expanded','false');
     if(trigger?.isConnected) trigger.focus({preventScroll:true});
   });
 
@@ -8391,7 +8405,7 @@ const qStudy = (() => {
     const studyTr = ref => { const [n,a]=split(ref), d=qData(n); const t=qTrOn().map(k=>qTrText(n,a,k,d)).filter(Boolean); return (t.length?t:[d.t[a-1]]).map(x=>'<p class="study-translation">'+esc(x)+'</p>'+studyTranslationSource()).join(''); };
     const verseStep = ref => {
       const [n,a] = split(ref), d = qData(n);
-      return '<li class="study-context-step study-reader-step">'+qVerseCard(n,a,d,true)+'</li>';
+      return '<li class="study-context-step study-reader-step">'+qVerseCard(n,a,d,false,{hideFa:true})+'</li>';
     };
     const verseTimeline = items => '<ol class="study-verse-timeline">'+items.join('')+'</ol>';
     const compact = ref => {
@@ -8516,7 +8530,7 @@ const qStudy = (() => {
         '<h4>'+esc(passage.title_bn || section.heading_bn)+'</h4>'+passage.verses.map(verse =>
           '<div class="study-ruling-verse">'+((() => {
             const [n,a] = split(verse.ref), d = qData(n);
-            return d ? qVerseCard(n,a,d,true) : referencePill(verse.ref);
+            return d ? qVerseCard(n,a,d,false,{hideFa:true}) : referencePill(verse.ref);
           })())+'</div>').join('')+'</li>');
       return '<section class="study-feature-section"><h3 tabindex="-1" data-profile-section="'+esc(section.id)+'"><span class="ms ms-sm" aria-hidden="true">menu_book</span>'+esc(section.heading_bn)+'</h3><div class="study-reading-card">'+verseTimeline(items)+'</div></section>';
     }).join('');
@@ -14908,3 +14922,11 @@ try { pushInit(); } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watch(document); });
   else watch(document);
 })();
+
+// owner comment (tab 178): copying a selection inside the word-by-word block gives only the Arabic, words joined by a space (the gloss is user-select:none in CSS)
+document.addEventListener('copy', function (e) {
+  var s = getSelection(); if (!s || s.isCollapsed || !s.anchorNode) return;
+  var n = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement;
+  if (!n || !n.closest('.q-words')) return;
+  e.clipboardData.setData('text/plain', s.toString().replace(/\s*\n\s*/g, ' ').trim()); e.preventDefault();
+});

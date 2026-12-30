@@ -3770,3 +3770,22 @@ body.has-tbn .q-tbnline { display: block; margin: 6px 0 10px; font-size: var(--t
 #faSheet .fa-tr { font-size: 16px; line-height: 1.75; color: var(--text); }
 #faSheet .fa-sheet-open { display: inline-block; margin-top: 16px; color: var(--fa-link); font-weight: 600; }
 #faSheet .fa-sheet-open:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+/* owner comment (tab 178): selecting Arabic words must copy only the Arabic, not the Bangla gloss or pronunciation under each word */
+.q-w-bn, .q-w-pr { -webkit-user-select: none; user-select: none; }
+
+/* owner comment (tab 178, #/dhikr/hamd): in dark mode the verse card, its action buttons and the "গভীরে যান" / open-in-Quran buttons had the same colour as the section card behind them, so no background showed. Light mode already has its own rules above */
+:root[data-theme="dark"] .dua-sec.open .dua-body .q-ayah { background: var(--surface-2); }
+:root[data-theme="dark"] .dua-sec.open .dua-body .q-ayah :is(.q-w, .q-acts .x-btn, .q-note, .q-ayah-top .badge, .q-td-btn, .q-td-row .q-go) { background: var(--surface-3); }
+:root[data-theme="dark"] .dua-sec.open .dua-body .q-ayah .q-w:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-3)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dua-sec.open .dua-body .q-ayah { background: var(--surface-2); }
+  :root:not([data-theme="light"]) .dua-sec.open .dua-body .q-ayah :is(.q-w, .q-acts .x-btn, .q-note, .q-ayah-top .badge, .q-td-btn, .q-td-row .q-go) { background: var(--surface-3); }
+  :root:not([data-theme="light"]) .dua-sec.open .dua-body .q-ayah .q-w:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-3)); }
+}
+
+/* owner comment (tab 179): in dark mode the "গভীরে যান" and open-in-Quran buttons of a verse card inside the Go deeper sheet had the sheet's own colour, so no background showed. Same colour as the other controls on that card (the words and action buttons) */
+:root[data-theme="dark"] #q-study-sheet .q-ayah :is(.q-td-btn, .q-td-row .q-go) { background: var(--surface-2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #q-study-sheet .q-ayah :is(.q-td-btn, .q-td-row .q-go) { background: var(--surface-2); }
+}
