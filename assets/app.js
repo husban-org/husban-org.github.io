@@ -5191,9 +5191,39 @@ async function oaSync() {
     // ---------- notes on verses ----------
     function qNotes() { const s = qSt(); if (!s.notes) s.notes = {}; return s.notes; }
 
-    function qNoteBox(n, a) { const v = (qNotes()[n + ':' + a] || {}).t || ''; return `<label class="q-note-l"><span class="ms ms-sm">edit_note</span>${L('আমার নোট', 'My note')}</label><textarea rows="2" maxlength="2000" placeholder="${L('এই আয়াত নিয়ে আপনার ভাবনা লিখুন', 'Write your thoughts on this verse')}" oninput="qNoteSave(${n}, ${a}, this)">${qEsc(v)}</textarea>`; }
+    function qNoteBox(n, a) { const v = (qNotes()[n + ':' + a] || {}).t || ''; return `<div class="q-note-h"><label class="q-note-l"><span class="ms ms-sm">edit_note</span>${L('আমার নোট', 'My note')}</label><button type="button" class="q-note-mic" onclick="qNoteVoice(${n}, ${a}, this)" aria-label="${L('ভয়েসে লিখুন', 'Dictate')}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><textarea rows="2" maxlength="2000" placeholder="${L('এই আয়াত নিয়ে আপনার ভাবনা লিখুন', 'Write your thoughts on this verse')}" oninput="qNoteSave(${n}, ${a}, this)">${qEsc(v)}</textarea>`; }
 
-    function qNoteToggle(n, a, btn) { const host = btn && btn.closest('.q-ayah, .x-verse'), box = host ? host.querySelector('.q-note') : document.getElementById('qnt' + n + '_' + a); if (!box) return; if (box.innerHTML && !qNotes()[n + ':' + a]) { box.innerHTML = ''; return; } if (!box.innerHTML) box.innerHTML = qNoteBox(n, a); const t = box.querySelector('textarea'); qNoteFit(t); t.focus(); }
+    function qNoteToggle(n, a, btn) { const host = btn && btn.closest('.q-ayah, .x-verse'), box = host ? host.querySelector('.q-note') : document.getElementById('qnt' + n + '_' + a); if (!box) return; if (box.innerHTML && !qNotes()[n + ':' + a]) { if (qv.nrec) { try { qv.nrec.stop(); } catch (e) { } } box.innerHTML = ''; return; } if (!box.innerHTML) box.innerHTML = qNoteBox(n, a); const t = box.querySelector('textarea'); qNoteFit(t); t.focus(); }
+
+    function qNoteAppend(n, a, text) {
+      const k = n + ':' + a, N = qNotes(), cur = (N[k] || {}).t || '';
+      N[k] = { t: ((cur.trim() ? cur.replace(/\s+$/, '') + '\n\n' : '') + text).slice(0, 2000), ts: Date.now() };
+      document.querySelectorAll('[id="qnb' + n + '_' + a + '"]').forEach(b => b.classList.add('on'));
+      document.querySelectorAll('[data-n="' + n + '"][data-a="' + a + '"] .q-note textarea').forEach(t => { t.value = N[k].t; qNoteFit(t); });
+      saveState();
+    }
+
+    function qNoteMicSet(btn, on) {
+      btn.classList.toggle('on', on);
+      btn.innerHTML = `${on ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'}`;
+      btn.setAttribute('aria-label', on ? L('থামান', 'Stop') : L('ভয়েসে লিখুন', 'Dictate'));
+    }
+
+    // dictate into the note: speech is added after what is already written
+    function qNoteVoice(n, a, btn) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(L('এই ব্রাউজারে ভয়েস লেখা চলে না। কিবোর্ডের মাইক ব্যবহার করুন।', 'Voice typing is not supported in this browser. Use the keyboard microphone.'), 'info'); return; }
+      if (qv.nrec) { try { qv.nrec.stop(); } catch (e) { } return; }
+      const box = btn.closest('.q-note'), t = box && box.querySelector('textarea'); if (!t) return;
+      if (qv.rec) { try { qv.rec.stop(); } catch (e) { } }
+      const base = t.value, sep = base && !/\s$/.test(base) ? ' ' : '';
+      const r = qv.nrec = new SR(); r.lang = LANG === 'en' ? 'en-US' : 'bn-BD'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+      r.onstart = () => qNoteMicSet(btn, true);
+      r.onresult = e => { let x = ''; for (let i = 0; i < e.results.length; i++) x += e.results[i][0].transcript; t.value = (base + sep + x.trim()).slice(0, 2000); qNoteSave(n, a, t); };
+      r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') showToast(L('মাইক্রোফোনের অনুমতি দিন', 'Allow the microphone'), 'info'); else if (e.error === 'no-speech') showToast(L('কিছু শোনা যায়নি', 'Nothing was heard'), 'info'); else if (e.error === 'network') showToast(L('ভয়েস সার্ভিসে সংযোগ যায়নি', 'Could not reach the voice service'), 'info'); };
+      r.onend = () => { if (qv.nrec === r) qv.nrec = null; qNoteMicSet(btn, false); };
+      try { r.start(); } catch (e) { qv.nrec = null; }
+    }
 
     function qNoteFit(t) { t.style.height = 'auto'; t.style.height = Math.min(320, t.scrollHeight + 2) + 'px'; }
 
@@ -5215,7 +5245,6 @@ async function oaSync() {
     function qMem() { if (!state.qm || !Array.isArray(state.qm.v)) state.qm = { v: [] }; return state.qm; }
     function qMemGet(n, a) { return qMem().v.find(x => x.n === n && x.a === a) || null; }
     function qMemIn(rec, i) { return !!rec && rec.t === 'part' && (rec.r || []).some(r => i >= r[0] && i <= r[1]); }
-    function qMemChip(rec) { const full = rec.t === 'full'; return `<span class="badge q-mem-chip q-td-btn"><span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}</span>`; }
 
     function qMemSet(n, a, t, r, txt) {
       const v = qMem().v, i = v.findIndex(x => x.n === n && x.a === a);
@@ -5237,18 +5266,6 @@ async function oaSync() {
       document.querySelectorAll('.q-ayah[data-n="' + n + '"][data-a="' + a + '"]').forEach(el => {
         el.classList.toggle('q-mem', full);
         el.classList.toggle('q-memp', !!rec && !full);
-        let row = el.querySelector('.q-td-row');
-        let chip = row ? row.querySelector('.q-mem-chip') : el.querySelector('.q-mem-chip');
-        if (rec) {
-          if (!row) {
-            row = document.createElement('div'); row.className = 'q-td-row';
-            const note = el.querySelector('.q-note');
-            if (note) el.insertBefore(row, note); else el.appendChild(row);
-          }
-          if (!chip) { chip = document.createElement('span'); chip.className = 'badge q-mem-chip q-td-btn'; }
-          if (chip.parentElement !== row) { const saj = row.querySelector('.q-sajda'); if (saj) row.insertBefore(chip, saj); else row.appendChild(chip); }
-          chip.innerHTML = `<span class="ms ms-sm">psychology</span>${full ? L('পুরো মুখস্থ', 'Fully memorized') : L('আংশিক মুখস্থ', 'Partly memorized')}`;
-        } else if (chip) chip.remove();
         const b = el.querySelector('.q-mm');
         if (b) { b.classList.toggle('on', !!rec); b.innerHTML = `<span class="ms ms-sm">psychology</span>`; }
         el.querySelectorAll('.q-words .q-w').forEach((wd, i) => wd.classList.toggle('q-memw', qMemIn(rec, i)));
@@ -5292,7 +5309,7 @@ async function oaSync() {
       const hits = [];
       ay.querySelectorAll('.q-words .q-w').forEach((wd, i) => { try { if (r0.intersectsNode(wd)) hits.push(i); } catch (e) { /* older browsers */ } });
       const ranges = hits.reduce((acc, i) => { const last = acc[acc.length - 1]; if (last && i === last[1] + 1) last[1] = i; else acc.push([i, i]); return acc; }, []);
-      qv.memSel = { n, a, r: ranges, txt: txt.slice(0, 400) };
+      qv.memSel = { n, a, r: ranges, txt: txt.slice(0, 400), note: txt.slice(0, 2000) };
       qMemSelShow(r0.getBoundingClientRect(), ranges.length > 0);
     }
 
@@ -5300,9 +5317,11 @@ async function oaSync() {
       const keep = qv.memSel, old = document.getElementById('qMemSel'); if (old) old.remove(); qv.memSel = keep;
       qMemStudyPause();
       const m = document.createElement('div'); m.id = 'qMemSel'; m.setAttribute('role', 'menu');
-      const saveLabel = hasWords ? L('নির্বাচিত অংশ মুখস্থ করুন', 'Save selected part') : L('নির্বাচিত লেখা মুখস্থ করুন', 'Save selected text');
-      m.innerHTML = `<button type="button" class="qmem-save" onclick="qMemSelSave()"><span class="ms">check_circle</span><span>${saveLabel}</span></button>` +
-        `<button type="button" onclick="qMemSelFull()"><span class="ms">done_all</span><span>${L('পুরো আয়াত', 'Whole verse')}</span></button>` +
+      const saveBtn = hasWords
+        ? `<button type="button" class="qmem-save" onclick="qMemSelSave()"><span class="ms">check_circle</span><span>${L('নির্বাচিত অংশ মুখস্থ করুন', 'Save selected part')}</span></button>`
+        : `<button type="button" class="qmem-save" onclick="qMemSelNote()"><span class="ms">edit_note</span><span>${L('নোটে সংরক্ষণ করুন', 'Save to note')}</span></button>`;
+      m.innerHTML = saveBtn +
+        (hasWords ? `<button type="button" onclick="qMemSelFull()"><span class="ms">done_all</span><span>${L('পুরো আয়াত', 'Whole verse')}</span></button>` : '') +
         `<button type="button" class="qmem-x" onclick="qMemSelHide()" aria-label="${L('বন্ধ', 'Close')}"><span class="ms">close</span></button>`;
       document.body.appendChild(m);
       const w = m.offsetWidth, h = m.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
@@ -5319,6 +5338,15 @@ async function oaSync() {
       const where = qRef(s.n, s.a);
       qMemSelHide(); qv.memSel = null; try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ }
       showToast(L(`${where} আংশিক মুখস্থ হিসেবে সংরক্ষণ হয়েছে`, `${where} saved as partly memorized`), 'check_circle');
+    }
+
+    // selected translation text goes into the verse's note
+    function qMemSelNote() {
+      const s = qv.memSel; if (!s || !s.note) return;
+      qNoteAppend(s.n, s.a, s.note);
+      const where = qRef(s.n, s.a);
+      qMemSelHide(); qv.memSel = null; try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ }
+      showToast(L(`${where} এর নোটে সংরক্ষণ হয়েছে`, `Saved to the note of ${where}`), 'edit_note');
     }
 
     function qMemSelFull() {
@@ -6785,7 +6813,7 @@ async function oaSync() {
          (ri >= 0 && !qv.hamdPage && !opts.hideMarks ? `<div class="q-mark"><span class="q-ain" lang="ar">ع</span>${L(`রুকু ${toBn(ri + 1)}`, `Ruku ${ri + 1}`)}<small>${L(`আয়াত ${toBn(a)} থেকে ${toBn((m.r[ri + 1] || m.v + 1) - 1)}`, `verses ${a} to ${(m.r[ri + 1] || m.v + 1) - 1}`)}</small>${qv.hamdPage ? '' : `<button type="button" class="q-mark-qz" onclick="qQuiz(${n}, ${ri})"><span class="ms ms-sm">quiz</span><span>${L('কুইজ', 'Quiz')}</span></button>`}</div>` : '') +
         `<div class="q-ayah${mem ? (mem.t === 'full' ? ' q-mem' : ' q-memp') : ''}" id="qa${n}_${a}" data-n="${n}" data-a="${a}"><div class="q-ayah-top"><span class="badge">${qRef(n, a)}</span>` +
         qActs(n, a, on) + `</div>` +
-          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || faBtn || goBtn || sj || mem ? `<div class="q-td-row">${tdBtn}${faBtn}${goBtn}${mem ? qMemChip(mem) : ''}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
+          `<div class="q-words" dir="rtl">${words}${end}</div><p class="q-plain" dir="rtl" lang="ar">${qArabic(d, a)} ${end}</p>${qTbTranslitHtml(n, a)}${qTrHtml(n, a, d, opts)}${tdBtn || faBtn || goBtn || sj ? `<div class="q-td-row">${tdBtn}${faBtn}${goBtn}${sj ? `<span class="badge q-sajda">${L('সিজদার আয়াত', 'Verse of prostration')}</span>` : ''}</div>` : ''}<div class="q-note" id="qnt${n}_${a}">${qv.hamdPage ? '' : (qNotes()[n + ':' + a] ? qNoteBox(n, a) : '')}</div></div>` +
         (a === m.v || m.r.includes(a + 1) ? qzCard(n, a === m.v ? m.r.length - 1 : m.r.indexOf(a + 1) - 1) : '');
     }
 

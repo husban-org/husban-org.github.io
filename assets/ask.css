@@ -2140,6 +2140,14 @@ html[data-theme="dark"] #tabAsk .bottom-nav { box-shadow: none; }
 
 #tabAsk .ak-q-note-l { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
 
+#tabAsk .ak-q-note-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+
+#tabAsk .ak-q-note-h .ak-q-note-l { margin-bottom: 0; font-weight: 700; font-size: 16px; }
+
+#tabAsk .ak-note-mic { border: 0; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--muted); width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+#tabAsk .ak-note-mic.on { background: var(--cyan); color: #000f2f; }
+
 #tabAsk .ak-q-note textarea { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 0.98rem; line-height: 1.6; resize: none; outline: none; min-height: 52px; display: block; box-sizing: border-box; }
 
 #tabAsk .ak-q-td { margin-top: 8px; }

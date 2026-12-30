@@ -1058,6 +1058,9 @@
     .q-acts .q-nb.on { background: var(--lime); color: #000f2f; }
     .q-note:empty { display: none; } .q-note { margin-top: 10px; background: var(--surface-2); border-radius: 14px; padding: 8px 12px 10px; }
     .q-note-l { display: flex; align-items: center; gap: 5px; font-size:14px; color: var(--muted); margin-bottom: 4px; }
+    .q-note-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; } .q-note-h .q-note-l { margin-bottom: 0; font-weight: 700; font-size: 16px; }
+    .q-note-mic { border: 0; background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--muted); width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .q-note-mic.on { background: var(--cyan); color: #000f2f; }
     .q-note textarea { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size:16px; line-height: 1.6; resize: none; outline: none; min-height: 52px; display: block; }
     /* memorised tracking: a whole verse or just a chosen part of it */
     .q-mem-chip { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--cyan) 30%, var(--surface-3)); color: var(--text); font-size:14px; font-weight: normal; padding: 3px 9px; }
