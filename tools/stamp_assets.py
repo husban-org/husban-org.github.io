@@ -26,6 +26,7 @@ INDEX = ROOT / 'index.html'
 # files whose content changes the URL of another file
 DEPENDS = {
     'assets/ask.js': ['assets/ask.js', 'assets/ask-data.json', 'assets/ask-manifest.json'],
+    'assets/qva.js': ['assets/qva.js', 'assets/qva-data.json'],
 }
 
 

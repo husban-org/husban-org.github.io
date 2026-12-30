@@ -1,5 +1,5 @@
 /* The release builder replaces the revision using the public file checksums. */
-const SHELL = 'husban-shell-ca33cc490c';
+const SHELL = 'husban-shell-4a9a7807ee';
 const QURAN = 'husban-quran-v1';
 const IMAGES = 'husban-img-v1';
 const scope = new URL(self.registration.scope);
@@ -15,6 +15,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   const assetUrls = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map(m => m[1])
     .filter(p => !p.startsWith('assets/ask-data.json'))
     .map(p => new URL(p, scope).href);
+  // assets/qva.js reads its own ?v= to fetch assets/qva-data.json, so precache the data file at the same version.
+  const qva = assetUrls.find(u => /assets\/qva\.js\?v=/.test(u));
+  if (qva) assetUrls.push(new URL('assets/qva-data.json?v=' + qva.split('?v=')[1], scope).href);
   await cache.addAll(assetUrls.map(url => new Request(url, { cache: 'reload' })));
   // The stylesheets reference their fonts and images with relative url(...) paths; cache those as well.
   const cssFiles = [];

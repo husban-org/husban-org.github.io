@@ -3981,7 +3981,7 @@
       if (tl && window.xMoonBtn && !tl.contains(window.xMoonBtn)) {
         tl.innerHTML = '<div class="quick-row xq-pair"></div>';
         // the moon/sun tile goes last, so it sits at the very bottom of the home tiles
-        tl.firstElementChild.append(...(window.xAmrBtn ? [window.xAmrBtn] : []), ...(window.xSuraBtn ? [window.xSuraBtn] : []), window.xMoonBtn);
+        tl.firstElementChild.append(...(window.xAmrBtn ? [window.xAmrBtn] : []), ...(window.xSuraBtn ? [window.xSuraBtn] : []), ...(window.xQvaBtn ? [window.xQvaBtn] : []), window.xMoonBtn);
       }
       xStatRings();
       const qs = document.getElementById('xQStat');
@@ -6463,8 +6463,10 @@ async function oaSync() {
         return;
       }
       const amrBack = !!window.__amrReturn && location.hash === window.__amrReturn; window.__amrReturn = null;
+      const qvaBack = window.__qvaReturn && location.hash === window.__qvaReturn.at ? window.__qvaReturn.to : null; window.__qvaReturn = null;
       closeQuran();
       if (amrBack) location.replace('#/amr');
+      else if (qvaBack) location.replace(qvaBack);
     }
 
     function qBackToSearch() {
@@ -14134,7 +14136,8 @@ function pushInit() {
       xh.before(hg);
       const col = document.createElement('div'); col.className = 'hero-col'; now.before(col); col.appendChild(now);
       om.classList.add('x-om');
-      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home):not(.amr-home-btn):not(.sura-home-btn)');
+      window.xMoonBtn = document.querySelector('#tab-timeline > button.om-btn:not(.x-om):not(.q-home):not(.amr-home-btn):not(.sura-home-btn):not(.qva-home-btn)');
+      window.xQvaBtn = document.querySelector('#tab-timeline > button.qva-home-btn');
       window.xAmrBtn = document.querySelector('#tab-timeline > .amr-home-btn');
       window.xSuraBtn = document.querySelector('#tab-timeline > button.sura-home-btn');
       om.remove();
@@ -14414,7 +14417,7 @@ try { pushInit(); } catch (e) {}
   var backPending = false, deadKeys = new Set(), forwardKeys = new Set(), closingKeys = new Set(), adoptKey = {};
 
   function isLayerEl(el) {
-    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage):not(#tab-tracker):not(#tab-moon):not(#tab-amr):not(#tab-sura)')));
+    return !!(el && el.id && (el.tagName === 'DIALOG' || el.matches('.modal-backdrop, .sci-page:not(#qPage):not(#tab-tracker):not(#tab-moon):not(#tab-amr):not(#tab-sura):not(#tab-qva)')));
   }
   function isOpen(el) { return el.tagName === 'DIALOG' ? el.open : el.classList.contains('open'); }
   function findKey(key) {
@@ -14595,7 +14598,7 @@ try { pushInit(); } catch (e) {}
     return result;
   };
   function validRoute(hash) {
-    return /^#\/(?:|moon|amr|sura|analysis(?:\/[1-9]\d{0,2}\/[1-9]\d{0,2})?|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
+    return /^#\/(?:|moon|amr|sura|qva(?:\/(?:c|a)\/[\w-]+)?|analysis(?:\/[1-9]\d{0,2}\/[1-9]\d{0,2})?|topics|ask(?:\/.*)?|dhikr(?:\/(?:hamd|dua|signs))?|ilm(?:\/(?:qw|sci|sf)(?:\/article\/[\w%.-]+)?)?|tracker(?:\/(?:today|progress))?|quran(?:\/search|\/[1-9]\d{0,2}\/[1-9]\d{0,2})?)$/.test(hash);
   }
   function renderRoute(hash, state) {
     if (!validRoute(hash)) hash = '#/';
@@ -14607,6 +14610,7 @@ try { pushInit(); } catch (e) {}
       if (name !== 'amr') hideAmrPage();
       if (name !== 'analysis') qFullAnalysis.hide();
       if (name !== 'sura') hideSuraPage();
+      if (name !== 'qva' && window.hideQva) window.hideQva();
       if (name !== 'quran' && q.classList.contains('open')) original.closeQuran();
       if (name === 'quran') {
         if (parts[1] === 'search') { if (q.classList.contains('open') && (qv.q || qv.qRef || qv.srch)) original.qSearchView(); else original.openQuranSearch(); }
@@ -14638,6 +14642,8 @@ try { pushInit(); } catch (e) {}
         showAmrPage();
       } else if (name === 'sura') {
         showSuraPage();
+      } else if (name === 'qva') {
+        if (window.showQva) window.showQva(parts); else window.addEventListener('load', function () { window.showQva(parts); }, { once: true });
       } else if (name === 'topics') {
         original.switchTab('topics');
       } else if (name === 'ask') {

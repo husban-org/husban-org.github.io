@@ -41,6 +41,7 @@
   </script>
   <link rel="stylesheet" href="assets/app.css?v=4416cb102d">
   <link rel="stylesheet" href="assets/ask.css?v=9de110c8b6">
+  <link rel="stylesheet" href="assets/qva.css?v=75a1f59df2">
 </head>
 <body>
   <div class="container">
@@ -179,6 +180,7 @@
         <div class="amr-quick"><button type="button" onclick="openAmrCat('আদেশ')"><span class="ms" aria-hidden="true">record_voice_over</span>আদেশ</button><button type="button" onclick="openAmrCat('নিষেধ')"><span class="ms" aria-hidden="true">block</span>নিষেধ</button></div>
       </div>
       <button type="button" class="om-btn sura-home-btn" onclick="openSura()"><span class="ms">notes</span><span><strong>একনজরে সকল সূরার আলোচ্য বিষয়</strong><span class="om-sub">প্রতি সূরার মূল বিষয়গুলো</span></span><span class="ms om-go">arrow_forward</span></button>
+      <button type="button" class="om-btn qva-home-btn" onclick="openQva()"><span class="ms">school</span><span><strong>কুরআন বনাম নাস্তিকতা</strong><span class="om-sub">সংশয়ের প্রশ্নে কুরআন ও যুক্তির উত্তর</span></span><span class="ms om-go">arrow_forward</span></button>
     </section>
 
     <section id="tab-amr" class="sci-page" aria-label="আদেশ-নিষেধ ও উপদেশ">
@@ -204,6 +206,13 @@
         <p class="amr-intro">কুরআনের প্রতিটি সূরার আলোচ্য বিষয় এক নজরে। সূরার নামে চাপ দিলে সেই সূরার বিষয়গুলো দেখা যাবে।</p>
         <label class="search-box sura-search"><span class="ms ms-sm">search</span><input type="search" id="suraSearch" placeholder="সূরার নাম, নম্বর বা বিষয়" aria-label="খুঁজুন" oninput="renderSura()" /></label>
         <div id="suraBody" class="sura-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-qva" class="sci-page" aria-label="কুরআন বনাম নাস্তিকতা">
+      <div class="sci-wrap">
+        <div class="sci-bar"><button type="button" class="mini-btn x-btn" onclick="qvaBack()" aria-label="পেছনে"><span class="ms ms-sm">arrow_back</span></button><div class="sci-bar-t" id="qvaTitle">কুরআন বনাম নাস্তিকতা</div><span class="qva-acts" id="qvaBarActs"></span></div>
+        <div id="qvaBody"></div>
       </div>
     </section>
 
@@ -1061,7 +1070,8 @@
     <div class="study-ayah-content" hidden></div>
   </div>
 </dialog>
-  <script src="assets/app.js?v=a007e32897"></script>
+  <script src="assets/app.js?v=9f8e595333"></script>
+  <script src="assets/qva.js?v=c6cd2c5bee"></script>
 
 
 </body>
