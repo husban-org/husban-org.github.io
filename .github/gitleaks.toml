@@ -1,0 +1,53 @@
+title = "Husban gitleaks config"
+
+# default rules stay on; our own rules are added on top
+[extend]
+useDefault = true
+
+# ---------------------------------------------------------------- own rules
+
+[[rules]]
+id = "husban-cloudflare-token"
+description = "Cloudflare API token, assigned to a variable named after Cloudflare or CF"
+regex = '''(?i)(?:cloudflare|cf)[\w.-]{0,20}(?:token|key|secret)[\w.-]{0,10}['"`\s:=]{1,6}([A-Za-z0-9_-]{37,45})(?:['"`\s;,]|$)'''
+keywords = ["cloudflare", "cf_", "cf-"]
+entropy = 3.5
+
+[[rules]]
+id = "husban-github-token"
+description = "GitHub token (belt and braces next to the default rules)"
+regex = '''\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,})\b'''
+keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"]
+
+[[rules]]
+id = "husban-vapid-private-key"
+description = "VAPID private key (43 base64url characters), assigned to a variable with vapid and priv or secret in its name. The PUBLIC key is 87 characters and is not a secret"
+regex = '''(?i)vapid[\w.-]{0,20}(?:priv|secret)[\w.-]{0,10}['"`\s:=]{1,6}([A-Za-z0-9_-]{43})(?:['"`\s;,]|$)'''
+keywords = ["vapid"]
+entropy = 3.5
+
+[[rules]]
+id = "husban-totp-secret"
+description = "TOTP secret (base32), assigned to a variable named totp, otp or 2fa with secret, seed or key"
+regex = '''(?i)(?:totp|otp|2fa|tfa)[\w.-]{0,15}(?:secret|seed|key)[\w.-]{0,10}['"`\s:=]{1,6}([A-Z2-7]{16,64})(?:['"`\s;,]|$)'''
+keywords = ["totp", "otp", "2fa", "tfa"]
+entropy = 3.0
+
+[[rules]]
+id = "husban-admin-key"
+description = "Long random value in a variable named like an admin key, owner token or admin secret"
+regex = '''(?i)(?:admin|owner|master)[_-]?(?:key|token|secret|pass(?:word)?)[\w.-]{0,10}\s*[:=]\s*['"`]([A-Za-z0-9_\-+/=]{20,})['"`]'''
+keywords = ["admin", "owner", "master"]
+entropy = 3.5
+
+# ---------------------------------------------------------------- allowlists
+# every entry says why. No data folder is excluded: quran/, assets/*.json and tadabbur/ are
+# scanned. If a file gives a false hit, add THAT file here with the reason.
+
+[[allowlists]]
+description = "Web push PUBLIC key (87 characters) in the push client: public by design"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = [
+  '''VAPID_PUB\s*=''',
+]

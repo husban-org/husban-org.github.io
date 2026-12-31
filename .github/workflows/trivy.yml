@@ -1,0 +1,63 @@
+name: trivy
+
+# Manual only (workflow_dispatch). Today the repo has no package.json, requirements file, Gradle lock file
+# or Dockerfile, so the vulnerability and misconfiguration parts find nothing to read. A result of 0 means "nothing to scan".
+#
+# Trivy is NOT used through an action. In March 2026 the trivy-action and setup-trivy tags were hijacked and
+# Trivy v0.69.4 was released with malware (GHSA-69fq-xp46-6x23). Here the official release tarball is
+# downloaded, its SHA256 is checked, and it is run directly. Before changing the version, read the advisory again and verify the new checksum and signature.
+#
+# This job has no secrets and only "contents: read", so a bad scanner would find nothing to steal.
+# A finding turns the run red; nothing else depends on it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trivy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # v0.69.3 is the newest version that the official advisory GHSA-69fq-xp46-6x23 names as safe
+      # (immutable release, signed 2026-03-03 before the attack). Never v0.69.4. Never "latest".
+      TRIVY_VERSION: "0.69.3"
+      # sha256 of trivy_0.69.3_Linux-64bit.tar.gz from the official trivy_0.69.3_checksums.txt.
+      # That checksums file and the tarball were also checked with cosign against the aquasecurity release workflow.
+      TRIVY_SHA256: "1816b632dfe529869c740c0913e36bd1629cb7688bd5634f4a858c1d57c88b75"
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Download Trivy and check its checksum
+        run: |
+          set -euo pipefail
+          url="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSL --proto '=https' -o "$RUNNER_TEMP/trivy.tgz" "$url"
+          echo "${TRIVY_SHA256}  $RUNNER_TEMP/trivy.tgz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/trivy.tgz" -C "$RUNNER_TEMP/bin" trivy
+          "$RUNNER_TEMP/bin/trivy" --version
+
+      # vuln: known vulnerabilities in dependency files. misconfig: bad settings in config files
+      # (Dockerfile, Kubernetes, Terraform, ...). secret: keys and tokens, as a second opinion next to gitleaks.
+      # Trivy downloads its vulnerability database from ghcr.io at run time (data, not code).
+      - name: Scan the repository (filesystem mode)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/bin/trivy" fs \
+            --scanners vuln,misconfig,secret \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --cache-dir "$RUNNER_TEMP/trivy-cache" \
+            --no-progress \
+            --skip-version-check \
+            .

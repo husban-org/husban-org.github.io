@@ -1,0 +1,78 @@
+version: 2
+
+# Today the repo has no package.json, requirements.txt or Gradle files, so the only
+# ecosystem that can work is github-actions. The blocks below it are kept as comments:
+# Dependabot reports an error for an ecosystem whose manifest file does not exist.
+# Copy a block out of the comments in the same change that adds the manifest.
+
+updates:
+  # Most important: workflows pin actions to a full commit SHA with the version in a
+  # comment. Dependabot reads that comment and opens a PR when a newer version exists.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Asia/Dhaka"
+    open-pull-requests-limit: 3
+    # wait before taking a brand new release, so a hijacked release is more likely caught first
+    # (applies to version updates; security updates are not delayed)
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+
+  # --- when a package.json is added ---
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #     time: "06:00"
+  #     timezone: "Asia/Dhaka"
+  #   open-pull-requests-limit: 3
+  #   cooldown:
+  #     default-days: 7
+  #   groups:
+  #     npm-minor-and-patch:
+  #       update-types: ["minor", "patch"]
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels: ["dependencies"]
+
+  # --- when a requirements file is added (suggested: tools/requirements-dev.txt) ---
+  # - package-ecosystem: "pip"
+  #   directory: "/tools"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #     time: "06:00"
+  #     timezone: "Asia/Dhaka"
+  #   open-pull-requests-limit: 2
+  #   cooldown:
+  #     default-days: 7
+  #   groups:
+  #     python-dev:
+  #       patterns: ["*"]
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels: ["dependencies"]
+
+  # --- when Gradle files are added (not active now) ---
+  # - package-ecosystem: "gradle"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 3
+  #   cooldown:
+  #     default-days: 7
+  #   groups:
+  #     gradle:
+  #       patterns: ["*"]

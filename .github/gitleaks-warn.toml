@@ -1,0 +1,11 @@
+title = "Husban gitleaks, warning only"
+
+# Rules here only WARN. They do not turn the check red and do not stop a commit.
+# Run by the workflow in a separate step with continue-on-error.
+# No [extend]: the default rules are already in gitleaks.toml.
+
+[[rules]]
+id = "husban-cloudflare-token-prefixed"
+description = "Cloudflare token with the documented prefix: cfk_ (global key), cfut_ (user token), cfat_ (account token), then 40 characters and a checksum. Source: developers.cloudflare.com/fundamentals/api/get-started/token-formats/ (read 2026-12-30)"
+regex = '''\bcf(?:k|ut|at)_[A-Za-z0-9]{40,}'''
+keywords = ["cfk_", "cfut_", "cfat_"]
