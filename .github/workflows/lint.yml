@@ -1,0 +1,84 @@
+name: lint
+
+# Checks that mark a commit red or yellow. They never stop publish.sh or GitHub Pages.
+# Red: actionlint (workflow mistakes) and the Quran text check (a NEW broken character).
+# Warning only (continue-on-error): shellcheck and ruff, until they have been quiet for two weeks.
+# To turn one of them red later, delete its "continue-on-error" line.
+# ESLint is not here on purpose: the owner decides after reading the first local result.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    # Pinned on purpose: ubuntu-latest has moved to 26.04 (checked 2026-12-30). The ubuntu-24.04 image ships Python 3.12.3
+    # (runner-images Ubuntu2404-Readme.md, image 20261129.29.1), which .github/ruff.toml and the Quran text check expect.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ACTIONLINT_VERSION: "1.7.12"
+      # sha256 values come from the official release files (actionlint checksums.txt, ruff .sha256).
+      # shellcheck publishes no checksum file; its value is the digest GitHub records for the release asset.
+      ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+      SHELLCHECK_VERSION: "0.12.0"
+      SHELLCHECK_SHA256: "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+      RUFF_VERSION: "0.17.8"
+      RUFF_SHA256: "eb8f0373b712c82e328f85665d1db98ca3442c7e3a7bf6ba64bc9cbaaf94d5d5"
+    steps:
+      # actions/checkout v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Download tools and check their checksums
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin"
+          get() { curl -fsSL --proto '=https' -o "$RUNNER_TEMP/$1" "$2"; echo "$3  $RUNNER_TEMP/$1" | sha256sum -c -; }
+          get actionlint.tgz "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" "$ACTIONLINT_SHA256"
+          get shellcheck.txz "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz" "$SHELLCHECK_SHA256"
+          get ruff.tgz "https://github.com/astral-sh/ruff/releases/download/${RUFF_VERSION}/ruff-x86_64-unknown-linux-gnu.tar.gz" "$RUFF_SHA256"
+          tar -xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP/bin" actionlint
+          tar -xJf "$RUNNER_TEMP/shellcheck.txz" -C "$RUNNER_TEMP/bin" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          tar -xzf "$RUNNER_TEMP/ruff.tgz" -C "$RUNNER_TEMP/bin" --strip-components=1 ruff-x86_64-unknown-linux-gnu/ruff
+
+      - name: actionlint (workflow files)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/bin/actionlint" -color .github/workflows/*.yml
+
+      - name: Quran text check (a NEW broken character turns this red, the 35 known ones are listed as warnings)
+        run: |
+          set -euo pipefail
+          if [ ! -f tools/check_quran_text.py ]; then
+            echo "::warning::tools/check_quran_text.py is not in this branch, so the Quran text check was skipped."
+            exit 0
+          fi
+          python3 -I tools/test_check_quran_text.py
+          python3 -I tools/check_quran_text.py
+
+      - name: shellcheck (warning only)
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          if ! "$RUNNER_TEMP/bin/shellcheck" publish.sh serve.sh tools/security/*.sh; then
+            echo "::warning::shellcheck found something. Read the log above."
+            exit 1
+          fi
+
+      - name: ruff, errors only (warning only)
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          if ! "$RUNNER_TEMP/bin/ruff" check --config .github/ruff.toml --output-format github tools/*.py; then
+            echo "::warning::ruff found an error. Read the log above."
+            exit 1
+          fi

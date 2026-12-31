@@ -1,1 +1,16 @@
 __pycache__/
+
+# never commit
+.env*
+*.pem
+*.key
+*.bak
+.playwright-mcp/
+node_modules/
+backup/
+backups/
+backup_*/
+*-backups/
+
+# local only
+spec/
