@@ -1,0 +1,11 @@
+# Errors only: syntax errors and names that do not exist. No style, no unused imports.
+target-version = "py312"  # f-strings with nested quotes need 3.12 or newer, and so does the CI image
+extend-exclude = ["tools/archive", "datasets"]
+
+[lint]
+select = [
+  "E9",   # syntax errors, unreadable files
+  "F63",  # wrong comparisons and assert on a tuple
+  "F7",   # return/break/continue outside a function or loop, bad yield
+  "F82",  # undefined names (also in __all__)
+]
