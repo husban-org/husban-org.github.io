@@ -1,6 +1,7 @@
 /* কুরআন বনাম নাস্তিকতা. Uses the app's own colour variables, so light and dark mode follow the app. */
 #tab-qva .sci-wrap { max-width: 760px; }
-#tab-qva .sci-bar-t { min-width: 0; }
+#tab-qva .sci-bar-t { min-width: 0; margin-left: 6px; }
+#tab-qva .qva-acts { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 #tab-qva .sci-bar .x-btn.on { background: var(--cyan); color: var(--navy); }
 #tab-qva .qva-search { margin: 0 0 16px; width: 100%; box-sizing: border-box; }
 #qvaBody { font-size: 16px; line-height: 1.85; padding-bottom: 8px; }

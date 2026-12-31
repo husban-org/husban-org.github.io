@@ -109,6 +109,7 @@
     </article>`;
   }
   function reportNote() {
+    if (!REPORT_URL) return ''; // no contact link yet: show no dead button
     return `<p class="qva-report">${ic('flag')} <button type="button" onclick="qvaReport()">ভুল চোখে পড়লে জানান</button></p>`;
   }
 
